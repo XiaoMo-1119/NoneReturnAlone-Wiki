@@ -60,7 +60,7 @@ export function FactionsPage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <PageHeader
           eyebrow="Factions"
-          title="勢力設定"
+          title="勢力背景"
           description="大陸上的四方勢力：旗幟、象徵、地理風格、命名制度與所屬角色。"
         />
 

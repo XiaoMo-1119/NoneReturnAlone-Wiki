@@ -51,7 +51,7 @@ export function CommandPalette({
     const pages: Item[] = [
       { key: 'p-home', group: '頁面', title: '首頁', subtitle: '手冊總覽', hash: '#/', icon: <Home className="size-4" />, haystack: '首頁 home' },
       { key: 'p-roster', group: '頁面', title: '角色名冊', subtitle: `${db.characters.length} 位角色`, hash: '#/roster', icon: <Users className="size-4" />, haystack: '角色 名冊 roster' },
-      { key: 'p-factions', group: '頁面', title: '勢力設定', subtitle: `${db.factions.length} 個勢力`, hash: '#/factions', icon: <Flag className="size-4" />, haystack: '勢力 factions' },
+      { key: 'p-factions', group: '頁面', title: '勢力背景', subtitle: `${db.factions.length} 個勢力`, hash: '#/factions', icon: <Flag className="size-4" />, haystack: '勢力 factions' },
       { key: 'p-ai', group: '頁面', title: 'AI 讀取與規範', subtitle: 'llms.txt、Markdown 與 JSON', hash: '#/ai', icon: <Bot className="size-4" />, haystack: 'ai llms 規範 json markdown' },
     ];
     const chars: Item[] = [...db.characters]

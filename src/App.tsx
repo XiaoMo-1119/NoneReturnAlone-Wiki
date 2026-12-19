@@ -326,7 +326,7 @@ export default function App() {
               <NavTab
                 active={route.view === 'factions'}
                 icon={<Flag className="size-3.5" />}
-                label="勢力設定"
+                label="勢力背景"
                 onClick={() => navigate('#/factions')}
               />
               {canEdit && (

@@ -288,7 +288,7 @@ export function HomePage({
               onClick={() => onNavigate('#/factions')}
               className="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200"
             >
-              完整勢力設定 <ArrowRight className="size-3.5" />
+              完整勢力背景 <ArrowRight className="size-3.5" />
             </button>
           }
         />
