@@ -51,7 +51,7 @@ function getEffectiveVisualSlots(c) {
 }
 
 export function renderFactionMarkdown(factions) {
-  const lines = ['# 勢力設定（Factions）', ''];
+  const lines = ['# 勢力背景（Factions）', ''];
   for (const f of [...factions].sort((a, b) => a.sortOrder - b.sortOrder)) {
     lines.push(`## ${f.id}｜${f.name}${f.englishName ? ` (${f.englishName})` : ''}`);
     lines.push(`- **象徵**：${val(f.symbol)}`);
@@ -232,7 +232,7 @@ export function generateAllAiFiles(db) {
     '## Core Data Endpoints',
     '- [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)',
     '- [完整結構化 JSON 資料庫](./data/database.json)',
-    '- [所有勢力設定 Markdown](./ai/factions.md)',
+    '- [所有勢力背景 Markdown](./ai/factions.md)',
     '',
     '## Characters',
   ];
