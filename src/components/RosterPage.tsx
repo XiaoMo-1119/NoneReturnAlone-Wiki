@@ -37,8 +37,18 @@ import {
   resolveAssetUrl,
   RoleBadge,
   RoleMultiSelect,
+  PageHeader,
   StatusBadge,
 } from './ui';
+import { Silhouette } from './HomePage';
+import { FactionGlyph } from './FactionGlyph';
+
+const ROLE_FILTER_ACTIVE: Record<string, string> = {
+  Tank: 'bg-blue-500/20 font-semibold text-blue-200 ring-1 ring-blue-500/50',
+  DPS: 'bg-rose-500/20 font-semibold text-rose-200 ring-1 ring-rose-500/50',
+  Sup: 'bg-emerald-500/20 font-semibold text-emerald-200 ring-1 ring-emerald-500/50',
+  CC: 'bg-violet-500/20 font-semibold text-violet-200 ring-1 ring-violet-500/50',
+};
 
 function suggestNextId(factionId: string, characters: CharacterRecord[]): string {
   const prefix = (factionId || 'M').toUpperCase();
@@ -285,12 +295,11 @@ export function RosterPage({
     <div className="space-y-6">
       {/* Header + Editor Toolbar */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-balance text-2xl font-bold text-zinc-100">角色總覽</h1>
-          <p className="mt-1 text-pretty text-sm text-zinc-400">
-            點擊任一角色卡片即可在單一頁面檢視該角色的完整立繪圖庫、人物設定、基礎數值、武器、技能、天賦與草稿。
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Character Roster"
+          title="角色名冊"
+          description="點擊任一角色卡片，即可在單一頁面檢視完整立繪圖庫、人物設定、基礎數值、武器、技能、天賦與草稿。"
+        />
 
         {isEditorMode && (
           <div className="flex flex-wrap items-center gap-2">
@@ -357,7 +366,7 @@ export function RosterPage({
 
       {/* Filter Bar */}
       {!reorderMode && (
-        <div className="space-y-3 rounded-xl border border-zinc-800/90 bg-zinc-900/50 p-4">
+        <div className="panel space-y-3 rounded-2xl p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -365,7 +374,7 @@ export function RosterPage({
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
                 factionFilter === 'ALL'
-                  ? 'border-sky-500/60 bg-sky-500/15 text-sky-200'
+                  ? 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
                   : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
               )}
             >
@@ -380,17 +389,22 @@ export function RosterPage({
                   key={f.id}
                   type="button"
                   onClick={() => setFactionFilter(f.id)}
+                  style={
+                    active
+                      ? {
+                          borderColor: `${f.accentColor || '#22d3ee'}`,
+                          backgroundColor: `${f.accentColor || '#22d3ee'}26`,
+                        }
+                      : undefined
+                  }
                   className={cn(
                     'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
                     active
-                      ? 'border-zinc-500 bg-zinc-800 text-zinc-100'
+                      ? 'font-semibold text-zinc-50'
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                   )}
                 >
-                  <span
-                    className="size-2 rounded-full"
-                    style={{ backgroundColor: f.accentColor || '#38bdf8' }}
-                  />
+                  <FactionGlyph factionId={f.id} color={f.accentColor || '#22d3ee'} className="size-4" />
                   <span>{f.name}</span>
                   <span className="font-mono text-[11px] tabular-nums opacity-70">{count}</span>
                 </button>
@@ -420,7 +434,7 @@ export function RosterPage({
                     className={cn(
                       'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                       roleFilter === r
-                        ? 'bg-zinc-800 text-zinc-100'
+                        ? ROLE_FILTER_ACTIVE[r] || 'bg-sky-500 font-semibold text-zinc-950'
                         : 'text-zinc-400 hover:text-zinc-200'
                     )}
                   >
@@ -457,6 +471,16 @@ export function RosterPage({
         </div>
       )}
 
+      {!reorderMode && (
+        <div className="flex items-center gap-3 text-xs text-zinc-500">
+          <span className="font-display tracking-[0.2em] text-zinc-400 uppercase">Showing</span>
+          <span className="font-mono text-zinc-300 tabular-nums">
+            {filtered.length} / {characters.length}
+          </span>
+          <span className="h-px flex-1 bg-gradient-to-r from-zinc-800 to-transparent" />
+        </div>
+      )}
+
       {/* Character Grid */}
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/30 px-6 py-16 text-center">
@@ -478,11 +502,12 @@ export function RosterPage({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((char, idx) => {
             const faction = factionMap.get(char.factionId);
             const coverSrc = resolveAssetUrl(char.coverImage, pendingUploads);
-            const accent = faction?.accentColor || '#38bdf8';
+            const accent = faction?.accentColor || '#e4b444';
+            const flagSrc = faction ? resolveAssetUrl(faction.flagImage, pendingUploads) : '';
 
             return (
               <div
@@ -503,50 +528,70 @@ export function RosterPage({
                 onClick={() => {
                   if (!reorderMode) onSelectCharacter(char.id);
                 }}
+                style={{ '--accent': accent, animationDelay: `${Math.min(idx, 12) * 35}ms` } as React.CSSProperties}
                 className={cn(
-                  'group relative flex flex-col overflow-hidden rounded-xl border bg-zinc-900/75 transition-colors',
+                  'group relative isolate flex animate-fade-in flex-col overflow-hidden rounded-2xl border bg-zinc-900 transition-[translate,border-color,box-shadow] duration-300 [backface-visibility:hidden] [transform:translateZ(0)]',
                   reorderMode
                     ? 'cursor-grab border-zinc-700 active:cursor-grabbing'
-                    : 'cursor-pointer border-zinc-800/90 hover:border-zinc-600 hover:bg-zinc-900',
+                    : 'cursor-pointer border-zinc-800/90 hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_60%,transparent)] hover:shadow-[0_18px_40px_-20px_var(--accent)]',
                   dragOverId === char.id && 'border-sky-400 ring-1 ring-sky-400'
                 )}
               >
-                {/* Faction top accent line */}
-                <div className="h-1 w-full" style={{ backgroundColor: accent }} />
-
                 {/* Cover / Portrait Area */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950">
+                <div className="relative -mb-px aspect-[4/5] w-full overflow-hidden bg-zinc-900">
                   {coverSrc ? (
-                    <img
-                      src={coverSrc}
-                      alt={char.name || char.id}
-                      loading="lazy"
-                      className="size-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <div className="flex size-full flex-col items-center justify-center gap-1.5 text-zinc-600">
-                      <span
-                        className="font-mono text-2xl font-bold opacity-35"
-                        style={{ color: accent }}
-                      >
-                        {char.id}
-                      </span>
-                      <span className="text-[11px] text-zinc-600">
-                        {isEditorMode ? '點擊編輯即可上傳立繪' : '尚無立繪'}
-                      </span>
+                    <div className="absolute inset-x-0 top-0 bottom-1 overflow-hidden">
+                      <img
+                        src={coverSrc}
+                        alt={char.name || char.id}
+                        loading="lazy"
+                        className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
+                      />
                     </div>
+                  ) : (
+                    <Silhouette accent={accent} flag={flagSrc} />
                   )}
+
+                  <div className="pointer-events-none absolute inset-x-0 -bottom-px h-3/5 bg-gradient-to-t from-zinc-900 from-[3px] via-zinc-900/60 to-transparent" />
+                  <div
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70"
+                    style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
+                  />
+
+                  {/* Name block over the art */}
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-serif text-xl font-bold text-zinc-50 drop-shadow">
+                        {char.name || '（未命名角色）'}
+                      </h3>
+                      {char.englishName && (
+                        <span className="block truncate font-display text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
+                          {char.englishName}
+                        </span>
+                      )}
+                    </div>
+                    {faction &&
+                      (flagSrc ? (
+                        <img
+                          src={flagSrc}
+                          alt={faction.name}
+                          title={faction.name}
+                          className="h-14 shrink-0 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:-translate-y-0.5"
+                        />
+                      ) : (
+                        <span
+                          title={faction.name}
+                          className="mb-1 size-3 shrink-0 rounded-full"
+                          style={{ backgroundColor: accent }}
+                        />
+                      ))}
+                  </div>
 
                   {/* Top-left ID + Faction */}
                   <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                    <span className="rounded bg-zinc-950/85 px-2 py-0.5 font-mono text-xs font-semibold text-zinc-100 ring-1 ring-zinc-700/80">
+                    <span className="rounded-md bg-zinc-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-200 ring-1 ring-white/10 backdrop-blur">
                       {char.id}
                     </span>
-                    {faction && (
-                      <span className="rounded bg-zinc-950/85 px-2 py-0.5 text-[11px] font-medium text-zinc-300 ring-1 ring-zinc-800">
-                        {faction.name}
-                      </span>
-                    )}
                   </div>
 
                   {/* Top-right Status or Reorder Controls */}
@@ -580,30 +625,18 @@ export function RosterPage({
                         </button>
                       </div>
                     ) : (
-                      <StatusBadge status={char.status} className="bg-zinc-950/85" />
+                      <StatusBadge status={char.status} className="bg-zinc-950/80 backdrop-blur" />
                     )}
                   </div>
                 </div>
 
                 {/* Card Body */}
-                <div className="flex flex-1 flex-col p-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex items-baseline gap-2">
-                        <h3 className="truncate text-base font-bold text-zinc-100">
-                          {char.name || '（未命名角色）'}
-                        </h3>
-                        {char.englishName && (
-                          <span className="truncate font-mono text-xs text-zinc-500">
-                            {char.englishName}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 truncate text-xs text-zinc-400">
-                        {char.classTitle || '未定職階'}
-                        {char.defaultWeapon ? ` · ${char.defaultWeapon}` : ''}
-                      </p>
-                    </div>
+                <div className="flex flex-1 flex-col px-4 pt-1 pb-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="truncate text-xs text-zinc-300">
+                      {char.classTitle || '未定職階'}
+                      {char.defaultWeapon ? <span className="text-zinc-500"> · {char.defaultWeapon}</span> : ''}
+                    </p>
                     <div className="flex shrink-0 flex-wrap justify-end gap-1">
                       {getCharacterRoles(char).map((r, i) => (
                         <RoleBadge key={r} role={r} subtle={i > 0} />
@@ -611,12 +644,12 @@ export function RosterPage({
                     </div>
                   </div>
 
-                  <p className="mt-2.5 line-clamp-2 flex-1 text-pretty text-xs leading-relaxed text-zinc-400">
+                  <p className="mt-2.5 line-clamp-2 hidden flex-1 sm:block text-pretty text-xs leading-relaxed text-zinc-400">
                     {char.gameplaySummary || '尚無玩法簡介，點進角色頁查看或補充詳細設定。'}
                   </p>
 
                   {/* Footer metrics + Editor quick actions */}
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-zinc-800/80 pt-3">
+                  <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-3 sm:mt-3">
                     <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-500 tabular-nums">
                       <span title="武器數量" className="inline-flex items-center gap-1">
                         <Swords className="size-3" />
@@ -661,8 +694,8 @@ export function RosterPage({
                         </button>
                       </div>
                     ) : (
-                      <span className="text-[11px] font-medium text-sky-400/90 opacity-0 transition-opacity group-hover:opacity-100">
-                        查看完整資料 →
+                      <span className="-translate-x-1 text-[11px] font-medium text-sky-300 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
+                        查看檔案 →
                       </span>
                     )}
                   </div>

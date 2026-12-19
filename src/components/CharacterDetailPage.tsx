@@ -1,5 +1,10 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
+  Hourglass,
+  MoveHorizontal,
+  MoveRight,
+  Target,
+  Timer,
   ArrowDown,
   ArrowLeft,
   ArrowUp,
@@ -67,6 +72,8 @@ import {
   RoleMultiSelect,
   StatusBadge,
 } from './ui';
+import { Silhouette } from './HomePage';
+import { FactionGlyph } from './FactionGlyph';
 
 const SECTION_LINKS = [
   { id: 'sec-gallery', label: '圖庫' },
@@ -86,11 +93,20 @@ interface LightboxItem {
   note?: string;
 }
 
+const METRIC_STYLE: Record<string, { chip: string; icon: React.ComponentType<{ className?: string }> }> = {
+  冷卻: { chip: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300', icon: Hourglass },
+  持續: { chip: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300', icon: Timer },
+  半徑: { chip: 'border-violet-400/30 bg-violet-400/10 text-violet-300', icon: Target },
+  位移: { chip: 'border-orange-400/30 bg-orange-400/10 text-orange-300', icon: MoveRight },
+  寬度: { chip: 'border-rose-400/30 bg-rose-400/10 text-rose-300', icon: MoveHorizontal },
+};
+
 export function CharacterDetailPage({
   character,
   allCharacters,
   factions,
   changelogs,
+  showAiTools = false,
   isEditorMode,
   pendingUploads,
   onBack,
@@ -102,6 +118,7 @@ export function CharacterDetailPage({
   allCharacters: CharacterRecord[];
   factions: FactionRecord[];
   changelogs: ChangelogEntry[];
+  showAiTools?: boolean;
   isEditorMode: boolean;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onBack: () => void;
@@ -110,7 +127,7 @@ export function CharacterDetailPage({
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
   const faction = factions.find((f) => f.id === character.factionId);
-  const accent = faction?.accentColor || '#38bdf8';
+  const accent = faction?.accentColor || '#e4b444';
 
   const sortedAll = useMemo(
     () => [...allCharacters].sort((a, b) => a.sortOrder - b.sortOrder),
@@ -258,7 +275,24 @@ export function CharacterDetailPage({
     onUpdateCharacter({ ...character, weapons: nextWeapons });
   };
 
+  // Scroll-spy: highlight the section currently under the sticky bars
+  const [activeSection, setActiveSection] = useState<string>(SECTION_LINKS[0].id);
+  React.useEffect(() => {
+    const onScroll = () => {
+      let current = SECTION_LINKS[0].id;
+      for (const s of SECTION_LINKS) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= 140) current = s.id;
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const scrollToSection = (id: string) => {
+    setActiveSection(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -293,7 +327,7 @@ export function CharacterDetailPage({
   return (
     <div className="space-y-6 pb-16">
       {/* Top Sticky Sub-Nav */}
-      <div className="sticky top-14 z-20 -mx-4 border-b border-zinc-800/90 bg-zinc-950/95 px-4 py-2.5 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-12 z-20 -mx-4 border-b border-white/5 bg-zinc-950/80 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
@@ -302,28 +336,30 @@ export function CharacterDetailPage({
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-zinc-100"
             >
               <ArrowLeft className="size-3.5" />
-              角色總覽
+              角色名冊
             </button>
-            <div className="hidden items-center gap-1 sm:flex">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 disabled={!prevChar}
                 onClick={() => prevChar && onSelectCharacter(prevChar.id)}
                 title={prevChar ? `上一位：${prevChar.id} ${prevChar.name}` : undefined}
-                aria-label="上一位角色"
-                className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-400 hover:text-zinc-100 disabled:opacity-30"
+                aria-label={prevChar ? `上一位角色：${prevChar.name || prevChar.id}` : '沒有上一位角色'}
+                className="inline-flex max-w-36 items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-sky-500/60 hover:text-sky-100 disabled:pointer-events-none disabled:opacity-30"
               >
-                <ChevronLeft className="size-3.5" />
+                <ChevronLeft className="size-3.5 shrink-0" />
+                <span className="truncate">{prevChar ? prevChar.name || prevChar.id : '—'}</span>
               </button>
               <button
                 type="button"
                 disabled={!nextChar}
                 onClick={() => nextChar && onSelectCharacter(nextChar.id)}
                 title={nextChar ? `下一位：${nextChar.id} ${nextChar.name}` : undefined}
-                aria-label="下一位角色"
-                className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-400 hover:text-zinc-100 disabled:opacity-30"
+                aria-label={nextChar ? `下一位角色：${nextChar.name || nextChar.id}` : '沒有下一位角色'}
+                className="inline-flex max-w-36 items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-sky-500/60 hover:text-sky-100 disabled:pointer-events-none disabled:opacity-30"
               >
-                <ChevronRight className="size-3.5" />
+                <span className="truncate">{nextChar ? nextChar.name || nextChar.id : '—'}</span>
+                <ChevronRight className="size-3.5 shrink-0" />
               </button>
             </div>
           </div>
@@ -335,14 +371,21 @@ export function CharacterDetailPage({
                 key={s.id}
                 type="button"
                 onClick={() => scrollToSection(s.id)}
-                className="rounded-md px-2 py-1 text-xs font-medium text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"
+                aria-current={activeSection === s.id ? 'true' : undefined}
+                className={cn(
+                  'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                  activeSection === s.id
+                    ? 'bg-sky-500 font-semibold text-zinc-950 shadow-[0_0_14px_-4px_rgb(34_211_238/0.9)]'
+                    : 'text-zinc-400 hover:bg-sky-500/15 hover:text-sky-100'
+                )}
               >
                 {s.label}
               </button>
             ))}
           </nav>
 
-          {/* AI Export shortcuts */}
+          {/* AI Export shortcuts (editors only) */}
+          {showAiTools && (
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -364,13 +407,40 @@ export function CharacterDetailPage({
               <ExternalLink className="size-3" />
             </a>
           </div>
+          )}
         </div>
       </div>
 
       {/* HERO CARD */}
-      <section className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70">
-        <div className="h-1.5 w-full" style={{ backgroundColor: accent }} />
-        <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-[240px_1fr]">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-white/5 bg-zinc-900/70 shadow-2xl shadow-black/40">
+        {/* Cinematic backdrop: blurred art + faction glow */}
+        <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+          {coverSrc && (
+            <img
+              src={coverSrc}
+              alt=""
+              className="absolute inset-0 size-full scale-125 object-cover object-top opacity-[0.16] blur-2xl"
+            />
+          )}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `radial-gradient(70% 90% at 0% 0%, ${accent}30, transparent 60%), radial-gradient(60% 80% at 100% 100%, rgb(34 211 238 / 0.06), transparent 60%)`,
+            }}
+          />
+          {faction?.flagImage && (
+            <img
+              src={resolveAssetUrl(faction.flagImage, pendingUploads)}
+              alt=""
+              className="absolute -right-10 -bottom-16 h-80 rotate-12 object-contain opacity-[0.06]"
+            />
+          )}
+        </div>
+        <div
+          className="h-px w-full"
+          style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
+        />
+        <div className="grid grid-cols-1 gap-6 p-5 sm:p-7 md:grid-cols-[260px_1fr] lg:gap-8">
           {/* Cover Portrait */}
           <div className="space-y-2.5">
             <div
@@ -379,7 +449,7 @@ export function CharacterDetailPage({
                 if (targetPath) openLightboxByPath(targetPath);
               }}
               className={cn(
-                'relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950',
+                'group/cover relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-xl shadow-black/50',
                 coverSrc && 'cursor-zoom-in'
               )}
             >
@@ -387,14 +457,17 @@ export function CharacterDetailPage({
                 <img
                   src={coverSrc}
                   alt={character.name || character.id}
-                  className="size-full object-cover object-top"
+                  className="size-full object-cover object-top transition-transform duration-700 group-hover/cover:scale-[1.04]"
                 />
               ) : (
-                <div className="flex size-full flex-col items-center justify-center gap-2 p-4 text-center">
-                  <span className="font-mono text-4xl font-bold opacity-35" style={{ color: accent }}>
-                    {character.id}
+                <div className="relative size-full">
+                  <Silhouette
+                    accent={accent}
+                    flag={faction ? resolveAssetUrl(faction.flagImage, pendingUploads) : ''}
+                  />
+                  <span className="absolute inset-x-0 bottom-4 text-center text-xs text-zinc-500">
+                    尚未上傳角色立繪
                   </span>
-                  <span className="text-xs text-zinc-500">尚未上傳角色立繪</span>
                 </div>
               )}
             </div>
@@ -419,7 +492,7 @@ export function CharacterDetailPage({
                     </span>
                     {faction && (
                       <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-0.5 text-xs font-medium text-zinc-200">
-                        <span className="size-2 rounded-full" style={{ backgroundColor: accent }} />
+                        <FactionGlyph factionId={faction.id} color={accent} className="size-4" />
                         {faction.name}
                       </span>
                     )}
@@ -440,11 +513,13 @@ export function CharacterDetailPage({
                   </div>
 
                   <div className="flex flex-wrap items-baseline gap-3 pt-1">
-                    <h1 className="text-balance text-3xl font-bold text-zinc-100">
+                    <h1 className="font-serif text-balance text-4xl font-bold text-zinc-50 sm:text-5xl">
                       {character.name || '（未命名角色）'}
                     </h1>
                     {character.englishName && (
-                      <span className="font-mono text-lg text-zinc-400">{character.englishName}</span>
+                      <span className="font-display text-lg tracking-[0.2em] text-sky-400 uppercase">
+                        {character.englishName}
+                      </span>
                     )}
                     {character.title && (
                       <span className="rounded-full border border-zinc-700 bg-zinc-800/70 px-3 py-0.5 text-xs font-medium text-zinc-200">
@@ -470,7 +545,7 @@ export function CharacterDetailPage({
               </div>
 
               {/* Meta Key-Value Row */}
-              <div className="grid grid-cols-2 gap-3 rounded-xl border border-zinc-800/90 bg-zinc-950/60 p-3.5 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5 sm:grid-cols-4 [&>div]:bg-zinc-950/70 [&>div]:p-3.5">
                 <div>
                   <div className="text-[11px] text-zinc-500">職階</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100">
@@ -509,15 +584,20 @@ export function CharacterDetailPage({
 
               {/* Quote Callout if present */}
               {character.profile.quote && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-zinc-800 bg-zinc-950/80 px-4 py-3">
-                  <Quote className="mt-0.5 size-4 shrink-0 text-sky-400" />
-                  <p className="text-pretty text-sm italic text-zinc-200">{character.profile.quote}</p>
-                </div>
+                <figure className="relative rounded-xl border-l-2 border-sky-400/70 bg-gradient-to-r from-sky-400/10 to-transparent px-5 py-3.5">
+                  <Quote className="absolute top-3 right-4 size-8 text-sky-400/15" />
+                  <blockquote className="text-pretty font-serif text-base text-zinc-100">
+                    {character.profile.quote}
+                  </blockquote>
+                  {character.name && (
+                    <figcaption className="mt-1 text-[11px] text-zinc-500">— {character.name}</figcaption>
+                  )}
+                </figure>
               )}
             </div>
 
             {/* Quick Counts Summary */}
-            <div className="flex flex-wrap items-center gap-2 border-t border-zinc-800/80 pt-3 text-xs text-zinc-400 tabular-nums">
+            <div className="flex flex-wrap items-center gap-2 border-t border-white/5 pt-3 text-xs text-zinc-400 tabular-nums [&>span]:bg-zinc-950/60">
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 武器 <strong className="text-zinc-100">{character.weapons.length}</strong>
               </span>
@@ -1175,15 +1255,23 @@ export function CharacterDetailPage({
 
                   {metrics.length > 0 && (
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {metrics.map((m) => (
-                        <span
-                          key={m.k}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs tabular-nums"
-                        >
-                          <span className="text-zinc-500">{m.k}</span>
-                          <span className="font-mono font-semibold text-zinc-100">{m.v}</span>
-                        </span>
-                      ))}
+                      {metrics.map((m) => {
+                        const meta = METRIC_STYLE[m.k];
+                        const Icon = meta?.icon;
+                        return (
+                          <span
+                            key={m.k}
+                            className={cn(
+                              'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs tabular-nums',
+                              meta?.chip || 'border-zinc-800 bg-zinc-900 text-zinc-300'
+                            )}
+                          >
+                            {Icon && <Icon className="size-3.5" />}
+                            <span className="font-medium">{m.k}</span>
+                            <span className="font-mono font-bold text-zinc-50">{m.v}</span>
+                          </span>
+                        );
+                      })}
                     </div>
                   )}
 
@@ -3189,12 +3277,14 @@ function SectionBlock({
   return (
     <section
       id={id}
-      className="scroll-mt-28 rounded-2xl border border-zinc-800/90 bg-zinc-900/50 p-5"
+      className="panel scroll-mt-28 rounded-2xl p-5 sm:p-6"
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          {icon}
-          <h2 className="text-base font-bold text-zinc-100">{title}</h2>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-4">
+        <div className="flex items-center gap-2.5">
+          <span className="flex size-8 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10">
+            {icon}
+          </span>
+          <h2 className="font-serif text-lg font-bold text-zinc-50">{title}</h2>
           {typeof count === 'number' && (
             <span className="rounded-full bg-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-400 tabular-nums">
               {count}
@@ -3266,7 +3356,7 @@ function StatTile({ label, value, unit }: { label: string; value?: string; unit:
     <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
       <div className="text-[11px] text-zinc-500">{label}</div>
       <div className="mt-1 flex items-baseline gap-1 font-mono tabular-nums">
-        <span className={cn('text-xl font-bold', value ? 'text-zinc-100' : 'text-zinc-600')}>
+        <span className={cn('font-display text-2xl font-bold', value ? 'text-zinc-50' : 'text-zinc-600')}>
           {value || '—'}
         </span>
         {value && <span className="text-[11px] text-zinc-500">{unit}</span>}

@@ -20,7 +20,7 @@ export function resolveAssetUrl(
 export function StatusBadge({ status, className }: { status: DesignStatus | string; className?: string }) {
   const styles: Record<string, string> = {
     已定案: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-    等待測試: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    等待測試: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
     初稿完成: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
     討論中: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
     靈感提案: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
@@ -45,8 +45,8 @@ export function RoleBadge({ role, subtle = false }: { role: RoleType | string; s
   if (!role) return null;
   const styles: Record<string, string> = {
     Tank: subtle
-      ? 'bg-sky-500/10 text-sky-300 border-sky-500/20'
-      : 'bg-sky-500/15 text-sky-200 border-sky-500/35',
+      ? 'bg-blue-500/10 text-blue-300 border-blue-500/20'
+      : 'bg-blue-500/15 text-blue-200 border-blue-500/35',
     DPS: subtle
       ? 'bg-rose-500/10 text-rose-300 border-rose-500/20'
       : 'bg-rose-500/15 text-rose-200 border-rose-500/35',
@@ -54,8 +54,8 @@ export function RoleBadge({ role, subtle = false }: { role: RoleType | string; s
       ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
       : 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35',
     CC: subtle
-      ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
-      : 'bg-amber-500/15 text-amber-200 border-amber-500/35',
+      ? 'bg-violet-500/10 text-violet-300 border-violet-500/20'
+      : 'bg-violet-500/15 text-violet-200 border-violet-500/35',
   };
   return (
     <span
@@ -104,17 +104,17 @@ export function RoleMultiSelect({
   const remaining = ROLE_OPTIONS.filter((r) => !roles.includes(r));
 
   const roleStyleMap: Record<string, string> = {
-    Tank: 'bg-sky-500/15 text-sky-200 border-sky-500/35',
+    Tank: 'bg-blue-500/15 text-blue-200 border-blue-500/35',
     DPS: 'bg-rose-500/15 text-rose-200 border-rose-500/35',
     Sup: 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35',
-    CC: 'bg-amber-500/15 text-amber-200 border-amber-500/35',
+    CC: 'bg-violet-500/15 text-violet-200 border-violet-500/35',
   };
 
   const roleDotMap: Record<string, string> = {
-    Tank: 'bg-sky-400',
+    Tank: 'bg-blue-400',
     DPS: 'bg-rose-400',
     Sup: 'bg-emerald-400',
-    CC: 'bg-amber-400',
+    CC: 'bg-violet-400',
   };
 
   if (!editable) {
@@ -193,23 +193,99 @@ export function RoleMultiSelect({
   );
 }
 
-export function KeybindBadge({ keybind, type }: { keybind: string; type?: string }) {
-  const text = keybind || (type === '被動' ? 'PASSIVE' : '—');
-  const isUlt = type === '終極' || keybind === 'M5';
-  const isPassive = !keybind && type === '被動';
+const MOUSE_KEYS: Record<string, { part: 'L' | 'R' | 'M' | 'M4' | 'M5'; label: string }> = {
+  LMB: { part: 'L', label: '左鍵' },
+  M1: { part: 'L', label: '左鍵' },
+  RMB: { part: 'R', label: '右鍵' },
+  M2: { part: 'R', label: '右鍵' },
+  MMB: { part: 'M', label: '滾輪' },
+  M3: { part: 'M', label: '滾輪' },
+  M4: { part: 'M4', label: '側鍵 4' },
+  MB4: { part: 'M4', label: '側鍵 4' },
+  M5: { part: 'M5', label: '側鍵 5' },
+  MB5: { part: 'M5', label: '側鍵 5' },
+};
+
+const LIT = '#22d3ee';
+const LINE = 'rgb(255 255 255 / 0.32)';
+
+/** 極簡滑鼠線稿：左右鍵、滾輪與左側兩顆側鍵，觸發的那一顆填滿亮色 */
+function MouseGlyph({ part }: { part: 'L' | 'R' | 'M' | 'M4' | 'M5' }) {
+  const fill = (p: string) => (part === p ? LIT : 'none');
   return (
-    <span
+    <svg viewBox="0 0 32 44" className="h-10 w-8" fill="none" aria-hidden="true">
+      <rect x="5" y="2" width="22" height="38" rx="11" stroke={LINE} strokeWidth="1.5" />
+      <path d="M5 17h22M16 2v15" stroke={LINE} strokeWidth="1.5" />
+      <path d="M15.25 2.75A10.25 10.25 0 0 0 5.75 13v3.25h9.5z" fill={fill('L')} />
+      <path d="M16.75 2.75A10.25 10.25 0 0 1 26.25 13v3.25h-9.5z" fill={fill('R')} />
+      <rect x="14" y="6.5" width="4" height="7" rx="2" fill={part === 'M' ? LIT : '#0a0b10'} stroke={part === 'M' ? LIT : LINE} strokeWidth="1.5" />
+      <rect x="1" y="20" width="3" height="6" rx="1.5" fill={part === 'M5' ? LIT : 'none'} stroke={part === 'M5' ? LIT : LINE} strokeWidth="1.2" />
+      <rect x="1" y="28" width="3" height="6" rx="1.5" fill={part === 'M4' ? LIT : 'none'} stroke={part === 'M4' ? LIT : LINE} strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+/** 被動技能：簡潔的常駐圓環 */
+function PassiveGlyph() {
+  return (
+    <svg viewBox="0 0 32 32" className="size-9" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.5" stroke="rgb(255 255 255 / 0.14)" strokeWidth="1.5" />
+      <path d="M16 3.5a12.5 12.5 0 0 1 12.5 12.5" stroke={LIT} strokeWidth="1.8" strokeLinecap="round" className="origin-center animate-[spin_6s_linear_infinite]" style={{ transformBox: 'view-box' }} />
+      <circle cx="16" cy="16" r="3.2" fill={LIT} />
+    </svg>
+  );
+}
+
+/**
+ * 技能前方的大型按鍵提示（約兩行高的方格），扁平簡約風格
+ * - 滑鼠鍵：滑鼠線稿，觸發鍵亮起
+ * - 鍵盤鍵：細框鍵帽
+ * - 被動：常駐圓環
+ * - 終極技：亮色外框與 ULT 標記
+ */
+export function KeybindBadge({ keybind, type }: { keybind: string; type?: string }) {
+  const key = (keybind || '').trim().toUpperCase();
+  const isUlt = type === '終極';
+  const isPassive = !key && type === '被動';
+  const mouse = MOUSE_KEYS[key];
+
+  return (
+    <div
       className={cn(
-        'inline-flex min-w-[2.5rem] items-center justify-center rounded-md border px-2 py-1 font-mono text-xs font-bold tabular-nums',
-        isUlt
-          ? 'border-amber-400/50 bg-amber-500/15 text-amber-200'
-          : isPassive
-            ? 'border-zinc-700 bg-zinc-800/80 text-zinc-300 text-[10px]'
-            : 'border-sky-500/40 bg-sky-500/15 text-sky-200'
+        'relative flex size-[4.5rem] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border bg-zinc-900/60',
+        isUlt ? 'border-sky-400/70 shadow-[0_0_18px_-6px_rgb(34_211_238/0.8)]' : 'border-white/10'
       )}
+      title={mouse ? `滑鼠${mouse.label}（${key}）` : isPassive ? '被動技能（常駐生效）' : key || undefined}
     >
-      {text}
-    </span>
+      {isUlt && (
+        <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-sky-400 px-1.5 text-[9px] leading-4 font-bold tracking-wider text-zinc-950">
+          ULT
+        </span>
+      )}
+
+      {isPassive ? (
+        <>
+          <PassiveGlyph />
+          <span className="text-[10px] font-medium text-zinc-400">被動</span>
+        </>
+      ) : mouse ? (
+        <>
+          <MouseGlyph part={mouse.part} />
+          <span className="text-[10px] font-medium text-zinc-400">{mouse.label}</span>
+        </>
+      ) : (
+        <span
+          className={cn(
+            'flex items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] font-sans font-semibold text-zinc-50 shadow-[inset_0_-2px_0_rgb(255_255_255/0.08)]',
+            key.length <= 1 ? 'size-11 text-lg' : key.length <= 3 ? 'h-10 min-w-11 px-2 text-sm' : 'h-9 min-w-12 px-1.5 text-[10px]',
+            !key && 'text-zinc-500',
+            isUlt && 'border-sky-400/70 text-sky-200'
+          )}
+        >
+          {key || '—'}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -243,7 +319,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -253,7 +329,7 @@ export function Modal({
     >
       <div
         className={cn(
-          'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl',
+          'flex max-h-[90dvh] w-full animate-fade-up flex-col overflow-hidden rounded-xl border border-zinc-700/70 bg-zinc-900 shadow-2xl shadow-black/60',
           maxWidth
         )}
       >
@@ -408,5 +484,47 @@ export function ImageDropzone({
         }}
       />
     </div>
+  );
+}
+
+/** 全站共用：卷軸風格的頁首（眉標 + 金色標題 + 說明 + 右側動作） */
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  actions,
+}: {
+  eyebrow: string;
+  title: string;
+  description?: React.ReactNode;
+  actions?: React.ReactNode;
+}) {
+  return (
+    <div className="flex animate-fade-up flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div className="mb-2 flex items-center gap-2 font-display text-[11px] font-semibold tracking-[0.3em] text-sky-400/90 uppercase">
+          <span className="h-px w-6 bg-sky-400/60" />
+          {eyebrow}
+        </div>
+        <h1 className="font-serif text-balance text-3xl font-bold text-zinc-50 sm:text-4xl">{title}</h1>
+        {description && (
+          <p className="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-zinc-400">{description}</p>
+        )}
+      </div>
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+    </div>
+  );
+}
+
+/** 品牌徽記：水晶盾與其中的一簇冷焰 */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <img
+      src="./logo.png"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={`object-contain ${className ?? ''}`}
+    />
   );
 }

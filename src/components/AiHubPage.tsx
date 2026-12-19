@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { BookOpen, Bot, Check, Copy, ExternalLink, FileCode2, FileText, Pencil, Plus, Trash2 } from 'lucide-react';
 import { buildAllTextFiles } from '../lib/aiExport';
 import type { DesignDatabase, GuidelineEntry } from '../types/schema';
-import { ConfirmDialog, Field, inputClass, Modal } from './ui';
+import { ConfirmDialog, Field, inputClass, Modal, PageHeader } from './ui';
 
 export function AiHubPage({
   db,
@@ -80,12 +80,11 @@ export function AiHubPage({
       {/* AI Reading Center */}
       <section className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-balance text-2xl font-bold text-zinc-100">AI 讀取中心與設計規範</h1>
-            <p className="mt-1 text-pretty text-sm text-zinc-400">
-              每次按下「儲存並發布」時，系統會自動同步更新所有純文字 Markdown 與 JSON 端點，讓網頁版與本機 AI 隨時讀到最新設定。
-            </p>
-          </div>
+          <PageHeader
+            eyebrow="AI Reading Hub"
+            title="AI 讀取中心與設計規範"
+            description="每次按下「儲存並發布」時，系統會自動同步更新所有純文字 Markdown 與 JSON 端點，讓網頁版與本機 AI 隨時讀到最新設定。"
+          />
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -116,7 +115,7 @@ export function AiHubPage({
             return (
               <div
                 key={ep.key}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/65 p-4"
+                className="panel flex flex-col justify-between gap-3 rounded-2xl p-5 transition-colors hover:border-sky-400/25"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">

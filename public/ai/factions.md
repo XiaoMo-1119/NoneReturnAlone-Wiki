@@ -1,4 +1,4 @@
-# 勢力設定（Factions）
+# 勢力背景（Factions）
 
 ## M｜密涅瓦修會 (Order of Minerva)
 - **象徵**：貓頭鷹

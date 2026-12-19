@@ -1,5 +1,68 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+ * NoneReturnAlone — "Lantern Codex" theme
+ * zinc → 墨夜 ink neutrals（微冷底色、暖白文字）
+ * sky  → 青藍 cyan（全站主強調色；標題 Alone、徽記與餘燼保留燈火金）
+ * ------------------------------------------------------------------ */
+@theme {
+  --font-display: 'Cinzel', 'Noto Serif TC', serif;
+  --font-serif: 'Noto Serif TC', 'Cinzel', serif;
+
+  --color-zinc-50: #f7f5f0;
+  --color-zinc-100: #eeebe3;
+  --color-zinc-200: #d9d5ca;
+  --color-zinc-300: #b8b3a6;
+  --color-zinc-400: #918c80;
+  --color-zinc-500: #6d6a63;
+  --color-zinc-600: #4d4c4f;
+  --color-zinc-700: #35363e;
+  --color-zinc-800: #23252e;
+  --color-zinc-900: #15171e;
+  --color-zinc-950: #0a0b10;
+
+  --color-sky-50: #ecfeff;
+  --color-sky-100: #cffafe;
+  --color-sky-200: #a5f3fc;
+  --color-sky-300: #67e8f9;
+  --color-sky-400: #22d3ee;
+  --color-sky-500: #06b6d4;
+  --color-sky-600: #0891b2;
+  --color-sky-700: #0e7490;
+  --color-sky-800: #155e75;
+  --color-sky-900: #164e63;
+  --color-sky-950: #083344;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-ember: ember 14s linear infinite;
+  --animate-glow: glow 4s ease-in-out infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes ember {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+    10% { opacity: 0.9; }
+    80% { opacity: 0.5; }
+    100% { transform: translate3d(var(--drift, 30px), -95vh, 0) scale(0.4); opacity: 0; }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  @keyframes shimmer {
+    from { background-position: 0 50%; }
+    to { background-position: -200% 50%; }
+  }
+}
+
 @layer base {
   :root {
     color-scheme: dark;
@@ -12,6 +75,135 @@
 
   html {
     scroll-behavior: smooth;
+    background: #0a0b10;
+  }
+
+  h1, h2 {
+    letter-spacing: 0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sky-400);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-sky-400) 35%, transparent);
+    color: var(--color-sky-50);
+  }
+}
+
+@layer components {
+  /* 頁面背景：燈火光暈＋星塵顆粒＋暗角 */
+  .codex-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 30rem at 50% -10rem, rgb(34 211 238 / 0.08), transparent 70%),
+      radial-gradient(40rem 30rem at 100% 30%, rgb(56 120 220 / 0.06), transparent 70%),
+      radial-gradient(40rem 30rem at 0% 80%, rgb(140 60 200 / 0.05), transparent 70%),
+      #0a0b10;
+  }
+  .codex-backdrop::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .codex-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  }
+
+  .ember {
+    position: absolute;
+    bottom: -10px;
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background: #f4c25a;
+    box-shadow: 0 0 6px 2px rgb(244 194 90 / 0.55);
+    animation: var(--animate-ember);
+  }
+
+  /* 金色漸層標題字 */
+  .text-gilded {
+    background: linear-gradient(90deg, #38bdf8 0%, #a5f3fc 18%, #a78bfa 34%, #f5f3ff 50%, #a78bfa 66%, #a5f3fc 82%, #38bdf8 100%);
+    filter: drop-shadow(0 0 18px rgb(139 92 246 / 0.35));
+    background-repeat: repeat-x;
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-shimmer);
+  }
+
+  /* 卷軸式分隔線 ── ◆ ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-sky-400);
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, rgb(34 211 238 / 0.45), transparent);
+  }
+
+  /* 帶有內緣高光的玻璃面板 */
+  .panel {
+    border: 1px solid rgb(255 255 255 / 0.06);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 40%),
+      color-mix(in oklab, var(--color-zinc-900) 72%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 10px 30px -18px rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(6px);
+  }
+
+  /* 四角金屬角飾 */
+  .corner-frame {
+    position: relative;
+  }
+  .corner-frame::before,
+  .corner-frame::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    border-color: rgb(228 180 68 / 0.55);
+    z-index: 2;
+  }
+  .corner-frame::before {
+    top: 6px;
+    left: 6px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+  .corner-frame::after {
+    bottom: 6px;
+    right: 6px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember,
+  .text-gilded {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
@@ -21,12 +213,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #0a0b10;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #2b2d36;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #155e75;
 }

@@ -3,10 +3,11 @@ import {
   AlertCircle,
   Bot,
   CheckCircle2,
-  Compass,
   ExternalLink,
   Flag,
+  Home,
   Lock,
+  Search,
   RotateCcw,
   Save,
   Unlock,
@@ -28,8 +29,12 @@ import { RosterPage } from './components/RosterPage';
 import { CharacterDetailPage } from './components/CharacterDetailPage';
 import { FactionsPage } from './components/FactionsPage';
 import { AiHubPage } from './components/AiHubPage';
+import { HomePage } from './components/HomePage';
+import { CommandPalette } from './components/CommandPalette';
+import { BrandMark } from './components/ui';
 
 type RouteState =
+  | { view: 'home' }
   | { view: 'roster'; faction?: string }
   | { view: 'character'; id: string }
   | { view: 'factions' }
@@ -37,17 +42,18 @@ type RouteState =
 
 function parseHash(): RouteState {
   const hash = window.location.hash.replace(/^#\/?/, '');
-  if (!hash || hash === '') return { view: 'roster' };
+  if (!hash || hash === '') return { view: 'home' };
   const parts = hash.split('/');
   if (parts[0] === 'character' && parts[1]) {
     return { view: 'character', id: decodeURIComponent(parts[1]) };
   }
+  if (parts[0] === 'roster') return { view: 'roster' };
   if (parts[0] === 'factions') return { view: 'factions' };
   if (parts[0] === 'ai') return { view: 'ai' };
   if (parts[0] === 'faction' && parts[1]) {
     return { view: 'roster', faction: decodeURIComponent(parts[1]) };
   }
-  return { view: 'roster' };
+  return { view: 'home' };
 }
 
 export default function App() {
@@ -61,6 +67,8 @@ export default function App() {
   const [ghConfig, setGhConfig] = useState<GitHubConfig>(loadGitHubConfig);
   const [isEditorMode, setIsEditorMode] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const [pendingUploads, setPendingUploads] = useState<Map<string, PendingBinaryUpload>>(new Map());
   const [saving, setSaving] = useState(false);
@@ -74,6 +82,31 @@ export default function App() {
   const navigate = useCallback((nextHash: string) => {
     window.location.hash = nextHash;
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Ctrl/Cmd + K 或 "/" 開啟快速搜尋
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing =
+        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      } else if (e.key === '/' && !typing) {
+        e.preventDefault();
+        setPaletteOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   useEffect(() => {
@@ -246,51 +279,82 @@ export default function App() {
   const canEdit = localAvailable || Boolean(ghConfig.token);
 
   return (
-    <div className="min-h-dvh bg-zinc-950 text-zinc-100">
+    <div className="flex min-h-dvh flex-col text-zinc-100">
+      <div className="codex-backdrop" aria-hidden="true" />
+
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-zinc-800/90 bg-zinc-950/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <header
+        className={cn(
+          'sticky top-0 z-30 border-b transition-colors duration-300',
+          scrolled || route.view !== 'home'
+            ? 'border-white/5 bg-zinc-950/80 backdrop-blur-md'
+            : 'border-transparent bg-transparent'
+        )}
+      >
+        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <button
               type="button"
               onClick={() => navigate('#/')}
-              className="flex items-center gap-2.5 text-left"
+              className="group flex items-center gap-2.5 text-left"
+              aria-label="回到首頁"
             >
-              <div className="flex size-8 items-center justify-center rounded-lg border border-sky-500/40 bg-sky-500/15 text-sky-300">
-                <Compass className="size-4" />
-              </div>
-              <div className="hidden sm:block">
-                <div className="text-sm font-bold leading-tight text-zinc-100">
+              <BrandMark className="size-9 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
+              <div>
+                <div className="font-display text-sm leading-tight font-bold tracking-[0.12em] text-zinc-50">
                   {db?.meta.projectName || 'NoneReturnAlone'}
                 </div>
-                <div className="text-[11px] leading-tight text-zinc-500">角色與系統設計手冊</div>
+                <div className="hidden text-[10px] leading-tight tracking-wider text-zinc-500 sm:block">
+                  角色與系統設計手冊
+                </div>
               </div>
             </button>
 
-            <nav aria-label="主導覽" className="flex items-center gap-1">
+            <nav aria-label="主導覽" className="hidden items-center gap-0.5 md:flex">
+              <NavTab
+                active={route.view === 'home'}
+                icon={<Home className="size-3.5" />}
+                label="首頁"
+                onClick={() => navigate('#/')}
+              />
               <NavTab
                 active={route.view === 'roster' || route.view === 'character'}
                 icon={<Users className="size-3.5" />}
-                label="角色總覽"
-                onClick={() => navigate('#/')}
+                label="角色名冊"
+                onClick={() => navigate('#/roster')}
               />
               <NavTab
                 active={route.view === 'factions'}
                 icon={<Flag className="size-3.5" />}
-                label="勢力設定"
+                label="勢力背景"
                 onClick={() => navigate('#/factions')}
               />
-              <NavTab
-                active={route.view === 'ai'}
-                icon={<Bot className="size-3.5" />}
-                label="AI 讀取與規範"
-                onClick={() => navigate('#/ai')}
-              />
+              {canEdit && (
+                <NavTab
+                  active={route.view === 'ai'}
+                  icon={<Bot className="size-3.5" />}
+                  label="AI 讀取與規範"
+                  onClick={() => navigate('#/ai')}
+                />
+              )}
             </nav>
           </div>
 
-          {/* Right side: Read-Only / Editor Toggle */}
+          {/* Right side: Search + Read-Only / Editor Toggle */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 py-1.5 text-xs text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-200"
+              aria-label="快速搜尋"
+            >
+              <Search className="size-3.5" />
+              <span className="hidden lg:inline">搜尋角色、勢力…</span>
+              <kbd className="hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[10px] text-zinc-500 lg:inline">
+                Ctrl K
+              </kbd>
+            </button>
+
             {canEdit && (
               <button
                 type="button"
@@ -315,7 +379,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 py-1.5 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
+              aria-label={canEdit ? '儲存設定' : '編輯者登入'}
             >
               <Lock className="size-3.5" />
               <span className="hidden md:inline">{canEdit ? '儲存設定' : '編輯者登入'}</span>
@@ -326,7 +391,7 @@ export default function App() {
 
       {/* Sticky Unsaved Changes Bar (Editor Mode Only) */}
       {isEditorMode && hasUnsavedChanges && (
-        <div className="sticky top-14 z-20 border-b border-sky-500/30 bg-sky-950/90 backdrop-blur">
+        <div className="sticky top-12 z-20 border-b border-sky-500/30 bg-sky-950/90 backdrop-blur">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
             <div className="flex items-center gap-2 text-xs text-sky-100">
               <span className="size-2 rounded-full bg-sky-400" />
@@ -407,7 +472,7 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <main key={route.view === 'character' ? `c-${route.id}` : route.view} className="mx-auto w-full max-w-7xl flex-1 animate-fade-in px-4 py-6 pb-24 sm:px-6 md:pb-10">
         {loading ? (
           <div className="space-y-4 py-12">
             <div className="h-8 w-48 animate-pulse rounded-lg bg-zinc-900" />
@@ -421,6 +486,8 @@ export default function App() {
           <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-200">
             載入設計手冊資料失敗：{loadError}
           </div>
+        ) : route.view === 'home' ? (
+          <HomePage db={db} pendingUploads={pendingUploads} onNavigate={navigate} showAi={canEdit} />
         ) : route.view === 'roster' ? (
           <RosterPage
             characters={db.characters}
@@ -442,9 +509,10 @@ export default function App() {
               allCharacters={db.characters}
               factions={db.factions}
               changelogs={db.changelogs}
+              showAiTools={canEdit}
               isEditorMode={isEditorMode}
               pendingUploads={pendingUploads}
-              onBack={() => navigate('#/')}
+              onBack={() => navigate('#/roster')}
               onSelectCharacter={(id) => navigate(`#/character/${encodeURIComponent(id)}`)}
               onUpdateCharacter={updateCharacter}
               onQueueUpload={queueUpload}
@@ -454,10 +522,10 @@ export default function App() {
               <p className="text-sm text-zinc-300">找不到角色 ID「{route.id}」。</p>
               <button
                 type="button"
-                onClick={() => navigate('#/')}
+                onClick={() => navigate('#/roster')}
                 className="mt-4 rounded-lg bg-sky-500 px-4 py-1.5 text-xs font-semibold text-zinc-950"
               >
-                返回角色總覽
+                返回角色名冊
               </button>
             </div>
           )
@@ -473,6 +541,28 @@ export default function App() {
             onUpdateFactions={updateFactions}
             onQueueUpload={queueUpload}
           />
+        ) : !canEdit ? (
+          <div className="mx-auto max-w-md py-16 text-center">
+            <Lock className="mx-auto size-8 text-sky-400" />
+            <h1 className="mt-4 font-serif text-2xl font-bold text-zinc-50">此頁僅限編輯者</h1>
+            <p className="mt-2 text-sm text-zinc-400">AI 讀取與規範頁只對登入的編輯者開放。</p>
+            <div className="mt-6 flex justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setAuthModalOpen(true)}
+                className="rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-sky-400"
+              >
+                編輯者登入
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('#/')}
+                className="rounded-lg border border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+              >
+                回到首頁
+              </button>
+            </div>
+          </div>
         ) : (
           <AiHubPage
             db={db}
@@ -482,6 +572,97 @@ export default function App() {
           />
         )}
       </main>
+
+      {/* Footer */}
+      <footer className="mt-auto border-t border-white/5 bg-zinc-950/60 pb-20 md:pb-0">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-500 sm:flex-row sm:px-6">
+          <div className="flex items-center gap-3">
+            <BrandMark className="size-7 opacity-80" />
+            <div>
+              <div className="font-display text-sm font-bold tracking-[0.15em] text-zinc-300">
+                {db?.meta.projectName || 'NoneReturnAlone'}
+              </div>
+              <div>
+                設計手冊 {db?.meta.version}
+                {db?.meta.updatedAt && (
+                  <> · 最後更新 {new Date(db.meta.updatedAt).toLocaleDateString('zh-TW')}</>
+                )}
+              </div>
+            </div>
+          </div>
+          <nav aria-label="頁尾連結" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            {canEdit && (
+              <>
+                <a href="./llms.txt" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
+                  llms.txt
+                </a>
+                <a href="./llms-full.txt" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
+                  llms-full.txt
+                </a>
+                <a href="./data/database.json" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
+                  database.json
+                </a>
+              </>
+            )}
+            <button type="button" onClick={() => setPaletteOpen(true)} className="hover:text-sky-300">
+              快速搜尋 <kbd className="font-mono">/</kbd>
+            </button>
+          </nav>
+        </div>
+      </footer>
+
+      {/* Mobile bottom tab bar */}
+      <nav
+        aria-label="行動版導覽"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      >
+        <div className={cn('grid', canEdit ? 'grid-cols-5' : 'grid-cols-4')}>
+          {(
+            [
+              { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
+              {
+                key: 'roster',
+                hash: '#/roster',
+                label: '角色',
+                icon: Users,
+                active: route.view === 'roster' || route.view === 'character',
+              },
+              { key: 'search', hash: '', label: '搜尋', icon: Search, active: paletteOpen },
+              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' },
+              { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: route.view === 'ai' },
+            ] as const
+          )
+            .filter((item) => item.key !== 'ai' || canEdit)
+            .map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => (item.hash ? navigate(item.hash) : setPaletteOpen(true))}
+              className={cn(
+                'relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-medium transition-colors',
+                item.active ? 'text-sky-300' : 'text-zinc-500'
+              )}
+            >
+              {item.active && (
+                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
+              )}
+              <item.icon className="size-5" />
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {db && (
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          db={db}
+          pendingUploads={pendingUploads}
+          onNavigate={navigate}
+          showAi={canEdit}
+        />
+      )}
 
       <AuthSettingsModal
         open={authModalOpen}
@@ -511,15 +692,24 @@ function NavTab({
     <button
       type="button"
       onClick={onClick}
+      aria-current={active ? 'page' : undefined}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors',
-        active
-          ? 'bg-zinc-800 text-zinc-100'
-          : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
+        'relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
+        active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
       {icon}
-      <span className="hidden sm:inline">{label}</span>
+      <span>{label}</span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute inset-x-0 -bottom-[10px] transition-opacity duration-300',
+          active ? 'opacity-100' : 'opacity-0'
+        )}
+      >
+        <span className="absolute inset-x-1 -top-1.5 h-3 rounded-full bg-sky-400/50 blur-md" />
+        <span className="absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-sky-300 to-transparent" />
+      </span>
     </button>
   );
 }
