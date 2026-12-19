@@ -132,8 +132,11 @@ export function FactionsPage({
               <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded bg-zinc-950 px-2 py-0.5 font-mono text-xs font-bold text-zinc-100 ring-1 ring-zinc-700">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="font-display text-4xl leading-none font-bold"
+                        style={{ color: f.accentColor || '#22d3ee' }}
+                      >
                         {f.id}
                       </span>
                       <h2 className="font-serif text-2xl font-bold text-zinc-50">{f.name}</h2>
