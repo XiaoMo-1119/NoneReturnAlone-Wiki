@@ -562,11 +562,20 @@ export function RosterPage({
 
                   {/* Name block over the art */}
                   <div className="absolute inset-x-0 bottom-0 p-4">
-                    <div className="flex items-center gap-1.5 text-[11px] text-zinc-300">
-                      {flagSrc && <img src={flagSrc} alt="" className="h-4 object-contain" />}
-                      <span style={{ color: accent }}>{faction?.name}</span>
-                    </div>
-                    <h3 className="mt-0.5 truncate font-serif text-xl font-bold text-zinc-50 drop-shadow">
+                    {faction && (
+                      <div
+                        className="inline-flex items-center gap-1.5 rounded-full border bg-zinc-950/80 py-0.5 pr-2.5 pl-1 text-[11px] font-semibold text-zinc-50 shadow-lg shadow-black/40 backdrop-blur-sm"
+                        style={{ borderColor: `${accent}aa` }}
+                      >
+                        {flagSrc ? (
+                          <img src={flagSrc} alt="" className="h-5 object-contain" />
+                        ) : (
+                          <span className="ml-1 size-2 rounded-full" style={{ backgroundColor: accent }} />
+                        )}
+                        {faction.name}
+                      </div>
+                    )}
+                    <h3 className="mt-1.5 truncate font-serif text-xl font-bold text-zinc-50 drop-shadow">
                       {char.name || '（未命名角色）'}
                     </h3>
                     <div className="flex items-baseline gap-2">
