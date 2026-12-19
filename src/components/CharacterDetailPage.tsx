@@ -337,26 +337,28 @@ export function CharacterDetailPage({
               <ArrowLeft className="size-3.5" />
               角色名冊
             </button>
-            <div className="hidden items-center gap-1 sm:flex">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 disabled={!prevChar}
                 onClick={() => prevChar && onSelectCharacter(prevChar.id)}
                 title={prevChar ? `上一位：${prevChar.id} ${prevChar.name}` : undefined}
-                aria-label="上一位角色"
-                className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-400 hover:text-zinc-100 disabled:opacity-30"
+                aria-label={prevChar ? `上一位角色：${prevChar.name || prevChar.id}` : '沒有上一位角色'}
+                className="inline-flex max-w-36 items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-sky-500/60 hover:text-sky-100 disabled:pointer-events-none disabled:opacity-30"
               >
-                <ChevronLeft className="size-3.5" />
+                <ChevronLeft className="size-3.5 shrink-0" />
+                <span className="truncate">{prevChar ? prevChar.name || prevChar.id : '—'}</span>
               </button>
               <button
                 type="button"
                 disabled={!nextChar}
                 onClick={() => nextChar && onSelectCharacter(nextChar.id)}
                 title={nextChar ? `下一位：${nextChar.id} ${nextChar.name}` : undefined}
-                aria-label="下一位角色"
-                className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-400 hover:text-zinc-100 disabled:opacity-30"
+                aria-label={nextChar ? `下一位角色：${nextChar.name || nextChar.id}` : '沒有下一位角色'}
+                className="inline-flex max-w-36 items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-sky-500/60 hover:text-sky-100 disabled:pointer-events-none disabled:opacity-30"
               >
-                <ChevronRight className="size-3.5" />
+                <span className="truncate">{nextChar ? nextChar.name || nextChar.id : '—'}</span>
+                <ChevronRight className="size-3.5 shrink-0" />
               </button>
             </div>
           </div>
@@ -446,7 +448,7 @@ export function CharacterDetailPage({
                 if (targetPath) openLightboxByPath(targetPath);
               }}
               className={cn(
-                'corner-frame group/cover relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-xl shadow-black/50',
+                'group/cover relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-xl shadow-black/50',
                 coverSrc && 'cursor-zoom-in'
               )}
             >
