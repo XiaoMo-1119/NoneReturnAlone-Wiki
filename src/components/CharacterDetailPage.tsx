@@ -73,6 +73,7 @@ import {
   StatusBadge,
 } from './ui';
 import { Silhouette } from './HomePage';
+import { FactionGlyph } from './FactionGlyph';
 
 const SECTION_LINKS = [
   { id: 'sec-gallery', label: '圖庫' },
@@ -491,7 +492,7 @@ export function CharacterDetailPage({
                     </span>
                     {faction && (
                       <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-0.5 text-xs font-medium text-zinc-200">
-                        <span className="size-2 rounded-full" style={{ backgroundColor: accent }} />
+                        <FactionGlyph factionId={faction.id} color={accent} className="size-4" />
                         {faction.name}
                       </span>
                     )}

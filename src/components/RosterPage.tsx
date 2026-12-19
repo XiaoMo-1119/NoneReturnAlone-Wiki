@@ -41,6 +41,7 @@ import {
   StatusBadge,
 } from './ui';
 import { Silhouette } from './HomePage';
+import { FactionGlyph } from './FactionGlyph';
 
 const ROLE_FILTER_ACTIVE: Record<string, string> = {
   Tank: 'bg-blue-500/20 font-semibold text-blue-200 ring-1 ring-blue-500/50',
@@ -403,10 +404,7 @@ export function RosterPage({
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                   )}
                 >
-                  <span
-                    className="size-2 rounded-full"
-                    style={{ backgroundColor: f.accentColor || '#38bdf8' }}
-                  />
+                  <FactionGlyph factionId={f.id} color={f.accentColor || '#22d3ee'} className="size-4" />
                   <span>{f.name}</span>
                   <span className="font-mono text-[11px] tabular-nums opacity-70">{count}</span>
                 </button>
