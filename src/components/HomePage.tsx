@@ -79,7 +79,7 @@ export function HomePage({
     return [
       { label: '登錄角色', value: db.characters.length, sub: `來自 ${db.factions.length} 個勢力`, icon: Users },
       { label: '勢力陣營', value: db.factions.length, sub: '各自的旗幟與文化', icon: Flag },
-      { label: '專屬武器', value: weapons, sub: '各個角色持有', icon: Swords },
+      { label: '專屬武器', value: weapons, sub: '每位角色持有 1～3 把專屬武器', icon: Swords },
       { label: '技能與天賦', value: skills + talents, sub: `${skills} 技能 · ${talents} 天賦`, icon: Sparkles },
     ];
   }, [db]);
