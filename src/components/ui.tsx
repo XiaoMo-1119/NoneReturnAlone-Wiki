@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Plus, Upload, X } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { ROLE_OPTIONS, type DesignStatus, type RoleType } from '../types/schema';
@@ -209,18 +209,57 @@ const MOUSE_KEYS: Record<string, { part: 'L' | 'R' | 'M' | 'M4' | 'M5'; label: s
 const LIT = '#22d3ee';
 const LINE = 'rgb(255 255 255 / 0.32)';
 
-/** 極簡滑鼠線稿：左右鍵、滾輪與左側兩顆側鍵，觸發的那一顆填滿亮色 */
+/** 現代風滑鼠圖示：分離式左右鍵、膠囊滾輪、左側兩顆側鍵（上 M5、下 M4），觸發的部位亮起 */
 function MouseGlyph({ part }: { part: 'L' | 'R' | 'M' | 'M4' | 'M5' }) {
-  const fill = (p: string) => (part === p ? LIT : 'none');
+  const uid = useId().replace(/:/g, '');
+  const clip = `mouse-clip-${uid}`;
+  const body = `mouse-body-${uid}`;
+  const glow = { filter: `drop-shadow(0 0 4px ${LIT})` };
+  const side = (p: 'M4' | 'M5', y: number) => (
+    <rect
+      x="4.5"
+      y={y}
+      width="3.5"
+      height="8"
+      rx="1.75"
+      fill={part === p ? LIT : 'rgb(255 255 255 / 0.1)'}
+      stroke={part === p ? LIT : LINE}
+      strokeWidth="1.1"
+      style={part === p ? glow : undefined}
+    />
+  );
   return (
-    <svg viewBox="0 0 32 44" className="h-10 w-8" fill="none" aria-hidden="true">
-      <rect x="5" y="2" width="22" height="38" rx="11" stroke={LINE} strokeWidth="1.5" />
-      <path d="M5 17h22M16 2v15" stroke={LINE} strokeWidth="1.5" />
-      <path d="M15.25 2.75A10.25 10.25 0 0 0 5.75 13v3.25h9.5z" fill={fill('L')} />
-      <path d="M16.75 2.75A10.25 10.25 0 0 1 26.25 13v3.25h-9.5z" fill={fill('R')} />
-      <rect x="14" y="6.5" width="4" height="7" rx="2" fill={part === 'M' ? LIT : '#0a0b10'} stroke={part === 'M' ? LIT : LINE} strokeWidth="1.5" />
-      <rect x="1" y="20" width="3" height="6" rx="1.5" fill={part === 'M5' ? LIT : 'none'} stroke={part === 'M5' ? LIT : LINE} strokeWidth="1.2" />
-      <rect x="1" y="28" width="3" height="6" rx="1.5" fill={part === 'M4' ? LIT : 'none'} stroke={part === 'M4' ? LIT : LINE} strokeWidth="1.2" />
+    <svg viewBox="0 0 40 56" className="h-[3.25rem] w-10" fill="none" aria-hidden="true">
+      <defs>
+        <clipPath id={clip}>
+          <rect x="9.5" y="3" width="24" height="50" rx="12" />
+        </clipPath>
+        <linearGradient id={body} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="rgb(255 255 255 / 0.12)" />
+          <stop offset="1" stopColor="rgb(255 255 255 / 0.03)" />
+        </linearGradient>
+      </defs>
+      <rect x="9.5" y="3" width="24" height="50" rx="12" fill={`url(#${body})`} />
+      <g clipPath={`url(#${clip})`}>
+        {part === 'L' && <rect x="9.5" y="3" width="11.4" height="17.4" fill={LIT} style={glow} />}
+        {part === 'R' && <rect x="22.1" y="3" width="11.4" height="17.4" fill={LIT} style={glow} />}
+      </g>
+      <rect x="9.5" y="3" width="24" height="50" rx="12" stroke="rgb(255 255 255 / 0.3)" strokeWidth="1.3" />
+      <path d="M21.5 3v17.4M9.5 20.4h24" stroke="#0a0b10" strokeWidth="1.6" />
+      <path d="M21.5 3v17.4M9.5 20.4h24" stroke={LINE} strokeWidth="0.8" />
+      <rect
+        x="19.75"
+        y="7.5"
+        width="3.5"
+        height="8"
+        rx="1.75"
+        fill={part === 'M' ? LIT : '#0d0f15'}
+        stroke={part === 'M' ? LIT : 'rgb(255 255 255 / 0.4)'}
+        strokeWidth="1.1"
+        style={part === 'M' ? glow : undefined}
+      />
+      {side('M5', 21)}
+      {side('M4', 31)}
     </svg>
   );
 }
@@ -269,10 +308,7 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
           <span className="text-[10px] font-medium text-zinc-400">被動</span>
         </>
       ) : mouse ? (
-        <>
-          <MouseGlyph part={mouse.part} />
-          <span className="text-[10px] font-medium text-zinc-400">{mouse.label}</span>
-        </>
+        <MouseGlyph part={mouse.part} />
       ) : (
         <span
           className={cn(

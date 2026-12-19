@@ -36,6 +36,9 @@ import {
   DESIGN_STATUS_OPTIONS,
   formatGenderBilingual,
   formatGenderZh,
+  getWeaponImages,
+  MAX_WEAPON_IMAGES,
+  withWeaponImages,
   GENDER_OPTIONS,
   getCharacterRoles,
   getEffectiveVisualSlots,
@@ -169,14 +172,15 @@ export function CharacterDetailPage({
       });
     }
     for (const w of character.weapons) {
-      if (w.image) {
+      const imgs = getWeaponImages(w);
+      imgs.forEach((path, i) => {
         list.push({
-          path: w.image,
-          label: `${w.name || w.id}`,
+          path,
+          label: imgs.length > 1 ? `${w.name || w.id}（${i + 1}/${imgs.length}）` : `${w.name || w.id}`,
           category: '武器圖片',
           note: w.combatStyle || undefined,
         });
-      }
+      });
     }
     return list;
   }, [visualSlots, extraGallery, character.weapons, character.name, character.id]);
@@ -257,20 +261,27 @@ export function CharacterDetailPage({
     });
   };
 
-  const handleWeaponImageUpload = async (weaponIdx: number, file: File) => {
+  /** 新增武器圖片；指定 replaceAt 時改為替換該張 */
+  const handleWeaponImageUpload = async (weaponIdx: number, file: File, replaceAt?: number) => {
     const weapon = character.weapons[weaponIdx];
     if (!weapon) return;
+    const current = getWeaponImages(weapon);
+    if (replaceAt === undefined && current.length >= MAX_WEAPON_IMAGES) return;
     const up = await prepareImageUpload(file, 'items', `${character.id}-${weapon.id || 'weapon'}`);
     onQueueUpload(up);
+    const nextImages =
+      replaceAt === undefined
+        ? [...current, up.path]
+        : current.map((p, i) => (i === replaceAt ? up.path : p));
     const nextWeapons = character.weapons.map((w, i) =>
-      i === weaponIdx ? { ...w, image: up.path } : w
+      i === weaponIdx ? withWeaponImages(w, nextImages) : w
     );
     onUpdateCharacter({ ...character, weapons: nextWeapons });
   };
 
-  const handleWeaponImageRemove = (weaponIdx: number) => {
+  const handleWeaponImageRemove = (weaponIdx: number, imageIdx: number) => {
     const nextWeapons = character.weapons.map((w, i) =>
-      i === weaponIdx ? { ...w, image: '' } : w
+      i === weaponIdx ? withWeaponImages(w, getWeaponImages(w).filter((_, j) => j !== imageIdx)) : w
     );
     onUpdateCharacter({ ...character, weapons: nextWeapons });
   };
@@ -970,8 +981,9 @@ export function CharacterDetailPage({
         ) : (
           <div className="space-y-3">
             {character.weapons.map((w, idx) => {
-              const weaponImgSrc = resolveAssetUrl(w.image, pendingUploads);
-              const showMediaColumn = Boolean(weaponImgSrc) || isEditorMode;
+              const weaponImgPaths = getWeaponImages(w);
+              const weaponImgSrcs = weaponImgPaths.map((p) => resolveAssetUrl(p, pendingUploads));
+              const showMediaColumn = weaponImgPaths.length > 0 || isEditorMode;
 
               return (
                 <div
@@ -1062,14 +1074,15 @@ export function CharacterDetailPage({
                   >
                     {showMediaColumn && (
                       <WeaponImageSlot
-                        src={weaponImgSrc}
+                        srcs={weaponImgSrcs}
                         weaponLabel={w.name || w.id}
                         isEditorMode={isEditorMode}
-                        onPreview={() => {
-                          if (w.image) openLightboxByPath(w.image);
+                        onPreview={(i) => {
+                          if (weaponImgPaths[i]) openLightboxByPath(weaponImgPaths[i]);
                         }}
-                        onUploadFile={(file) => handleWeaponImageUpload(idx, file)}
-                        onRemove={() => handleWeaponImageRemove(idx)}
+                        onAddFile={(file) => handleWeaponImageUpload(idx, file)}
+                        onReplaceFile={(i, file) => handleWeaponImageUpload(idx, file, i)}
+                        onRemove={(i) => handleWeaponImageRemove(idx, i)}
                       />
                     )}
 
@@ -2225,50 +2238,64 @@ export function CharacterDetailPage({
             </div>
 
             {/* Weapon Image Upload */}
-            <div className="space-y-2">
-              <span className="block text-xs font-medium text-zinc-300">武器圖片</span>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                {weaponModal.draft.image && (
-                  <div className="relative shrink-0 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950">
-                    <img
-                      src={resolveAssetUrl(weaponModal.draft.image, pendingUploads)}
-                      alt="武器預覽"
-                      className="h-24 w-36 object-contain p-1"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setWeaponModal({
-                          ...weaponModal,
-                          draft: { ...weaponModal.draft, image: '' },
-                        })
-                      }
-                      className="absolute top-1 right-1 rounded bg-zinc-950/90 px-1.5 py-0.5 text-[10px] text-rose-300 ring-1 ring-rose-500/40 hover:bg-rose-500/20"
-                    >
-                      移除圖片
-                    </button>
+            {(() => {
+              const draftImages = getWeaponImages(weaponModal.draft);
+              const setDraftImages = (imgs: string[]) =>
+                setWeaponModal({ ...weaponModal, draft: withWeaponImages(weaponModal.draft, imgs) });
+              return (
+                <div className="space-y-2">
+                  <span className="block text-xs font-medium text-zinc-300">
+                    武器圖片
+                    <span className="ml-1.5 text-zinc-500">
+                      {draftImages.length}/{MAX_WEAPON_IMAGES}
+                    </span>
+                  </span>
+                  <div className="grid grid-cols-3 gap-2">
+                    {draftImages.map((path, i) => (
+                      <div
+                        key={path}
+                        className="relative overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950"
+                      >
+                        <img
+                          src={resolveAssetUrl(path, pendingUploads)}
+                          alt={`武器圖片 ${i + 1}`}
+                          className="aspect-[4/3] w-full object-contain p-1"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setDraftImages(draftImages.filter((_, k) => k !== i))}
+                          className="absolute top-1 right-1 rounded bg-zinc-950/90 px-1.5 py-0.5 text-[10px] text-rose-300 ring-1 ring-rose-500/40 hover:bg-rose-500/20"
+                        >
+                          移除
+                        </button>
+                      </div>
+                    ))}
+                    {draftImages.length < MAX_WEAPON_IMAGES && (
+                      <ImageDropzone
+                        compact
+                        label={draftImages.length ? '再加一張' : '拖曳或點擊上傳'}
+                        onFile={async (file) => {
+                          const up = await prepareImageUpload(
+                            file,
+                            'items',
+                            `${character.id}-${weaponModal.draft.id || 'weapon'}`
+                          );
+                          onQueueUpload(up);
+                          setWeaponModal((cur) =>
+                            cur
+                              ? {
+                                  ...cur,
+                                  draft: withWeaponImages(cur.draft, [...getWeaponImages(cur.draft), up.path]),
+                                }
+                              : cur
+                          );
+                        }}
+                      />
+                    )}
                   </div>
-                )}
-                <div className="flex-1">
-                  <ImageDropzone
-                    compact
-                    label={weaponModal.draft.image ? '更換武器圖片' : '拖曳或點擊上傳武器圖片'}
-                    onFile={async (file) => {
-                      const up = await prepareImageUpload(
-                        file,
-                        'items',
-                        `${character.id}-${weaponModal.draft.id || 'weapon'}`
-                      );
-                      onQueueUpload(up);
-                      setWeaponModal({
-                        ...weaponModal,
-                        draft: { ...weaponModal.draft, image: up.path },
-                      });
-                    }}
-                  />
                 </div>
-              </div>
-            </div>
+              );
+            })()}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="戰鬥風格">
@@ -3165,22 +3192,44 @@ function FixedSlotCard({
 }
 
 function WeaponImageSlot({
-  src,
+  srcs,
   weaponLabel,
   isEditorMode,
   onPreview,
-  onUploadFile,
+  onAddFile,
+  onReplaceFile,
   onRemove,
 }: {
-  src: string;
+  srcs: string[];
   weaponLabel: string;
   isEditorMode: boolean;
-  onPreview: () => void;
-  onUploadFile: (file: File) => void;
-  onRemove: () => void;
+  onPreview: (index: number) => void;
+  onAddFile: (file: File) => void;
+  onReplaceFile: (index: number, file: File) => void;
+  onRemove: (index: number) => void;
 }) {
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const modeRef = useRef<'add' | 'replace'>('add');
   const [dragging, setDragging] = useState(false);
+  const [active, setActive] = useState(0);
+  const current = Math.min(active, Math.max(srcs.length - 1, 0));
+  const canAdd = srcs.length < MAX_WEAPON_IMAGES;
+  const showThumbs = srcs.length > 1 || (isEditorMode && srcs.length > 0);
+
+  const pick = (mode: 'add' | 'replace') => {
+    modeRef.current = mode;
+    fileRef.current?.click();
+  };
+  const handleFile = (file: File, mode: 'add' | 'replace') => {
+    if (mode === 'add' && canAdd) {
+      onAddFile(file);
+      setActive(srcs.length);
+    } else if (srcs.length) {
+      onReplaceFile(current, file);
+    } else {
+      onAddFile(file);
+    }
+  };
 
   return (
     <div
@@ -3195,54 +3244,86 @@ function WeaponImageSlot({
         e.preventDefault();
         setDragging(false);
         const file = e.dataTransfer.files?.[0];
-        if (file && file.type.startsWith('image/')) onUploadFile(file);
+        if (file && file.type.startsWith('image/')) handleFile(file, canAdd ? 'add' : 'replace');
       }}
       className={cn(
         'flex flex-col overflow-hidden rounded-lg border bg-zinc-900/50 transition-colors',
         dragging ? 'border-sky-400 ring-1 ring-sky-400' : 'border-zinc-800'
       )}
     >
-      {src ? (
-        <>
-          <div
-            onClick={onPreview}
-            className="flex aspect-[4/3] cursor-zoom-in items-center justify-center bg-zinc-950 p-1.5"
-          >
-            <img
-              src={src}
-              alt={weaponLabel}
-              loading="lazy"
-              className="max-h-full max-w-full object-contain"
-            />
-          </div>
-          {isEditorMode && (
-            <div className="flex items-center justify-between border-t border-zinc-800 bg-zinc-950/70 px-2.5 py-1.5">
-              <button
-                type="button"
-                onClick={() => fileRef.current?.click()}
-                className="text-[11px] font-medium text-sky-400 hover:underline"
-              >
-                更換圖片
-              </button>
-              <button
-                type="button"
-                onClick={onRemove}
-                className="text-[11px] text-zinc-500 hover:text-rose-300"
-              >
-                移除
-              </button>
-            </div>
-          )}
-        </>
+      {srcs.length > 0 ? (
+        <div
+          onClick={() => onPreview(current)}
+          className="flex aspect-[4/3] cursor-zoom-in items-center justify-center bg-zinc-950 p-1.5"
+        >
+          <img
+            src={srcs[current]}
+            alt={weaponLabel}
+            loading="lazy"
+            className="max-h-full max-w-full object-contain"
+          />
+        </div>
       ) : (
         <button
           type="button"
-          onClick={() => fileRef.current?.click()}
+          onClick={() => pick('add')}
           className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 border border-dashed border-zinc-700/80 bg-zinc-950/60 p-3 text-center text-zinc-400 transition-colors hover:border-sky-500/60 hover:text-sky-200"
         >
           <Upload className="size-4 text-zinc-500" />
           <span className="text-[11px] font-medium">拖曳或點擊插入武器圖片</span>
+          <span className="text-[10px] text-zinc-500">最多 {MAX_WEAPON_IMAGES} 張</span>
         </button>
+      )}
+
+      {showThumbs && (
+        <div className="grid grid-cols-3 gap-1.5 border-t border-zinc-800 bg-zinc-950/70 p-1.5">
+          {srcs.map((src, i) => (
+            <button
+              key={src + i}
+              type="button"
+              aria-label={`檢視第 ${i + 1} 張`}
+              onClick={() => setActive(i)}
+              className={cn(
+                'flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-zinc-950 ring-1 transition',
+                i === current ? 'ring-sky-400' : 'opacity-60 ring-zinc-800 hover:opacity-100'
+              )}
+            >
+              <img src={src} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
+            </button>
+          ))}
+          {isEditorMode && canAdd && (
+            <button
+              type="button"
+              aria-label="新增武器圖片"
+              onClick={() => pick('add')}
+              className="flex aspect-[4/3] items-center justify-center rounded-md border border-dashed border-zinc-700 text-zinc-500 transition-colors hover:border-sky-500/60 hover:text-sky-300"
+            >
+              <Plus className="size-4" />
+            </button>
+          )}
+        </div>
+      )}
+
+      {isEditorMode && srcs.length > 0 && (
+        <div className="flex items-center justify-between border-t border-zinc-800 bg-zinc-950/70 px-2.5 py-1.5">
+          <button
+            type="button"
+            onClick={() => pick('replace')}
+            className="text-[11px] font-medium text-sky-400 hover:underline"
+          >
+            更換這張
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onRemove(current);
+              setActive(Math.max(current - 1, 0));
+            }}
+            className="text-[11px] text-zinc-500 hover:text-rose-300"
+          >
+            移除這張
+          </button>
+        </div>
       )}
       <input
         ref={fileRef}
@@ -3251,7 +3332,7 @@ function WeaponImageSlot({
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
-          if (file && file.type.startsWith('image/')) onUploadFile(file);
+          if (file && file.type.startsWith('image/')) handleFile(file, modeRef.current);
           e.target.value = '';
         }}
       />

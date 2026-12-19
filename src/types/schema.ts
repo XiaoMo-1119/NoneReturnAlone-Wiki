@@ -146,7 +146,27 @@ export interface WeaponRecord {
   enhancedMove: string;
   enhancedEffect: string;
   notes: string;
+  /** 武器圖片（最多 3 張） */
+  images?: string[];
+  /** 舊版單張圖片欄位，讀取時會併入 images */
   image?: string;
+}
+
+/** 武器最多可放的圖片數 */
+export const MAX_WEAPON_IMAGES = 3;
+
+/** 取得武器的所有圖片（相容舊版單張 image 欄位） */
+export function getWeaponImages(w: Pick<WeaponRecord, 'images' | 'image'>): string[] {
+  const list = Array.isArray(w.images) ? w.images.filter(Boolean) : [];
+  if (list.length === 0 && w.image) list.push(w.image);
+  return list.slice(0, MAX_WEAPON_IMAGES);
+}
+
+/** 以新的圖片清單更新武器，並移除舊版 image 欄位 */
+export function withWeaponImages(w: WeaponRecord, images: string[]): WeaponRecord {
+  const { image: _legacy, ...rest } = w;
+  void _legacy;
+  return { ...rest, images: images.filter(Boolean).slice(0, MAX_WEAPON_IMAGES) };
 }
 
 export interface SkillRecord {

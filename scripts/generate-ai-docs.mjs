@@ -133,7 +133,7 @@ export function renderCharacterMarkdown(c, faction) {
   } else {
     for (const w of c.weapons) {
       lines.push(`### ${w.id}｜${val(w.name)} [${val(w.status)}]`);
-      if (w.image) lines.push(`- **武器圖片**：\`${w.image}\``);
+      { const imgs = (Array.isArray(w.images) && w.images.length ? w.images : w.image ? [w.image] : []).filter(Boolean); if (imgs.length) lines.push(`- **武器圖片**：${imgs.map((i) => `\`${i}\``).join('、')}`); }
       if (w.combatStyle) lines.push(`- **戰鬥風格**：${w.combatStyle}`);
       if (w.lmbCombo) lines.push(`- **左鍵連段**：${w.lmbCombo}`);
       if (w.chargeAttack) lines.push(`- **蓄力攻擊**：${w.chargeAttack}`);
