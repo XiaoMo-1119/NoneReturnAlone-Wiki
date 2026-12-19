@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "角色設計手冊｜勢力、角色、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-19T18:10:30.638Z",
+    "updatedAt": "2026-12-19T18:15:26.081Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -121,41 +121,6 @@
           "label": "雅典娜 封面立繪",
           "category": "立繪",
           "note": ""
-        },
-        {
-          "id": "img-M001-portrait",
-          "path": "images/characters/M001-portrait.png",
-          "label": "雅典娜 頭像立繪",
-          "category": "立繪",
-          "note": "從專案 Athena/Portrait.png 匯入"
-        },
-        {
-          "id": "img-M001-fullbody",
-          "path": "images/characters/M001-fullbody.png",
-          "label": "雅典娜 全身立繪",
-          "category": "立繪",
-          "note": "從專案 Athena/Athena.png 匯入"
-        },
-        {
-          "id": "img-M001-turnaround",
-          "path": "images/characters/M001-turnaround.png",
-          "label": "雅典娜 三視圖",
-          "category": "三視圖",
-          "note": "從專案 Athena/turnFinal.png 匯入"
-        },
-        {
-          "id": "img-M001-facestudy",
-          "path": "images/characters/M001-facestudy.png",
-          "label": "雅典娜 臉部設定",
-          "category": "臉部設定",
-          "note": "從專案 Athena/FaceStudy.png 匯入"
-        },
-        {
-          "id": "img-M001-palette",
-          "path": "images/characters/M001-palette.png",
-          "label": "雅典娜 配色表",
-          "category": "配色表",
-          "note": "從專案 Athena/Athena_Palette.png 匯入"
         }
       ],
       "profile": {
