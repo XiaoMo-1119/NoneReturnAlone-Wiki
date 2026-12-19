@@ -1,0 +1,288 @@
+import React, { useEffect, useRef } from 'react';
+import { Upload, X } from 'lucide-react';
+import { cn } from '../lib/cn';
+import type { DesignStatus, RoleType } from '../types/schema';
+import type { PendingBinaryUpload } from '../lib/storage';
+
+export function resolveAssetUrl(
+  path: string | undefined,
+  pendingUploads: Map<string, PendingBinaryUpload>
+): string {
+  if (!path) return '';
+  const pending = pendingUploads.get(path);
+  if (pending) return pending.previewUrl;
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
+    return path;
+  }
+  return `./${path.replace(/^\/+/, '')}`;
+}
+
+export function StatusBadge({ status, className }: { status: DesignStatus | string; className?: string }) {
+  const styles: Record<string, string> = {
+    已定案: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    等待測試: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    初稿完成: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+    討論中: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    靈感提案: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+    尚未設計: 'bg-zinc-800 text-zinc-400 border-zinc-700',
+    已廢棄: 'bg-rose-500/15 text-rose-300 border-rose-500/30 line-through',
+  };
+  const label = status || '未標記';
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap',
+        styles[label] || 'bg-zinc-800 text-zinc-400 border-zinc-700',
+        className
+      )}
+    >
+      {label}
+    </span>
+  );
+}
+
+export function RoleBadge({ role, subtle = false }: { role: RoleType | string; subtle?: boolean }) {
+  if (!role) return null;
+  const styles: Record<string, string> = {
+    Tank: subtle
+      ? 'bg-sky-500/10 text-sky-300 border-sky-500/20'
+      : 'bg-sky-500/15 text-sky-200 border-sky-500/35',
+    DPS: subtle
+      ? 'bg-rose-500/10 text-rose-300 border-rose-500/20'
+      : 'bg-rose-500/15 text-rose-200 border-rose-500/35',
+    Sup: subtle
+      ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+      : 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35',
+    CC: subtle
+      ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
+      : 'bg-amber-500/15 text-amber-200 border-amber-500/35',
+  };
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold',
+        styles[role] || 'bg-zinc-800 text-zinc-300 border-zinc-700'
+      )}
+    >
+      {role}
+    </span>
+  );
+}
+
+export function KeybindBadge({ keybind, type }: { keybind: string; type?: string }) {
+  const text = keybind || (type === '被動' ? 'PASSIVE' : '—');
+  const isUlt = type === '終極' || keybind === 'M5';
+  const isPassive = !keybind && type === '被動';
+  return (
+    <span
+      className={cn(
+        'inline-flex min-w-[2.5rem] items-center justify-center rounded-md border px-2 py-1 font-mono text-xs font-bold tabular-nums',
+        isUlt
+          ? 'border-amber-400/50 bg-amber-500/15 text-amber-200'
+          : isPassive
+            ? 'border-zinc-700 bg-zinc-800/80 text-zinc-300 text-[10px]'
+            : 'border-sky-500/40 bg-sky-500/15 text-sky-200'
+      )}
+    >
+      {text}
+    </span>
+  );
+}
+
+export function Modal({
+  open,
+  onClose,
+  title,
+  subtitle,
+  children,
+  footer,
+  maxWidth = 'max-w-2xl',
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+  footer?: React.ReactNode;
+  maxWidth?: string;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        className={cn(
+          'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl',
+          maxWidth
+        )}
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-zinc-800 px-5 py-4">
+          <div>
+            <h2 className="text-balance text-base font-semibold text-zinc-100">{title}</h2>
+            {subtitle && <p className="mt-0.5 text-xs text-zinc-400">{subtitle}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="關閉視窗"
+            className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-100"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        {footer && (
+          <div className="flex items-center justify-end gap-2 border-t border-zinc-800 bg-zinc-950/50 px-5 py-3">
+            {footer}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function ConfirmDialog({
+  open,
+  title,
+  description,
+  confirmLabel = '確認刪除',
+  onCancel,
+  onConfirm,
+}: {
+  open: boolean;
+  title: string;
+  description: string;
+  confirmLabel?: string;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  return (
+    <Modal
+      open={open}
+      onClose={onCancel}
+      title={title}
+      maxWidth="max-w-md"
+      footer={
+        <>
+          <button
+            type="button"
+            onClick={onCancel}
+            className="rounded-lg border border-zinc-700 bg-zinc-800 px-3.5 py-1.5 text-sm font-medium text-zinc-200 hover:bg-zinc-700"
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="rounded-lg bg-rose-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-rose-500"
+          >
+            {confirmLabel}
+          </button>
+        </>
+      }
+    >
+      <p className="text-pretty text-sm text-zinc-300">{description}</p>
+    </Modal>
+  );
+}
+
+export function Field({
+  label,
+  hint,
+  children,
+  className,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <label className={cn('block space-y-1.5', className)}>
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-xs font-medium text-zinc-300">{label}</span>
+        {hint && <span className="text-[11px] text-zinc-500">{hint}</span>}
+      </div>
+      {children}
+    </label>
+  );
+}
+
+export const inputClass =
+  'w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500';
+
+export function ImageDropzone({
+  label = '拖曳圖片到這裡，或點擊選擇圖檔',
+  accept = 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml',
+  onFile,
+  compact = false,
+}: {
+  label?: string;
+  accept?: string;
+  onFile: (file: File) => void;
+  compact?: boolean;
+}) {
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [dragging, setDragging] = React.useState(false);
+
+  const handleFiles = (files: FileList | null) => {
+    const file = files?.[0];
+    if (file && file.type.startsWith('image/')) {
+      onFile(file);
+    }
+  };
+
+  return (
+    <div
+      onDragOver={(e) => {
+        e.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setDragging(false);
+        handleFiles(e.dataTransfer.files);
+      }}
+      onClick={() => inputRef.current?.click()}
+      className={cn(
+        'flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed text-center transition-colors',
+        dragging
+          ? 'border-sky-400 bg-sky-500/10 text-sky-200'
+          : 'border-zinc-700 bg-zinc-950/70 text-zinc-400 hover:border-zinc-500 hover:text-zinc-200',
+        compact ? 'px-3 py-3' : 'px-4 py-6'
+      )}
+    >
+      <Upload className={cn('mb-1.5 text-zinc-400', compact ? 'size-4' : 'size-5')} />
+      <span className="text-xs font-medium">{label}</span>
+      <span className="mt-0.5 text-[11px] text-zinc-500">支援 PNG / JPG / WebP / GIF / SVG</span>
+      <input
+        ref={inputRef}
+        type="file"
+        accept={accept}
+        className="hidden"
+        onChange={(e) => {
+          handleFiles(e.target.files);
+          e.target.value = '';
+        }}
+      />
+    </div>
+  );
+}
