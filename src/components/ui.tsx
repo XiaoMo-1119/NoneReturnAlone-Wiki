@@ -193,23 +193,117 @@ export function RoleMultiSelect({
   );
 }
 
-export function KeybindBadge({ keybind, type }: { keybind: string; type?: string }) {
-  const text = keybind || (type === '被動' ? 'PASSIVE' : '—');
-  const isUlt = type === '終極' || keybind === 'M5';
-  const isPassive = !keybind && type === '被動';
+const MOUSE_KEYS: Record<string, { part: 'L' | 'R' | 'M' | 'M4' | 'M5'; label: string }> = {
+  LMB: { part: 'L', label: '左鍵' },
+  M1: { part: 'L', label: '左鍵' },
+  RMB: { part: 'R', label: '右鍵' },
+  M2: { part: 'R', label: '右鍵' },
+  MMB: { part: 'M', label: '滾輪' },
+  M3: { part: 'M', label: '滾輪' },
+  M4: { part: 'M4', label: '側鍵 4' },
+  MB4: { part: 'M4', label: '側鍵 4' },
+  M5: { part: 'M5', label: '側鍵 5' },
+  MB5: { part: 'M5', label: '側鍵 5' },
+};
+
+const LIT = '#f4c25a';
+const DIM = 'rgb(255 255 255 / 0.07)';
+const EDGE = 'rgb(255 255 255 / 0.28)';
+
+/** 滑鼠圖示：左右鍵、滾輪與兩顆側鍵，觸發的那一顆會發亮 */
+function MouseGlyph({ part }: { part: 'L' | 'R' | 'M' | 'M4' | 'M5' }) {
+  const on = (p: string) => (part === p ? LIT : DIM);
   return (
-    <span
+    <svg viewBox="0 0 40 52" className="h-12 w-10 overflow-visible" aria-hidden="true">
+      <defs>
+        <filter id="mouse-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="1.6" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      {/* body */}
+      <path d="M20 2C10 2 5 9 5 19v14c0 10 6 17 15 17s15-7 15-17V19C35 9 30 2 20 2z" fill="rgb(255 255 255 / 0.03)" stroke={EDGE} strokeWidth="1.4" />
+      {/* left / right buttons */}
+      <path d="M19.2 3.2C11 3.6 6.4 10 6.4 19v1.6h12.8z" fill={on('L')} filter={part === 'L' ? 'url(#mouse-glow)' : undefined} />
+      <path d="M20.8 3.2C29 3.6 33.6 10 33.6 19v1.6H20.8z" fill={on('R')} filter={part === 'R' ? 'url(#mouse-glow)' : undefined} />
+      <path d="M20 3v17.6M5.6 20.6h28.8" stroke={EDGE} strokeWidth="1" />
+      {/* wheel */}
+      <rect x="17.6" y="8" width="4.8" height="9" rx="2.4" fill={part === 'M' ? LIT : '#15171e'} stroke={EDGE} strokeWidth="1" filter={part === 'M' ? 'url(#mouse-glow)' : undefined} />
+      {/* side buttons (left flank): M5 forward (upper), M4 back (lower) */}
+      <rect x="1.2" y="23" width="4.4" height="7" rx="1.6" fill={part === 'M5' ? LIT : '#15171e'} stroke={EDGE} strokeWidth="1" filter={part === 'M5' ? 'url(#mouse-glow)' : undefined} />
+      <rect x="1.2" y="31.5" width="4.4" height="7" rx="1.6" fill={part === 'M4' ? LIT : '#15171e'} stroke={EDGE} strokeWidth="1" filter={part === 'M4' ? 'url(#mouse-glow)' : undefined} />
+    </svg>
+  );
+}
+
+/** 被動技能：常駐運轉的符文環 */
+function PassiveGlyph() {
+  return (
+    <svg viewBox="0 0 40 40" className="size-11" aria-hidden="true">
+      <g className="origin-center animate-[spin_18s_linear_infinite]" style={{ transformBox: 'fill-box' }}>
+        <circle cx="20" cy="20" r="17" fill="none" stroke="rgb(228 180 68 / 0.55)" strokeWidth="1.2" strokeDasharray="3 4" />
+      </g>
+      <path d="M20 6l12 7v14l-12 7-12-7V13z" fill="rgb(228 180 68 / 0.08)" stroke="rgb(228 180 68 / 0.7)" strokeWidth="1.2" />
+      <path d="M20 12.5c1.2 3.7 3.8 6.3 7.5 7.5-3.7 1.2-6.3 3.8-7.5 7.5-1.2-3.7-3.8-6.3-7.5-7.5 3.7-1.2 6.3-3.8 7.5-7.5z" fill="#f4df97" />
+    </svg>
+  );
+}
+
+/**
+ * 技能前方的大型按鍵提示（約兩行高的方格）
+ * - 滑鼠鍵：滑鼠圖示，觸發鍵發亮
+ * - 鍵盤鍵：立體鍵帽
+ * - 被動：符文環
+ * - 終極技：外圈加上金色光暈與 ULT 標記
+ */
+export function KeybindBadge({ keybind, type }: { keybind: string; type?: string }) {
+  const key = (keybind || '').trim().toUpperCase();
+  const isUlt = type === '終極';
+  const isPassive = !key && type === '被動';
+  const mouse = MOUSE_KEYS[key];
+
+  return (
+    <div
       className={cn(
-        'inline-flex min-w-[2.5rem] items-center justify-center rounded-md border px-2 py-1 font-mono text-xs font-bold tabular-nums',
+        'relative flex size-[4.5rem] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border',
         isUlt
-          ? 'border-amber-400/50 bg-amber-500/15 text-amber-200'
-          : isPassive
-            ? 'border-zinc-700 bg-zinc-800/80 text-zinc-300 text-[10px]'
-            : 'border-sky-500/40 bg-sky-500/15 text-sky-200'
+          ? 'border-sky-300/60 bg-gradient-to-b from-sky-400/20 to-sky-900/20 shadow-[0_0_22px_-4px_rgb(228_180_68/0.75)]'
+          : 'border-white/10 bg-gradient-to-b from-zinc-800/70 to-zinc-950/80'
       )}
+      title={mouse ? `滑鼠${mouse.label}（${key}）` : isPassive ? '被動技能（常駐生效）' : key || undefined}
     >
-      {text}
-    </span>
+      {isUlt && (
+        <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full border border-sky-300/60 bg-zinc-950 px-1.5 font-display text-[9px] font-bold tracking-widest text-sky-200">
+          ULT
+        </span>
+      )}
+
+      {isPassive ? (
+        <>
+          <PassiveGlyph />
+          <span className="text-[10px] font-medium text-sky-200/80">被動</span>
+        </>
+      ) : mouse ? (
+        <>
+          <MouseGlyph part={mouse.part} />
+          <span className="text-[10px] font-medium text-zinc-300">{mouse.label}</span>
+        </>
+      ) : (
+        <span
+          className={cn(
+            'flex items-center justify-center rounded-lg border border-white/15 border-b-[4px] border-b-black/60 bg-gradient-to-b from-zinc-600 to-zinc-800 font-display font-bold text-zinc-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_2px_6px_rgb(0_0_0/0.5)]',
+            key.length <= 1 ? 'size-11 text-xl' : key.length <= 3 ? 'h-10 min-w-11 px-1.5 text-sm' : 'h-9 min-w-12 px-1.5 text-[10px] tracking-wide',
+            !key && 'text-zinc-500',
+            isUlt && 'from-sky-500 to-sky-700 text-zinc-950 border-sky-200/50'
+          )}
+        >
+          {key || '—'}
+        </span>
+      )}
+    </div>
   );
 }
 
