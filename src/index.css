@@ -58,8 +58,8 @@
     50% { opacity: 1; }
   }
   @keyframes shimmer {
-    from { background-position: 0% 50%; }
-    to { background-position: 200% 50%; }
+    from { background-position: 0 50%; }
+    to { background-position: -200% 50%; }
   }
 }
 
@@ -133,7 +133,8 @@
 
   /* 金色漸層標題字 */
   .text-gilded {
-    background: linear-gradient(100deg, #b8862a 0%, #f6e2a4 25%, #e4b444 45%, #fff3cc 60%, #c9962a 80%, #f4df97 100%);
+    background: linear-gradient(90deg, #c9962a 0%, #f4df97 18%, #e4b444 34%, #fff3cc 50%, #e4b444 66%, #f4df97 82%, #c9962a 100%);
+    background-repeat: repeat-x;
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;

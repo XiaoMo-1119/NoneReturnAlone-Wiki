@@ -153,7 +153,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('#/roster')}
-                className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-sky-300 to-sky-500 px-5 py-2.5 text-sm font-bold text-zinc-950 shadow-[0_0_30px_-6px_rgb(228_180_68/0.7)] transition-all hover:shadow-[0_0_40px_-4px_rgb(228_180_68/0.9)]"
+                className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-cyan-300 to-cyan-500 px-5 py-2.5 text-sm font-bold text-zinc-950 shadow-[0_0_30px_-6px_rgb(34_211_238/0.7)] transition-all hover:from-cyan-200 hover:to-cyan-400 hover:shadow-[0_0_40px_-4px_rgb(34_211_238/0.9)]"
               >
                 <Users className="size-4" />
                 瀏覽角色名冊
@@ -162,7 +162,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('#/factions')}
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/70 px-5 py-2.5 text-sm font-semibold text-zinc-100 backdrop-blur transition-colors hover:border-sky-400/60 hover:text-sky-100"
+                className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/40 bg-cyan-400/5 px-5 py-2.5 text-sm font-semibold text-cyan-100 backdrop-blur transition-colors hover:border-cyan-300/80 hover:bg-cyan-400/10"
               >
                 <Flag className="size-4" />
                 探索勢力
@@ -170,7 +170,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('#/ai')}
-                className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:text-zinc-100"
+                className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:text-cyan-200"
               >
                 <Bot className="size-4" />
                 AI 讀取中心
