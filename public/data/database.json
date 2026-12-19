@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "角色設計手冊｜勢力、角色、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-19T18:15:26.081Z",
+    "updatedAt": "2026-12-19T18:21:59.857Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -20,7 +20,7 @@
       "namingRule": "借用神話名號，歷代傳承。名號不代表本人具有神性。",
       "notes": "",
       "accentColor": "#38bdf8",
-      "flagImage": "",
+      "flagImage": "images/factions/M-flag-mxuqth1j.png",
       "iconLightImage": "",
       "iconDarkImage": "",
       "sortOrder": 0
@@ -38,7 +38,7 @@
       "namingRule": "",
       "notes": "",
       "accentColor": "#ef4444",
-      "flagImage": "",
+      "flagImage": "images/factions/E-flag-mxuqu9kb.png",
       "iconLightImage": "",
       "iconDarkImage": "",
       "sortOrder": 1
@@ -56,7 +56,7 @@
       "namingRule": "",
       "notes": "",
       "accentColor": "#10b981",
-      "flagImage": "",
+      "flagImage": "images/factions/D-flag-mxuquhbu.png",
       "iconLightImage": "",
       "iconDarkImage": "",
       "sortOrder": 2
@@ -74,28 +74,10 @@
       "namingRule": "",
       "notes": "",
       "accentColor": "#f59e0b",
-      "flagImage": "",
+      "flagImage": "images/factions/G-flag-mxuqum1g.png",
       "iconLightImage": "",
       "iconDarkImage": "",
       "sortOrder": 3
-    },
-    {
-      "id": "A",
-      "name": "待定勢力（A 預留）",
-      "englishName": "Reserved Faction A",
-      "symbol": "",
-      "mainRace": "",
-      "region": "待定",
-      "style": "工匠／廢料機關（預留勢力槽位，對應原表 A001～A005）",
-      "elements": "",
-      "colors": "",
-      "namingRule": "",
-      "notes": "原試算表「填寫說明」與「基礎數值／武器設計」中保留之 A 勢力編號。",
-      "accentColor": "#a1a1aa",
-      "flagImage": "",
-      "iconLightImage": "",
-      "iconDarkImage": "",
-      "sortOrder": 4
     }
   ],
   "characters": [
