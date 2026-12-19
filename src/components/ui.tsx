@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Plus, Upload, X } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { ROLE_OPTIONS, type DesignStatus, type RoleType } from '../types/schema';
@@ -209,57 +209,30 @@ const MOUSE_KEYS: Record<string, { part: 'L' | 'R' | 'M' | 'M4' | 'M5'; label: s
 const LIT = '#22d3ee';
 const LINE = 'rgb(255 255 255 / 0.32)';
 
-/** 現代風滑鼠圖示：分離式左右鍵、膠囊滾輪、左側兩顆側鍵（上 M5、下 M4），觸發的部位亮起 */
+/** 分離式線稿滑鼠：左右鍵、膠囊滾輪、下半機身各自獨立，左側上下兩顆側鍵（上 M5、下 M4）；觸發的部位填滿亮色 */
 function MouseGlyph({ part }: { part: 'L' | 'R' | 'M' | 'M4' | 'M5' }) {
-  const uid = useId().replace(/:/g, '');
-  const clip = `mouse-clip-${uid}`;
-  const body = `mouse-body-${uid}`;
-  const glow = { filter: `drop-shadow(0 0 4px ${LIT})` };
-  const side = (p: 'M4' | 'M5', y: number) => (
-    <rect
-      x="4.5"
-      y={y}
-      width="3.5"
-      height="8"
-      rx="1.75"
-      fill={part === p ? LIT : 'rgb(255 255 255 / 0.1)'}
-      stroke={part === p ? LIT : LINE}
-      strokeWidth="1.1"
-      style={part === p ? glow : undefined}
-    />
-  );
+  const OUT = 'rgb(255 255 255 / 0.6)';
+  const on = (p: string) => part === p;
+  const props = (p: string) => ({
+    fill: on(p) ? LIT : 'none',
+    stroke: on(p) ? LIT : OUT,
+    strokeWidth: 2,
+    strokeLinejoin: 'round' as const,
+    style: on(p) ? { filter: `drop-shadow(0 0 4px ${LIT})` } : undefined,
+  });
   return (
-    <svg viewBox="0 0 40 56" className="h-[3.25rem] w-10" fill="none" aria-hidden="true">
-      <defs>
-        <clipPath id={clip}>
-          <rect x="9.5" y="3" width="24" height="50" rx="12" />
-        </clipPath>
-        <linearGradient id={body} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="rgb(255 255 255 / 0.12)" />
-          <stop offset="1" stopColor="rgb(255 255 255 / 0.03)" />
-        </linearGradient>
-      </defs>
-      <rect x="9.5" y="3" width="24" height="50" rx="12" fill={`url(#${body})`} />
-      <g clipPath={`url(#${clip})`}>
-        {part === 'L' && <rect x="9.5" y="3" width="11.4" height="17.4" fill={LIT} style={glow} />}
-        {part === 'R' && <rect x="22.1" y="3" width="11.4" height="17.4" fill={LIT} style={glow} />}
-      </g>
-      <rect x="9.5" y="3" width="24" height="50" rx="12" stroke="rgb(255 255 255 / 0.3)" strokeWidth="1.3" />
-      <path d="M21.5 3v17.4M9.5 20.4h24" stroke="#0a0b10" strokeWidth="1.6" />
-      <path d="M21.5 3v17.4M9.5 20.4h24" stroke={LINE} strokeWidth="0.8" />
-      <rect
-        x="19.75"
-        y="7.5"
-        width="3.5"
-        height="8"
-        rx="1.75"
-        fill={part === 'M' ? LIT : '#0d0f15'}
-        stroke={part === 'M' ? LIT : 'rgb(255 255 255 / 0.4)'}
-        strokeWidth="1.1"
-        style={part === 'M' ? glow : undefined}
-      />
-      {side('M5', 21)}
-      {side('M4', 31)}
+    <svg viewBox="0 0 48 58" className="h-[3.4rem] w-[2.8rem]" aria-hidden="true">
+      {/* 左鍵 */}
+      <path d="M25.6 4.1V7.2Q20.8 8.2 20.8 14.5T25.6 21.8V24H11A16 20 0 0 1 25.6 4.1Z" {...props('L')} />
+      {/* 右鍵 */}
+      <path d="M28.4 4.1V7.2Q33.2 8.2 33.2 14.5T28.4 21.8V24H43A16 20 0 0 0 28.4 4.1Z" {...props('R')} />
+      {/* 滾輪 */}
+      <rect x="24" y="9.5" width="6" height="10" rx="3" {...props('M')} />
+      {/* 下半機身 */}
+      <path d="M11 27H43V38A16 16 0 0 1 11 38Z" fill="none" stroke={OUT} strokeWidth={2} strokeLinejoin="round" />
+      {/* 側鍵 */}
+      <rect x="4.5" y="20" width="3.5" height="7.5" rx="1.75" {...props('M5')} />
+      <rect x="4.5" y="30" width="3.5" height="7.5" rx="1.75" {...props('M4')} />
     </svg>
   );
 }
