@@ -299,7 +299,7 @@ export default function App() {
               className="group flex items-center gap-2.5 text-left"
               aria-label="回到首頁"
             >
-              <BrandMark className="size-8 drop-shadow-[0_0_8px_rgba(228,180,68,0.35)] transition-transform duration-300 group-hover:scale-110" />
+              <BrandMark className="size-9 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
               <div>
                 <div className="font-display text-sm leading-tight font-bold tracking-[0.12em] text-zinc-50">
                   {db?.meta.projectName || 'NoneReturnAlone'}

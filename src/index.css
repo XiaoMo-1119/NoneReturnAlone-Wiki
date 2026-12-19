@@ -133,7 +133,8 @@
 
   /* 金色漸層標題字 */
   .text-gilded {
-    background: linear-gradient(90deg, #c9962a 0%, #f4df97 18%, #e4b444 34%, #fff3cc 50%, #e4b444 66%, #f4df97 82%, #c9962a 100%);
+    background: linear-gradient(90deg, #38bdf8 0%, #a5f3fc 18%, #a78bfa 34%, #f5f3ff 50%, #a78bfa 66%, #a5f3fc 82%, #38bdf8 100%);
+    filter: drop-shadow(0 0 18px rgb(139 92 246 / 0.35));
     background-repeat: repeat-x;
     background-size: 200% auto;
     -webkit-background-clip: text;

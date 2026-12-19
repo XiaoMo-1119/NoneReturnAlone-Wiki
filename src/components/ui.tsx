@@ -516,24 +516,15 @@ export function PageHeader({
   );
 }
 
-/** 品牌徽記：盾形外框裡的一盞燈火（呼應「無人獨歸」） */
+/** 品牌徽記：水晶盾與其中的一簇冷焰 */
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <defs>
-        <linearGradient id="bm-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6e2a4" />
-          <stop offset="1" stopColor="#c9962a" />
-        </linearGradient>
-        <radialGradient id="bm-f" cx="0.5" cy="0.6" r="0.5">
-          <stop offset="0" stopColor="#fff6d8" />
-          <stop offset="1" stopColor="#e4b444" />
-        </radialGradient>
-      </defs>
-      <path d="M16 3.5l10 5.2v8.1c0 6.4-4.3 10.6-10 11.7C10.3 27.4 6 23.2 6 16.8V8.7z" fill="none" stroke="url(#bm-g)" strokeWidth="1.5" />
-      <path d="M16 3.5v25" stroke="url(#bm-g)" strokeWidth="0.6" opacity="0.35" />
-      <path d="M16 10.2c2.4 2.5 3.5 4.6 3.5 6.3a3.5 3.5 0 0 1-7 0c0-1.7 1.1-3.8 3.5-6.3z" fill="url(#bm-f)" />
-      <circle cx="16" cy="17" r="1.2" fill="#fffbe9" />
-    </svg>
+    <img
+      src="./logo.png"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={`object-contain ${className ?? ''}`}
+    />
   );
 }
