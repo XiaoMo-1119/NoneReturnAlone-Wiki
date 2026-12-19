@@ -43,6 +43,7 @@ import {
   getCharacterRoles,
   getEffectiveVisualSlots,
   IMAGE_CATEGORY_OPTIONS,
+  KEYBIND_OPTIONS,
   normalizeGender,
   SKILL_TYPE_OPTIONS,
   VISUAL_SLOT_DEFS,
@@ -2489,17 +2490,29 @@ export function CharacterDetailPage({
                   ))}
                 </select>
               </Field>
-              <Field label="預設鍵" hint="Q/E/M4/M5/R/RMB">
-                <input
+              <Field label="預設鍵">
+                <select
                   className={cn(inputClass, 'font-mono')}
-                  value={skillModal.draft.keybind}
+                  value={(skillModal.draft.keybind || '').trim().toUpperCase()}
                   onChange={(e) =>
                     setSkillModal({
                       ...skillModal,
                       draft: { ...skillModal.draft, keybind: e.target.value },
                     })
                   }
-                />
+                >
+                  {KEYBIND_OPTIONS.map((k) => (
+                    <option key={k.value || 'none'} value={k.value}>
+                      {k.label}
+                    </option>
+                  ))}
+                  {(() => {
+                    const cur = (skillModal.draft.keybind || '').trim().toUpperCase();
+                    return cur && !KEYBIND_OPTIONS.some((k) => k.value === cur) ? (
+                      <option value={cur}>{cur}</option>
+                    ) : null;
+                  })()}
+                </select>
               </Field>
             </div>
             <Field label="核心效果">

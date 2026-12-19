@@ -248,6 +248,43 @@ function PassiveGlyph() {
   );
 }
 
+/** 未綁鍵的主動技能：圓環中的閃電 */
+function ActiveGlyph() {
+  return (
+    <svg viewBox="0 0 32 32" className="size-9" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.5" stroke="rgb(255 255 255 / 0.14)" strokeWidth="1.5" />
+      <path
+        d="M17.6 7.5 10.8 17.4h4.6l-1.2 7.1 6.9-10h-4.7z"
+        fill={LIT}
+        stroke={LIT}
+        strokeWidth="0.8"
+        strokeLinejoin="round"
+        style={{ filter: `drop-shadow(0 0 3px ${LIT})` }}
+      />
+    </svg>
+  );
+}
+
+/** 未綁鍵的終極技：圓環中的四芒星，外圈緩慢脈動 */
+function UltimateGlyph() {
+  return (
+    <svg viewBox="0 0 32 32" className="size-9" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.5" stroke={LIT} strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="2 3.2" className="origin-center animate-[spin_14s_linear_infinite]" style={{ transformBox: 'view-box' }} />
+      <path
+        d="M16 6.5c.9 5.3 4.2 8.6 9.5 9.5-5.3.9-8.6 4.2-9.5 9.5-.9-5.3-4.2-8.6-9.5-9.5 5.3-.9 8.6-4.2 9.5-9.5z"
+        fill={LIT}
+        style={{ filter: `drop-shadow(0 0 4px ${LIT})` }}
+      />
+    </svg>
+  );
+}
+
+const TYPE_GLYPHS: Record<string, { glyph: React.ReactNode; title: string }> = {
+  被動: { glyph: <PassiveGlyph />, title: '被動技能（常駐生效）' },
+  主動: { glyph: <ActiveGlyph />, title: '主動技能（未綁定按鍵）' },
+  終極: { glyph: <UltimateGlyph />, title: '終極技（未綁定按鍵）' },
+};
+
 /**
  * 技能前方的大型按鍵提示（約兩行高的方格），扁平簡約風格
  * - 滑鼠鍵：滑鼠線稿，觸發鍵亮起
@@ -258,7 +295,7 @@ function PassiveGlyph() {
 export function KeybindBadge({ keybind, type }: { keybind: string; type?: string }) {
   const key = (keybind || '').trim().toUpperCase();
   const isUlt = type === '終極';
-  const isPassive = !key && type === '被動';
+  const typeGlyph = !key && type ? TYPE_GLYPHS[type] : undefined;
   const mouse = MOUSE_KEYS[key];
 
   return (
@@ -267,7 +304,7 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
         'relative flex size-[4.5rem] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border bg-zinc-900/60',
         isUlt ? 'border-sky-400/70 shadow-[0_0_18px_-6px_rgb(34_211_238/0.8)]' : 'border-white/10'
       )}
-      title={mouse ? `滑鼠${mouse.label}（${key}）` : isPassive ? '被動技能（常駐生效）' : key || undefined}
+      title={mouse ? `滑鼠${mouse.label}（${key}）` : typeGlyph ? typeGlyph.title : key || '未綁定按鍵'}
     >
       {isUlt && (
         <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-sky-400 px-1.5 text-[9px] leading-4 font-bold tracking-wider text-zinc-950">
@@ -275,10 +312,10 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
         </span>
       )}
 
-      {isPassive ? (
+      {typeGlyph ? (
         <>
-          <PassiveGlyph />
-          <span className="text-[10px] font-medium text-zinc-400">被動</span>
+          {typeGlyph.glyph}
+          <span className="text-[10px] font-medium text-zinc-400">{type}</span>
         </>
       ) : mouse ? (
         <MouseGlyph part={mouse.part} />
