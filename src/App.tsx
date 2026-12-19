@@ -702,7 +702,7 @@ function NavTab({
       <span>{label}</span>
       <span
         className={cn(
-          'absolute inset-x-2 -bottom-[11px] h-0.5 rounded-full bg-gradient-to-r from-transparent via-sky-300 to-transparent shadow-[0_0_10px_rgb(34_211_238/0.9)] transition-opacity',
+          'absolute inset-x-2 -bottom-1.5 h-0.5 rounded-full bg-gradient-to-r from-transparent via-sky-300 to-transparent shadow-[0_0_10px_rgb(34_211_238/0.9)] transition-opacity',
           active ? 'opacity-100' : 'opacity-0'
         )}
       />
