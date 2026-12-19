@@ -695,17 +695,13 @@ function NavTab({
       aria-current={active ? 'page' : undefined}
       className={cn(
         'relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
-        active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
+        active
+          ? 'bg-sky-500 font-semibold text-zinc-950 shadow-[0_0_16px_-4px_rgb(207_154_44/0.9)]'
+          : 'text-zinc-400 hover:bg-sky-500/15 hover:text-sky-100'
       )}
     >
       {icon}
       <span>{label}</span>
-      <span
-        className={cn(
-          'absolute inset-x-3 -bottom-[11px] h-px bg-gradient-to-r from-transparent via-sky-300 to-transparent transition-opacity',
-          active ? 'opacity-100' : 'opacity-0'
-        )}
-      />
     </button>
   );
 }

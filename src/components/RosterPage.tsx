@@ -366,7 +366,7 @@ export function RosterPage({
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
                 factionFilter === 'ALL'
-                  ? 'border-sky-500/60 bg-sky-500/15 text-sky-200'
+                  ? 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
                   : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
               )}
             >
@@ -384,7 +384,7 @@ export function RosterPage({
                   className={cn(
                     'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
                     active
-                      ? 'border-zinc-500 bg-zinc-800 text-zinc-100'
+                      ? 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                   )}
                 >
@@ -421,7 +421,7 @@ export function RosterPage({
                     className={cn(
                       'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                       roleFilter === r
-                        ? 'bg-zinc-800 text-zinc-100'
+                        ? 'bg-sky-500 font-semibold text-zinc-950'
                         : 'text-zinc-400 hover:text-zinc-200'
                     )}
                   >

@@ -274,7 +274,24 @@ export function CharacterDetailPage({
     onUpdateCharacter({ ...character, weapons: nextWeapons });
   };
 
+  // Scroll-spy: highlight the section currently under the sticky bars
+  const [activeSection, setActiveSection] = useState<string>(SECTION_LINKS[0].id);
+  React.useEffect(() => {
+    const onScroll = () => {
+      let current = SECTION_LINKS[0].id;
+      for (const s of SECTION_LINKS) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= 140) current = s.id;
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const scrollToSection = (id: string) => {
+    setActiveSection(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -351,7 +368,13 @@ export function CharacterDetailPage({
                 key={s.id}
                 type="button"
                 onClick={() => scrollToSection(s.id)}
-                className="rounded-md px-2 py-1 text-xs font-medium text-zinc-400 transition-colors hover:bg-sky-400/10 hover:text-sky-100"
+                aria-current={activeSection === s.id ? 'true' : undefined}
+                className={cn(
+                  'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                  activeSection === s.id
+                    ? 'bg-sky-500 font-semibold text-zinc-950 shadow-[0_0_14px_-4px_rgb(207_154_44/0.9)]'
+                    : 'text-zinc-400 hover:bg-sky-500/15 hover:text-sky-100'
+                )}
               >
                 {s.label}
               </button>
@@ -491,7 +514,7 @@ export function CharacterDetailPage({
                       {character.name || '（未命名角色）'}
                     </h1>
                     {character.englishName && (
-                      <span className="font-display text-lg tracking-[0.2em] uppercase" style={{ color: accent }}>
+                      <span className="font-display text-lg tracking-[0.2em] text-sky-400 uppercase">
                         {character.englishName}
                       </span>
                     )}
