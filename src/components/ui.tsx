@@ -206,7 +206,7 @@ const MOUSE_KEYS: Record<string, { part: 'L' | 'R' | 'M' | 'M4' | 'M5'; label: s
   MB5: { part: 'M5', label: '側鍵 5' },
 };
 
-const LIT = '#f4c25a';
+const LIT = '#22d3ee';
 const LINE = 'rgb(255 255 255 / 0.32)';
 
 /** 極簡滑鼠線稿：左右鍵、滾輪與左側兩顆側鍵，觸發的那一顆填滿亮色 */
@@ -253,7 +253,7 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
     <div
       className={cn(
         'relative flex size-[4.5rem] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border bg-zinc-900/60',
-        isUlt ? 'border-sky-400/70 shadow-[0_0_18px_-6px_rgb(228_180_68/0.8)]' : 'border-white/10'
+        isUlt ? 'border-sky-400/70 shadow-[0_0_18px_-6px_rgb(34_211_238/0.8)]' : 'border-white/10'
       )}
       title={mouse ? `滑鼠${mouse.label}（${key}）` : isPassive ? '被動技能（常駐生效）' : key || undefined}
     >

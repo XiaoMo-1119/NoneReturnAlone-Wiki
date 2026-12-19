@@ -3,7 +3,7 @@
 /* ------------------------------------------------------------------
  * NoneReturnAlone — "Lantern Codex" theme
  * zinc → 墨夜 ink neutrals（微冷底色、暖白文字）
- * sky  → 燈火金 lantern gold（全站主強調色）
+ * sky  → 青藍 cyan（全站主強調色；標題 Alone、徽記與餘燼保留燈火金）
  * ------------------------------------------------------------------ */
 @theme {
   --font-display: 'Cinzel', 'Noto Serif TC', serif;
@@ -21,17 +21,17 @@
   --color-zinc-900: #15171e;
   --color-zinc-950: #0a0b10;
 
-  --color-sky-50: #fdf9ec;
-  --color-sky-100: #faf0cc;
-  --color-sky-200: #f4df97;
-  --color-sky-300: #edcb67;
-  --color-sky-400: #e4b444;
-  --color-sky-500: #cf9a2c;
-  --color-sky-600: #a87b22;
-  --color-sky-700: #7f5c1e;
-  --color-sky-800: #5d441c;
-  --color-sky-900: #3e2e15;
-  --color-sky-950: #231a0b;
+  --color-sky-50: #ecfeff;
+  --color-sky-100: #cffafe;
+  --color-sky-200: #a5f3fc;
+  --color-sky-300: #67e8f9;
+  --color-sky-400: #22d3ee;
+  --color-sky-500: #06b6d4;
+  --color-sky-600: #0891b2;
+  --color-sky-700: #0e7490;
+  --color-sky-800: #155e75;
+  --color-sky-900: #164e63;
+  --color-sky-950: #083344;
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.35s ease-out both;
@@ -101,7 +101,7 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(60rem 30rem at 50% -10rem, rgb(228 180 68 / 0.10), transparent 70%),
+      radial-gradient(60rem 30rem at 50% -10rem, rgb(34 211 238 / 0.08), transparent 70%),
       radial-gradient(40rem 30rem at 100% 30%, rgb(56 120 220 / 0.06), transparent 70%),
       radial-gradient(40rem 30rem at 0% 80%, rgb(140 60 200 / 0.05), transparent 70%),
       #0a0b10;
@@ -154,7 +154,7 @@
     content: '';
     height: 1px;
     flex: 1;
-    background: linear-gradient(90deg, transparent, rgb(228 180 68 / 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgb(34 211 238 / 0.45), transparent);
   }
 
   /* 帶有內緣高光的玻璃面板 */
@@ -219,5 +219,5 @@
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5d441c;
+  background: #155e75;
 }

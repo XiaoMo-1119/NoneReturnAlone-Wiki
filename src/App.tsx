@@ -644,7 +644,7 @@ export default function App() {
               )}
             >
               {item.active && (
-                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(228,180,68,0.8)]" />
+                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
               )}
               <item.icon className="size-5" />
               {item.label}
@@ -695,13 +695,17 @@ function NavTab({
       aria-current={active ? 'page' : undefined}
       className={cn(
         'relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
-        active
-          ? 'bg-sky-500 font-semibold text-zinc-950 shadow-[0_0_16px_-4px_rgb(207_154_44/0.9)]'
-          : 'text-zinc-400 hover:bg-sky-500/15 hover:text-sky-100'
+        active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
       {icon}
       <span>{label}</span>
+      <span
+        className={cn(
+          'absolute inset-x-2 -bottom-[11px] h-0.5 rounded-full bg-gradient-to-r from-transparent via-sky-300 to-transparent shadow-[0_0_10px_rgb(34_211_238/0.9)] transition-opacity',
+          active ? 'opacity-100' : 'opacity-0'
+        )}
+      />
     </button>
   );
 }

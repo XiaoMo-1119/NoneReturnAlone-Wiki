@@ -125,7 +125,7 @@ export function HomePage({
               }
             />
           ))}
-          <div className="absolute inset-0 bg-[radial-gradient(40%_50%_at_72%_45%,rgb(228_180_68/0.10),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(40%_50%_at_72%_45%,rgb(34_211_238/0.10),transparent_70%)]" />
         </div>
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">

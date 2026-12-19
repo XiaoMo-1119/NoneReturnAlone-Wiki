@@ -42,6 +42,13 @@ import {
 } from './ui';
 import { Silhouette } from './HomePage';
 
+const ROLE_FILTER_ACTIVE: Record<string, string> = {
+  Tank: 'bg-blue-500/20 font-semibold text-blue-200 ring-1 ring-blue-500/50',
+  DPS: 'bg-rose-500/20 font-semibold text-rose-200 ring-1 ring-rose-500/50',
+  Sup: 'bg-emerald-500/20 font-semibold text-emerald-200 ring-1 ring-emerald-500/50',
+  CC: 'bg-violet-500/20 font-semibold text-violet-200 ring-1 ring-violet-500/50',
+};
+
 function suggestNextId(factionId: string, characters: CharacterRecord[]): string {
   const prefix = (factionId || 'M').toUpperCase();
   let maxNum = 0;
@@ -381,10 +388,18 @@ export function RosterPage({
                   key={f.id}
                   type="button"
                   onClick={() => setFactionFilter(f.id)}
+                  style={
+                    active
+                      ? {
+                          borderColor: `${f.accentColor || '#22d3ee'}`,
+                          backgroundColor: `${f.accentColor || '#22d3ee'}26`,
+                        }
+                      : undefined
+                  }
                   className={cn(
                     'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
                     active
-                      ? 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
+                      ? 'font-semibold text-zinc-50'
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                   )}
                 >
@@ -421,7 +436,7 @@ export function RosterPage({
                     className={cn(
                       'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                       roleFilter === r
-                        ? 'bg-sky-500 font-semibold text-zinc-950'
+                        ? ROLE_FILTER_ACTIVE[r] || 'bg-sky-500 font-semibold text-zinc-950'
                         : 'text-zinc-400 hover:text-zinc-200'
                     )}
                   >

@@ -374,7 +374,7 @@ export function CharacterDetailPage({
                 className={cn(
                   'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
                   activeSection === s.id
-                    ? 'bg-sky-500 font-semibold text-zinc-950 shadow-[0_0_14px_-4px_rgb(207_154_44/0.9)]'
+                    ? 'bg-sky-500 font-semibold text-zinc-950 shadow-[0_0_14px_-4px_rgb(34_211_238/0.9)]'
                     : 'text-zinc-400 hover:bg-sky-500/15 hover:text-sky-100'
                 )}
               >
@@ -424,7 +424,7 @@ export function CharacterDetailPage({
           <div
             className="absolute inset-0"
             style={{
-              background: `radial-gradient(70% 90% at 0% 0%, ${accent}30, transparent 60%), radial-gradient(60% 80% at 100% 100%, rgb(228 180 68 / 0.08), transparent 60%)`,
+              background: `radial-gradient(70% 90% at 0% 0%, ${accent}30, transparent 60%), radial-gradient(60% 80% at 100% 100%, rgb(34 211 238 / 0.06), transparent 60%)`,
             }}
           />
           {faction?.flagImage && (
