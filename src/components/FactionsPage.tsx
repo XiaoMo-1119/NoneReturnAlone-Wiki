@@ -130,8 +130,8 @@ export function FactionsPage({
                 style={{ background: `linear-gradient(90deg, ${f.accentColor || '#e4b444'}, transparent)` }}
               />
               <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="rounded bg-zinc-950 px-2 py-0.5 font-mono text-xs font-bold text-zinc-100 ring-1 ring-zinc-700">
                         {f.id}
@@ -152,7 +152,7 @@ export function FactionsPage({
                     <button
                       type="button"
                       onClick={() => onJumpToFactionRoster(f.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-sky-500/60 hover:text-sky-200 tabular-nums"
+                      className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-sky-500/60 hover:text-sky-200 tabular-nums"
                     >
                       <Users className="size-3.5 text-sky-400" />
                       {memberCount} 名角色
@@ -199,60 +199,60 @@ export function FactionsPage({
                   </div>
                 </div>
 
-                {/* Visual Assets Strip: Flag + White Icon + Black Icon */}
-                <div
-                  className={cn(
-                    'grid gap-2.5',
-                    isEditorMode || lightIconUrl || darkIconUrl ? 'grid-cols-3' : 'grid-cols-1'
-                  )}
-                >
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-white/5 bg-zinc-950/60 p-3">
-                    {flagUrl ? (
-                      <img
-                        src={flagUrl}
-                        alt="勢力旗幟"
-                        className={cn(
-                          'object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-105',
-                          isEditorMode || lightIconUrl || darkIconUrl ? 'h-16' : 'h-32'
-                        )}
-                      />
-                    ) : (
-                      <Flag className="size-6 text-zinc-700" />
-                    )}
-                    <span className="mt-1.5 text-[10px] text-zinc-500">勢力旗幟</span>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_9.5rem]">
+                  {/* Metadata Grid */}
+                  <div className="grid grid-cols-2 content-start gap-2.5 text-xs">
+                    <MetaRow label="象徵" value={f.symbol} />
+                    <MetaRow label="主要種族" value={f.mainRace} />
+                    <MetaRow label="所在區域" value={f.region} />
+                    <MetaRow label="代表元素" value={f.elements} />
+                    <MetaRow label="勢力風格" value={f.style} full />
+                    <MetaRow label="代表色" value={f.colors} full />
+                    {f.namingRule && <MetaRow label="命名制度" value={f.namingRule} full />}
+                    {f.notes && <MetaRow label="備註" value={f.notes} full />}
                   </div>
-                  {(isEditorMode || lightIconUrl) && (
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-white/5 bg-zinc-950/60 p-3">
-                    {lightIconUrl ? (
-                      <img src={lightIconUrl} alt="勢力圖示 (白)" className="h-16 object-contain" />
-                    ) : (
-                      <span className="font-mono text-xs text-zinc-700">WHITE</span>
-                    )}
-                    <span className="mt-1.5 text-[10px] text-zinc-500">勢力圖示 (白)</span>
-                  </div>
-                  )}
-                  {(isEditorMode || darkIconUrl) && (
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-zinc-800 bg-zinc-200 p-3">
-                    {darkIconUrl ? (
-                      <img src={darkIconUrl} alt="勢力圖示 (黑)" className="h-16 object-contain" />
-                    ) : (
-                      <span className="font-mono text-xs text-zinc-500">BLACK</span>
-                    )}
-                    <span className="mt-1.5 text-[10px] text-zinc-700">勢力圖示 (黑)</span>
-                  </div>
-                  )}
-                </div>
 
-                {/* Metadata Grid */}
-                <div className="grid grid-cols-2 gap-2.5 text-xs">
-                  <MetaRow label="象徵" value={f.symbol} />
-                  <MetaRow label="主要種族" value={f.mainRace} />
-                  <MetaRow label="所在區域" value={f.region} />
-                  <MetaRow label="代表元素" value={f.elements} />
-                  <MetaRow label="勢力風格" value={f.style} full />
-                  <MetaRow label="代表色" value={f.colors} full />
-                  {f.namingRule && <MetaRow label="命名制度" value={f.namingRule} full />}
-                  {f.notes && <MetaRow label="備註" value={f.notes} full />}
+                  {/* Visual Assets Column: tall flag on the right, icons below (editor) */}
+                  <div className="order-first flex flex-row gap-2.5 sm:order-last sm:flex-col">
+                    <div className="relative flex min-h-36 flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border border-white/5 bg-zinc-950/60 p-3">
+                      <div
+                        className="pointer-events-none absolute inset-0 opacity-60"
+                        style={{
+                          background: `radial-gradient(70% 50% at 50% 45%, ${f.accentColor || '#e4b444'}26, transparent 70%)`,
+                        }}
+                      />
+                      {flagUrl ? (
+                        <img
+                          src={flagUrl}
+                          alt="勢力旗幟"
+                          className="relative max-h-48 w-full flex-1 object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105"
+                        />
+                      ) : (
+                        <Flag className="size-6 text-zinc-700" />
+                      )}
+                      <span className="relative mt-2 text-[10px] text-zinc-500">勢力旗幟</span>
+                    </div>
+                    {(isEditorMode || lightIconUrl) && (
+                      <div className="flex w-24 shrink-0 flex-col items-center justify-center rounded-xl border border-white/5 bg-zinc-950/60 p-2.5 sm:w-auto">
+                        {lightIconUrl ? (
+                          <img src={lightIconUrl} alt="勢力圖示 (白)" className="h-12 object-contain" />
+                        ) : (
+                          <span className="font-mono text-xs text-zinc-700">WHITE</span>
+                        )}
+                        <span className="mt-1 text-[10px] text-zinc-500">勢力圖示 (白)</span>
+                      </div>
+                    )}
+                    {(isEditorMode || darkIconUrl) && (
+                      <div className="flex w-24 shrink-0 flex-col items-center justify-center rounded-xl border border-zinc-800 bg-zinc-200 p-2.5 sm:w-auto">
+                        {darkIconUrl ? (
+                          <img src={darkIconUrl} alt="勢力圖示 (黑)" className="h-12 object-contain" />
+                        ) : (
+                          <span className="font-mono text-xs text-zinc-500">BLACK</span>
+                        )}
+                        <span className="mt-1 text-[10px] text-zinc-700">勢力圖示 (黑)</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

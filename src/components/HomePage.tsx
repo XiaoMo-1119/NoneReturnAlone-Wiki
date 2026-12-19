@@ -192,21 +192,23 @@ export function HomePage({
                   background: `radial-gradient(closest-side, ${heroFaction?.accentColor || '#e4b444'}55, transparent)`,
                 }}
               />
-              <div className="corner-frame relative overflow-hidden rounded-t-[10rem] rounded-b-2xl border border-sky-300/30 bg-zinc-900 p-1.5 shadow-2xl shadow-black/60">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-t-[9.6rem] rounded-b-xl bg-zinc-950">
+              <div className="relative rounded-t-[10rem] rounded-b-2xl border border-sky-300/30 bg-zinc-950 p-1.5 shadow-2xl shadow-black/60">
+                <div className="relative isolate aspect-[3/4] overflow-hidden rounded-t-[9.6rem] rounded-b-xl bg-zinc-950 [clip-path:inset(0_round_9.6rem_9.6rem_0.75rem_0.75rem)]">
                   {heroSrc ? (
-                    <img
-                      key={hero.id}
-                      src={heroSrc}
-                      alt={hero.name || hero.id}
-                      className="size-full animate-fade-up object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
+                    <div className="absolute inset-x-0 top-0 bottom-1">
+                      <img
+                        key={hero.id}
+                        src={heroSrc}
+                        alt={hero.name || hero.id}
+                        className="size-full animate-fade-in object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                    </div>
                   ) : (
                     <div className="flex size-full items-center justify-center font-display text-5xl text-zinc-700">
                       {hero.id}
                     </div>
                   )}
-                  <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-zinc-950 via-zinc-950/70 to-transparent" />
+                  <div className="absolute inset-x-0 -bottom-px h-2/3 bg-gradient-to-t from-zinc-950 from-[4px] via-zinc-950/70 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <div className="flex items-center gap-2 text-[11px] font-medium text-zinc-300">
                       {heroFaction?.flagImage && (
