@@ -209,18 +209,30 @@ const MOUSE_KEYS: Record<string, { part: 'L' | 'R' | 'M' | 'M4' | 'M5'; label: s
 const LIT = '#22d3ee';
 const LINE = 'rgb(255 255 255 / 0.32)';
 
-/** 極簡滑鼠線稿：左右鍵、滾輪與左側兩顆側鍵，觸發的那一顆填滿亮色 */
+/** 分離式線稿滑鼠：左右鍵、膠囊滾輪、下半機身各自獨立，左側上下兩顆側鍵（上 M5、下 M4）；觸發的部位填滿亮色 */
 function MouseGlyph({ part }: { part: 'L' | 'R' | 'M' | 'M4' | 'M5' }) {
-  const fill = (p: string) => (part === p ? LIT : 'none');
+  const OUT = 'rgb(255 255 255 / 0.6)';
+  const on = (p: string) => part === p;
+  const props = (p: string) => ({
+    fill: on(p) ? LIT : 'none',
+    stroke: on(p) ? LIT : OUT,
+    strokeWidth: 2,
+    strokeLinejoin: 'round' as const,
+    style: on(p) ? { filter: `drop-shadow(0 0 4px ${LIT})` } : undefined,
+  });
   return (
-    <svg viewBox="0 0 32 44" className="h-10 w-8" fill="none" aria-hidden="true">
-      <rect x="5" y="2" width="22" height="38" rx="11" stroke={LINE} strokeWidth="1.5" />
-      <path d="M5 17h22M16 2v15" stroke={LINE} strokeWidth="1.5" />
-      <path d="M15.25 2.75A10.25 10.25 0 0 0 5.75 13v3.25h9.5z" fill={fill('L')} />
-      <path d="M16.75 2.75A10.25 10.25 0 0 1 26.25 13v3.25h-9.5z" fill={fill('R')} />
-      <rect x="14" y="6.5" width="4" height="7" rx="2" fill={part === 'M' ? LIT : '#0a0b10'} stroke={part === 'M' ? LIT : LINE} strokeWidth="1.5" />
-      <rect x="1" y="20" width="3" height="6" rx="1.5" fill={part === 'M5' ? LIT : 'none'} stroke={part === 'M5' ? LIT : LINE} strokeWidth="1.2" />
-      <rect x="1" y="28" width="3" height="6" rx="1.5" fill={part === 'M4' ? LIT : 'none'} stroke={part === 'M4' ? LIT : LINE} strokeWidth="1.2" />
+    <svg viewBox="0 0 48 58" className="h-[3.4rem] w-[2.8rem]" aria-hidden="true">
+      {/* 左鍵 */}
+      <path d="M25.6 4.1V7.2Q20.8 8.2 20.8 14.5T25.6 21.8V24H11A16 20 0 0 1 25.6 4.1Z" {...props('L')} />
+      {/* 右鍵 */}
+      <path d="M28.4 4.1V7.2Q33.2 8.2 33.2 14.5T28.4 21.8V24H43A16 20 0 0 0 28.4 4.1Z" {...props('R')} />
+      {/* 滾輪 */}
+      <rect x="24" y="9.5" width="6" height="10" rx="3" {...props('M')} />
+      {/* 下半機身 */}
+      <path d="M11 27H43V38A16 16 0 0 1 11 38Z" fill="none" stroke={OUT} strokeWidth={2} strokeLinejoin="round" />
+      {/* 側鍵 */}
+      <rect x="4.5" y="20" width="3.5" height="7.5" rx="1.75" {...props('M5')} />
+      <rect x="4.5" y="30" width="3.5" height="7.5" rx="1.75" {...props('M4')} />
     </svg>
   );
 }
@@ -236,6 +248,43 @@ function PassiveGlyph() {
   );
 }
 
+/** 未綁鍵的主動技能：圓環中的閃電 */
+function ActiveGlyph() {
+  return (
+    <svg viewBox="0 0 32 32" className="size-9" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.5" stroke="rgb(255 255 255 / 0.14)" strokeWidth="1.5" />
+      <path
+        d="M17.6 7.5 10.8 17.4h4.6l-1.2 7.1 6.9-10h-4.7z"
+        fill={LIT}
+        stroke={LIT}
+        strokeWidth="0.8"
+        strokeLinejoin="round"
+        style={{ filter: `drop-shadow(0 0 3px ${LIT})` }}
+      />
+    </svg>
+  );
+}
+
+/** 未綁鍵的終極技：圓環中的四芒星，外圈緩慢脈動 */
+function UltimateGlyph() {
+  return (
+    <svg viewBox="0 0 32 32" className="size-9" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.5" stroke={LIT} strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="2 3.2" className="origin-center animate-[spin_14s_linear_infinite]" style={{ transformBox: 'view-box' }} />
+      <path
+        d="M16 6.5c.9 5.3 4.2 8.6 9.5 9.5-5.3.9-8.6 4.2-9.5 9.5-.9-5.3-4.2-8.6-9.5-9.5 5.3-.9 8.6-4.2 9.5-9.5z"
+        fill={LIT}
+        style={{ filter: `drop-shadow(0 0 4px ${LIT})` }}
+      />
+    </svg>
+  );
+}
+
+const TYPE_GLYPHS: Record<string, { glyph: React.ReactNode; title: string }> = {
+  被動: { glyph: <PassiveGlyph />, title: '被動技能（常駐生效）' },
+  主動: { glyph: <ActiveGlyph />, title: '主動技能（未綁定按鍵）' },
+  終極: { glyph: <UltimateGlyph />, title: '終極技（未綁定按鍵）' },
+};
+
 /**
  * 技能前方的大型按鍵提示（約兩行高的方格），扁平簡約風格
  * - 滑鼠鍵：滑鼠線稿，觸發鍵亮起
@@ -246,7 +295,7 @@ function PassiveGlyph() {
 export function KeybindBadge({ keybind, type }: { keybind: string; type?: string }) {
   const key = (keybind || '').trim().toUpperCase();
   const isUlt = type === '終極';
-  const isPassive = !key && type === '被動';
+  const typeGlyph = !key && type ? TYPE_GLYPHS[type] : undefined;
   const mouse = MOUSE_KEYS[key];
 
   return (
@@ -255,7 +304,7 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
         'relative flex size-[4.5rem] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border bg-zinc-900/60',
         isUlt ? 'border-sky-400/70 shadow-[0_0_18px_-6px_rgb(34_211_238/0.8)]' : 'border-white/10'
       )}
-      title={mouse ? `滑鼠${mouse.label}（${key}）` : isPassive ? '被動技能（常駐生效）' : key || undefined}
+      title={mouse ? `滑鼠${mouse.label}（${key}）` : typeGlyph ? typeGlyph.title : key || '未綁定按鍵'}
     >
       {isUlt && (
         <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-sky-400 px-1.5 text-[9px] leading-4 font-bold tracking-wider text-zinc-950">
@@ -263,16 +312,13 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
         </span>
       )}
 
-      {isPassive ? (
+      {typeGlyph ? (
         <>
-          <PassiveGlyph />
-          <span className="text-[10px] font-medium text-zinc-400">被動</span>
+          {typeGlyph.glyph}
+          <span className="text-[10px] font-medium text-zinc-400">{type}</span>
         </>
       ) : mouse ? (
-        <>
-          <MouseGlyph part={mouse.part} />
-          <span className="text-[10px] font-medium text-zinc-400">{mouse.label}</span>
-        </>
+        <MouseGlyph part={mouse.part} />
       ) : (
         <span
           className={cn(

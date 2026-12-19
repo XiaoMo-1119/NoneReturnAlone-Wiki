@@ -55,6 +55,22 @@ export function formatGenderBilingual(v?: string): string {
 export type SkillType = '被動' | '基礎操作' | '武器操作' | '主動' | '終極' | '';
 export const SKILL_TYPE_OPTIONS: SkillType[] = ['被動', '基礎操作', '武器操作', '主動', '終極'];
 
+/** 技能預設鍵的下拉選項；空字串代表「無」（例如尚未綁鍵的待選技能） */
+export const KEYBIND_OPTIONS: { value: string; label: string }[] = [
+  { value: '', label: '無' },
+  { value: 'Q', label: 'Q' },
+  { value: 'E', label: 'E' },
+  { value: 'R', label: 'R' },
+  { value: 'F', label: 'F' },
+  { value: 'LMB', label: '滑鼠左鍵 (LMB)' },
+  { value: 'RMB', label: '滑鼠右鍵 (RMB)' },
+  { value: 'MMB', label: '滑鼠滾輪 (MMB)' },
+  { value: 'M4', label: '滑鼠側鍵 4 (M4)' },
+  { value: 'M5', label: '滑鼠側鍵 5 (M5)' },
+  { value: 'SHIFT', label: 'Shift' },
+  { value: 'SPACE', label: 'Space' },
+];
+
 export type ImageCategory = '立繪' | '前視圖' | '左視圖' | '右視圖' | '後視圖' | '三視圖' | '臉部設定' | '配色表' | '概念草圖' | '武器/技能' | '其他';
 export const IMAGE_CATEGORY_OPTIONS: ImageCategory[] = [
   '立繪',
@@ -146,7 +162,27 @@ export interface WeaponRecord {
   enhancedMove: string;
   enhancedEffect: string;
   notes: string;
+  /** 武器圖片（最多 3 張） */
+  images?: string[];
+  /** 舊版單張圖片欄位，讀取時會併入 images */
   image?: string;
+}
+
+/** 武器最多可放的圖片數 */
+export const MAX_WEAPON_IMAGES = 3;
+
+/** 取得武器的所有圖片（相容舊版單張 image 欄位） */
+export function getWeaponImages(w: Pick<WeaponRecord, 'images' | 'image'>): string[] {
+  const list = Array.isArray(w.images) ? w.images.filter(Boolean) : [];
+  if (list.length === 0 && w.image) list.push(w.image);
+  return list.slice(0, MAX_WEAPON_IMAGES);
+}
+
+/** 以新的圖片清單更新武器，並移除舊版 image 欄位 */
+export function withWeaponImages(w: WeaponRecord, images: string[]): WeaponRecord {
+  const { image: _legacy, ...rest } = w;
+  void _legacy;
+  return { ...rest, images: images.filter(Boolean).slice(0, MAX_WEAPON_IMAGES) };
 }
 
 export interface SkillRecord {
