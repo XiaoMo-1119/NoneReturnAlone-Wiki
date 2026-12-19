@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Copy,
   ExternalLink,
-  History,
   Image as ImageIcon,
   Lightbulb,
   Pencil,
@@ -21,6 +20,7 @@ import {
   Swords,
   Trash2,
   Trees,
+  Upload,
   User,
   Zap,
 } from 'lucide-react';
@@ -29,10 +29,16 @@ import { renderCharacterMarkdown } from '../lib/aiExport';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import {
   DESIGN_STATUS_OPTIONS,
+  formatGenderBilingual,
+  formatGenderZh,
   GENDER_OPTIONS,
+  getCharacterRoles,
+  getEffectiveVisualSlots,
   IMAGE_CATEGORY_OPTIONS,
-  ROLE_OPTIONS,
+  normalizeGender,
   SKILL_TYPE_OPTIONS,
+  VISUAL_SLOT_DEFS,
+  withUpdatedRoles,
   type ChangelogEntry,
   type CharacterImage,
   type CharacterProfile,
@@ -43,11 +49,11 @@ import {
   type FactionRecord,
   type GenderType,
   type ImageCategory,
-  type RoleType,
   type SkillRecord,
   type SkillType,
   type TalentRecord,
   type UpgradeRecord,
+  type VisualSlotKey,
   type WeaponRecord,
 } from '../types/schema';
 import {
@@ -58,7 +64,7 @@ import {
   KeybindBadge,
   Modal,
   resolveAssetUrl,
-  RoleBadge,
+  RoleMultiSelect,
   StatusBadge,
 } from './ui';
 
@@ -71,8 +77,14 @@ const SECTION_LINKS = [
   { id: 'sec-talents', label: '局外天賦' },
   { id: 'sec-upgrades', label: '局內強化' },
   { id: 'sec-drafts', label: '靈感草稿' },
-  { id: 'sec-logs', label: '修改紀錄' },
 ];
+
+interface LightboxItem {
+  path: string;
+  label: string;
+  category: string;
+  note?: string;
+}
 
 export function CharacterDetailPage({
   character,
@@ -84,7 +96,6 @@ export function CharacterDetailPage({
   onBack,
   onSelectCharacter,
   onUpdateCharacter,
-  onAddChangelog,
   onQueueUpload,
 }: {
   character: CharacterRecord;
@@ -96,7 +107,6 @@ export function CharacterDetailPage({
   onBack: () => void;
   onSelectCharacter: (id: string) => void;
   onUpdateCharacter: (char: CharacterRecord) => void;
-  onAddChangelog: (entry: ChangelogEntry) => void;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
   const faction = factions.find((f) => f.id === character.factionId);
@@ -110,16 +120,58 @@ export function CharacterDetailPage({
   const prevChar = currentIndex > 0 ? sortedAll[currentIndex - 1] : null;
   const nextChar = currentIndex < sortedAll.length - 1 ? sortedAll[currentIndex + 1] : null;
 
-  const relatedLogs = useMemo(
-    () =>
-      changelogs.filter(
-        (l) => l.target === character.id || (character.name && l.target.includes(character.name))
-      ),
-    [changelogs, character.id, character.name]
+  const visualSlots = useMemo(() => getEffectiveVisualSlots(character), [character]);
+  const slotPathSet = useMemo(
+    () => new Set(Object.values(visualSlots).filter(Boolean)),
+    [visualSlots]
   );
+  const extraGallery = useMemo(
+    () => character.gallery.filter((img) => !slotPathSet.has(img.path)),
+    [character.gallery, slotPathSet]
+  );
+  const totalImageCount = slotPathSet.size + extraGallery.length;
+
+  const lightboxItems = useMemo<LightboxItem[]>(() => {
+    const list: LightboxItem[] = [];
+    for (const def of VISUAL_SLOT_DEFS) {
+      const p = visualSlots[def.key];
+      if (p) {
+        list.push({
+          path: p,
+          label: `${character.name || character.id} ${def.label}`,
+          category: def.label,
+        });
+      }
+    }
+    for (const img of extraGallery) {
+      list.push({
+        path: img.path,
+        label: img.label,
+        category: img.category,
+        note: img.note,
+      });
+    }
+    for (const w of character.weapons) {
+      if (w.image) {
+        list.push({
+          path: w.image,
+          label: `${w.name || w.id}`,
+          category: '武器圖片',
+          note: w.combatStyle || undefined,
+        });
+      }
+    }
+    return list;
+  }, [visualSlots, extraGallery, character.weapons, character.name, character.id]);
+
+  const openLightboxByPath = (targetPath: string) => {
+    const idx = lightboxItems.findIndex((item) => item.path === targetPath);
+    if (idx >= 0) setLightboxIdx(idx);
+  };
 
   const [copiedAi, setCopiedAi] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [dragOverSlot, setDragOverSlot] = useState<VisualSlotKey | null>(null);
 
   // Modals state
   const [editHeroOpen, setEditHeroOpen] = useState(false);
@@ -141,18 +193,6 @@ export function CharacterDetailPage({
     draft: CharacterImage;
     setAsCover: boolean;
   } | null>(null);
-  const [logModalOpen, setLogModalOpen] = useState(false);
-  const [logDraft, setLogDraft] = useState<ChangelogEntry>({
-    id: '',
-    version: '',
-    target: character.id,
-    item: '',
-    before: '',
-    after: '',
-    reason: '',
-    status: '初稿完成',
-    date: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
-  });
 
   const [confirmDelete, setConfirmDelete] = useState<{
     title: string;
@@ -167,21 +207,55 @@ export function CharacterDetailPage({
     setTimeout(() => setCopiedAi(false), 1800);
   };
 
-  const handleQuickCoverUpload = async (file: File) => {
-    const up = await prepareImageUpload(file, 'characters', `${character.id}-cover`);
+  const handleSlotUpload = async (slotKey: VisualSlotKey, file: File) => {
+    const up = await prepareImageUpload(file, 'characters', `${character.id}-${slotKey}`);
     onQueueUpload(up);
-    const newImg: CharacterImage = {
-      id: `img-${Date.now().toString(36)}`,
-      path: up.path,
-      label: `${character.name || character.id} 封面立繪`,
-      category: '立繪',
-      note: '',
-    };
+    const nextSlots = { ...visualSlots, [slotKey]: up.path };
+    const shouldUpdateCover = slotKey === 'portrait' || !character.coverImage;
     onUpdateCharacter({
       ...character,
-      coverImage: up.path,
-      gallery: [newImg, ...character.gallery],
+      visualSlots: nextSlots,
+      coverImage: shouldUpdateCover ? up.path : character.coverImage,
     });
+  };
+
+  const handleSlotClear = (slotKey: VisualSlotKey) => {
+    const removedPath = visualSlots[slotKey];
+    const nextSlots = { ...visualSlots, [slotKey]: '' };
+    let nextCover = character.coverImage;
+    if (nextCover === removedPath) {
+      nextCover =
+        nextSlots.portrait ||
+        nextSlots.front ||
+        nextSlots.left ||
+        nextSlots.right ||
+        nextSlots.back ||
+        extraGallery[0]?.path ||
+        '';
+    }
+    onUpdateCharacter({
+      ...character,
+      visualSlots: nextSlots,
+      coverImage: nextCover,
+    });
+  };
+
+  const handleWeaponImageUpload = async (weaponIdx: number, file: File) => {
+    const weapon = character.weapons[weaponIdx];
+    if (!weapon) return;
+    const up = await prepareImageUpload(file, 'items', `${character.id}-${weapon.id || 'weapon'}`);
+    onQueueUpload(up);
+    const nextWeapons = character.weapons.map((w, i) =>
+      i === weaponIdx ? { ...w, image: up.path } : w
+    );
+    onUpdateCharacter({ ...character, weapons: nextWeapons });
+  };
+
+  const handleWeaponImageRemove = (weaponIdx: number) => {
+    const nextWeapons = character.weapons.map((w, i) =>
+      i === weaponIdx ? { ...w, image: '' } : w
+    );
+    onUpdateCharacter({ ...character, weapons: nextWeapons });
   };
 
   const scrollToSection = (id: string) => {
@@ -202,7 +276,10 @@ export function CharacterDetailPage({
     return Array.from(map.entries());
   }, [character.talents]);
 
-  const coverSrc = resolveAssetUrl(character.coverImage, pendingUploads);
+  const coverSrc = resolveAssetUrl(character.coverImage || visualSlots.portrait, pendingUploads);
+  const roles = getCharacterRoles(character);
+  const genderZh = formatGenderZh(character.gender);
+  const genderBilingual = formatGenderBilingual(character.gender);
 
   const reorderArray = <T,>(arr: T[], idx: number, delta: number): T[] => {
     const next = idx + delta;
@@ -298,10 +375,8 @@ export function CharacterDetailPage({
           <div className="space-y-2.5">
             <div
               onClick={() => {
-                if (coverSrc) {
-                  const idx = character.gallery.findIndex((g) => g.path === character.coverImage);
-                  setLightboxIdx(idx >= 0 ? idx : 0);
-                }
+                const targetPath = character.coverImage || visualSlots.portrait;
+                if (targetPath) openLightboxByPath(targetPath);
               }}
               className={cn(
                 'relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950',
@@ -328,7 +403,7 @@ export function CharacterDetailPage({
               <ImageDropzone
                 compact
                 label={coverSrc ? '更換封面立繪' : '上傳封面立繪'}
-                onFile={handleQuickCoverUpload}
+                onFile={(file) => handleSlotUpload('portrait', file)}
               />
             )}
           </div>
@@ -348,12 +423,18 @@ export function CharacterDetailPage({
                         {faction.name}
                       </span>
                     )}
-                    <RoleBadge role={character.primaryRole} />
-                    <RoleBadge role={character.secondaryRole} subtle />
+                    <RoleMultiSelect
+                      roles={roles}
+                      editable={isEditorMode}
+                      onChange={(next) => onUpdateCharacter(withUpdatedRoles(character, next))}
+                    />
                     <StatusBadge status={character.status} />
-                    {character.gender && (
-                      <span className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-xs text-zinc-400">
-                        {character.gender}
+                    {genderZh && (
+                      <span
+                        title={genderBilingual}
+                        className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-xs font-medium text-zinc-300"
+                      >
+                        {genderZh}
                       </span>
                     )}
                   </div>
@@ -450,7 +531,7 @@ export function CharacterDetailPage({
                 局內強化 <strong className="text-zinc-100">{character.upgrades.length}</strong>
               </span>
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
-                圖庫 <strong className="text-zinc-100">{character.gallery.length}</strong>
+                圖庫 <strong className="text-zinc-100">{totalImageCount}</strong>
               </span>
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 靈感草稿 <strong className="text-zinc-100">{character.drafts.length}</strong>
@@ -460,12 +541,12 @@ export function CharacterDetailPage({
         </div>
       </section>
 
-      {/* SECTION 1: VISUAL GALLERY */}
+      {/* SECTION 1: FIXED 5-SLOT VISUAL GALLERY + OPTIONAL EXTRA REFERENCES */}
       <SectionBlock
         id="sec-gallery"
         icon={<ImageIcon className="size-4 text-sky-400" />}
         title="視覺圖庫與參考設定圖"
-        count={character.gallery.length}
+        count={totalImageCount}
         action={
           isEditorMode && (
             <button
@@ -477,129 +558,194 @@ export function CharacterDetailPage({
                     id: `img-${Date.now().toString(36)}`,
                     path: '',
                     label: '',
-                    category: '立繪',
+                    category: '概念草圖',
                     note: '',
                   },
-                  setAsCover: !character.coverImage,
+                  setAsCover: false,
                 })
               }
-              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-sky-400"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60"
             >
               <Plus className="size-3.5" />
-              上傳圖檔
+              上傳其他參考圖
             </button>
           )
         }
       >
-        {character.gallery.length === 0 ? (
-          <EmptyState
-            text="此角色尚未上傳任何設定圖、立繪或三視圖。"
-            actionLabel={isEditorMode ? '立即上傳第一張圖' : undefined}
-            onAction={() =>
-              setImageModal({
-                index: null,
-                draft: {
-                  id: `img-${Date.now().toString(36)}`,
-                  path: '',
-                  label: '',
-                  category: '立繪',
-                  note: '',
-                },
-                setAsCover: true,
-              })
-            }
-          />
-        ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {character.gallery.map((img, idx) => {
-              const src = resolveAssetUrl(img.path, pendingUploads);
-              const isCover = character.coverImage === img.path;
-              return (
-                <div
-                  key={img.id}
-                  className="group overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950"
-                >
-                  <div
-                    onClick={() => setLightboxIdx(idx)}
-                    className="relative aspect-square cursor-zoom-in overflow-hidden bg-zinc-900"
-                  >
-                    <img
-                      src={src}
-                      alt={img.label}
-                      loading="lazy"
-                      className="size-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute top-2 left-2 rounded bg-zinc-950/85 px-1.5 py-0.5 text-[10px] font-medium text-zinc-200 ring-1 ring-zinc-700">
-                      {img.category}
-                    </span>
-                    {isCover && (
-                      <span className="absolute top-2 right-2 inline-flex items-center gap-0.5 rounded bg-sky-500/90 px-1.5 py-0.5 text-[10px] font-bold text-zinc-950">
-                        <Star className="size-2.5 fill-current" />
-                        封面
-                      </span>
-                    )}
-                  </div>
-                  <div className="space-y-1 p-2.5">
-                    <div className="truncate text-xs font-medium text-zinc-200">
-                      {img.label || '未命名圖片'}
-                    </div>
-                    {img.note && <p className="line-clamp-1 text-[11px] text-zinc-500">{img.note}</p>}
-                    {isEditorMode && (
-                      <div className="flex items-center justify-between gap-1 pt-1">
-                        {!isCover ? (
-                          <button
-                            type="button"
-                            onClick={() => onUpdateCharacter({ ...character, coverImage: img.path })}
-                            className="text-[11px] font-medium text-sky-400 hover:underline"
-                          >
-                            設為封面
-                          </button>
-                        ) : (
-                          <span className="text-[11px] text-zinc-500">目前封面</span>
+        {/* 5 Fixed Slots: 立繪 / 前視圖 / 左視圖 / 右視圖 / 後視圖 */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {VISUAL_SLOT_DEFS.map((def) => {
+            const slotPath = visualSlots[def.key];
+            const src = resolveAssetUrl(slotPath, pendingUploads);
+            const isCover = Boolean(slotPath && character.coverImage === slotPath);
+
+            return (
+              <FixedSlotCard
+                key={def.key}
+                label={def.label}
+                enLabel={def.enLabel}
+                src={src}
+                isCover={isCover}
+                isEditorMode={isEditorMode}
+                isDragOver={dragOverSlot === def.key}
+                onDragOver={(e) => {
+                  if (!isEditorMode) return;
+                  e.preventDefault();
+                  setDragOverSlot(def.key);
+                }}
+                onDragLeave={() => setDragOverSlot(null)}
+                onDrop={(e) => {
+                  if (!isEditorMode) return;
+                  e.preventDefault();
+                  setDragOverSlot(null);
+                  const file = e.dataTransfer.files?.[0];
+                  if (file && file.type.startsWith('image/')) {
+                    handleSlotUpload(def.key, file);
+                  }
+                }}
+                onClickImage={() => {
+                  if (slotPath) openLightboxByPath(slotPath);
+                }}
+                onUploadFile={(file) => handleSlotUpload(def.key, file)}
+                onSetCover={() => {
+                  if (slotPath) onUpdateCharacter({ ...character, coverImage: slotPath });
+                }}
+                onDelete={() =>
+                  setConfirmDelete({
+                    title: `清除「${def.label}」圖片？`,
+                    description: `將移除${character.name || character.id}的${def.label}欄位圖片。`,
+                    onConfirm: () => {
+                      handleSlotClear(def.key);
+                      setConfirmDelete(null);
+                    },
+                  })
+                }
+              />
+            );
+          })}
+        </div>
+
+        {/* Extra Reference Gallery (only shown in viewer mode if items exist) */}
+        {(extraGallery.length > 0 || isEditorMode) && (
+          <div className="mt-5 border-t border-zinc-800/80 pt-4">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <h3 className="text-xs font-semibold text-zinc-300">其他參考圖</h3>
+                <span className="rounded-full bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 tabular-nums">
+                  {extraGallery.length}
+                </span>
+              </div>
+              <span className="text-[11px] text-zinc-500">臉部設定、配色表、概念草圖等額外圖檔</span>
+            </div>
+
+            {extraGallery.length === 0 ? (
+              <div className="rounded-lg border border-dashed border-zinc-800/80 bg-zinc-950/30 px-4 py-4 text-center text-xs text-zinc-500">
+                尚無其他參考圖，如需補充可點擊右上角「上傳其他參考圖」。
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                {extraGallery.map((img) => {
+                  const fullIdx = character.gallery.findIndex((g) => g.id === img.id);
+                  const src = resolveAssetUrl(img.path, pendingUploads);
+                  const isCover = character.coverImage === img.path;
+                  return (
+                    <div
+                      key={img.id}
+                      className="group overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950"
+                    >
+                      <div
+                        onClick={() => openLightboxByPath(img.path)}
+                        className="relative aspect-square cursor-zoom-in overflow-hidden bg-zinc-900"
+                      >
+                        <img
+                          src={src}
+                          alt={img.label}
+                          loading="lazy"
+                          className="size-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
+                        />
+                        <span className="absolute top-2 left-2 rounded bg-zinc-950/85 px-1.5 py-0.5 text-[10px] font-medium text-zinc-200 ring-1 ring-zinc-700">
+                          {img.category}
+                        </span>
+                        {isCover && (
+                          <span className="absolute top-2 right-2 inline-flex items-center gap-0.5 rounded bg-sky-500/90 px-1.5 py-0.5 text-[10px] font-bold text-zinc-950">
+                            <Star className="size-2.5 fill-current" />
+                            封面
+                          </span>
                         )}
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            aria-label="編輯圖片資訊"
-                            onClick={() =>
-                              setImageModal({ index: idx, draft: { ...img }, setAsCover: isCover })
-                            }
-                            className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
-                          >
-                            <Pencil className="size-3" />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="刪除圖片"
-                            onClick={() =>
-                              setConfirmDelete({
-                                title: `移除圖片「${img.label || img.path}」？`,
-                                description: '會將此圖片從角色圖庫中移除。',
-                                onConfirm: () => {
-                                  const nextGallery = character.gallery.filter((_, i) => i !== idx);
-                                  onUpdateCharacter({
-                                    ...character,
-                                    gallery: nextGallery,
-                                    coverImage:
-                                      character.coverImage === img.path
-                                        ? nextGallery[0]?.path || ''
-                                        : character.coverImage,
-                                  });
-                                  setConfirmDelete(null);
-                                },
-                              })
-                            }
-                            className="rounded p-1 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
-                          >
-                            <Trash2 className="size-3" />
-                          </button>
-                        </div>
                       </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+                      <div className="space-y-1 p-2.5">
+                        <div className="truncate text-xs font-medium text-zinc-200">
+                          {img.label || '未命名圖片'}
+                        </div>
+                        {img.note && (
+                          <p className="line-clamp-1 text-[11px] text-zinc-500">{img.note}</p>
+                        )}
+                        {isEditorMode && (
+                          <div className="flex items-center justify-between gap-1 pt-1">
+                            {!isCover ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onUpdateCharacter({ ...character, coverImage: img.path })
+                                }
+                                className="text-[11px] font-medium text-sky-400 hover:underline"
+                              >
+                                設為封面
+                              </button>
+                            ) : (
+                              <span className="text-[11px] text-zinc-500">目前封面</span>
+                            )}
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                aria-label="編輯圖片資訊"
+                                onClick={() =>
+                                  setImageModal({
+                                    index: fullIdx,
+                                    draft: { ...img },
+                                    setAsCover: isCover,
+                                  })
+                                }
+                                className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                              >
+                                <Pencil className="size-3" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="刪除圖片"
+                                onClick={() =>
+                                  setConfirmDelete({
+                                    title: `移除圖片「${img.label || img.path}」？`,
+                                    description: '會將此圖片從角色圖庫中移除。',
+                                    onConfirm: () => {
+                                      const nextGallery = character.gallery.filter(
+                                        (g) => g.id !== img.id
+                                      );
+                                      onUpdateCharacter({
+                                        ...character,
+                                        gallery: nextGallery,
+                                        coverImage:
+                                          character.coverImage === img.path
+                                            ? visualSlots.portrait || nextGallery[0]?.path || ''
+                                            : character.coverImage,
+                                      });
+                                      setConfirmDelete(null);
+                                    },
+                                  })
+                                }
+                                className="rounded p-1 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
+                              >
+                                <Trash2 className="size-3" />
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </SectionBlock>
@@ -701,7 +847,7 @@ export function CharacterDetailPage({
         )}
       </SectionBlock>
 
-      {/* SECTION 4: WEAPONS */}
+      {/* SECTION 4: WEAPONS (WITH INLINE IMAGE SUPPORT) */}
       <SectionBlock
         id="sec-weapons"
         icon={<Swords className="size-4 text-sky-400" />}
@@ -727,6 +873,7 @@ export function CharacterDetailPage({
                     enhancedMove: '',
                     enhancedEffect: '',
                     notes: '',
+                    image: '',
                   },
                 })
               }
@@ -742,112 +889,141 @@ export function CharacterDetailPage({
           <EmptyState text="尚未建立專屬武器資料。" />
         ) : (
           <div className="space-y-3">
-            {character.weapons.map((w, idx) => (
-              <div
-                key={w.id}
-                className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-zinc-900 px-2 py-0.5 font-mono text-xs font-semibold text-zinc-300 ring-1 ring-zinc-700">
-                      {w.id}
-                    </span>
-                    <h3 className="text-base font-bold text-zinc-100">{w.name || '未命名武器'}</h3>
-                    {w.combatStyle && (
-                      <span className="rounded-md bg-zinc-800 px-2 py-0.5 text-xs text-zinc-300">
-                        {w.combatStyle}
+            {character.weapons.map((w, idx) => {
+              const weaponImgSrc = resolveAssetUrl(w.image, pendingUploads);
+              const showMediaColumn = Boolean(weaponImgSrc) || isEditorMode;
+
+              return (
+                <div
+                  key={w.id}
+                  className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded bg-zinc-900 px-2 py-0.5 font-mono text-xs font-semibold text-zinc-300 ring-1 ring-zinc-700">
+                        {w.id}
                       </span>
+                      <h3 className="text-base font-bold text-zinc-100">{w.name || '未命名武器'}</h3>
+                      {w.combatStyle && (
+                        <span className="rounded-md bg-zinc-800 px-2 py-0.5 text-xs text-zinc-300">
+                          {w.combatStyle}
+                        </span>
+                      )}
+                      <StatusBadge status={w.status} />
+                    </div>
+
+                    {isEditorMode && (
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          aria-label="上移武器"
+                          disabled={idx === 0}
+                          onClick={() =>
+                            onUpdateCharacter({
+                              ...character,
+                              weapons: reorderArray(character.weapons, idx, -1),
+                            })
+                          }
+                          className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 disabled:opacity-30"
+                        >
+                          <ArrowUp className="size-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="下移武器"
+                          disabled={idx === character.weapons.length - 1}
+                          onClick={() =>
+                            onUpdateCharacter({
+                              ...character,
+                              weapons: reorderArray(character.weapons, idx, 1),
+                            })
+                          }
+                          className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 disabled:opacity-30"
+                        >
+                          <ArrowDown className="size-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="編輯武器"
+                          onClick={() => setWeaponModal({ index: idx, draft: { ...w } })}
+                          className="rounded p-1.5 text-zinc-300 hover:bg-zinc-800"
+                        >
+                          <Pencil className="size-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="刪除武器"
+                          onClick={() =>
+                            setConfirmDelete({
+                              title: `刪除武器「${w.name || w.id}」？`,
+                              description: '將從此角色的武器清單中移除。',
+                              onConfirm: () => {
+                                onUpdateCharacter({
+                                  ...character,
+                                  weapons: character.weapons.filter((_, i) => i !== idx),
+                                });
+                                setConfirmDelete(null);
+                              },
+                            })
+                          }
+                          className="rounded p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
+                        >
+                          <Trash2 className="size-3.5" />
+                        </button>
+                      </div>
                     )}
-                    <StatusBadge status={w.status} />
                   </div>
 
-                  {isEditorMode && (
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        aria-label="上移武器"
-                        disabled={idx === 0}
-                        onClick={() =>
-                          onUpdateCharacter({
-                            ...character,
-                            weapons: reorderArray(character.weapons, idx, -1),
-                          })
-                        }
-                        className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 disabled:opacity-30"
-                      >
-                        <ArrowUp className="size-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="下移武器"
-                        disabled={idx === character.weapons.length - 1}
-                        onClick={() =>
-                          onUpdateCharacter({
-                            ...character,
-                            weapons: reorderArray(character.weapons, idx, 1),
-                          })
-                        }
-                        className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 disabled:opacity-30"
-                      >
-                        <ArrowDown className="size-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="編輯武器"
-                        onClick={() => setWeaponModal({ index: idx, draft: { ...w } })}
-                        className="rounded p-1.5 text-zinc-300 hover:bg-zinc-800"
-                      >
-                        <Pencil className="size-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="刪除武器"
-                        onClick={() =>
-                          setConfirmDelete({
-                            title: `刪除武器「${w.name || w.id}」？`,
-                            description: '將從此角色的武器清單中移除。',
-                            onConfirm: () => {
-                              onUpdateCharacter({
-                                ...character,
-                                weapons: character.weapons.filter((_, i) => i !== idx),
-                              });
-                              setConfirmDelete(null);
-                            },
-                          })
-                        }
-                        className="rounded p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
-                      >
-                        <Trash2 className="size-3.5" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {(w.lmbCombo ||
-                  w.chargeAttack ||
-                  w.rmbAction ||
-                  w.rAction ||
-                  w.guardAttack ||
-                  w.enhancedMove) && (
-                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                    {w.lmbCombo && <MiniSpec label="左鍵連段 (LMB)" value={w.lmbCombo} />}
-                    {w.chargeAttack && <MiniSpec label="蓄力攻擊" value={w.chargeAttack} />}
-                    {w.rmbAction && <MiniSpec label="右鍵操作 (RMB)" value={w.rmbAction} />}
-                    {w.rAction && <MiniSpec label="R 武器操作" value={w.rAction} />}
-                    {w.guardAttack && <MiniSpec label="防禦時攻擊" value={w.guardAttack} />}
-                    {(w.enhancedMove || w.enhancedEffect) && (
-                      <MiniSpec
-                        label={`強化招式：${w.enhancedMove || '—'}`}
-                        value={w.enhancedEffect || '—'}
-                        highlight
+                  <div
+                    className={cn(
+                      'mt-3 grid grid-cols-1 gap-4',
+                      showMediaColumn && 'md:grid-cols-[200px_1fr]'
+                    )}
+                  >
+                    {showMediaColumn && (
+                      <WeaponImageSlot
+                        src={weaponImgSrc}
+                        weaponLabel={w.name || w.id}
+                        isEditorMode={isEditorMode}
+                        onPreview={() => {
+                          if (w.image) openLightboxByPath(w.image);
+                        }}
+                        onUploadFile={(file) => handleWeaponImageUpload(idx, file)}
+                        onRemove={() => handleWeaponImageRemove(idx)}
                       />
                     )}
-                  </div>
-                )}
 
-                {w.notes && <p className="mt-2.5 text-xs text-zinc-400">備註：{w.notes}</p>}
-              </div>
-            ))}
+                    <div className="flex flex-col justify-between gap-2.5">
+                      {(w.lmbCombo ||
+                        w.chargeAttack ||
+                        w.rmbAction ||
+                        w.rAction ||
+                        w.guardAttack ||
+                        w.enhancedMove) ? (
+                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                          {w.lmbCombo && <MiniSpec label="左鍵連段 (LMB)" value={w.lmbCombo} />}
+                          {w.chargeAttack && <MiniSpec label="蓄力攻擊" value={w.chargeAttack} />}
+                          {w.rmbAction && <MiniSpec label="右鍵操作 (RMB)" value={w.rmbAction} />}
+                          {w.rAction && <MiniSpec label="R 武器操作" value={w.rAction} />}
+                          {w.guardAttack && <MiniSpec label="防禦時攻擊" value={w.guardAttack} />}
+                          {(w.enhancedMove || w.enhancedEffect) && (
+                            <MiniSpec
+                              label={`強化招式：${w.enhancedMove || '—'}`}
+                              value={w.enhancedEffect || '—'}
+                              highlight
+                            />
+                          )}
+                        </div>
+                      ) : (
+                        <p className="text-xs text-zinc-500">尚未填寫武器招式細節。</p>
+                      )}
+
+                      {w.notes && <p className="text-xs text-zinc-400">備註：{w.notes}</p>}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </SectionBlock>
@@ -1345,70 +1521,8 @@ export function CharacterDetailPage({
         )}
       </SectionBlock>
 
-      {/* SECTION 9: RELATED CHANGELOGS */}
-      <SectionBlock
-        id="sec-logs"
-        icon={<History className="size-4 text-sky-400" />}
-        title="此角色相關修改紀錄"
-        count={relatedLogs.length}
-        action={
-          isEditorMode && (
-            <button
-              type="button"
-              onClick={() => {
-                setLogDraft({
-                  id: `log-${Date.now().toString(36)}`,
-                  version: 'V1.2',
-                  target: character.id,
-                  item: '',
-                  before: '',
-                  after: '',
-                  reason: '',
-                  status: '初稿完成',
-                  date: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
-                });
-                setLogModalOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60"
-            >
-              <Plus className="size-3.5" />
-              新增修改紀錄
-            </button>
-          )
-        }
-      >
-        {relatedLogs.length === 0 ? (
-          <EmptyState text="尚無標記到此角色的修改紀錄。" />
-        ) : (
-          <div className="space-y-2">
-            {relatedLogs.map((l) => (
-              <div
-                key={l.id}
-                className="rounded-lg border border-zinc-800 bg-zinc-950/60 px-3.5 py-2.5 text-xs"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  {l.version && (
-                    <span className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono font-semibold text-zinc-200">
-                      {l.version}
-                    </span>
-                  )}
-                  <span className="font-semibold text-zinc-100">{l.item}</span>
-                  <StatusBadge status={l.status} />
-                  {l.date && <span className="font-mono text-zinc-500">{l.date}</span>}
-                </div>
-                <p className="mt-1 text-zinc-300">
-                  {l.before ? `${l.before} → ` : ''}
-                  {l.after}
-                </p>
-                {l.reason && <p className="mt-0.5 text-zinc-500">理由：{l.reason}</p>}
-              </div>
-            ))}
-          </div>
-        )}
-      </SectionBlock>
-
-      {/* ================= LIGHTBOX ================= */}
-      {lightboxIdx !== null && character.gallery[lightboxIdx] && (
+      {/* ================= UNIFIED LIGHTBOX ================= */}
+      {lightboxIdx !== null && lightboxItems[lightboxIdx] && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setLightboxIdx(null)}
@@ -1418,18 +1532,18 @@ export function CharacterDetailPage({
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={resolveAssetUrl(character.gallery[lightboxIdx].path, pendingUploads)}
-              alt={character.gallery[lightboxIdx].label}
+              src={resolveAssetUrl(lightboxItems[lightboxIdx].path, pendingUploads)}
+              alt={lightboxItems[lightboxIdx].label}
               className="max-h-[80dvh] rounded-xl border border-zinc-800 object-contain"
             />
             <div className="mt-3 flex w-full items-center justify-between gap-4 rounded-lg bg-zinc-900/90 px-4 py-2 text-xs text-zinc-200">
               <div>
                 <span className="mr-2 rounded bg-zinc-800 px-1.5 py-0.5 text-[11px]">
-                  {character.gallery[lightboxIdx].category}
+                  {lightboxItems[lightboxIdx].category}
                 </span>
-                <span className="font-semibold">{character.gallery[lightboxIdx].label}</span>
-                {character.gallery[lightboxIdx].note && (
-                  <span className="ml-2 text-zinc-400">· {character.gallery[lightboxIdx].note}</span>
+                <span className="font-semibold">{lightboxItems[lightboxIdx].label}</span>
+                {lightboxItems[lightboxIdx].note && (
+                  <span className="ml-2 text-zinc-400">· {lightboxItems[lightboxIdx].note}</span>
                 )}
               </div>
               <div className="flex items-center gap-2">
@@ -1442,14 +1556,14 @@ export function CharacterDetailPage({
                   上一張
                 </button>
                 <span className="font-mono text-zinc-400 tabular-nums">
-                  {lightboxIdx + 1} / {character.gallery.length}
+                  {lightboxIdx + 1} / {lightboxItems.length}
                 </span>
                 <button
                   type="button"
-                  disabled={lightboxIdx === character.gallery.length - 1}
+                  disabled={lightboxIdx === lightboxItems.length - 1}
                   onClick={() =>
                     setLightboxIdx((i) =>
-                      i !== null && i < character.gallery.length - 1 ? i + 1 : i
+                      i !== null && i < lightboxItems.length - 1 ? i + 1 : i
                     )
                   }
                   className="rounded border border-zinc-700 px-2 py-1 hover:bg-zinc-800 disabled:opacity-30"
@@ -1522,7 +1636,7 @@ export function CharacterDetailPage({
               />
             </Field>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="勢力">
               <select
                 className={inputClass}
@@ -1543,39 +1657,17 @@ export function CharacterDetailPage({
                 onChange={(e) => setHeroDraft({ ...heroDraft, classTitle: e.target.value })}
               />
             </Field>
-            <Field label="主定位">
-              <select
-                className={inputClass}
-                value={heroDraft.primaryRole}
-                onChange={(e) =>
-                  setHeroDraft({ ...heroDraft, primaryRole: e.target.value as RoleType })
-                }
-              >
-                <option value="">無</option>
-                {ROLE_OPTIONS.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field label="副定位">
-              <select
-                className={inputClass}
-                value={heroDraft.secondaryRole}
-                onChange={(e) =>
-                  setHeroDraft({ ...heroDraft, secondaryRole: e.target.value as RoleType })
-                }
-              >
-                <option value="">無</option>
-                {ROLE_OPTIONS.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
-            </Field>
           </div>
+          <Field label="角色定位（可多選）" hint="點擊 + 新增多個定位">
+            <div className="flex min-h-[38px] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
+              <RoleMultiSelect
+                size="md"
+                editable
+                roles={getCharacterRoles(heroDraft)}
+                onChange={(next) => setHeroDraft(withUpdatedRoles(heroDraft, next))}
+              />
+            </div>
+          </Field>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="設計進度">
               <select
@@ -1595,15 +1687,15 @@ export function CharacterDetailPage({
             <Field label="性別">
               <select
                 className={inputClass}
-                value={heroDraft.gender}
+                value={normalizeGender(heroDraft.gender)}
                 onChange={(e) =>
                   setHeroDraft({ ...heroDraft, gender: e.target.value as GenderType })
                 }
               >
                 <option value="">未定</option>
                 {GENDER_OPTIONS.map((g) => (
-                  <option key={g} value={g}>
-                    {g}
+                  <option key={g.value} value={g.value}>
+                    {g.label}
                   </option>
                 ))}
               </select>
@@ -1627,11 +1719,11 @@ export function CharacterDetailPage({
         </div>
       </Modal>
 
-      {/* Gallery Image Upload / Edit Modal */}
+      {/* Extra Reference Image Upload / Edit Modal */}
       <Modal
         open={Boolean(imageModal)}
         onClose={() => setImageModal(null)}
-        title={imageModal?.index === null ? '上傳角色圖片' : '編輯圖片資訊'}
+        title={imageModal?.index === null ? '上傳其他參考圖' : '編輯參考圖資訊'}
         footer={
           <>
             <button
@@ -1673,7 +1765,7 @@ export function CharacterDetailPage({
             <ImageDropzone
               label={imageModal.draft.path ? '拖曳或點擊更換圖片' : '拖曳或點擊選擇圖片檔'}
               onFile={async (file) => {
-                const up = await prepareImageUpload(file, 'characters', `${character.id}-img`);
+                const up = await prepareImageUpload(file, 'characters', `${character.id}-ref`);
                 onQueueUpload(up);
                 setImageModal({
                   ...imageModal,
@@ -1705,7 +1797,7 @@ export function CharacterDetailPage({
                       draft: { ...imageModal.draft, label: e.target.value },
                     })
                   }
-                  placeholder="例如：雅典娜 三視圖 V2"
+                  placeholder="例如：雅典娜 配色表"
                 />
               </Field>
               <Field label="分類標籤">
@@ -1966,7 +2058,7 @@ export function CharacterDetailPage({
         </div>
       </Modal>
 
-      {/* Weapon Modal */}
+      {/* Weapon Modal (with image upload) */}
       <Modal
         open={Boolean(weaponModal)}
         onClose={() => setWeaponModal(null)}
@@ -2043,6 +2135,53 @@ export function CharacterDetailPage({
                 </select>
               </Field>
             </div>
+
+            {/* Weapon Image Upload */}
+            <div className="space-y-2">
+              <span className="block text-xs font-medium text-zinc-300">武器圖片</span>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                {weaponModal.draft.image && (
+                  <div className="relative shrink-0 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950">
+                    <img
+                      src={resolveAssetUrl(weaponModal.draft.image, pendingUploads)}
+                      alt="武器預覽"
+                      className="h-24 w-36 object-contain p-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setWeaponModal({
+                          ...weaponModal,
+                          draft: { ...weaponModal.draft, image: '' },
+                        })
+                      }
+                      className="absolute top-1 right-1 rounded bg-zinc-950/90 px-1.5 py-0.5 text-[10px] text-rose-300 ring-1 ring-rose-500/40 hover:bg-rose-500/20"
+                    >
+                      移除圖片
+                    </button>
+                  </div>
+                )}
+                <div className="flex-1">
+                  <ImageDropzone
+                    compact
+                    label={weaponModal.draft.image ? '更換武器圖片' : '拖曳或點擊上傳武器圖片'}
+                    onFile={async (file) => {
+                      const up = await prepareImageUpload(
+                        file,
+                        'items',
+                        `${character.id}-${weaponModal.draft.id || 'weapon'}`
+                      );
+                      onQueueUpload(up);
+                      setWeaponModal({
+                        ...weaponModal,
+                        draft: { ...weaponModal.draft, image: up.path },
+                      });
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="戰鬥風格">
                 <input
@@ -2793,108 +2932,240 @@ export function CharacterDetailPage({
         )}
       </Modal>
 
-      {/* Add Changelog Modal */}
-      <Modal
-        open={logModalOpen}
-        onClose={() => setLogModalOpen(false)}
-        title={`新增修改紀錄｜${character.id} ${character.name}`}
-        footer={
-          <>
-            <button
-              type="button"
-              onClick={() => setLogModalOpen(false)}
-              className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
-            >
-              取消
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onAddChangelog(logDraft);
-                setLogModalOpen(false);
-              }}
-              className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
-            >
-              加入修改紀錄
-            </button>
-          </>
-        }
-      >
-        <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Field label="版本">
-              <input
-                className={cn(inputClass, 'font-mono')}
-                value={logDraft.version}
-                onChange={(e) => setLogDraft({ ...logDraft, version: e.target.value })}
-              />
-            </Field>
-            <Field label="狀態">
-              <select
-                className={inputClass}
-                value={logDraft.status}
-                onChange={(e) =>
-                  setLogDraft({ ...logDraft, status: e.target.value as DesignStatus })
-                }
-              >
-                {DESIGN_STATUS_OPTIONS.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field label="日期">
-              <input
-                className={cn(inputClass, 'font-mono')}
-                value={logDraft.date}
-                onChange={(e) => setLogDraft({ ...logDraft, date: e.target.value })}
-              />
-            </Field>
-          </div>
-          <Field label="修改項目">
-            <input
-              className={inputClass}
-              value={logDraft.item}
-              onChange={(e) => setLogDraft({ ...logDraft, item: e.target.value })}
-              placeholder="例如：E 技能冷卻與嘲諷時間調整"
-            />
-          </Field>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field label="修改前">
-              <textarea
-                rows={2}
-                className={inputClass}
-                value={logDraft.before}
-                onChange={(e) => setLogDraft({ ...logDraft, before: e.target.value })}
-              />
-            </Field>
-            <Field label="修改後">
-              <textarea
-                rows={2}
-                className={inputClass}
-                value={logDraft.after}
-                onChange={(e) => setLogDraft({ ...logDraft, after: e.target.value })}
-              />
-            </Field>
-          </div>
-          <Field label="設計理由">
-            <textarea
-              rows={2}
-              className={inputClass}
-              value={logDraft.reason}
-              onChange={(e) => setLogDraft({ ...logDraft, reason: e.target.value })}
-            />
-          </Field>
-        </div>
-      </Modal>
-
       <ConfirmDialog
         open={Boolean(confirmDelete)}
         title={confirmDelete?.title || ''}
         description={confirmDelete?.description || ''}
         onCancel={() => setConfirmDelete(null)}
         onConfirm={() => confirmDelete?.onConfirm()}
+      />
+    </div>
+  );
+}
+
+function FixedSlotCard({
+  label,
+  enLabel,
+  src,
+  isCover,
+  isEditorMode,
+  isDragOver,
+  onDragOver,
+  onDragLeave,
+  onDrop,
+  onClickImage,
+  onUploadFile,
+  onSetCover,
+  onDelete,
+}: {
+  label: string;
+  enLabel: string;
+  src: string;
+  isCover: boolean;
+  isEditorMode: boolean;
+  isDragOver: boolean;
+  onDragOver: (e: React.DragEvent) => void;
+  onDragLeave: () => void;
+  onDrop: (e: React.DragEvent) => void;
+  onClickImage: () => void;
+  onUploadFile: (file: File) => void;
+  onSetCover: () => void;
+  onDelete: () => void;
+}) {
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  return (
+    <div
+      onDragOver={onDragOver}
+      onDragLeave={onDragLeave}
+      onDrop={onDrop}
+      className={cn(
+        'flex flex-col overflow-hidden rounded-xl border bg-zinc-950 transition-colors',
+        isDragOver ? 'border-sky-400 ring-1 ring-sky-400' : 'border-zinc-800'
+      )}
+    >
+      {/* Slot Header */}
+      <div className="flex items-center justify-between gap-2 border-b border-zinc-800/80 bg-zinc-900/70 px-2.5 py-2">
+        <div className="min-w-0">
+          <div className="truncate text-xs font-bold text-zinc-100">{label}</div>
+          <div className="truncate font-mono text-[10px] text-zinc-500">{enLabel}</div>
+        </div>
+        {isCover && (
+          <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-sky-500/90 px-1.5 py-0.5 text-[10px] font-bold text-zinc-950">
+            <Star className="size-2.5 fill-current" />
+            封面
+          </span>
+        )}
+      </div>
+
+      {/* Image or Empty Placeholder / Dropzone */}
+      {src ? (
+        <>
+          <div
+            onClick={onClickImage}
+            className="group relative aspect-[3/4] cursor-zoom-in overflow-hidden bg-zinc-900"
+          >
+            <img
+              src={src}
+              alt={label}
+              loading="lazy"
+              className="size-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
+            />
+          </div>
+          {isEditorMode && (
+            <div className="flex items-center justify-between gap-1 border-t border-zinc-800/80 bg-zinc-900/50 px-2 py-1.5">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="text-[11px] font-medium text-zinc-300 hover:text-sky-300"
+                >
+                  更換
+                </button>
+                {!isCover && (
+                  <button
+                    type="button"
+                    onClick={onSetCover}
+                    className="text-[11px] font-medium text-sky-400 hover:underline"
+                  >
+                    設為封面
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                aria-label={`移除${label}`}
+                onClick={onDelete}
+                className="rounded p-1 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
+              >
+                <Trash2 className="size-3" />
+              </button>
+            </div>
+          )}
+        </>
+      ) : isEditorMode ? (
+        <div
+          onClick={() => fileInputRef.current?.click()}
+          className="flex aspect-[3/4] cursor-pointer flex-col items-center justify-center gap-1.5 border border-dashed border-transparent p-3 text-center text-zinc-400 transition-colors hover:bg-zinc-900/60 hover:text-sky-200"
+        >
+          <Upload className="size-5 text-zinc-500" />
+          <span className="text-xs font-medium">上傳{label}</span>
+          <span className="text-[10px] text-zinc-600">點擊或拖曳圖片</span>
+        </div>
+      ) : (
+        <div className="flex aspect-[3/4] flex-col items-center justify-center gap-1.5 p-3 text-center text-zinc-600">
+          <ImageIcon className="size-5 opacity-40" />
+          <span className="text-xs">尚無{label}</span>
+        </div>
+      )}
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file && file.type.startsWith('image/')) {
+            onUploadFile(file);
+          }
+          e.target.value = '';
+        }}
+      />
+    </div>
+  );
+}
+
+function WeaponImageSlot({
+  src,
+  weaponLabel,
+  isEditorMode,
+  onPreview,
+  onUploadFile,
+  onRemove,
+}: {
+  src: string;
+  weaponLabel: string;
+  isEditorMode: boolean;
+  onPreview: () => void;
+  onUploadFile: (file: File) => void;
+  onRemove: () => void;
+}) {
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  return (
+    <div
+      onDragOver={(e) => {
+        if (!isEditorMode) return;
+        e.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={(e) => {
+        if (!isEditorMode) return;
+        e.preventDefault();
+        setDragging(false);
+        const file = e.dataTransfer.files?.[0];
+        if (file && file.type.startsWith('image/')) onUploadFile(file);
+      }}
+      className={cn(
+        'flex flex-col overflow-hidden rounded-lg border bg-zinc-900/50 transition-colors',
+        dragging ? 'border-sky-400 ring-1 ring-sky-400' : 'border-zinc-800'
+      )}
+    >
+      {src ? (
+        <>
+          <div
+            onClick={onPreview}
+            className="flex aspect-[4/3] cursor-zoom-in items-center justify-center bg-zinc-950 p-1.5"
+          >
+            <img
+              src={src}
+              alt={weaponLabel}
+              loading="lazy"
+              className="max-h-full max-w-full object-contain"
+            />
+          </div>
+          {isEditorMode && (
+            <div className="flex items-center justify-between border-t border-zinc-800 bg-zinc-950/70 px-2.5 py-1.5">
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                className="text-[11px] font-medium text-sky-400 hover:underline"
+              >
+                更換圖片
+              </button>
+              <button
+                type="button"
+                onClick={onRemove}
+                className="text-[11px] text-zinc-500 hover:text-rose-300"
+              >
+                移除
+              </button>
+            </div>
+          )}
+        </>
+      ) : (
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 border border-dashed border-zinc-700/80 bg-zinc-950/60 p-3 text-center text-zinc-400 transition-colors hover:border-sky-500/60 hover:text-sky-200"
+        >
+          <Upload className="size-4 text-zinc-500" />
+          <span className="text-[11px] font-medium">拖曳或點擊插入武器圖片</span>
+        </button>
+      )}
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file && file.type.startsWith('image/')) onUploadFile(file);
+          e.target.value = '';
+        }}
       />
     </div>
   );

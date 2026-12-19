@@ -4,9 +4,50 @@ import path from 'node:path';
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 const DB_PATH = path.join(PUBLIC_DIR, 'data', 'database.json');
 
+const VISUAL_SLOT_DEFS = [
+  { key: 'portrait', label: '立繪', enLabel: 'Portrait' },
+  { key: 'front', label: '前視圖', enLabel: 'Front View' },
+  { key: 'left', label: '左視圖', enLabel: 'Left View' },
+  { key: 'right', label: '右視圖', enLabel: 'Right View' },
+  { key: 'back', label: '後視圖', enLabel: 'Back View' },
+];
+
 function val(v, fallback = '—') {
   const s = String(v ?? '').trim();
   return s || fallback;
+}
+
+function formatGenderBilingual(v) {
+  const s = String(v || '').trim().toLowerCase();
+  if (s === 'f' || s === 'female' || s === '女') return '女 (Female)';
+  if (s === 'm' || s === 'male' || s === '男') return '男 (Male)';
+  if (s === 'other' || s === '其他') return '其他 (Other)';
+  return '';
+}
+
+function getCharacterRoles(c) {
+  const src = Array.isArray(c.roles) ? c.roles : [c.primaryRole, c.secondaryRole];
+  const seen = new Set();
+  const out = [];
+  for (const r of src) {
+    const t = String(r || '').trim();
+    if (t && !seen.has(t)) {
+      seen.add(t);
+      out.push(t);
+    }
+  }
+  return out;
+}
+
+function getEffectiveVisualSlots(c) {
+  const s = c.visualSlots;
+  return {
+    portrait: s?.portrait !== undefined ? s.portrait : c.coverImage || '',
+    front: s?.front || '',
+    left: s?.left || '',
+    right: s?.right || '',
+    back: s?.back || '',
+  };
 }
 
 export function renderFactionMarkdown(factions) {
@@ -29,26 +70,36 @@ export function renderFactionMarkdown(factions) {
   return lines.join('\n');
 }
 
-export function renderCharacterMarkdown(c, faction, changelogs) {
+export function renderCharacterMarkdown(c, faction) {
   const displayName = c.name || '（未命名）';
+  const roles = getCharacterRoles(c);
+  const genderText = formatGenderBilingual(c.gender);
+  const slots = getEffectiveVisualSlots(c);
+  const slotPaths = new Set(Object.values(slots).filter(Boolean));
+  const extraGallery = (c.gallery || []).filter((img) => !slotPaths.has(img.path));
+
   const lines = [
     `# ${c.id}｜${displayName}${c.englishName ? ` (${c.englishName})` : ''}`,
     '',
     `- **稱號**：${val(c.title)}`,
     `- **勢力**：${faction ? `${faction.name} (${faction.id})` : c.factionId}`,
     `- **職階**：${val(c.classTitle)}`,
-    `- **定位**：主定位 ${val(c.primaryRole)}${c.secondaryRole ? ` / 副定位 ${c.secondaryRole}` : ''}`,
-    `- **性別**：${val(c.gender)}`,
+    `- **定位**：${roles.length ? roles.join(' / ') : '—'}`,
+    `- **性別**：${val(genderText)}`,
     `- **預設武器**：${val(c.defaultWeapon)}`,
     `- **設計進度**：${val(c.status)}`,
     `- **玩法簡介**：${val(c.gameplaySummary)}`,
     '',
   ];
 
-  if (c.coverImage || (c.gallery && c.gallery.length > 0)) {
+  if (c.coverImage || slotPaths.size > 0 || extraGallery.length > 0) {
     lines.push('## 視覺與圖庫');
     if (c.coverImage) lines.push(`- **封面立繪**：\`${c.coverImage}\``);
-    for (const img of c.gallery || []) {
+    for (const def of VISUAL_SLOT_DEFS) {
+      const p = slots[def.key];
+      if (p) lines.push(`- [${def.label} / ${def.enLabel}] \`${p}\``);
+    }
+    for (const img of extraGallery) {
       lines.push(`- [${img.category}] ${img.label}：\`${img.path}\`${img.note ? `（${img.note}）` : ''}`);
     }
     lines.push('');
@@ -82,6 +133,7 @@ export function renderCharacterMarkdown(c, faction, changelogs) {
   } else {
     for (const w of c.weapons) {
       lines.push(`### ${w.id}｜${val(w.name)} [${val(w.status)}]`);
+      if (w.image) lines.push(`- **武器圖片**：\`${w.image}\``);
       if (w.combatStyle) lines.push(`- **戰鬥風格**：${w.combatStyle}`);
       if (w.lmbCombo) lines.push(`- **左鍵連段**：${w.lmbCombo}`);
       if (w.chargeAttack) lines.push(`- **蓄力攻擊**：${w.chargeAttack}`);
@@ -153,19 +205,6 @@ export function renderCharacterMarkdown(c, faction, changelogs) {
     lines.push('');
   }
 
-  const relatedLogs = (changelogs || []).filter(
-    (l) => l.target === c.id || (c.name && l.target.includes(c.name))
-  );
-  if (relatedLogs.length > 0) {
-    lines.push('## 相關修改紀錄');
-    for (const l of relatedLogs) {
-      lines.push(
-        `- **${l.version || '未標版本'}** ${l.item} [${l.status}]${l.date ? ` (${l.date})` : ''}：${l.before ? `${l.before} → ` : ''}${l.after}${l.reason ? `（理由：${l.reason}）` : ''}`
-      );
-    }
-    lines.push('');
-  }
-
   return lines.join('\n');
 }
 
@@ -177,7 +216,7 @@ export function generateAllAiFiles(db) {
 
   // 1. Per-character markdown
   for (const c of sortedChars) {
-    files.set(`ai/${c.id}.md`, renderCharacterMarkdown(c, factionMap.get(c.factionId), db.changelogs));
+    files.set(`ai/${c.id}.md`, renderCharacterMarkdown(c, factionMap.get(c.factionId)));
   }
 
   // 2. Factions markdown
@@ -199,8 +238,9 @@ export function generateAllAiFiles(db) {
   ];
   for (const c of sortedChars) {
     const f = factionMap.get(c.factionId);
+    const roles = getCharacterRoles(c);
     const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
-    const meta = [f?.name, c.classTitle, c.primaryRole, c.status].filter(Boolean).join(' · ');
+    const meta = [f?.name, c.classTitle, roles.join('/'), c.status].filter(Boolean).join(' · ');
     llmsLines.push(`- [${label}](./ai/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`);
   }
   llmsLines.push('');
@@ -221,28 +261,23 @@ export function generateAllAiFiles(db) {
     '',
     '# 角色總覽表',
     '',
-    '| ID | 角色名 | 英文名 | 勢力 | 職階 | 主定位 | 副定位 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 角色名 | 英文名 | 勢力 | 職階 | 定位 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {
     const f = factionMap.get(c.factionId);
+    const roles = getCharacterRoles(c);
     fullLines.push(
-      `| ${c.id} | ${val(c.name)} | ${val(c.englishName)} | ${val(f?.name, c.factionId)} | ${val(c.classTitle)} | ${val(c.primaryRole)} | ${val(c.secondaryRole)} | ${val(c.status)} | ${val(c.defaultWeapon)} | ${val(c.gameplaySummary).replace(/\|/g, '｜')} |`
+      `| ${c.id} | ${val(c.name)} | ${val(c.englishName)} | ${val(f?.name, c.factionId)} | ${val(c.classTitle)} | ${val(roles.join(' / '))} | ${val(formatGenderBilingual(c.gender))} | ${val(c.status)} | ${val(c.defaultWeapon)} | ${val(c.gameplaySummary).replace(/\|/g, '｜')} |`
     );
   }
   fullLines.push('', '---', '');
   for (const c of sortedChars) {
-    fullLines.push(renderCharacterMarkdown(c, factionMap.get(c.factionId), db.changelogs));
+    fullLines.push(renderCharacterMarkdown(c, factionMap.get(c.factionId)));
     fullLines.push('---', '');
   }
 
-  fullLines.push('# 修改紀錄（Changelog）', '');
-  for (const l of db.changelogs) {
-    fullLines.push(
-      `- [${val(l.status)}] **${val(l.target)}** ${l.version ? `(${l.version}) ` : ''}${l.item}${l.date ? ` [${l.date}]` : ''}：${l.before ? `${l.before} → ` : ''}${l.after}${l.reason ? `｜理由：${l.reason}` : ''}`
-    );
-  }
-  fullLines.push('', '---', '', '# 設計規範與填寫說明', '');
+  fullLines.push('# 設計規範與填寫說明', '');
   for (const g of db.guidelines) {
     fullLines.push(`- **${g.operation}**（${g.location}）：${g.instruction}`);
   }

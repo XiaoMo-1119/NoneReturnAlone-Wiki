@@ -6,7 +6,6 @@ import {
   Compass,
   ExternalLink,
   Flag,
-  History,
   Lock,
   RotateCcw,
   Save,
@@ -23,19 +22,17 @@ import {
   type GitHubConfig,
   type PendingBinaryUpload,
 } from './lib/storage';
-import type { ChangelogEntry, CharacterRecord, DesignDatabase, FactionRecord, GuidelineEntry } from './types/schema';
+import type { CharacterRecord, DesignDatabase, FactionRecord, GuidelineEntry } from './types/schema';
 import { AuthSettingsModal } from './components/AuthSettingsModal';
 import { RosterPage } from './components/RosterPage';
 import { CharacterDetailPage } from './components/CharacterDetailPage';
 import { FactionsPage } from './components/FactionsPage';
-import { ChangelogPage } from './components/ChangelogPage';
 import { AiHubPage } from './components/AiHubPage';
 
 type RouteState =
   | { view: 'roster'; faction?: string }
   | { view: 'character'; id: string }
   | { view: 'factions' }
-  | { view: 'changelog' }
   | { view: 'ai' };
 
 function parseHash(): RouteState {
@@ -46,7 +43,6 @@ function parseHash(): RouteState {
     return { view: 'character', id: decodeURIComponent(parts[1]) };
   }
   if (parts[0] === 'factions') return { view: 'factions' };
-  if (parts[0] === 'changelog') return { view: 'changelog' };
   if (parts[0] === 'ai') return { view: 'ai' };
   if (parts[0] === 'faction' && parts[1]) {
     return { view: 'roster', faction: decodeURIComponent(parts[1]) };
@@ -234,14 +230,6 @@ export default function App() {
     setDb((prev) => (prev ? { ...prev, factions: nextFactions } : prev));
   };
 
-  const addChangelog = (entry: ChangelogEntry) => {
-    setDb((prev) => (prev ? { ...prev, changelogs: [entry, ...prev.changelogs] } : prev));
-  };
-
-  const updateChangelogs = (nextLogs: ChangelogEntry[]) => {
-    setDb((prev) => (prev ? { ...prev, changelogs: nextLogs } : prev));
-  };
-
   const updatePolicy = (policy: string) => {
     setDb((prev) => (prev ? { ...prev, meta: { ...prev.meta, aiReadingPolicy: policy } } : prev));
   };
@@ -291,12 +279,6 @@ export default function App() {
                 icon={<Flag className="size-3.5" />}
                 label="勢力設定"
                 onClick={() => navigate('#/factions')}
-              />
-              <NavTab
-                active={route.view === 'changelog'}
-                icon={<History className="size-3.5" />}
-                label="修改紀錄"
-                onClick={() => navigate('#/changelog')}
               />
               <NavTab
                 active={route.view === 'ai'}
@@ -465,7 +447,6 @@ export default function App() {
               onBack={() => navigate('#/')}
               onSelectCharacter={(id) => navigate(`#/character/${encodeURIComponent(id)}`)}
               onUpdateCharacter={updateCharacter}
-              onAddChangelog={addChangelog}
               onQueueUpload={queueUpload}
             />
           ) : (
@@ -491,12 +472,6 @@ export default function App() {
             }
             onUpdateFactions={updateFactions}
             onQueueUpload={queueUpload}
-          />
-        ) : route.view === 'changelog' ? (
-          <ChangelogPage
-            changelogs={db.changelogs}
-            isEditorMode={isEditorMode}
-            onUpdateChangelogs={updateChangelogs}
           />
         ) : (
           <AiHubPage

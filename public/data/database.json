@@ -93,18 +93,10 @@
       "status": "討論中",
       "defaultWeapon": "劍盾",
       "gameplaySummary": "舉盾展開屏障，掩護身後隊友。",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 0,
       "coverImage": "images/characters/M001-cover-mxuqfsrg.png",
-      "gallery": [
-        {
-          "id": "img-mxuqfsri",
-          "path": "images/characters/M001-cover-mxuqfsrg.png",
-          "label": "雅典娜 封面立繪",
-          "category": "立繪",
-          "note": ""
-        }
-      ],
+      "gallery": [],
       "profile": {
         "race": "精靈",
         "age": "152 (25)",
@@ -353,7 +345,17 @@
           "status": "靈感提案",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "Tank"
+      ],
+      "visualSlots": {
+        "portrait": "images/characters/M001-cover-mxuqfsrg.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "M002",
@@ -367,7 +369,7 @@
       "status": "討論中",
       "defaultWeapon": "神聖權杖",
       "gameplaySummary": "範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 1,
       "coverImage": "",
       "gallery": [],
@@ -446,7 +448,17 @@
           "status": "靈感提案",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "Sup"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "M003",
@@ -460,7 +472,7 @@
       "status": "討論中",
       "defaultWeapon": "長弓",
       "gameplaySummary": "",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 2,
       "coverImage": "",
       "gallery": [],
@@ -545,7 +557,17 @@
           "status": "靈感提案",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "M004",
@@ -559,7 +581,7 @@
       "status": "討論中",
       "defaultWeapon": "法杖",
       "gameplaySummary": "",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 3,
       "coverImage": "",
       "gallery": [],
@@ -644,7 +666,18 @@
           "status": "靈感提案",
           "pendingQuestions": "是否採用魔力值待定。"
         }
-      ]
+      ],
+      "roles": [
+        "DPS",
+        "CC"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "M005",
@@ -658,7 +691,7 @@
       "status": "討論中",
       "defaultWeapon": "矛盾",
       "gameplaySummary": "",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 4,
       "coverImage": "",
       "gallery": [],
@@ -704,7 +737,18 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "Tank",
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "M006",
@@ -718,7 +762,7 @@
       "status": "討論中",
       "defaultWeapon": "騎士劍",
       "gameplaySummary": "「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 5,
       "coverImage": "",
       "gallery": [],
@@ -749,7 +793,17 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "E001",
@@ -763,7 +817,7 @@
       "status": "討論中",
       "defaultWeapon": "巨劍",
       "gameplaySummary": "",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 6,
       "coverImage": "",
       "gallery": [],
@@ -809,7 +863,17 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "Tank"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "E002",
@@ -823,7 +887,7 @@
       "status": "討論中",
       "defaultWeapon": "藥劑步槍",
       "gameplaySummary": "",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 7,
       "coverImage": "",
       "gallery": [],
@@ -910,7 +974,17 @@
         }
       ],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "Sup"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "E003",
@@ -924,7 +998,7 @@
       "status": "討論中",
       "defaultWeapon": "火銃軍刀",
       "gameplaySummary": "",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 8,
       "coverImage": "",
       "gallery": [],
@@ -970,7 +1044,18 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "Sup",
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "E004",
@@ -984,7 +1069,7 @@
       "status": "討論中",
       "defaultWeapon": "狙擊步槍",
       "gameplaySummary": "",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 9,
       "coverImage": "",
       "gallery": [],
@@ -1044,7 +1129,17 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "E005",
@@ -1058,7 +1153,7 @@
       "status": "討論中",
       "defaultWeapon": "袖刃",
       "gameplaySummary": "",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 10,
       "coverImage": "",
       "gallery": [],
@@ -1104,7 +1199,17 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "D001",
@@ -1118,7 +1223,7 @@
       "status": "討論中",
       "defaultWeapon": "方天畫戟",
       "gameplaySummary": "有戰意值",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 11,
       "coverImage": "",
       "gallery": [],
@@ -1195,7 +1300,18 @@
           "status": "靈感提案",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "Tank",
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "D002",
@@ -1209,7 +1325,7 @@
       "status": "討論中",
       "defaultWeapon": "飛針飛傘",
       "gameplaySummary": "優雅靈動",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 12,
       "coverImage": "",
       "gallery": [],
@@ -1264,7 +1380,17 @@
           "status": "討論中",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "Sup"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "D003",
@@ -1278,7 +1404,7 @@
       "status": "討論中",
       "defaultWeapon": "靈符",
       "gameplaySummary": "以符陣提供團隊加速與護盾、用定身符控場",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 13,
       "coverImage": "",
       "gallery": [],
@@ -1333,7 +1459,18 @@
           "status": "討論中",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "Sup",
+        "CC"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "D004",
@@ -1347,7 +1484,7 @@
       "status": "討論中",
       "defaultWeapon": "劍",
       "gameplaySummary": "講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 14,
       "coverImage": "",
       "gallery": [],
@@ -1413,7 +1550,17 @@
           "status": "討論中",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "D005",
@@ -1427,7 +1574,7 @@
       "status": "討論中",
       "defaultWeapon": "連弩",
       "gameplaySummary": "墨家 / 唐門風格",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 15,
       "coverImage": "",
       "gallery": [],
@@ -1496,7 +1643,17 @@
           "status": "討論中",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "G001",
@@ -1510,7 +1667,7 @@
       "status": "討論中",
       "defaultWeapon": "重型拳套",
       "gameplaySummary": "靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 16,
       "coverImage": "",
       "gallery": [],
@@ -1565,7 +1722,18 @@
           "status": "討論中",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "Tank",
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "G002",
@@ -1579,7 +1747,7 @@
       "status": "討論中",
       "defaultWeapon": "",
       "gameplaySummary": "",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 17,
       "coverImage": "",
       "gallery": [],
@@ -1610,7 +1778,18 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "Sup",
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "G003",
@@ -1624,7 +1803,7 @@
       "status": "討論中",
       "defaultWeapon": "太刀",
       "gameplaySummary": "",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 18,
       "coverImage": "",
       "gallery": [],
@@ -1670,7 +1849,17 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "G004",
@@ -1684,7 +1873,7 @@
       "status": "討論中",
       "defaultWeapon": "雙匕首",
       "gameplaySummary": "",
-      "gender": "F",
+      "gender": "Female",
       "sortOrder": 19,
       "coverImage": "",
       "gallery": [],
@@ -1730,7 +1919,17 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [
+        "DPS"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "G005",
@@ -1744,7 +1943,7 @@
       "status": "討論中",
       "defaultWeapon": "雙槍",
       "gameplaySummary": "可設置陷阱",
-      "gender": "M",
+      "gender": "Male",
       "sortOrder": 20,
       "coverImage": "",
       "gallery": [],
@@ -1799,7 +1998,18 @@
           "status": "討論中",
           "pendingQuestions": ""
         }
-      ]
+      ],
+      "roles": [
+        "DPS",
+        "CC"
+      ],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "A001",
@@ -1844,7 +2054,15 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "A002",
@@ -1918,7 +2136,15 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "A003",
@@ -1963,7 +2189,15 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "A004",
@@ -2008,7 +2242,15 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     },
     {
       "id": "A005",
@@ -2053,7 +2295,15 @@
       "skills": [],
       "talents": [],
       "upgrades": [],
-      "drafts": []
+      "drafts": [],
+      "roles": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      }
     }
   ],
   "changelogs": [

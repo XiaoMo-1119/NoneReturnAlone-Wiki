@@ -19,23 +19,66 @@ export const DESIGN_STATUS_OPTIONS: DesignStatus[] = [
 ];
 
 export type RoleType = 'Tank' | 'DPS' | 'Sup' | 'CC' | '';
-export const ROLE_OPTIONS: RoleType[] = ['Tank', 'DPS', 'Sup', 'CC'];
+export const ROLE_OPTIONS: Exclude<RoleType, ''>[] = ['Tank', 'DPS', 'Sup', 'CC'];
 
-export type GenderType = 'F' | 'M' | 'Other' | '';
-export const GENDER_OPTIONS: GenderType[] = ['F', 'M', 'Other'];
+export type GenderType = 'Female' | 'Male' | 'Other' | '';
+export const GENDER_OPTIONS: Array<{ value: Exclude<GenderType, ''>; zh: string; en: string; label: string }> = [
+  { value: 'Female', zh: '女', en: 'Female', label: '女 (Female)' },
+  { value: 'Male', zh: '男', en: 'Male', label: '男 (Male)' },
+  { value: 'Other', zh: '其他', en: 'Other', label: '其他 (Other)' },
+];
+
+export function normalizeGender(v?: string): GenderType {
+  const s = (v || '').trim().toLowerCase();
+  if (s === 'f' || s === 'female' || s === '女') return 'Female';
+  if (s === 'm' || s === 'male' || s === '男') return 'Male';
+  if (s === 'other' || s === '其他') return 'Other';
+  return '';
+}
+
+export function formatGenderZh(v?: string): string {
+  const n = normalizeGender(v);
+  if (n === 'Female') return '女';
+  if (n === 'Male') return '男';
+  if (n === 'Other') return '其他';
+  return '';
+}
+
+export function formatGenderBilingual(v?: string): string {
+  const n = normalizeGender(v);
+  if (n === 'Female') return '女 (Female)';
+  if (n === 'Male') return '男 (Male)';
+  if (n === 'Other') return '其他 (Other)';
+  return '';
+}
 
 export type SkillType = '被動' | '基礎操作' | '武器操作' | '主動' | '終極' | '';
 export const SKILL_TYPE_OPTIONS: SkillType[] = ['被動', '基礎操作', '武器操作', '主動', '終極'];
 
-export type ImageCategory = '立繪' | '三視圖' | '臉部設定' | '配色表' | '概念草圖' | '武器/技能' | '其他';
+export type ImageCategory = '立繪' | '前視圖' | '左視圖' | '右視圖' | '後視圖' | '三視圖' | '臉部設定' | '配色表' | '概念草圖' | '武器/技能' | '其他';
 export const IMAGE_CATEGORY_OPTIONS: ImageCategory[] = [
   '立繪',
+  '前視圖',
+  '左視圖',
+  '右視圖',
+  '後視圖',
   '三視圖',
   '臉部設定',
   '配色表',
   '概念草圖',
   '武器/技能',
   '其他',
+];
+
+export type VisualSlotKey = 'portrait' | 'front' | 'left' | 'right' | 'back';
+export type CharacterVisualSlots = Partial<Record<VisualSlotKey, string>>;
+
+export const VISUAL_SLOT_DEFS: Array<{ key: VisualSlotKey; label: string; enLabel: string }> = [
+  { key: 'portrait', label: '立繪', enLabel: 'Portrait' },
+  { key: 'front', label: '前視圖', enLabel: 'Front View' },
+  { key: 'left', label: '左視圖', enLabel: 'Left View' },
+  { key: 'right', label: '右視圖', enLabel: 'Right View' },
+  { key: 'back', label: '後視圖', enLabel: 'Back View' },
 ];
 
 export interface FactionRecord {
@@ -163,14 +206,16 @@ export interface CharacterRecord {
   title: string;
   factionId: string;
   classTitle: string;
+  roles?: RoleType[];
   primaryRole: RoleType;
   secondaryRole: RoleType;
   status: DesignStatus;
   defaultWeapon: string;
   gameplaySummary: string;
-  gender: GenderType;
+  gender: GenderType | 'F' | 'M';
   sortOrder: number;
   coverImage: string;
+  visualSlots?: CharacterVisualSlots;
   gallery: CharacterImage[];
   profile: CharacterProfile;
   stats: CharacterStats;
@@ -179,6 +224,49 @@ export interface CharacterRecord {
   talents: TalentRecord[];
   upgrades: UpgradeRecord[];
   drafts: DraftRecord[];
+}
+
+export function getCharacterRoles(
+  c: Pick<CharacterRecord, 'roles' | 'primaryRole' | 'secondaryRole'>
+): Exclude<RoleType, ''>[] {
+  const source = Array.isArray(c.roles)
+    ? c.roles
+    : [c.primaryRole, c.secondaryRole];
+  const seen = new Set<string>();
+  const result: Exclude<RoleType, ''>[] = [];
+  for (const r of source) {
+    const trimmed = String(r || '').trim() as RoleType;
+    if (trimmed && !seen.has(trimmed)) {
+      seen.add(trimmed);
+      result.push(trimmed);
+    }
+  }
+  return result;
+}
+
+export function withUpdatedRoles<
+  T extends Pick<CharacterRecord, 'roles' | 'primaryRole' | 'secondaryRole'>
+>(char: T, nextRoles: RoleType[]): T {
+  const cleaned = Array.from(
+    new Set(nextRoles.map((r) => String(r || '').trim()).filter(Boolean))
+  ) as Exclude<RoleType, ''>[];
+  return {
+    ...char,
+    roles: cleaned,
+    primaryRole: cleaned[0] || '',
+    secondaryRole: cleaned[1] || '',
+  };
+}
+
+export function getEffectiveVisualSlots(c: CharacterRecord): Record<VisualSlotKey, string> {
+  const s = c.visualSlots;
+  return {
+    portrait: s?.portrait !== undefined ? s.portrait : c.coverImage || '',
+    front: s?.front || '',
+    left: s?.left || '',
+    right: s?.right || '',
+    back: s?.back || '',
+  };
 }
 
 export interface ChangelogEntry {

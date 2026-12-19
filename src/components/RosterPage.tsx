@@ -18,12 +18,15 @@ import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import {
   DESIGN_STATUS_OPTIONS,
   GENDER_OPTIONS,
+  getCharacterRoles,
+  getEffectiveVisualSlots,
+  normalizeGender,
   ROLE_OPTIONS,
+  withUpdatedRoles,
   type CharacterRecord,
   type DesignStatus,
   type FactionRecord,
   type GenderType,
-  type RoleType,
 } from '../types/schema';
 import {
   ConfirmDialog,
@@ -33,6 +36,7 @@ import {
   Modal,
   resolveAssetUrl,
   RoleBadge,
+  RoleMultiSelect,
   StatusBadge,
 } from './ui';
 
@@ -57,14 +61,16 @@ function createEmptyCharacter(factionId: string, characters: CharacterRecord[]):
     title: '',
     factionId,
     classTitle: '',
+    roles: ['DPS'],
     primaryRole: 'DPS',
     secondaryRole: '',
     status: '靈感提案',
     defaultWeapon: '',
     gameplaySummary: '',
-    gender: 'F',
+    gender: 'Female',
     sortOrder: characters.length,
     coverImage: '',
+    visualSlots: { portrait: '', front: '', left: '', right: '', back: '' },
     gallery: [],
     profile: {
       race: '',
@@ -166,7 +172,7 @@ export function RosterPage({
     return sortedAll.filter((c) => {
       if (hideReservedEmpty && !c.name && !c.classTitle && c.weapons.length === 0) return false;
       if (factionFilter !== 'ALL' && c.factionId !== factionFilter) return false;
-      if (roleFilter !== 'ALL' && c.primaryRole !== roleFilter && c.secondaryRole !== roleFilter) {
+      if (roleFilter !== 'ALL' && !getCharacterRoles(c).includes(roleFilter as Exclude<typeof ROLE_OPTIONS[number], ''>)) {
         return false;
       }
       if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
@@ -269,22 +275,10 @@ export function RosterPage({
 
   const handleCoverUploadInModal = async (file: File) => {
     if (!editingChar) return;
-    const up = await prepareImageUpload(file, 'characters', `${editingChar.id || 'char'}-cover`);
+    const up = await prepareImageUpload(file, 'characters', `${editingChar.id || 'char'}-portrait`);
     onQueueUpload(up);
-    const hasGalleryEntry = editingChar.gallery.some((g) => g.path === up.path);
-    const nextGallery = hasGalleryEntry
-      ? editingChar.gallery
-      : [
-          {
-            id: `img-${Date.now().toString(36)}`,
-            path: up.path,
-            label: `${editingChar.name || editingChar.id} 封面立繪`,
-            category: '立繪' as const,
-            note: '',
-          },
-          ...editingChar.gallery,
-        ];
-    setEditingChar({ ...editingChar, coverImage: up.path, gallery: nextGallery });
+    const nextSlots = { ...getEffectiveVisualSlots(editingChar), portrait: up.path };
+    setEditingChar({ ...editingChar, coverImage: up.path, visualSlots: nextSlots });
   };
 
   return (
@@ -610,9 +604,10 @@ export function RosterPage({
                         {char.defaultWeapon ? ` · ${char.defaultWeapon}` : ''}
                       </p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1">
-                      <RoleBadge role={char.primaryRole} />
-                      <RoleBadge role={char.secondaryRole} subtle />
+                    <div className="flex shrink-0 flex-wrap justify-end gap-1">
+                      {getCharacterRoles(char).map((r, i) => (
+                        <RoleBadge key={r} role={r} subtle={i > 0} />
+                      ))}
                     </div>
                   </div>
 
@@ -633,7 +628,12 @@ export function RosterPage({
                       </span>
                       <span title="圖庫張數" className="inline-flex items-center gap-1">
                         <ImageIcon className="size-3" />
-                        {char.gallery.length}
+                        {(() => {
+                          const slots = getEffectiveVisualSlots(char);
+                          const slotPaths = new Set(Object.values(slots).filter(Boolean));
+                          const extras = char.gallery.filter((g) => !slotPaths.has(g.path)).length;
+                          return slotPaths.size + extras;
+                        })()}
                       </span>
                     </div>
 
@@ -783,7 +783,7 @@ export function RosterPage({
               </Field>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="職階">
                 <input
                   className={inputClass}
@@ -792,55 +792,34 @@ export function RosterPage({
                   placeholder="聖騎士"
                 />
               </Field>
-              <Field label="主定位">
-                <select
-                  className={inputClass}
-                  value={editingChar.primaryRole}
-                  onChange={(e) =>
-                    setEditingChar({ ...editingChar, primaryRole: e.target.value as RoleType })
-                  }
-                >
-                  <option value="">未指定</option>
-                  {ROLE_OPTIONS.map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="副定位">
-                <select
-                  className={inputClass}
-                  value={editingChar.secondaryRole}
-                  onChange={(e) =>
-                    setEditingChar({ ...editingChar, secondaryRole: e.target.value as RoleType })
-                  }
-                >
-                  <option value="">無</option>
-                  {ROLE_OPTIONS.map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
-                </select>
-              </Field>
               <Field label="性別">
                 <select
                   className={inputClass}
-                  value={editingChar.gender}
+                  value={normalizeGender(editingChar.gender)}
                   onChange={(e) =>
                     setEditingChar({ ...editingChar, gender: e.target.value as GenderType })
                   }
                 >
                   <option value="">未指定</option>
                   {GENDER_OPTIONS.map((g) => (
-                    <option key={g} value={g}>
-                      {g}
+                    <option key={g.value} value={g.value}>
+                      {g.label}
                     </option>
                   ))}
                 </select>
               </Field>
             </div>
+
+            <Field label="角色定位（可多選）" hint="點擊 + 新增多個定位">
+              <div className="flex min-h-[38px] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
+                <RoleMultiSelect
+                  size="md"
+                  editable
+                  roles={getCharacterRoles(editingChar)}
+                  onChange={(next) => setEditingChar(withUpdatedRoles(editingChar, next))}
+                />
+              </div>
+            </Field>
 
             <Field label="預設武器">
               <input
