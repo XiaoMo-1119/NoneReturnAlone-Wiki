@@ -291,7 +291,7 @@ export default function App() {
             : 'border-transparent bg-transparent'
         )}
       >
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <button
               type="button"
@@ -391,7 +391,7 @@ export default function App() {
 
       {/* Sticky Unsaved Changes Bar (Editor Mode Only) */}
       {isEditorMode && hasUnsavedChanges && (
-        <div className="sticky top-14 z-20 border-b border-sky-500/30 bg-sky-950/90 backdrop-blur">
+        <div className="sticky top-12 z-20 border-b border-sky-500/30 bg-sky-950/90 backdrop-blur">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
             <div className="flex items-center gap-2 text-xs text-sky-100">
               <span className="size-2 rounded-full bg-sky-400" />
@@ -701,11 +701,15 @@ function NavTab({
       {icon}
       <span>{label}</span>
       <span
+        aria-hidden="true"
         className={cn(
-          'absolute inset-x-2 -bottom-1.5 h-0.5 rounded-full bg-gradient-to-r from-transparent via-sky-300 to-transparent shadow-[0_0_10px_rgb(34_211_238/0.9)] transition-opacity',
+          'pointer-events-none absolute inset-x-0 -bottom-[10px] transition-opacity duration-300',
           active ? 'opacity-100' : 'opacity-0'
         )}
-      />
+      >
+        <span className="absolute inset-x-1 -top-1.5 h-3 rounded-full bg-sky-400/50 blur-md" />
+        <span className="absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-sky-300 to-transparent" />
+      </span>
     </button>
   );
 }

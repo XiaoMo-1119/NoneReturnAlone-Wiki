@@ -326,7 +326,7 @@ export function CharacterDetailPage({
   return (
     <div className="space-y-6 pb-16">
       {/* Top Sticky Sub-Nav */}
-      <div className="sticky top-14 z-20 -mx-4 border-b border-white/5 bg-zinc-950/80 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
+      <div className="sticky top-12 z-20 -mx-4 border-b border-white/5 bg-zinc-950/80 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
