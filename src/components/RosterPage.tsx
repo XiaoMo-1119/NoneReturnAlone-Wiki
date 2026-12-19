@@ -517,7 +517,7 @@ export function RosterPage({
                 }}
                 style={{ '--accent': accent, animationDelay: `${Math.min(idx, 12) * 35}ms` } as React.CSSProperties}
                 className={cn(
-                  'group relative flex animate-fade-in flex-col overflow-hidden rounded-2xl border bg-zinc-900/80 transition-all duration-300',
+                  'group relative isolate flex animate-fade-in flex-col overflow-hidden rounded-2xl border bg-zinc-900 transition-[translate,border-color,box-shadow] duration-300 [backface-visibility:hidden] [transform:translateZ(0)]',
                   reorderMode
                     ? 'cursor-grab border-zinc-700 active:cursor-grabbing'
                     : 'cursor-pointer border-zinc-800/90 hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_60%,transparent)] hover:shadow-[0_18px_40px_-20px_var(--accent)]',
@@ -525,19 +525,21 @@ export function RosterPage({
                 )}
               >
                 {/* Cover / Portrait Area */}
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-zinc-950">
+                <div className="relative -mb-px aspect-[4/5] w-full overflow-hidden bg-zinc-900">
                   {coverSrc ? (
-                    <img
-                      src={coverSrc}
-                      alt={char.name || char.id}
-                      loading="lazy"
-                      className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
-                    />
+                    <div className="absolute inset-x-0 top-0 bottom-1 overflow-hidden">
+                      <img
+                        src={coverSrc}
+                        alt={char.name || char.id}
+                        loading="lazy"
+                        className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
+                      />
+                    </div>
                   ) : (
                     <Silhouette accent={accent} flag={flagSrc} />
                   )}
 
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-zinc-900 via-zinc-900/60 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 -bottom-px h-3/5 bg-gradient-to-t from-zinc-900 from-[3px] via-zinc-900/60 to-transparent" />
                   <div
                     className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70"
                     style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
