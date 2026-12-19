@@ -40,10 +40,12 @@ export function HomePage({
   db,
   pendingUploads,
   onNavigate,
+  showAi = false,
 }: {
   db: DesignDatabase;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onNavigate: (hash: string) => void;
+  showAi?: boolean;
 }) {
   const sortedChars = useMemo(
     () => [...db.characters].sort((a, b) => a.sortOrder - b.sortOrder),
@@ -146,7 +148,7 @@ export function HomePage({
             <p className="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-zinc-400 sm:text-base">
               {db.meta.subtitle ||
                 '角色設計手冊｜勢力、角色、武器與技能資料庫'}
-              。在這裡翻閱每一位角色的立繪、背景、數值與戰鬥設計，也能一鍵把整本手冊交給 AI 閱讀。
+              。在這裡翻閱每一位角色的立繪、背景、數值與戰鬥設計。
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -167,6 +169,7 @@ export function HomePage({
                 <Flag className="size-4" />
                 探索勢力
               </button>
+              {showAi && (
               <button
                 type="button"
                 onClick={() => onNavigate('#/ai')}
@@ -175,6 +178,7 @@ export function HomePage({
                 <Bot className="size-4" />
                 AI 讀取中心
               </button>
+              )}
             </div>
           </div>
 

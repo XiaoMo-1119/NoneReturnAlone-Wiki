@@ -329,12 +329,14 @@ export default function App() {
                 label="勢力設定"
                 onClick={() => navigate('#/factions')}
               />
-              <NavTab
-                active={route.view === 'ai'}
-                icon={<Bot className="size-3.5" />}
-                label="AI 讀取與規範"
-                onClick={() => navigate('#/ai')}
-              />
+              {canEdit && (
+                <NavTab
+                  active={route.view === 'ai'}
+                  icon={<Bot className="size-3.5" />}
+                  label="AI 讀取與規範"
+                  onClick={() => navigate('#/ai')}
+                />
+              )}
             </nav>
           </div>
 
@@ -485,7 +487,7 @@ export default function App() {
             載入設計手冊資料失敗：{loadError}
           </div>
         ) : route.view === 'home' ? (
-          <HomePage db={db} pendingUploads={pendingUploads} onNavigate={navigate} />
+          <HomePage db={db} pendingUploads={pendingUploads} onNavigate={navigate} showAi={canEdit} />
         ) : route.view === 'roster' ? (
           <RosterPage
             characters={db.characters}
@@ -507,6 +509,7 @@ export default function App() {
               allCharacters={db.characters}
               factions={db.factions}
               changelogs={db.changelogs}
+              showAiTools={canEdit}
               isEditorMode={isEditorMode}
               pendingUploads={pendingUploads}
               onBack={() => navigate('#/roster')}
@@ -538,6 +541,28 @@ export default function App() {
             onUpdateFactions={updateFactions}
             onQueueUpload={queueUpload}
           />
+        ) : !canEdit ? (
+          <div className="mx-auto max-w-md py-16 text-center">
+            <Lock className="mx-auto size-8 text-sky-400" />
+            <h1 className="mt-4 font-serif text-2xl font-bold text-zinc-50">此頁僅限編輯者</h1>
+            <p className="mt-2 text-sm text-zinc-400">AI 讀取與規範頁只對登入的編輯者開放。</p>
+            <div className="mt-6 flex justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setAuthModalOpen(true)}
+                className="rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-sky-400"
+              >
+                編輯者登入
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('#/')}
+                className="rounded-lg border border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+              >
+                回到首頁
+              </button>
+            </div>
+          </div>
         ) : (
           <AiHubPage
             db={db}
@@ -566,15 +591,19 @@ export default function App() {
             </div>
           </div>
           <nav aria-label="頁尾連結" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <a href="./llms.txt" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
-              llms.txt
-            </a>
-            <a href="./llms-full.txt" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
-              llms-full.txt
-            </a>
-            <a href="./data/database.json" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
-              database.json
-            </a>
+            {canEdit && (
+              <>
+                <a href="./llms.txt" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
+                  llms.txt
+                </a>
+                <a href="./llms-full.txt" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
+                  llms-full.txt
+                </a>
+                <a href="./data/database.json" target="_blank" rel="noreferrer" className="font-mono hover:text-sky-300">
+                  database.json
+                </a>
+              </>
+            )}
             <button type="button" onClick={() => setPaletteOpen(true)} className="hover:text-sky-300">
               快速搜尋 <kbd className="font-mono">/</kbd>
             </button>
@@ -587,7 +616,7 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className="grid grid-cols-5">
+        <div className={cn('grid', canEdit ? 'grid-cols-5' : 'grid-cols-4')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
@@ -602,7 +631,9 @@ export default function App() {
               { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' },
               { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: route.view === 'ai' },
             ] as const
-          ).map((item) => (
+          )
+            .filter((item) => item.key !== 'ai' || canEdit)
+            .map((item) => (
             <button
               key={item.key}
               type="button"
@@ -629,6 +660,7 @@ export default function App() {
           db={db}
           pendingUploads={pendingUploads}
           onNavigate={navigate}
+          showAi={canEdit}
         />
       )}
 

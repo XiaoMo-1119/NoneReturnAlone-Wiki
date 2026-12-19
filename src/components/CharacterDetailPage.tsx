@@ -105,6 +105,7 @@ export function CharacterDetailPage({
   allCharacters,
   factions,
   changelogs,
+  showAiTools = false,
   isEditorMode,
   pendingUploads,
   onBack,
@@ -116,6 +117,7 @@ export function CharacterDetailPage({
   allCharacters: CharacterRecord[];
   factions: FactionRecord[];
   changelogs: ChangelogEntry[];
+  showAiTools?: boolean;
   isEditorMode: boolean;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onBack: () => void;
@@ -356,7 +358,8 @@ export function CharacterDetailPage({
             ))}
           </nav>
 
-          {/* AI Export shortcuts */}
+          {/* AI Export shortcuts (editors only) */}
+          {showAiTools && (
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -378,6 +381,7 @@ export function CharacterDetailPage({
               <ExternalLink className="size-3" />
             </a>
           </div>
+          )}
         </div>
       </div>
 

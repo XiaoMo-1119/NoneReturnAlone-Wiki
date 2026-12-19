@@ -24,7 +24,9 @@ export function CommandPalette({
   db,
   pendingUploads,
   onNavigate,
+  showAi = false,
 }: {
+  showAi?: boolean;
   open: boolean;
   onClose: () => void;
   db: DesignDatabase;
@@ -81,8 +83,8 @@ export function CommandPalette({
         image: f.flagImage ? resolveAssetUrl(f.flagImage, pendingUploads) : undefined,
         haystack: [f.id, f.name, f.englishName, f.symbol, f.style, f.region].join(' ').toLowerCase(),
       }));
-    return [...chars, ...factions, ...pages];
-  }, [db, pendingUploads]);
+    return [...chars, ...factions, ...pages.filter((p) => showAi || p.key !== 'p-ai')];
+  }, [db, pendingUploads, showAi]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
