@@ -20,7 +20,7 @@ export function resolveAssetUrl(
 export function StatusBadge({ status, className }: { status: DesignStatus | string; className?: string }) {
   const styles: Record<string, string> = {
     已定案: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-    等待測試: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    等待測試: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
     初稿完成: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
     討論中: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
     靈感提案: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
@@ -45,8 +45,8 @@ export function RoleBadge({ role, subtle = false }: { role: RoleType | string; s
   if (!role) return null;
   const styles: Record<string, string> = {
     Tank: subtle
-      ? 'bg-sky-500/10 text-sky-300 border-sky-500/20'
-      : 'bg-sky-500/15 text-sky-200 border-sky-500/35',
+      ? 'bg-blue-500/10 text-blue-300 border-blue-500/20'
+      : 'bg-blue-500/15 text-blue-200 border-blue-500/35',
     DPS: subtle
       ? 'bg-rose-500/10 text-rose-300 border-rose-500/20'
       : 'bg-rose-500/15 text-rose-200 border-rose-500/35',
@@ -54,8 +54,8 @@ export function RoleBadge({ role, subtle = false }: { role: RoleType | string; s
       ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
       : 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35',
     CC: subtle
-      ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
-      : 'bg-amber-500/15 text-amber-200 border-amber-500/35',
+      ? 'bg-violet-500/10 text-violet-300 border-violet-500/20'
+      : 'bg-violet-500/15 text-violet-200 border-violet-500/35',
   };
   return (
     <span
@@ -104,17 +104,17 @@ export function RoleMultiSelect({
   const remaining = ROLE_OPTIONS.filter((r) => !roles.includes(r));
 
   const roleStyleMap: Record<string, string> = {
-    Tank: 'bg-sky-500/15 text-sky-200 border-sky-500/35',
+    Tank: 'bg-blue-500/15 text-blue-200 border-blue-500/35',
     DPS: 'bg-rose-500/15 text-rose-200 border-rose-500/35',
     Sup: 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35',
-    CC: 'bg-amber-500/15 text-amber-200 border-amber-500/35',
+    CC: 'bg-violet-500/15 text-violet-200 border-violet-500/35',
   };
 
   const roleDotMap: Record<string, string> = {
-    Tank: 'bg-sky-400',
+    Tank: 'bg-blue-400',
     DPS: 'bg-rose-400',
     Sup: 'bg-emerald-400',
-    CC: 'bg-amber-400',
+    CC: 'bg-violet-400',
   };
 
   if (!editable) {
@@ -243,7 +243,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -253,7 +253,7 @@ export function Modal({
     >
       <div
         className={cn(
-          'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl',
+          'flex max-h-[90dvh] w-full animate-fade-up flex-col overflow-hidden rounded-xl border border-zinc-700/70 bg-zinc-900 shadow-2xl shadow-black/60',
           maxWidth
         )}
       >
@@ -408,5 +408,56 @@ export function ImageDropzone({
         }}
       />
     </div>
+  );
+}
+
+/** 全站共用：卷軸風格的頁首（眉標 + 金色標題 + 說明 + 右側動作） */
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  actions,
+}: {
+  eyebrow: string;
+  title: string;
+  description?: React.ReactNode;
+  actions?: React.ReactNode;
+}) {
+  return (
+    <div className="flex animate-fade-up flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div className="mb-2 flex items-center gap-2 font-display text-[11px] font-semibold tracking-[0.3em] text-sky-400/90 uppercase">
+          <span className="h-px w-6 bg-sky-400/60" />
+          {eyebrow}
+        </div>
+        <h1 className="font-serif text-balance text-3xl font-bold text-zinc-50 sm:text-4xl">{title}</h1>
+        {description && (
+          <p className="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-zinc-400">{description}</p>
+        )}
+      </div>
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+    </div>
+  );
+}
+
+/** 品牌徽記：盾形外框裡的一盞燈火（呼應「無人獨歸」） */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id="bm-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6e2a4" />
+          <stop offset="1" stopColor="#c9962a" />
+        </linearGradient>
+        <radialGradient id="bm-f" cx="0.5" cy="0.6" r="0.5">
+          <stop offset="0" stopColor="#fff6d8" />
+          <stop offset="1" stopColor="#e4b444" />
+        </radialGradient>
+      </defs>
+      <path d="M16 3.5l10 5.2v8.1c0 6.4-4.3 10.6-10 11.7C10.3 27.4 6 23.2 6 16.8V8.7z" fill="none" stroke="url(#bm-g)" strokeWidth="1.5" />
+      <path d="M16 3.5v25" stroke="url(#bm-g)" strokeWidth="0.6" opacity="0.35" />
+      <path d="M16 10.2c2.4 2.5 3.5 4.6 3.5 6.3a3.5 3.5 0 0 1-7 0c0-1.7 1.1-3.8 3.5-6.3z" fill="url(#bm-f)" />
+      <circle cx="16" cy="17" r="1.2" fill="#fffbe9" />
+    </svg>
   );
 }
