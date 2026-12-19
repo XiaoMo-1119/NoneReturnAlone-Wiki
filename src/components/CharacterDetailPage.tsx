@@ -1,5 +1,10 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
+  Hourglass,
+  MoveHorizontal,
+  MoveRight,
+  Target,
+  Timer,
   ArrowDown,
   ArrowLeft,
   ArrowUp,
@@ -86,6 +91,14 @@ interface LightboxItem {
   category: string;
   note?: string;
 }
+
+const METRIC_STYLE: Record<string, { chip: string; icon: React.ComponentType<{ className?: string }> }> = {
+  冷卻: { chip: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300', icon: Hourglass },
+  持續: { chip: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300', icon: Timer },
+  半徑: { chip: 'border-violet-400/30 bg-violet-400/10 text-violet-300', icon: Target },
+  位移: { chip: 'border-orange-400/30 bg-orange-400/10 text-orange-300', icon: MoveRight },
+  寬度: { chip: 'border-rose-400/30 bg-rose-400/10 text-rose-300', icon: MoveHorizontal },
+};
 
 export function CharacterDetailPage({
   character,
@@ -1212,15 +1225,23 @@ export function CharacterDetailPage({
 
                   {metrics.length > 0 && (
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {metrics.map((m) => (
-                        <span
-                          key={m.k}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs tabular-nums"
-                        >
-                          <span className="text-zinc-500">{m.k}</span>
-                          <span className="font-mono font-semibold text-zinc-100">{m.v}</span>
-                        </span>
-                      ))}
+                      {metrics.map((m) => {
+                        const meta = METRIC_STYLE[m.k];
+                        const Icon = meta?.icon;
+                        return (
+                          <span
+                            key={m.k}
+                            className={cn(
+                              'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs tabular-nums',
+                              meta?.chip || 'border-zinc-800 bg-zinc-900 text-zinc-300'
+                            )}
+                          >
+                            {Icon && <Icon className="size-3.5" />}
+                            <span className="font-medium">{m.k}</span>
+                            <span className="font-mono font-bold text-zinc-50">{m.v}</span>
+                          </span>
+                        );
+                      })}
                     </div>
                   )}
 

@@ -208,13 +208,12 @@ export function FactionsPage({
                     <MetaRow label="代表元素" value={f.elements} />
                     <MetaRow label="勢力風格" value={f.style} full />
                     <MetaRow label="代表色" value={f.colors} full />
-                    {f.namingRule && <MetaRow label="命名制度" value={f.namingRule} full />}
                     {f.notes && <MetaRow label="備註" value={f.notes} full />}
                   </div>
 
                   {/* Visual Assets Column: tall flag on the right, icons below (editor) */}
                   <div className="order-first flex flex-row gap-2.5 sm:order-last sm:flex-col">
-                    <div className="relative flex min-h-36 flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border border-white/5 bg-zinc-950/60 p-3">
+                    <div className="relative flex min-h-48 flex-1 flex-col items-center justify-end overflow-hidden rounded-xl border border-white/5 bg-zinc-950/60 p-3">
                       <div
                         className="pointer-events-none absolute inset-0 opacity-60"
                         style={{
@@ -225,7 +224,7 @@ export function FactionsPage({
                         <img
                           src={flagUrl}
                           alt="勢力旗幟"
-                          className="relative max-h-48 w-full flex-1 object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105"
+                          className="absolute inset-x-3 top-3 bottom-8 m-auto size-[calc(100%-1.5rem)] max-h-[calc(100%-2.75rem)] object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105"
                         />
                       ) : (
                         <Flag className="size-6 text-zinc-700" />

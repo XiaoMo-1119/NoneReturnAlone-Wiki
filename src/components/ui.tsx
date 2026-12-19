@@ -207,57 +207,41 @@ const MOUSE_KEYS: Record<string, { part: 'L' | 'R' | 'M' | 'M4' | 'M5'; label: s
 };
 
 const LIT = '#f4c25a';
-const DIM = 'rgb(255 255 255 / 0.07)';
-const EDGE = 'rgb(255 255 255 / 0.28)';
+const LINE = 'rgb(255 255 255 / 0.32)';
 
-/** 滑鼠圖示：左右鍵、滾輪與兩顆側鍵，觸發的那一顆會發亮 */
+/** 極簡滑鼠線稿：左右鍵、滾輪與左側兩顆側鍵，觸發的那一顆填滿亮色 */
 function MouseGlyph({ part }: { part: 'L' | 'R' | 'M' | 'M4' | 'M5' }) {
-  const on = (p: string) => (part === p ? LIT : DIM);
+  const fill = (p: string) => (part === p ? LIT : 'none');
   return (
-    <svg viewBox="0 0 40 52" className="h-12 w-10 overflow-visible" aria-hidden="true">
-      <defs>
-        <filter id="mouse-glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="1.6" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      {/* body */}
-      <path d="M20 2C10 2 5 9 5 19v14c0 10 6 17 15 17s15-7 15-17V19C35 9 30 2 20 2z" fill="rgb(255 255 255 / 0.03)" stroke={EDGE} strokeWidth="1.4" />
-      {/* left / right buttons */}
-      <path d="M19.2 3.2C11 3.6 6.4 10 6.4 19v1.6h12.8z" fill={on('L')} filter={part === 'L' ? 'url(#mouse-glow)' : undefined} />
-      <path d="M20.8 3.2C29 3.6 33.6 10 33.6 19v1.6H20.8z" fill={on('R')} filter={part === 'R' ? 'url(#mouse-glow)' : undefined} />
-      <path d="M20 3v17.6M5.6 20.6h28.8" stroke={EDGE} strokeWidth="1" />
-      {/* wheel */}
-      <rect x="17.6" y="8" width="4.8" height="9" rx="2.4" fill={part === 'M' ? LIT : '#15171e'} stroke={EDGE} strokeWidth="1" filter={part === 'M' ? 'url(#mouse-glow)' : undefined} />
-      {/* side buttons (left flank): M5 forward (upper), M4 back (lower) */}
-      <rect x="1.2" y="23" width="4.4" height="7" rx="1.6" fill={part === 'M5' ? LIT : '#15171e'} stroke={EDGE} strokeWidth="1" filter={part === 'M5' ? 'url(#mouse-glow)' : undefined} />
-      <rect x="1.2" y="31.5" width="4.4" height="7" rx="1.6" fill={part === 'M4' ? LIT : '#15171e'} stroke={EDGE} strokeWidth="1" filter={part === 'M4' ? 'url(#mouse-glow)' : undefined} />
+    <svg viewBox="0 0 32 44" className="h-10 w-8" fill="none" aria-hidden="true">
+      <rect x="5" y="2" width="22" height="38" rx="11" stroke={LINE} strokeWidth="1.5" />
+      <path d="M5 17h22M16 2v15" stroke={LINE} strokeWidth="1.5" />
+      <path d="M15.25 2.75A10.25 10.25 0 0 0 5.75 13v3.25h9.5z" fill={fill('L')} />
+      <path d="M16.75 2.75A10.25 10.25 0 0 1 26.25 13v3.25h-9.5z" fill={fill('R')} />
+      <rect x="14" y="6.5" width="4" height="7" rx="2" fill={part === 'M' ? LIT : '#0a0b10'} stroke={part === 'M' ? LIT : LINE} strokeWidth="1.5" />
+      <rect x="1" y="20" width="3" height="6" rx="1.5" fill={part === 'M5' ? LIT : 'none'} stroke={part === 'M5' ? LIT : LINE} strokeWidth="1.2" />
+      <rect x="1" y="28" width="3" height="6" rx="1.5" fill={part === 'M4' ? LIT : 'none'} stroke={part === 'M4' ? LIT : LINE} strokeWidth="1.2" />
     </svg>
   );
 }
 
-/** 被動技能：常駐運轉的符文環 */
+/** 被動技能：簡潔的常駐圓環 */
 function PassiveGlyph() {
   return (
-    <svg viewBox="0 0 40 40" className="size-11" aria-hidden="true">
-      <g className="origin-center animate-[spin_18s_linear_infinite]" style={{ transformBox: 'fill-box' }}>
-        <circle cx="20" cy="20" r="17" fill="none" stroke="rgb(228 180 68 / 0.55)" strokeWidth="1.2" strokeDasharray="3 4" />
-      </g>
-      <path d="M20 6l12 7v14l-12 7-12-7V13z" fill="rgb(228 180 68 / 0.08)" stroke="rgb(228 180 68 / 0.7)" strokeWidth="1.2" />
-      <path d="M20 12.5c1.2 3.7 3.8 6.3 7.5 7.5-3.7 1.2-6.3 3.8-7.5 7.5-1.2-3.7-3.8-6.3-7.5-7.5 3.7-1.2 6.3-3.8 7.5-7.5z" fill="#f4df97" />
+    <svg viewBox="0 0 32 32" className="size-9" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.5" stroke="rgb(255 255 255 / 0.14)" strokeWidth="1.5" />
+      <path d="M16 3.5a12.5 12.5 0 0 1 12.5 12.5" stroke={LIT} strokeWidth="1.8" strokeLinecap="round" className="origin-center animate-[spin_6s_linear_infinite]" style={{ transformBox: 'view-box' }} />
+      <circle cx="16" cy="16" r="3.2" fill={LIT} />
     </svg>
   );
 }
 
 /**
- * 技能前方的大型按鍵提示（約兩行高的方格）
- * - 滑鼠鍵：滑鼠圖示，觸發鍵發亮
- * - 鍵盤鍵：立體鍵帽
- * - 被動：符文環
- * - 終極技：外圈加上金色光暈與 ULT 標記
+ * 技能前方的大型按鍵提示（約兩行高的方格），扁平簡約風格
+ * - 滑鼠鍵：滑鼠線稿，觸發鍵亮起
+ * - 鍵盤鍵：細框鍵帽
+ * - 被動：常駐圓環
+ * - 終極技：亮色外框與 ULT 標記
  */
 export function KeybindBadge({ keybind, type }: { keybind: string; type?: string }) {
   const key = (keybind || '').trim().toUpperCase();
@@ -268,15 +252,13 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
   return (
     <div
       className={cn(
-        'relative flex size-[4.5rem] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border',
-        isUlt
-          ? 'border-sky-300/60 bg-gradient-to-b from-sky-400/20 to-sky-900/20 shadow-[0_0_22px_-4px_rgb(228_180_68/0.75)]'
-          : 'border-white/10 bg-gradient-to-b from-zinc-800/70 to-zinc-950/80'
+        'relative flex size-[4.5rem] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border bg-zinc-900/60',
+        isUlt ? 'border-sky-400/70 shadow-[0_0_18px_-6px_rgb(228_180_68/0.8)]' : 'border-white/10'
       )}
       title={mouse ? `滑鼠${mouse.label}（${key}）` : isPassive ? '被動技能（常駐生效）' : key || undefined}
     >
       {isUlt && (
-        <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full border border-sky-300/60 bg-zinc-950 px-1.5 font-display text-[9px] font-bold tracking-widest text-sky-200">
+        <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-sky-400 px-1.5 text-[9px] leading-4 font-bold tracking-wider text-zinc-950">
           ULT
         </span>
       )}
@@ -284,20 +266,20 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
       {isPassive ? (
         <>
           <PassiveGlyph />
-          <span className="text-[10px] font-medium text-sky-200/80">被動</span>
+          <span className="text-[10px] font-medium text-zinc-400">被動</span>
         </>
       ) : mouse ? (
         <>
           <MouseGlyph part={mouse.part} />
-          <span className="text-[10px] font-medium text-zinc-300">{mouse.label}</span>
+          <span className="text-[10px] font-medium text-zinc-400">{mouse.label}</span>
         </>
       ) : (
         <span
           className={cn(
-            'flex items-center justify-center rounded-lg border border-white/15 border-b-[4px] border-b-black/60 bg-gradient-to-b from-zinc-600 to-zinc-800 font-display font-bold text-zinc-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_2px_6px_rgb(0_0_0/0.5)]',
-            key.length <= 1 ? 'size-11 text-xl' : key.length <= 3 ? 'h-10 min-w-11 px-1.5 text-sm' : 'h-9 min-w-12 px-1.5 text-[10px] tracking-wide',
+            'flex items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] font-sans font-semibold text-zinc-50 shadow-[inset_0_-2px_0_rgb(255_255_255/0.08)]',
+            key.length <= 1 ? 'size-11 text-lg' : key.length <= 3 ? 'h-10 min-w-11 px-2 text-sm' : 'h-9 min-w-12 px-1.5 text-[10px]',
             !key && 'text-zinc-500',
-            isUlt && 'from-sky-500 to-sky-700 text-zinc-950 border-sky-200/50'
+            isUlt && 'border-sky-400/70 text-sky-200'
           )}
         >
           {key || '—'}
