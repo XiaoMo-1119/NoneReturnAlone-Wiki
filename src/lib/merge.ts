@@ -1,0 +1,198 @@
+import type { DesignDatabase } from '../types/schema';
+
+/**
+ * 三方合併（base = 上次載入／存檔時的版本，mine = 我現在的版本，theirs = GitHub 上最新版本）。
+ *
+ * - 只有我改過的欄位會套用我的版本，別人改過的欄位保留別人的版本。
+ * - 有 id 的陣列（角色、勢力、技能、武器…）逐筆合併，新增與刪除都會保留。
+ * - 只有「兩邊都改了同一個欄位、而且改得不一樣」才算衝突，交給使用者選擇。
+ */
+
+export type ConflictChoice = 'mine' | 'theirs';
+
+export interface MergeConflict {
+  /** 穩定的路徑字串，用來記住使用者的選擇 */
+  key: string;
+  /** 給人看的位置，例如「角色 M001 雅典娜 › 角色故事」 */
+  label: string;
+  mine: unknown;
+  theirs: unknown;
+}
+
+export interface MergeResult {
+  merged: DesignDatabase;
+  conflicts: MergeConflict[];
+}
+
+const TOP_LABELS: Record<string, string> = {
+  meta: '網站設定',
+  characters: '角色',
+  factions: '勢力',
+  guidelines: '設計規範',
+  changelogs: '更新紀錄',
+};
+
+const FIELD_LABELS: Record<string, string> = {
+  name: '名稱',
+  englishName: '英文名稱',
+  story: '故事',
+  lore: '勢力介紹',
+  motto: '勢力標語',
+  details: '設定資料',
+  gallery: '圖庫',
+  classTitle: '稱號',
+  roles: '定位',
+  status: '設計進度',
+  gameplaySummary: '玩法簡介',
+  profile: '人物設定',
+  stats: '基礎數值',
+  weapons: '武器',
+  skills: '技能',
+  talents: '局外天賦',
+  upgrades: '局內強化',
+  drafts: '靈感草稿',
+  coverImage: '封面圖',
+  visualSlots: '視覺圖',
+  sortOrder: '排序',
+  factionId: '所屬勢力',
+  gender: '性別',
+  defaultWeapon: '預設武器',
+  coreEffect: '核心效果',
+  specialRules: '特殊判定',
+  personality: '性格',
+  backgroundAndRelations: '背景與人際關係',
+  quote: '代表台詞',
+  flagImage: '旗幟',
+  accentColor: '代表色',
+  aiReadingPolicy: 'AI 閱讀規則',
+};
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function isIdArray(v: unknown): v is Array<Record<string, unknown> & { id: string }> {
+  return (
+    Array.isArray(v) &&
+    v.every((x) => isPlainObject(x) && typeof x.id === 'string' && x.id !== '')
+  );
+}
+
+function hasUniqueIds(arr: Array<{ id: string }>): boolean {
+  return new Set(arr.map((x) => x.id)).size === arr.length;
+}
+
+export function deepEqual(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((x, i) => deepEqual(x, b[i]));
+  }
+  if (isPlainObject(a) && isPlainObject(b)) {
+    const ka = Object.keys(a).filter((k) => a[k] !== undefined);
+    const kb = Object.keys(b).filter((k) => b[k] !== undefined);
+    return ka.length === kb.length && ka.every((k) => deepEqual(a[k], b[k]));
+  }
+  return false;
+}
+
+interface Ctx {
+  conflicts: MergeConflict[];
+  resolutions: Record<string, ConflictChoice>;
+}
+
+function itemLabel(item: Record<string, unknown> | undefined, id: string): string {
+  const name = item && typeof item.name === 'string' && item.name ? ` ${item.name}` : '';
+  return `${id}${name}`;
+}
+
+function merge3(
+  base: unknown,
+  mine: unknown,
+  theirs: unknown,
+  keyPath: string[],
+  labelPath: string[],
+  ctx: Ctx
+): unknown {
+  if (deepEqual(mine, theirs)) return mine;
+  if (deepEqual(base, mine)) return theirs;
+  if (deepEqual(base, theirs)) return mine;
+
+  // 兩邊都是物件：逐欄位合併
+  if (isPlainObject(mine) && isPlainObject(theirs) && (base === undefined || isPlainObject(base))) {
+    const b = (base ?? {}) as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    const keys = [...Object.keys(mine), ...Object.keys(theirs).filter((k) => !(k in mine))];
+    for (const k of keys) {
+      const label = keyPath.length === 0 ? TOP_LABELS[k] || k : FIELD_LABELS[k] || k;
+      const v = merge3(b[k], mine[k], theirs[k], [...keyPath, k], [...labelPath, label], ctx);
+      if (v !== undefined) out[k] = v;
+    }
+    return out;
+  }
+
+  // 兩邊都是有 id 的陣列：逐筆合併
+  if (
+    isIdArray(mine) &&
+    isIdArray(theirs) &&
+    (base === undefined || isIdArray(base)) &&
+    hasUniqueIds(mine) &&
+    hasUniqueIds(theirs)
+  ) {
+    const b = (base ?? []) as Array<Record<string, unknown> & { id: string }>;
+    const bMap = new Map(b.map((x) => [x.id, x]));
+    const mMap = new Map(mine.map((x) => [x.id, x]));
+    const tMap = new Map(theirs.map((x) => [x.id, x]));
+    const ids = [
+      ...mine.map((x) => x.id),
+      ...theirs.map((x) => x.id).filter((id) => !mMap.has(id)),
+    ];
+    const out: unknown[] = [];
+    for (const id of ids) {
+      const bi = bMap.get(id);
+      const mi = mMap.get(id);
+      const ti = tMap.get(id);
+      const v = merge3(
+        bi,
+        mi,
+        ti,
+        [...keyPath, `#${id}`],
+        [...labelPath, itemLabel(mi ?? ti ?? bi, id)],
+        ctx
+      );
+      if (v !== undefined) out.push(v);
+    }
+    return out;
+  }
+
+  // 真正的衝突：兩邊都改了同一個值
+  const key = keyPath.join('/');
+  const choice = ctx.resolutions[key];
+  if (!choice) {
+    ctx.conflicts.push({ key, label: labelPath.filter(Boolean).join(' › '), mine, theirs });
+  }
+  return choice === 'theirs' ? theirs : mine;
+}
+
+/** 存檔時間戳每次都會變，不參與合併 */
+function withoutTimestamp(db: DesignDatabase): DesignDatabase {
+  return { ...db, meta: { ...db.meta, updatedAt: '' } };
+}
+
+export function mergeDatabases(
+  base: DesignDatabase,
+  mine: DesignDatabase,
+  theirs: DesignDatabase,
+  resolutions: Record<string, ConflictChoice> = {}
+): MergeResult {
+  const ctx: Ctx = { conflicts: [], resolutions };
+  const merged = merge3(
+    withoutTimestamp(base),
+    withoutTimestamp(mine),
+    withoutTimestamp(theirs),
+    [],
+    [],
+    ctx
+  ) as DesignDatabase;
+  merged.meta = { ...merged.meta, updatedAt: mine.meta.updatedAt };
+  return { merged, conflicts: ctx.conflicts };
+}

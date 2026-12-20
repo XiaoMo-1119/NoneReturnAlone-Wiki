@@ -33,6 +33,8 @@ import { AiHubPage } from './components/AiHubPage';
 import { HomePage } from './components/HomePage';
 import { CommandPalette } from './components/CommandPalette';
 import { BrandMark } from './components/ui';
+import { ConflictModal } from './components/ConflictModal';
+import { mergeDatabases, type ConflictChoice, type MergeConflict } from './lib/merge';
 
 type RouteState =
   | { view: 'home' }
@@ -74,6 +76,10 @@ export default function App() {
 
   const [pendingUploads, setPendingUploads] = useState<Map<string, PendingBinaryUpload>>(new Map());
   const [saving, setSaving] = useState(false);
+  const [conflictPrompt, setConflictPrompt] = useState<{
+    conflicts: MergeConflict[];
+    resolve: (choices: Record<string, ConflictChoice> | null) => void;
+  } | null>(null);
   const [toast, setToast] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -187,8 +193,24 @@ export default function App() {
           text: `已寫入本機硬碟（共更新 ${res.writtenCount} 個檔案，包含 database.json、llms.txt、AI Markdown 與圖檔）。`,
         });
       } else if (ghConfig.token) {
-        const res = await saveToGitHub(ghConfig, db, uploadsList);
-        setSavedSnapshot(JSON.stringify(db));
+        const base = JSON.parse(savedSnapshot) as DesignDatabase;
+        const mineAtSave = db;
+        const resolveConflicts = (conflicts: MergeConflict[]) =>
+          new Promise<Record<string, ConflictChoice> | null>((resolve) =>
+            setConflictPrompt({
+              conflicts,
+              resolve: (choices) => {
+                setConflictPrompt(null);
+                resolve(choices);
+              },
+            })
+          );
+        const res = await saveToGitHub(ghConfig, base, db, uploadsList, resolveConflicts);
+        setSavedSnapshot(JSON.stringify(res.saved));
+        // 換成合併後的版本；存檔期間又改的內容疊加在上面保留
+        setDb((prev) =>
+          !prev || prev === mineAtSave ? res.saved : mergeDatabases(mineAtSave, prev, res.saved).merged
+        );
         // 只移除這次已上傳的圖檔，存檔期間新加入的圖會保留到下次存檔
         setPendingUploads((prev) => {
           const next = new Map(prev);
@@ -197,7 +219,9 @@ export default function App() {
         });
         setToast({
           type: 'success',
-          text: '已推送至 GitHub，可以繼續編輯與存檔。公開網站約 30–60 秒後更新。',
+          text: res.mergedRemote
+            ? '已推送至 GitHub，並同時合併了其他人剛存的修改。公開網站約 30–60 秒後更新。'
+            : '已推送至 GitHub，可以繼續編輯與存檔。公開網站約 30–60 秒後更新。',
           linkUrl: res.commitUrl,
           linkLabel: `查看 Commit (${res.commitSha.slice(0, 7)})`,
         });
@@ -683,6 +707,10 @@ export default function App() {
           ))}
         </div>
       </nav>
+
+      {conflictPrompt && (
+        <ConflictModal conflicts={conflictPrompt.conflicts} onDone={conflictPrompt.resolve} />
+      )}
 
       {db && (
         <CommandPalette
