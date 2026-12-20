@@ -339,7 +339,7 @@ export function CharacterDetailPage({
   return (
     <div className="space-y-6 pb-16">
       {/* Top Sticky Sub-Nav */}
-      <div className="sticky top-12 z-20 -mx-4 border-b border-white/5 bg-zinc-950/80 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
+      <div className="sticky top-16 z-20 -mx-4 border-b border-white/5 bg-zinc-950/80 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
@@ -508,12 +508,6 @@ export function CharacterDetailPage({
                         {faction.name}
                       </span>
                     )}
-                    <RoleMultiSelect
-                      roles={roles}
-                      editable={isEditorMode}
-                      onChange={(next) => onUpdateCharacter(withUpdatedRoles(character, next))}
-                    />
-                    <StatusBadge status={character.status} />
                     {genderZh && (
                       <span
                         title={genderBilingual}
@@ -522,6 +516,11 @@ export function CharacterDetailPage({
                         {genderZh}
                       </span>
                     )}
+                    <RoleMultiSelect
+                      roles={roles}
+                      editable={isEditorMode}
+                      onChange={(next) => onUpdateCharacter(withUpdatedRoles(character, next))}
+                    />
                   </div>
 
                   <div className="flex flex-wrap items-baseline gap-3 pt-1">
@@ -531,11 +530,6 @@ export function CharacterDetailPage({
                     {character.englishName && (
                       <span className="font-display text-lg tracking-[0.2em] text-sky-400 uppercase">
                         {character.englishName}
-                      </span>
-                    )}
-                    {character.title && (
-                      <span className="rounded-full border border-zinc-700 bg-zinc-800/70 px-3 py-0.5 text-xs font-medium text-zinc-200">
-                        「{character.title}」
                       </span>
                     )}
                   </div>
@@ -559,26 +553,26 @@ export function CharacterDetailPage({
               {/* Meta Key-Value Row */}
               <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5 sm:grid-cols-4 [&>div]:bg-zinc-950/70 [&>div]:p-3.5">
                 <div>
-                  <div className="text-[11px] text-zinc-500">職階</div>
+                  <div className="text-[0.6875rem] text-zinc-500">稱號</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100">
                     {character.classTitle || '—'}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-zinc-500">預設武器</div>
+                  <div className="text-[0.6875rem] text-zinc-500">預設武器</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100">
                     {character.defaultWeapon || '—'}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-zinc-500">專屬資源</div>
+                  <div className="text-[0.6875rem] text-zinc-500">專屬資源</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100">
                     {character.stats.uniqueResource || '—'}
                     {character.stats.resourceMax ? ` (上限 ${character.stats.resourceMax})` : ''}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-zinc-500">種族 / 身高</div>
+                  <div className="text-[0.6875rem] text-zinc-500">種族 / 身高</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100 tabular-nums">
                     {character.profile.race || '—'}
                     {character.profile.height ? ` · ${character.profile.height} cm` : ''}
@@ -602,7 +596,7 @@ export function CharacterDetailPage({
                     {character.profile.quote}
                   </blockquote>
                   {character.name && (
-                    <figcaption className="mt-1 text-[11px] text-zinc-500">— {character.name}</figcaption>
+                    <figcaption className="mt-1 text-[0.6875rem] text-zinc-500">— {character.name}</figcaption>
                   )}
                 </figure>
               )}
@@ -628,6 +622,9 @@ export function CharacterDetailPage({
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 靈感草稿 <strong className="text-zinc-100">{character.drafts.length}</strong>
               </span>
+              <div className="ml-auto">
+                <StatusBadge status={character.status} />
+              </div>
             </div>
           </div>
         </div>
@@ -723,11 +720,11 @@ export function CharacterDetailPage({
             <div className="mb-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <h3 className="text-xs font-semibold text-zinc-300">其他參考圖</h3>
-                <span className="rounded-full bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 tabular-nums">
+                <span className="rounded-full bg-zinc-800 px-1.5 py-0.5 font-mono text-[0.625rem] text-zinc-400 tabular-nums">
                   {extraGallery.length}
                 </span>
               </div>
-              <span className="text-[11px] text-zinc-500">臉部設定、配色表、概念草圖等額外圖檔</span>
+              <span className="text-[0.6875rem] text-zinc-500">臉部設定、配色表、概念草圖等額外圖檔</span>
             </div>
 
             {extraGallery.length === 0 ? (
@@ -755,11 +752,11 @@ export function CharacterDetailPage({
                           loading="lazy"
                           className="size-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
                         />
-                        <span className="absolute top-2 left-2 rounded bg-zinc-950/85 px-1.5 py-0.5 text-[10px] font-medium text-zinc-200 ring-1 ring-zinc-700">
+                        <span className="absolute top-2 left-2 rounded bg-zinc-950/85 px-1.5 py-0.5 text-[0.625rem] font-medium text-zinc-200 ring-1 ring-zinc-700">
                           {img.category}
                         </span>
                         {isCover && (
-                          <span className="absolute top-2 right-2 inline-flex items-center gap-0.5 rounded bg-sky-500/90 px-1.5 py-0.5 text-[10px] font-bold text-zinc-950">
+                          <span className="absolute top-2 right-2 inline-flex items-center gap-0.5 rounded bg-sky-500/90 px-1.5 py-0.5 text-[0.625rem] font-bold text-zinc-950">
                             <Star className="size-2.5 fill-current" />
                             封面
                           </span>
@@ -770,7 +767,7 @@ export function CharacterDetailPage({
                           {img.label || '未命名圖片'}
                         </div>
                         {img.note && (
-                          <p className="line-clamp-1 text-[11px] text-zinc-500">{img.note}</p>
+                          <p className="line-clamp-1 text-[0.6875rem] text-zinc-500">{img.note}</p>
                         )}
                         {isEditorMode && (
                           <div className="flex items-center justify-between gap-1 pt-1">
@@ -780,12 +777,12 @@ export function CharacterDetailPage({
                                 onClick={() =>
                                   onUpdateCharacter({ ...character, coverImage: img.path })
                                 }
-                                className="text-[11px] font-medium text-sky-400 hover:underline"
+                                className="text-[0.6875rem] font-medium text-sky-400 hover:underline"
                               >
                                 設為封面
                               </button>
                             ) : (
-                              <span className="text-[11px] text-zinc-500">目前封面</span>
+                              <span className="text-[0.6875rem] text-zinc-500">目前封面</span>
                             )}
                             <div className="flex items-center gap-1">
                               <button
@@ -907,11 +904,9 @@ export function CharacterDetailPage({
           )
         }
       >
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatTile label="基礎生命值" value={character.stats.hp} unit="HP" />
-          <StatTile label="初始護盾" value={character.stats.initialShield} unit="SHD" />
           <StatTile label="耐力上限" value={character.stats.stamina} unit="STA" />
-          <StatTile label="移速倍率" value={character.stats.moveSpeedMult} unit="×" />
           <StatTile label="閃避消耗" value={character.stats.dodgeCost} unit="STA" />
           <StatTile label="仇恨倍率" value={character.stats.threatMult} unit="×" />
         </div>
@@ -1188,13 +1183,13 @@ export function CharacterDetailPage({
                           </h3>
                           <span className="font-mono text-xs text-zinc-500">{sk.id}</span>
                           {sk.type && (
-                            <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-300">
+                            <span className="rounded bg-zinc-800 px-2 py-0.5 text-[0.6875rem] font-medium text-zinc-300">
                               {sk.type}
                             </span>
                           )}
                           <StatusBadge status={sk.status} />
                           {sk.sourceVersion && (
-                            <span className="font-mono text-[11px] text-zinc-500">
+                            <span className="font-mono text-[0.6875rem] text-zinc-500">
                               {sk.sourceVersion}
                             </span>
                           )}
@@ -1358,7 +1353,7 @@ export function CharacterDetailPage({
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-mono text-[11px] font-semibold text-sky-400">
+                          <span className="font-mono text-[0.6875rem] font-semibold text-sky-400">
                             {t.id}
                           </span>
                           {t.name && (
@@ -1403,7 +1398,7 @@ export function CharacterDetailPage({
                         {t.effectAndCondition || '尚未填寫效果。'}
                       </p>
                       {(t.prerequisiteId || t.maxLevel || t.source) && (
-                        <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-zinc-500">
+                        <div className="mt-2 flex flex-wrap gap-2 text-[0.6875rem] text-zinc-500">
                           {t.prerequisiteId && <span>前置：{t.prerequisiteId}</span>}
                           {t.maxLevel && <span>上限：Lv.{t.maxLevel}</span>}
                           {t.source && <span>來源：{t.source}</span>}
@@ -1469,7 +1464,7 @@ export function CharacterDetailPage({
                       {u.name || '（預留強化項目）'}
                     </span>
                     {u.linkedId && (
-                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[0.6875rem] text-zinc-300">
                         關聯 {u.linkedId}
                       </span>
                     )}
@@ -1514,7 +1509,7 @@ export function CharacterDetailPage({
                     {u.effect}
                   </p>
                 )}
-                <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-zinc-500">
+                <div className="mt-2 flex flex-wrap gap-3 text-[0.6875rem] text-zinc-500">
                   {u.rarity && <span>稀有度：{u.rarity}</span>}
                   {u.maxStack && <span>疊加上限：{u.maxStack}</span>}
                   {u.mutuallyExclusive && <span>互斥：{u.mutuallyExclusive}</span>}
@@ -1569,12 +1564,12 @@ export function CharacterDetailPage({
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {d.category && (
-                      <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-medium text-amber-200">
+                      <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[0.6875rem] font-medium text-amber-200">
                         {d.category}
                       </span>
                     )}
                     {d.source && (
-                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[11px] text-zinc-400">
+                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[0.6875rem] text-zinc-400">
                         {d.source}
                       </span>
                     )}
@@ -1640,7 +1635,7 @@ export function CharacterDetailPage({
             />
             <div className="mt-3 flex w-full items-center justify-between gap-4 rounded-lg bg-zinc-900/90 px-4 py-2 text-xs text-zinc-200">
               <div>
-                <span className="mr-2 rounded bg-zinc-800 px-1.5 py-0.5 text-[11px]">
+                <span className="mr-2 rounded bg-zinc-800 px-1.5 py-0.5 text-[0.6875rem]">
                   {lightboxItems[lightboxIdx].category}
                 </span>
                 <span className="font-semibold">{lightboxItems[lightboxIdx].label}</span>
@@ -1715,7 +1710,7 @@ export function CharacterDetailPage({
         }
       >
         <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="角色名">
               <input
                 className={inputClass}
@@ -1728,13 +1723,6 @@ export function CharacterDetailPage({
                 className={inputClass}
                 value={heroDraft.englishName}
                 onChange={(e) => setHeroDraft({ ...heroDraft, englishName: e.target.value })}
-              />
-            </Field>
-            <Field label="稱號">
-              <input
-                className={inputClass}
-                value={heroDraft.title}
-                onChange={(e) => setHeroDraft({ ...heroDraft, title: e.target.value })}
               />
             </Field>
           </div>
@@ -1752,7 +1740,7 @@ export function CharacterDetailPage({
                 ))}
               </select>
             </Field>
-            <Field label="職階">
+            <Field label="稱號">
               <input
                 className={inputClass}
                 value={heroDraft.classTitle}
@@ -1761,7 +1749,7 @@ export function CharacterDetailPage({
             </Field>
           </div>
           <Field label="角色定位（可多選）" hint="點擊 + 新增多個定位">
-            <div className="flex min-h-[38px] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
+            <div className="flex min-h-[2.375rem] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
               <RoleMultiSelect
                 size="md"
                 editable
@@ -2081,7 +2069,7 @@ export function CharacterDetailPage({
         }
       >
         <div className="space-y-3">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Field label="基礎生命值">
               <input
                 className={cn(inputClass, 'font-mono')}
@@ -2089,25 +2077,11 @@ export function CharacterDetailPage({
                 onChange={(e) => setStatsDraft({ ...statsDraft, hp: e.target.value })}
               />
             </Field>
-            <Field label="初始護盾">
-              <input
-                className={cn(inputClass, 'font-mono')}
-                value={statsDraft.initialShield}
-                onChange={(e) => setStatsDraft({ ...statsDraft, initialShield: e.target.value })}
-              />
-            </Field>
             <Field label="耐力上限">
               <input
                 className={cn(inputClass, 'font-mono')}
                 value={statsDraft.stamina}
                 onChange={(e) => setStatsDraft({ ...statsDraft, stamina: e.target.value })}
-              />
-            </Field>
-            <Field label="移速倍率">
-              <input
-                className={cn(inputClass, 'font-mono')}
-                value={statsDraft.moveSpeedMult}
-                onChange={(e) => setStatsDraft({ ...statsDraft, moveSpeedMult: e.target.value })}
               />
             </Field>
             <Field label="閃避消耗">
@@ -2265,7 +2239,7 @@ export function CharacterDetailPage({
                         <button
                           type="button"
                           onClick={() => setDraftImages(draftImages.filter((_, k) => k !== i))}
-                          className="absolute top-1 right-1 rounded bg-zinc-950/90 px-1.5 py-0.5 text-[10px] text-rose-300 ring-1 ring-rose-500/40 hover:bg-rose-500/20"
+                          className="absolute top-1 right-1 rounded bg-zinc-950/90 px-1.5 py-0.5 text-[0.625rem] text-rose-300 ring-1 ring-rose-500/40 hover:bg-rose-500/20"
                         >
                           移除
                         </button>
@@ -3116,10 +3090,10 @@ function FixedSlotCard({
       <div className="flex items-center justify-between gap-2 border-b border-zinc-800/80 bg-zinc-900/70 px-2.5 py-2">
         <div className="min-w-0">
           <div className="truncate text-xs font-bold text-zinc-100">{label}</div>
-          <div className="truncate font-mono text-[10px] text-zinc-500">{enLabel}</div>
+          <div className="truncate font-mono text-[0.625rem] text-zinc-500">{enLabel}</div>
         </div>
         {isCover && (
-          <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-sky-500/90 px-1.5 py-0.5 text-[10px] font-bold text-zinc-950">
+          <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-sky-500/90 px-1.5 py-0.5 text-[0.625rem] font-bold text-zinc-950">
             <Star className="size-2.5 fill-current" />
             封面
           </span>
@@ -3146,7 +3120,7 @@ function FixedSlotCard({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="text-[11px] font-medium text-zinc-300 hover:text-sky-300"
+                  className="text-[0.6875rem] font-medium text-zinc-300 hover:text-sky-300"
                 >
                   更換
                 </button>
@@ -3154,7 +3128,7 @@ function FixedSlotCard({
                   <button
                     type="button"
                     onClick={onSetCover}
-                    className="text-[11px] font-medium text-sky-400 hover:underline"
+                    className="text-[0.6875rem] font-medium text-sky-400 hover:underline"
                   >
                     設為封面
                   </button>
@@ -3178,7 +3152,7 @@ function FixedSlotCard({
         >
           <Upload className="size-5 text-zinc-500" />
           <span className="text-xs font-medium">上傳{label}</span>
-          <span className="text-[10px] text-zinc-600">點擊或拖曳圖片</span>
+          <span className="text-[0.625rem] text-zinc-600">點擊或拖曳圖片</span>
         </div>
       ) : (
         <div className="flex aspect-[3/4] flex-col items-center justify-center gap-1.5 p-3 text-center text-zinc-600">
@@ -3283,8 +3257,8 @@ function WeaponImageSlot({
           className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 border border-dashed border-zinc-700/80 bg-zinc-950/60 p-3 text-center text-zinc-400 transition-colors hover:border-sky-500/60 hover:text-sky-200"
         >
           <Upload className="size-4 text-zinc-500" />
-          <span className="text-[11px] font-medium">拖曳或點擊插入武器圖片</span>
-          <span className="text-[10px] text-zinc-500">最多 {MAX_WEAPON_IMAGES} 張</span>
+          <span className="text-[0.6875rem] font-medium">拖曳或點擊插入武器圖片</span>
+          <span className="text-[0.625rem] text-zinc-500">最多 {MAX_WEAPON_IMAGES} 張</span>
         </button>
       )}
 
@@ -3322,7 +3296,7 @@ function WeaponImageSlot({
           <button
             type="button"
             onClick={() => pick('replace')}
-            className="text-[11px] font-medium text-sky-400 hover:underline"
+            className="text-[0.6875rem] font-medium text-sky-400 hover:underline"
           >
             更換這張
           </button>
@@ -3332,7 +3306,7 @@ function WeaponImageSlot({
               onRemove(current);
               setActive(Math.max(current - 1, 0));
             }}
-            className="text-[11px] text-zinc-500 hover:text-rose-300"
+            className="text-[0.6875rem] text-zinc-500 hover:text-rose-300"
           >
             移除這張
           </button>
@@ -3430,7 +3404,7 @@ function InfoTile({
 }) {
   return (
     <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3.5">
-      <div className="text-[11px] font-medium text-zinc-500">{label}</div>
+      <div className="text-[0.6875rem] font-medium text-zinc-500">{label}</div>
       <div
         className={cn(
           'mt-1 text-sm text-zinc-200',
@@ -3448,12 +3422,12 @@ function InfoTile({
 function StatTile({ label, value, unit }: { label: string; value?: string; unit: string }) {
   return (
     <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
-      <div className="text-[11px] text-zinc-500">{label}</div>
+      <div className="text-[0.6875rem] text-zinc-500">{label}</div>
       <div className="mt-1 flex items-baseline gap-1 font-mono tabular-nums">
         <span className={cn('font-display text-2xl font-bold', value ? 'text-zinc-50' : 'text-zinc-600')}>
           {value || '—'}
         </span>
-        {value && <span className="text-[11px] text-zinc-500">{unit}</span>}
+        {value && <span className="text-[0.6875rem] text-zinc-500">{unit}</span>}
       </div>
     </div>
   );
@@ -3477,7 +3451,7 @@ function MiniSpec({
           : 'border-zinc-800/80 bg-zinc-900/60'
       )}
     >
-      <div className={cn('text-[11px] font-medium', highlight ? 'text-sky-300' : 'text-zinc-500')}>
+      <div className={cn('text-[0.6875rem] font-medium', highlight ? 'text-sky-300' : 'text-zinc-500')}>
         {label}
       </div>
       <div className="mt-0.5 text-pretty text-xs leading-relaxed text-zinc-200">{value}</div>

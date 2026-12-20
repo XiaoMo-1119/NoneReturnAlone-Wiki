@@ -81,9 +81,8 @@ export function renderCharacterMarkdown(c, faction) {
   const lines = [
     `# ${c.id}｜${displayName}${c.englishName ? ` (${c.englishName})` : ''}`,
     '',
-    `- **稱號**：${val(c.title)}`,
     `- **勢力**：${faction ? `${faction.name} (${faction.id})` : c.factionId}`,
-    `- **職階**：${val(c.classTitle)}`,
+    `- **稱號**：${val(c.classTitle)}`,
     `- **定位**：${roles.length ? roles.join(' / ') : '—'}`,
     `- **性別**：${val(genderText)}`,
     `- **預設武器**：${val(c.defaultWeapon)}`,
@@ -118,10 +117,10 @@ export function renderCharacterMarkdown(c, faction) {
 
   const s = c.stats || {};
   lines.push('## 基礎數值');
-  lines.push('| 基礎生命值 | 初始護盾 | 耐力上限 | 移速倍率 | 閃避消耗 | 仇恨倍率 | 專屬資源 | 資源上限 |');
-  lines.push('|---:|---:|---:|---:|---:|---:|---|---:|');
+  lines.push('| 基礎生命值 | 耐力上限 | 閃避消耗 | 仇恨倍率 | 專屬資源 | 資源上限 |');
+  lines.push('|---:|---:|---:|---:|---|---:|');
   lines.push(
-    `| ${val(s.hp)} | ${val(s.initialShield)} | ${val(s.stamina)} | ${val(s.moveSpeedMult)} | ${val(s.dodgeCost)} | ${val(s.threatMult)} | ${val(s.uniqueResource)} | ${val(s.resourceMax)} |`
+    `| ${val(s.hp)} | ${val(s.stamina)} | ${val(s.dodgeCost)} | ${val(s.threatMult)} | ${val(s.uniqueResource)} | ${val(s.resourceMax)} |`
   );
   if (s.resourceRule) lines.push(`- **資源取得與消耗**：${s.resourceRule}`);
   if (s.notes) lines.push(`- **數值備註**：${s.notes}`);
@@ -261,7 +260,7 @@ export function generateAllAiFiles(db) {
     '',
     '# 角色總覽表',
     '',
-    '| ID | 角色名 | 英文名 | 勢力 | 職階 | 定位 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 角色名 | 英文名 | 勢力 | 稱號 | 定位 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {

@@ -291,48 +291,43 @@ export default function App() {
             : 'border-transparent bg-transparent'
         )}
       >
-        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex items-center gap-8">
             <button
               type="button"
               onClick={() => navigate('#/')}
-              className="group flex items-center gap-2.5 text-left"
+              className="group flex items-center gap-3 text-left"
               aria-label="回到首頁"
             >
-              <BrandMark className="size-9 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
-              <div>
-                <div className="font-display text-sm leading-tight font-bold tracking-[0.12em] text-zinc-50">
-                  {db?.meta.projectName || 'NoneReturnAlone'}
-                </div>
-                <div className="hidden text-[10px] leading-tight tracking-wider text-zinc-500 sm:block">
-                  角色與系統設計手冊
-                </div>
-              </div>
+              <BrandMark className="size-11 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
+              <span className="font-display text-xl leading-none font-bold tracking-[0.08em] text-zinc-50 sm:text-2xl">
+                {db?.meta.projectName || 'NoneReturnAlone'}
+              </span>
             </button>
 
             <nav aria-label="主導覽" className="hidden items-center gap-0.5 md:flex">
               <NavTab
                 active={route.view === 'home'}
-                icon={<Home className="size-3.5" />}
+                icon={<Home className="size-5" />}
                 label="首頁"
                 onClick={() => navigate('#/')}
               />
               <NavTab
                 active={route.view === 'roster' || route.view === 'character'}
-                icon={<Users className="size-3.5" />}
+                icon={<Users className="size-5" />}
                 label="角色名冊"
                 onClick={() => navigate('#/roster')}
               />
               <NavTab
                 active={route.view === 'factions'}
-                icon={<Flag className="size-3.5" />}
+                icon={<Flag className="size-5" />}
                 label="勢力背景"
                 onClick={() => navigate('#/factions')}
               />
               {canEdit && (
                 <NavTab
                   active={route.view === 'ai'}
-                  icon={<Bot className="size-3.5" />}
+                  icon={<Bot className="size-5" />}
                   label="AI 讀取與規範"
                   onClick={() => navigate('#/ai')}
                 />
@@ -345,12 +340,12 @@ export default function App() {
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 py-1.5 text-xs text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-200"
+              className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-sm text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-200"
               aria-label="快速搜尋"
             >
-              <Search className="size-3.5" />
-              <span className="hidden lg:inline">搜尋角色、勢力…</span>
-              <kbd className="hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[10px] text-zinc-500 lg:inline">
+              <Search className="size-[1.05rem]" />
+              <span className="hidden whitespace-nowrap xl:inline">搜尋角色、勢力…</span>
+              <kbd className="hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500 xl:inline">
                 Ctrl K
               </kbd>
             </button>
@@ -360,14 +355,14 @@ export default function App() {
                 type="button"
                 onClick={() => setIsEditorMode((v) => !v)}
                 className={cn(
-                  'hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors sm:inline-flex',
+                  'hidden items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors sm:inline-flex',
                   isEditorMode
                     ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
                     : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
                 )}
                 title="快速切換「編輯模式」與「公開訪客預覽模式」"
               >
-                {isEditorMode ? <Unlock className="size-3.5" /> : <Lock className="size-3.5" />}
+                {isEditorMode ? <Unlock className="size-[1.05rem]" /> : <Lock className="size-[1.05rem]" />}
                 {isEditorMode
                   ? localAvailable
                     ? '本機編輯中'
@@ -379,11 +374,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 py-1.5 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-sm font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
               aria-label={canEdit ? '儲存設定' : '編輯者登入'}
             >
-              <Lock className="size-3.5" />
-              <span className="hidden md:inline">{canEdit ? '儲存設定' : '編輯者登入'}</span>
+              <Lock className="size-[1.05rem]" />
+              <span className="hidden whitespace-nowrap lg:inline">{canEdit ? '儲存設定' : '編輯者登入'}</span>
             </button>
           </div>
         </div>
@@ -391,7 +386,7 @@ export default function App() {
 
       {/* Sticky Unsaved Changes Bar (Editor Mode Only) */}
       {isEditorMode && hasUnsavedChanges && (
-        <div className="sticky top-12 z-20 border-b border-sky-500/30 bg-sky-950/90 backdrop-blur">
+        <div className="sticky top-16 z-20 border-b border-sky-500/30 bg-sky-950/90 backdrop-blur">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
             <div className="flex items-center gap-2 text-xs text-sky-100">
               <span className="size-2 rounded-full bg-sky-400" />
@@ -639,7 +634,7 @@ export default function App() {
               type="button"
               onClick={() => (item.hash ? navigate(item.hash) : setPaletteOpen(true))}
               className={cn(
-                'relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-medium transition-colors',
+                'relative flex flex-col items-center gap-0.5 py-2.5 text-[0.625rem] font-medium transition-colors',
                 item.active ? 'text-sky-300' : 'text-zinc-500'
               )}
             >
@@ -694,7 +689,7 @@ function NavTab({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
+        'relative inline-flex h-16 items-center gap-2.5 px-4 whitespace-nowrap text-lg font-medium transition-colors',
         active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
@@ -703,7 +698,7 @@ function NavTab({
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-x-0 -bottom-[10px] transition-opacity duration-300',
+          'pointer-events-none absolute inset-x-0 bottom-0 transition-opacity duration-300',
           active ? 'opacity-100' : 'opacity-0'
         )}
       >

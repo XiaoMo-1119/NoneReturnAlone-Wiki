@@ -129,11 +129,6 @@ export function HomePage({
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="animate-fade-up">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 font-display text-[11px] font-semibold tracking-[0.25em] text-sky-200 uppercase">
-              <span className="size-1.5 animate-glow rounded-full bg-sky-300" />
-              Design Codex · {db.meta.version || 'V1'}
-            </div>
-
             <h1 className="font-display text-5xl leading-[0.95] font-bold tracking-wide sm:text-6xl xl:text-7xl">
               <span className="block text-zinc-100">None Return</span>
               <span className="text-gilded block">Alone</span>
@@ -213,7 +208,7 @@ export function HomePage({
                   )}
                   <div className="absolute inset-x-0 -bottom-px h-2/3 bg-gradient-to-t from-zinc-950 from-[4px] via-zinc-950/70 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
-                    <div className="flex items-center gap-2 text-[11px] font-medium text-zinc-300">
+                    <div className="flex items-center gap-2 text-[0.6875rem] font-medium text-zinc-300">
                       {heroFaction?.flagImage && (
                         <img
                           src={resolveAssetUrl(heroFaction.flagImage, pendingUploads)}
@@ -271,7 +266,7 @@ export function HomePage({
               <div className="mt-1 font-display text-3xl font-bold text-zinc-50 tabular-nums">
                 {s.value}
               </div>
-              <div className="text-[11px] text-zinc-500">{s.sub}</div>
+              <div className="text-[0.6875rem] text-zinc-500">{s.sub}</div>
             </div>
           ))}
         </div>
@@ -332,7 +327,7 @@ export function HomePage({
                     )}
                   </div>
                   <div className="min-w-0">
-                    <div className="font-display text-[10px] tracking-[0.25em] uppercase" style={{ color: accent }}>
+                    <div className="font-display text-[0.625rem] tracking-[0.25em] uppercase" style={{ color: accent }}>
                       {f.englishName || f.id}
                     </div>
                     <div className="mt-0.5 font-serif text-xl font-bold text-zinc-50">{f.name}</div>
@@ -350,7 +345,7 @@ export function HomePage({
                       <span
                         key={m.id}
                         title={m.name || m.id}
-                        className="flex size-7 items-center justify-center overflow-hidden rounded-full border-2 border-zinc-900 bg-zinc-800 font-serif text-[11px] font-bold text-zinc-200"
+                        className="flex size-7 items-center justify-center overflow-hidden rounded-full border-2 border-zinc-900 bg-zinc-800 font-serif text-[0.6875rem] font-bold text-zinc-200"
                       >
                         {m.coverImage ? (
                           <img
@@ -418,7 +413,7 @@ export function HomePage({
                     <div className="absolute inset-x-0 top-0 h-0.5" style={{ backgroundColor: accent }} />
                     <div className="absolute inset-x-0 bottom-0 p-2.5">
                       <div className="font-serif text-sm font-bold text-zinc-50">{c.name}</div>
-                      <div className="truncate text-[10px] text-zinc-400">{c.classTitle || '未定職階'}</div>
+                      <div className="truncate text-[0.625rem] text-zinc-400">{c.classTitle || '未定稱號'}</div>
                     </div>
                   </div>
                 </button>
@@ -434,7 +429,7 @@ export function HomePage({
             <Swords className="size-4 text-sky-400" />
             隊伍定位分布
           </h3>
-          <p className="mt-0.5 text-[11px] text-zinc-500">一名角色可兼任多個定位</p>
+          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">一名角色可兼任多個定位</p>
           <div className="mt-4 space-y-3">
             {roleCounts.map(({ role, count }) => {
               const meta = ROLE_META[role];
@@ -464,7 +459,7 @@ export function HomePage({
             <ScrollText className="size-4 text-sky-400" />
             設計進度
           </h3>
-          <p className="mt-0.5 text-[11px] text-zinc-500">依角色狀態標記統計</p>
+          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">依角色狀態標記統計</p>
           <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-zinc-800">
             {statusCounts.map(({ status, count }) => (
               <div
@@ -498,22 +493,22 @@ export function HomePage({
             <History className="size-4 text-sky-400" />
             設計紀錄
           </h3>
-          <p className="mt-0.5 text-[11px] text-zinc-500">最近的規格調整</p>
+          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">最近的規格調整</p>
           {recentLogs.length === 0 ? (
             <p className="mt-4 text-xs text-zinc-500">尚無修改紀錄。</p>
           ) : (
             <ol className="relative mt-4 space-y-4 border-l border-zinc-800 pl-4">
               {recentLogs.map((log) => (
                 <li key={log.id} className="relative">
-                  <span className="absolute top-1 -left-[21px] size-2.5 rounded-full border-2 border-zinc-900 bg-sky-400" />
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
+                  <span className="absolute top-1 -left-[1.3125rem] size-2.5 rounded-full border-2 border-zinc-900 bg-sky-400" />
+                  <div className="flex flex-wrap items-center gap-1.5 text-[0.6875rem] text-zinc-500">
                     <span className="font-medium text-zinc-300">{log.target}</span>
                     {log.version && <span className="font-mono">{log.version}</span>}
-                    {log.status && <StatusBadge status={log.status} className="px-1.5 py-0 text-[10px]" />}
+                    {log.status && <StatusBadge status={log.status} className="px-1.5 py-0 text-[0.625rem]" />}
                   </div>
                   <div className="mt-0.5 text-xs font-semibold text-zinc-100">{log.item}</div>
                   {log.after && (
-                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-zinc-400">{log.after}</p>
+                    <p className="mt-0.5 line-clamp-2 text-[0.6875rem] leading-relaxed text-zinc-400">{log.after}</p>
                   )}
                 </li>
               ))}
@@ -537,7 +532,7 @@ function SectionTitle({
   return (
     <div className="mb-5 flex items-end justify-between gap-3">
       <div>
-        <div className="font-display text-[11px] font-semibold tracking-[0.3em] text-sky-400/90 uppercase">
+        <div className="font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-sky-400/90 uppercase">
           {eyebrow}
         </div>
         <h2 className="mt-1 font-serif text-2xl font-bold text-zinc-50">{title}</h2>

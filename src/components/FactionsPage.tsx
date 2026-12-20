@@ -102,8 +102,6 @@ export function FactionsPage({
         {sorted.map((f, idx) => {
           const memberCount = characters.filter((c) => c.factionId === f.id).length;
           const flagUrl = resolveAssetUrl(f.flagImage, pendingUploads);
-          const lightIconUrl = resolveAssetUrl(f.iconLightImage, pendingUploads);
-          const darkIconUrl = resolveAssetUrl(f.iconDarkImage, pendingUploads);
 
           return (
             <div
@@ -214,7 +212,7 @@ export function FactionsPage({
                     {f.notes && <MetaRow label="備註" value={f.notes} full />}
                   </div>
 
-                  {/* Visual Assets Column: tall flag on the right, icons below (editor) */}
+                  {/* Visual Assets Column: tall flag on the right */}
                   <div className="order-first flex flex-row gap-2.5 sm:order-last sm:flex-col">
                     <div className="relative flex min-h-48 flex-1 flex-col items-center justify-end overflow-hidden rounded-xl border border-white/5 bg-zinc-950/60 p-3">
                       <div
@@ -232,28 +230,8 @@ export function FactionsPage({
                       ) : (
                         <Flag className="size-6 text-zinc-700" />
                       )}
-                      <span className="relative mt-2 text-[10px] text-zinc-500">勢力旗幟</span>
+                      <span className="relative mt-2 text-[0.625rem] text-zinc-500">勢力旗幟</span>
                     </div>
-                    {(isEditorMode || lightIconUrl) && (
-                      <div className="flex w-24 shrink-0 flex-col items-center justify-center rounded-xl border border-white/5 bg-zinc-950/60 p-2.5 sm:w-auto">
-                        {lightIconUrl ? (
-                          <img src={lightIconUrl} alt="勢力圖示 (白)" className="h-12 object-contain" />
-                        ) : (
-                          <span className="font-mono text-xs text-zinc-700">WHITE</span>
-                        )}
-                        <span className="mt-1 text-[10px] text-zinc-500">勢力圖示 (白)</span>
-                      </div>
-                    )}
-                    {(isEditorMode || darkIconUrl) && (
-                      <div className="flex w-24 shrink-0 flex-col items-center justify-center rounded-xl border border-zinc-800 bg-zinc-200 p-2.5 sm:w-auto">
-                        {darkIconUrl ? (
-                          <img src={darkIconUrl} alt="勢力圖示 (黑)" className="h-12 object-contain" />
-                        ) : (
-                          <span className="font-mono text-xs text-zinc-500">BLACK</span>
-                        )}
-                        <span className="mt-1 text-[10px] text-zinc-700">勢力圖示 (黑)</span>
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -311,7 +289,7 @@ export function FactionsPage({
               <Field label="卡片代表色">
                 <input
                   type="color"
-                  className="h-[38px] w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-950 p-1"
+                  className="h-[2.375rem] w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-950 p-1"
                   value={modal.draft.accentColor || '#38bdf8'}
                   onChange={(e) =>
                     setModal({ ...modal, draft: { ...modal.draft, accentColor: e.target.value } })
@@ -410,8 +388,8 @@ export function FactionsPage({
               />
             </Field>
 
-            {/* Flag & Icon Uploads */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {/* Flag Upload */}
+            <div className="grid grid-cols-1 gap-3">
               <div className="space-y-2">
                 <span className="text-xs font-medium text-zinc-300">勢力旗幟</span>
                 <ImageDropzone
@@ -421,30 +399,6 @@ export function FactionsPage({
                     const up = await prepareImageUpload(file, 'factions', `${modal.draft.id || 'f'}-flag`);
                     onQueueUpload(up);
                     setModal({ ...modal, draft: { ...modal.draft, flagImage: up.path } });
-                  }}
-                />
-              </div>
-              <div className="space-y-2">
-                <span className="text-xs font-medium text-zinc-300">勢力圖示 (白)</span>
-                <ImageDropzone
-                  compact
-                  label="上傳白圖示"
-                  onFile={async (file) => {
-                    const up = await prepareImageUpload(file, 'factions', `${modal.draft.id || 'f'}-white`);
-                    onQueueUpload(up);
-                    setModal({ ...modal, draft: { ...modal.draft, iconLightImage: up.path } });
-                  }}
-                />
-              </div>
-              <div className="space-y-2">
-                <span className="text-xs font-medium text-zinc-300">勢力圖示 (黑)</span>
-                <ImageDropzone
-                  compact
-                  label="上傳黑圖示"
-                  onFile={async (file) => {
-                    const up = await prepareImageUpload(file, 'factions', `${modal.draft.id || 'f'}-black`);
-                    onQueueUpload(up);
-                    setModal({ ...modal, draft: { ...modal.draft, iconDarkImage: up.path } });
                   }}
                 />
               </div>
@@ -472,7 +426,7 @@ export function FactionsPage({
 function MetaRow({ label, value, full = false }: { label: string; value?: string; full?: boolean }) {
   return (
     <div className={cn('rounded-lg border border-white/5 bg-zinc-950/50 px-3 py-2', full && 'col-span-2')}>
-      <div className="text-[10px] font-medium text-zinc-500">{label}</div>
+      <div className="text-[0.625rem] font-medium text-zinc-500">{label}</div>
       <div className={cn('mt-0.5 text-pretty text-xs', value ? 'text-zinc-200' : 'text-zinc-600')}>
         {value || '—'}
       </div>
