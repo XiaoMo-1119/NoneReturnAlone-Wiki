@@ -145,7 +145,7 @@ export function FactionsPage({
                       >
                         {f.id}
                       </span>
-                      <h2 className="font-serif text-2xl font-bold text-zinc-50 transition-colors group-hover/title:text-white group-hover/title:underline group-hover/title:decoration-1 group-hover/title:underline-offset-4">
+                      <h2 className="font-serif text-2xl font-bold text-zinc-50 transition-colors group-hover/title:text-sky-100 group-hover/title:drop-shadow-[0_0_10px_rgba(34,211,238,0.45)]">
                         {f.name}
                       </h2>
                     </div>
