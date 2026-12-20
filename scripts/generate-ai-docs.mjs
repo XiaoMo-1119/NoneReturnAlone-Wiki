@@ -220,12 +220,12 @@ export function generateAllAiFiles(db) {
 
   // 1. Per-character markdown
   for (const c of sortedChars) {
-    files.set(`ai/${c.id}.md`, renderCharacterMarkdown(c, factionMap.get(c.factionId)));
+    files.set(`characters/${c.id}.md`, renderCharacterMarkdown(c, factionMap.get(c.factionId)));
   }
 
   // 2. Factions markdown
   const factionsMd = renderFactionMarkdown(db.factions);
-  files.set('ai/factions.md', factionsMd);
+  files.set('characters/factions.md', factionsMd);
 
   // 3. llms.txt (index)
   const llmsLines = [
@@ -236,7 +236,7 @@ export function generateAllAiFiles(db) {
     '## Core Data Endpoints',
     '- [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)',
     '- [完整結構化 JSON 資料庫](./data/database.json)',
-    '- [所有勢力背景 Markdown](./ai/factions.md)',
+    '- [所有勢力背景 Markdown](./characters/factions.md)',
     '',
     '## Characters',
   ];
@@ -245,7 +245,7 @@ export function generateAllAiFiles(db) {
     const roles = getCharacterRoles(c);
     const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
     const meta = [f?.name, c.classTitle, roles.join('/'), c.status].filter(Boolean).join(' · ');
-    llmsLines.push(`- [${label}](./ai/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`);
+    llmsLines.push(`- [${label}](./characters/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`);
   }
   llmsLines.push('');
   files.set('llms.txt', llmsLines.join('\n'));
@@ -301,5 +301,5 @@ if (isMain) {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, content, 'utf8');
   }
-  console.log(`Generated ${files.size} AI documentation files (llms.txt, llms-full.txt, public/ai/*.md).`);
+  console.log(`Generated ${files.size} AI documentation files (llms.txt, llms-full.txt, public/characters/*.md).`);
 }

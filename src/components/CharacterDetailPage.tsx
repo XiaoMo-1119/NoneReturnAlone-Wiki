@@ -408,7 +408,7 @@ export function CharacterDetailPage({
               {copiedAi ? '已複製給 AI' : '複製 AI Markdown'}
             </button>
             <a
-              href={`./ai/${character.id}.md`}
+              href={`./characters/${character.id}.md`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 font-mono text-xs text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"

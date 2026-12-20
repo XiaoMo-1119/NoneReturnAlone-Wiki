@@ -197,14 +197,14 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   // Per-character markdown
   for (const c of sortedChars) {
     files.push({
-      path: `ai/${c.id}.md`,
+      path: `characters/${c.id}.md`,
       content: renderCharacterMarkdown(c, factionMap.get(c.factionId), db.changelogs),
     });
   }
 
   // Factions markdown
   const factionsMd = renderFactionMarkdown(db.factions);
-  files.push({ path: 'ai/factions.md', content: factionsMd });
+  files.push({ path: 'characters/factions.md', content: factionsMd });
 
   // llms.txt
   const llmsLines = [
@@ -215,7 +215,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     '## Core Data Endpoints',
     '- [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)',
     '- [完整結構化 JSON 資料庫](./data/database.json)',
-    '- [所有勢力背景 Markdown](./ai/factions.md)',
+    '- [所有勢力背景 Markdown](./characters/factions.md)',
     '',
     '## Characters',
   ];
@@ -225,7 +225,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
     const meta = [f?.name, c.classTitle, roles.join('/'), c.status].filter(Boolean).join(' · ');
     llmsLines.push(
-      `- [${label}](./ai/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`
+      `- [${label}](./characters/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`
     );
   }
   llmsLines.push('');
