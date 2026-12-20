@@ -7,28 +7,22 @@ import { CLASS_META, CLASS_OPTIONS, type ClassType } from '../types/schema';
 const CLASS_PATHS: Record<Exclude<ClassType, ''>, React.ReactNode> = {
   // 守護者：盾牌
   Guardian: (
-    <>
-      <path d="M12 2.8 19.5 5.6v5.6c0 4.7-3.1 8.4-7.5 10-4.4-1.6-7.5-5.3-7.5-10V5.6z" />
-      <path d="M12 6.6 15.6 8v3.4c0 2.6-1.5 4.7-3.6 5.7-2.1-1-3.6-3.1-3.6-5.7V8z" />
-    </>
+    <path d="M12 2.8 19.5 5.6v5.6c0 4.7-3.1 8.4-7.5 10-4.4-1.6-7.5-5.3-7.5-10V5.6z" />
   ),
-  // 征服者：交叉雙劍
+  // 征服者：長槍
   Conqueror: (
     <>
-      <path d="M4 4l10.5 10.5" />
-      <path d="M20 4 9.5 14.5" />
-      <path d="M12.5 17.5l5-5" />
-      <path d="M6.5 12.5l5 5" />
-      <path d="M15.5 15.5 20 20" />
-      <path d="M8.5 15.5 4 20" />
+      <path d="M21 3l-2.1 4.7-3.4.8.8-3.4z" />
+      <path d="M15.5 8.5 3.5 20.5" />
+      <path d="M13.3 7.9l2.8 2.8" />
     </>
   ),
-  // 追獵者：三道爪痕
+  // 追獵者：準星
   Predator: (
     <>
-      <path d="M6.5 3.5c1.6 4.8 1.4 10.4-1.5 16" />
-      <path d="M12.5 3c1.6 5 1.4 11-1.5 17.5" />
-      <path d="M18.5 3.5c1.6 4.8 1.4 10.4-1.5 16" />
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" />
+      <path d="M12 7.5l2.2 4.5-2.2 4.5-2.2-4.5z" />
     </>
   ),
   // 秘法師：法球與星芒
@@ -47,12 +41,11 @@ const CLASS_PATHS: Record<Exclude<ClassType, ''>, React.ReactNode> = {
       <path d="M9.5 3.6h5" />
     </>
   ),
-  // 戰術家：羅盤準星
+  // 戰術家：戰旗
   Tactician: (
     <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" />
-      <path d="M12 7.5l2.2 4.5-2.2 4.5-2.2-4.5z" />
+      <path d="M5.5 21.5V2.8" />
+      <path d="M5.5 4h13l-3.2 4.25L18.5 12.5h-13" />
     </>
   ),
 };
