@@ -611,7 +611,7 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-5' : 'grid-cols-4')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-4' : 'grid-cols-3')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
@@ -622,7 +622,6 @@ export default function App() {
                 icon: Users,
                 active: route.view === 'roster' || route.view === 'character',
               },
-              { key: 'search', hash: '', label: '搜尋', icon: Search, active: paletteOpen },
               { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' },
               { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: route.view === 'ai' },
             ] as const
@@ -632,7 +631,7 @@ export default function App() {
             <button
               key={item.key}
               type="button"
-              onClick={() => (item.hash ? navigate(item.hash) : setPaletteOpen(true))}
+              onClick={() => navigate(item.hash)}
               className={cn(
                 'relative flex flex-col items-center gap-0.5 py-2.5 text-[0.625rem] font-medium transition-colors',
                 item.active ? 'text-sky-300' : 'text-zinc-500'
