@@ -28,6 +28,7 @@ function factionBodyLines(f: FactionRecord, members: CharacterRecord[], h: strin
   if (f.notes) lines.push(`- **備註**：${f.notes}`);
   if (f.flagImage) lines.push(`- **旗幟圖檔**：\`${f.flagImage}\``);
   if (f.lore) lines.push('', `${h} 勢力介紹`, '', f.lore.trim());
+  if (f.story) lines.push('', `${h} 勢力故事`, '', f.story.trim());
   const details = (f.details || []).filter((row) => row.label || row.value);
   if (details.length) {
     lines.push('', `${h} 設定資料`, '');
@@ -118,6 +119,10 @@ export function renderCharacterMarkdown(
   lines.push(`- **代表台詞**：${val(p.quote)}`);
   if (p.sourceAndTodo) lines.push(`- **來源與待確認事項**：${p.sourceAndTodo}`);
   lines.push('');
+
+  if (c.story) {
+    lines.push('## 角色故事', '', c.story.trim(), '');
+  }
 
   const s = c.stats;
   lines.push('## 基礎數值');

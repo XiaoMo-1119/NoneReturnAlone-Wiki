@@ -78,10 +78,12 @@ import {
 } from './ui';
 import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
+import { StorySection } from './StorySection';
 
 const SECTION_LINKS = [
   { id: 'sec-gallery', label: '圖庫' },
   { id: 'sec-profile', label: '人物設定' },
+  { id: 'sec-story', label: '角色故事' },
   { id: 'sec-stats', label: '基礎數值' },
   { id: 'sec-weapons', label: '武器設計' },
   { id: 'sec-skills', label: '基礎技能' },
@@ -378,7 +380,7 @@ export function CharacterDetailPage({
 
           {/* Quick section jump pills */}
           <nav aria-label="角色段落導覽" className="hidden flex-wrap items-center gap-1 xl:flex">
-            {SECTION_LINKS.map((s) => (
+            {SECTION_LINKS.filter((s) => s.id !== 'sec-story' || character.story || isEditorMode).map((s) => (
               <button
                 key={s.id}
                 type="button"
@@ -882,6 +884,18 @@ export function CharacterDetailPage({
           </div>
         )}
       </SectionBlock>
+
+      {/* CHARACTER STORY */}
+      <StorySection
+        id="sec-story"
+        title="角色故事"
+        subjectName={character.name || character.id}
+        text={character.story}
+        accent={faction?.accentColor || '#22d3ee'}
+        isEditorMode={isEditorMode}
+        emptyText="還沒有角色故事。可以寫出身、經歷、加入勢力的契機等。"
+        onSave={(story) => onUpdateCharacter({ ...character, story })}
+      />
 
       {/* SECTION 3: BASE STATS */}
       <SectionBlock
