@@ -29,6 +29,7 @@ import { FactionGlyph } from './FactionGlyph';
 import { FactionEditModal } from './FactionsPage';
 import { EmptyState, SectionBlock } from './CharacterDetailPage';
 import { Silhouette } from './HomePage';
+import { StorySection } from './StorySection';
 
 /**
  * 單一勢力的獨立頁面：
@@ -149,6 +150,7 @@ export function FactionDetailPage({
           <nav aria-label="勢力段落導覽" className="hidden items-center gap-1 lg:flex">
             {[
               ['fsec-lore', '勢力介紹'],
+              ...(faction.story || isEditorMode ? [['fsec-story', '勢力故事']] : []),
               ['fsec-details', '設定資料'],
               ['fsec-gallery', '圖庫'],
               ['fsec-members', '所屬角色'],
@@ -295,6 +297,18 @@ export function FactionDetailPage({
           )}
         </SectionBlock>
       )}
+
+      {/* Story */}
+      <StorySection
+        id="fsec-story"
+        title="勢力故事"
+        subjectName={faction.name}
+        text={faction.story}
+        accent={accent}
+        isEditorMode={isEditorMode}
+        emptyText="還沒有勢力故事。可以寫建國、戰爭、遠征等發生過的事。"
+        onSave={(story) => update({ story })}
+      />
 
       {/* Details table */}
       {(details.length > 0 || isEditorMode) && (

@@ -122,6 +122,8 @@ export interface FactionRecord {
   motto?: string;
   /** 勢力頁：介紹長文（以空行分段） */
   lore?: string;
+  /** 勢力頁：勢力故事長文（以空行分段） */
+  story?: string;
   /** 勢力頁：自訂設定表（例如 首都 / 政治體制 / 核心理念） */
   details?: FactionDetailRow[];
   /** 勢力頁：圖庫與截圖 */
@@ -266,6 +268,8 @@ export interface CharacterRecord {
   status: DesignStatus;
   defaultWeapon: string;
   gameplaySummary: string;
+  /** 角色故事長文（以空行分段） */
+  story?: string;
   gender: GenderType | 'F' | 'M';
   sortOrder: number;
   coverImage: string;
