@@ -25,18 +25,16 @@ function formatGenderBilingual(v) {
   return '';
 }
 
-function getCharacterRoles(c) {
-  const src = Array.isArray(c.roles) ? c.roles : [c.primaryRole, c.secondaryRole];
-  const seen = new Set();
-  const out = [];
-  for (const r of src) {
-    const t = String(r || '').trim();
-    if (t && !seen.has(t)) {
-      seen.add(t);
-      out.push(t);
-    }
-  }
-  return out;
+const CLASS_META = {
+  Guardian: '守護者 (Guardian)',
+  Conqueror: '征服者 (Conqueror)',
+  Predator: '追獵者 (Predator)',
+  Arcanist: '秘法師 (Arcanist)',
+  Redeemer: '救贖使 (Redeemer)',
+  Tactician: '戰術家 (Tactician)',
+};
+function getClassLabel(c) {
+  return CLASS_META[c.classType] || '';
 }
 
 function getEffectiveVisualSlots(c) {
@@ -107,7 +105,6 @@ export function renderFactionMarkdown(factions, characters = []) {
 
 export function renderCharacterMarkdown(c, faction) {
   const displayName = c.name || '（未命名）';
-  const roles = getCharacterRoles(c);
   const genderText = formatGenderBilingual(c.gender);
   const slots = getEffectiveVisualSlots(c);
   const slotPaths = new Set(Object.values(slots).filter(Boolean));
@@ -118,7 +115,7 @@ export function renderCharacterMarkdown(c, faction) {
     '',
     `- **勢力**：${faction ? `${faction.name} (${faction.id})` : c.factionId}`,
     `- **稱號**：${val(c.classTitle)}`,
-    `- **定位**：${roles.length ? roles.join(' / ') : '—'}`,
+    `- **職業**：${getClassLabel(c) || '—'}`,
     `- **性別**：${val(genderText)}`,
     `- **預設武器**：${val(c.defaultWeapon)}`,
     `- **設計進度**：${val(c.status)}`,
@@ -283,9 +280,8 @@ export function generateAllAiFiles(db) {
   ];
   for (const c of sortedChars) {
     const f = factionMap.get(c.factionId);
-    const roles = getCharacterRoles(c);
-    const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
-    const meta = [f?.name, c.classTitle, roles.join('/'), c.status].filter(Boolean).join(' · ');
+      const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
+    const meta = [f?.name, c.classTitle, getClassLabel(c), c.status].filter(Boolean).join(' · ');
     llmsLines.push(`- [${label}](./characters/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`);
   }
   llmsLines.push('');
@@ -306,14 +302,13 @@ export function generateAllAiFiles(db) {
     '',
     '# 角色總覽表',
     '',
-    '| ID | 角色名 | 英文名 | 勢力 | 稱號 | 定位 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 角色名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {
     const f = factionMap.get(c.factionId);
-    const roles = getCharacterRoles(c);
-    fullLines.push(
-      `| ${c.id} | ${val(c.name)} | ${val(c.englishName)} | ${val(f?.name, c.factionId)} | ${val(c.classTitle)} | ${val(roles.join(' / '))} | ${val(formatGenderBilingual(c.gender))} | ${val(c.status)} | ${val(c.defaultWeapon)} | ${val(c.gameplaySummary).replace(/\|/g, '｜')} |`
+      fullLines.push(
+      `| ${c.id} | ${val(c.name)} | ${val(c.englishName)} | ${val(f?.name, c.factionId)} | ${val(c.classTitle)} | ${val(getClassLabel(c))} | ${val(formatGenderBilingual(c.gender))} | ${val(c.status)} | ${val(c.defaultWeapon)} | ${val(c.gameplaySummary).replace(/\|/g, '｜')} |`
     );
   }
   fullLines.push('', '---', '');

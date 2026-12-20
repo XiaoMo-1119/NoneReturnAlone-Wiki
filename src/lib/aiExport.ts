@@ -1,6 +1,6 @@
 import {
   formatGenderBilingual,
-  getCharacterRoles,
+  getClassLabel,
   getEffectiveVisualSlots,
   VISUAL_SLOT_DEFS,
   type ChangelogEntry,
@@ -76,7 +76,6 @@ export function renderCharacterMarkdown(
   _changelogs?: ChangelogEntry[]
 ): string {
   const displayName = c.name || '（未命名）';
-  const roles = getCharacterRoles(c);
   const genderText = formatGenderBilingual(c.gender);
   const slots = getEffectiveVisualSlots(c);
   const slotPaths = new Set(Object.values(slots).filter(Boolean));
@@ -87,7 +86,7 @@ export function renderCharacterMarkdown(
     '',
     `- **勢力**：${faction ? `${faction.name} (${faction.id})` : c.factionId}`,
     `- **稱號**：${val(c.classTitle)}`,
-    `- **定位**：${roles.length ? roles.join(' / ') : '—'}`,
+    `- **職業**：${getClassLabel(c) || '—'}`,
     `- **性別**：${val(genderText)}`,
     `- **預設武器**：${val(c.defaultWeapon)}`,
     `- **設計進度**：${val(c.status)}`,
@@ -262,9 +261,8 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   ];
   for (const c of sortedChars) {
     const f = factionMap.get(c.factionId);
-    const roles = getCharacterRoles(c);
-    const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
-    const meta = [f?.name, c.classTitle, roles.join('/'), c.status].filter(Boolean).join(' · ');
+      const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
+    const meta = [f?.name, c.classTitle, getClassLabel(c), c.status].filter(Boolean).join(' · ');
     llmsLines.push(
       `- [${label}](./characters/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`
     );
@@ -287,14 +285,13 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     '',
     '# 角色總覽表',
     '',
-    '| ID | 角色名 | 英文名 | 勢力 | 稱號 | 定位 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 角色名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {
     const f = factionMap.get(c.factionId);
-    const roles = getCharacterRoles(c);
-    fullLines.push(
-      `| ${c.id} | ${val(c.name)} | ${val(c.englishName)} | ${val(f?.name, c.factionId)} | ${val(c.classTitle)} | ${val(roles.join(' / '))} | ${val(formatGenderBilingual(c.gender))} | ${val(c.status)} | ${val(c.defaultWeapon)} | ${val(c.gameplaySummary).replace(/\|/g, '｜')} |`
+      fullLines.push(
+      `| ${c.id} | ${val(c.name)} | ${val(c.englishName)} | ${val(f?.name, c.factionId)} | ${val(c.classTitle)} | ${val(getClassLabel(c))} | ${val(formatGenderBilingual(c.gender))} | ${val(c.status)} | ${val(c.defaultWeapon)} | ${val(c.gameplaySummary).replace(/\|/g, '｜')} |`
     );
   }
   fullLines.push('', '---', '');
