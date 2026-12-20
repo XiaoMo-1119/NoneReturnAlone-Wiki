@@ -187,10 +187,15 @@ export default function App() {
       } else if (ghConfig.token) {
         const res = await saveToGitHub(ghConfig, db, uploadsList);
         setSavedSnapshot(JSON.stringify(db));
-        setPendingUploads(new Map());
+        // 只移除這次已上傳的圖檔，存檔期間新加入的圖會保留到下次存檔
+        setPendingUploads((prev) => {
+          const next = new Map(prev);
+          for (const u of uploadsList) next.delete(u.path);
+          return next;
+        });
         setToast({
           type: 'success',
-          text: '已推送單一 Commit 至 GitHub，GitHub Pages 將在約 30–60 秒內自動更新！',
+          text: '已推送至 GitHub，可以繼續編輯與存檔。公開網站約 30–60 秒後更新。',
           linkUrl: res.commitUrl,
           linkLabel: `查看 Commit (${res.commitSha.slice(0, 7)})`,
         });
