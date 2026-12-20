@@ -277,7 +277,7 @@ let saveQueue: Promise<unknown> = Promise.resolve();
 
 /**
  * Atomic multi-file commit via GitHub Git Data API (Blobs -> Tree -> Commit -> Update Ref).
- * Commits database.json, llms.txt, llms-full.txt, characters/*.md, and all newly uploaded images in ONE commit!
+ * Commits database.json, llms.txt, llms-full.txt, characters/*.md, factions/*.md, and all newly uploaded images in ONE commit!
  * 多次呼叫會依序排隊執行。
  */
 export function saveToGitHub(

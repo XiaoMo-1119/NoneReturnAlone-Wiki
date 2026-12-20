@@ -19,6 +19,15 @@
 - **勢力標語**：「只要還有人尚未歸來，守望便不會結束。」
 - **旗幟圖檔**：`images/factions/M-flag-mxuqth1j.png`
 
+### 所屬角色
+
+- [M001 雅典娜 (Athena)](../characters/M001.md)：守護聖騎
+- [M002 赫斯提亞 (Hestia)](../characters/M002.md)：修女
+- [M003 阿爾忒彌斯 (Artemis)](../characters/M003.md)：遊俠
+- [M004 赫卡忒 (Hecate)](../characters/M004.md)：秘術師
+- [M005 阿瑞斯 (Ares)](../characters/M005.md)：先鋒
+- [M006 珀爾修斯 (Perseus)](../characters/M006.md)：魔法劍士
+
 ## E｜黑曜帝國 (Obsidian Empire)
 - **象徵**：黑狼
 - **主要種族**：人類
@@ -29,6 +38,14 @@
 - **命名制度**：—
 - **勢力標語**：「凡帝國疆土，皆在人類意志之下。」
 - **旗幟圖檔**：`images/factions/E-flag-mxuqu9kb.png`
+
+### 所屬角色
+
+- [E001 盧修斯 (Lucius)](../characters/E001.md)：禁衛軍團長
+- [E002 伊蓮娜 (Elena)](../characters/E002.md)：戰地軍醫官
+- [E003 艾薇亞娜 (Aviana)](../characters/E003.md)：帝國指揮官
+- [E004 雷蒙德 (Raymond)](../characters/E004.md)：重火力軍官
+- [E005 薇絲帕 (Vespera)](../characters/E005.md)：暗殺者
 
 ## D｜蒼龍島 (Azure Dragon Isle)
 - **象徵**：蒼龍
@@ -41,6 +58,14 @@
 - **勢力標語**：「山河有脈，天地有序。逆其道者，必受其殃。」
 - **旗幟圖檔**：`images/factions/D-flag-mxuquhbu.png`
 
+### 所屬角色
+
+- [D001 墨鳶](../characters/D001.md)：巾幗女將
+- [D002 慕容雨](../characters/D002.md)：藥王谷聖女
+- [D003 玄微](../characters/D003.md)：符陣師
+- [D004 白無痕](../characters/D004.md)：劍客
+- [D005 唐嵐](../characters/D005.md)：墨家唐門機關
+
 ## G｜灰隼公會 (Ashfalcon Guild)
 - **象徵**：獵鷹
 - **主要種族**：混合
@@ -51,6 +76,14 @@
 - **命名制度**：—
 - **勢力標語**：「死人領不了錢，所以記得活著回來。」
 - **旗幟圖檔**：`images/factions/G-flag-mxuqum1g.png`
+
+### 所屬角色
+
+- [G001 布蘭登 (Bram)](../characters/G001.md)：鎖鏈格鬥家
+- [G002 未命名](../characters/G002.md)：鍊金術師
+- [G003 未命名](../characters/G003.md)：武士
+- [G004 未命名](../characters/G004.md)
+- [G005 卡爾 (Kael)](../characters/G005.md)：賞金獵手
 
 ---
 

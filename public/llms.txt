@@ -5,7 +5,12 @@
 ## Core Data Endpoints
 - [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)
 - [完整結構化 JSON 資料庫](./data/database.json)
-- [所有勢力背景 Markdown](./characters/factions.md)
+
+## Factions
+- [M 密涅瓦修會 (Order of Minerva)](./factions/M.md): 「只要還有人尚未歸來，守望便不會結束。」
+- [E 黑曜帝國 (Obsidian Empire)](./factions/E.md): 「凡帝國疆土，皆在人類意志之下。」
+- [D 蒼龍島 (Azure Dragon Isle)](./factions/D.md): 「山河有脈，天地有序。逆其道者，必受其殃。」
+- [G 灰隼公會 (Ashfalcon Guild)](./factions/G.md): 「死人領不了錢，所以記得活著回來。」
 
 ## Characters
 - [M001 雅典娜 (Athena)](./characters/M001.md): 密涅瓦修會 · 守護聖騎 · Tank · 討論中 — 舉盾展開屏障，掩護身後隊友。
