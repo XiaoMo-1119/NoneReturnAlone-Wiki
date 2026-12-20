@@ -3319,7 +3319,7 @@ function WeaponImageSlot({
   );
 }
 
-function SectionBlock({
+export function SectionBlock({
   id,
   icon,
   title,
@@ -3358,7 +3358,7 @@ function SectionBlock({
   );
 }
 
-function EmptyState({
+export function EmptyState({
   text,
   actionLabel,
   onAction,

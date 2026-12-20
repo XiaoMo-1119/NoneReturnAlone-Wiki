@@ -27,10 +27,14 @@ export function renderFactionMarkdown(factions: FactionRecord[]): string {
     lines.push(`- **代表色**：${val(f.colors)}`);
     lines.push(`- **命名制度**：${val(f.namingRule)}`);
     if (f.motto) lines.push(`- **勢力標語**：${f.motto}`);
+    for (const row of f.details || []) {
+      if (row.label || row.value) lines.push(`- **${row.label || '設定'}**：${val(row.value)}`);
+    }
     if (f.notes) lines.push(`- **備註**：${f.notes}`);
     if (f.flagImage) lines.push(`- **旗幟圖檔**：\`${f.flagImage}\``);
     if (f.iconLightImage) lines.push(`- **白底/淺色圖示**：\`${f.iconLightImage}\``);
     if (f.iconDarkImage) lines.push(`- **黑底/深色圖示**：\`${f.iconDarkImage}\``);
+    if (f.lore) lines.push('', '#### 勢力介紹', '', f.lore.trim());
     lines.push('');
   }
   return lines.join('\n');

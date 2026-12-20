@@ -97,6 +97,16 @@ export const VISUAL_SLOT_DEFS: Array<{ key: VisualSlotKey; label: string; enLabe
   { key: 'back', label: '後視圖', enLabel: 'Back View' },
 ];
 
+export interface FactionDetailRow {
+  label: string;
+  value: string;
+}
+
+export interface FactionGalleryImage {
+  path: string;
+  caption?: string;
+}
+
 export interface FactionRecord {
   id: string;
   name: string;
@@ -110,6 +120,12 @@ export interface FactionRecord {
   namingRule: string;
   /** 勢力標語／代表台詞，顯示在勢力卡片最下方 */
   motto?: string;
+  /** 勢力頁：介紹長文（以空行分段） */
+  lore?: string;
+  /** 勢力頁：自訂設定表（例如 首都 / 政治體制 / 核心理念） */
+  details?: FactionDetailRow[];
+  /** 勢力頁：圖庫與截圖 */
+  gallery?: FactionGalleryImage[];
   notes: string;
   accentColor: string;
   flagImage: string;
