@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Bot, Flag, History, ScrollText, Sparkles, Swords, Users } from 'lucide-react';
+import { ArrowRight, Bot, Flag, ScrollText, Sparkles, Swords, Users } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
@@ -8,7 +8,7 @@ import {
   ROLE_OPTIONS,
   type DesignDatabase,
 } from '../types/schema';
-import { resolveAssetUrl, StatusBadge } from './ui';
+import { resolveAssetUrl } from './ui';
 
 const ROLE_META: Record<string, { label: string; bar: string; text: string }> = {
   Tank: { label: '坦克', bar: 'bg-blue-400', text: 'text-blue-300' },
@@ -101,7 +101,6 @@ export function HomePage({
     );
   }, [db.characters]);
 
-  const recentLogs = useMemo(() => [...db.changelogs].reverse().slice(0, 5), [db.changelogs]);
 
   return (
     <div className="space-y-16 pb-8">
@@ -423,7 +422,7 @@ export function HomePage({
       </section>
 
       {/* ───────── INSIGHTS ───────── */}
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="panel rounded-2xl p-5">
           <h3 className="flex items-center gap-2 font-serif text-base font-bold text-zinc-100">
             <Swords className="size-4 text-sky-400" />
@@ -488,33 +487,6 @@ export function HomePage({
           </ul>
         </div>
 
-        <div className="panel rounded-2xl p-5">
-          <h3 className="flex items-center gap-2 font-serif text-base font-bold text-zinc-100">
-            <History className="size-4 text-sky-400" />
-            設計紀錄
-          </h3>
-          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">最近的規格調整</p>
-          {recentLogs.length === 0 ? (
-            <p className="mt-4 text-xs text-zinc-500">尚無修改紀錄。</p>
-          ) : (
-            <ol className="relative mt-4 space-y-4 border-l border-zinc-800 pl-4">
-              {recentLogs.map((log) => (
-                <li key={log.id} className="relative">
-                  <span className="absolute top-1 -left-[1.3125rem] size-2.5 rounded-full border-2 border-zinc-900 bg-sky-400" />
-                  <div className="flex flex-wrap items-center gap-1.5 text-[0.6875rem] text-zinc-500">
-                    <span className="font-medium text-zinc-300">{log.target}</span>
-                    {log.version && <span className="font-mono">{log.version}</span>}
-                    {log.status && <StatusBadge status={log.status} className="px-1.5 py-0 text-[0.625rem]" />}
-                  </div>
-                  <div className="mt-0.5 text-xs font-semibold text-zinc-100">{log.item}</div>
-                  {log.after && (
-                    <p className="mt-0.5 line-clamp-2 text-[0.6875rem] leading-relaxed text-zinc-400">{log.after}</p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          )}
-        </div>
       </section>
     </div>
   );
