@@ -424,34 +424,34 @@ export function HomePage({
             職業分布
           </h3>
           <p className="mt-0.5 text-[0.6875rem] text-zinc-500">每個角色一個職業</p>
-          <div className="mt-4 space-y-3">
+          <div className="mt-5 space-y-4">
             {classCounts.rows.map(({ cls, count }) => {
               const meta = CLASS_META[cls];
               return (
-                <div key={cls}>
-                  <div className="flex items-baseline justify-between text-xs">
-                    <span className="inline-flex items-center gap-1.5 text-zinc-300">
-                      <span style={{ color: meta.color }}>
-                        <ClassIcon cls={cls} className="size-6" />
+                <div key={cls} className="flex items-center gap-3.5">
+                  <ClassIcon cls={cls} className="size-11" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="flex items-baseline gap-2">
+                        <span className="text-base font-bold" style={{ color: meta.color }}>
+                          {meta.zh}
+                        </span>
+                        <span className="font-display text-xs tracking-wider text-zinc-500">{meta.en}</span>
                       </span>
-                      <span className="font-semibold" style={{ color: meta.color }}>
-                        {meta.zh}
-                      </span>
-                      <span className="font-display text-[0.625rem] tracking-wider text-zinc-500">{meta.en}</span>
-                    </span>
-                    <span className="font-mono text-zinc-400 tabular-nums">{count}</span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-zinc-800">
-                    <div
-                      className="h-full rounded-full"
-                      style={{ width: `${(count / maxClass) * 100}%`, backgroundColor: meta.color }}
-                    />
+                      <span className="font-mono text-base font-semibold text-zinc-300 tabular-nums">{count}</span>
+                    </div>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-zinc-800">
+                      <div
+                        className="h-full rounded-full"
+                        style={{ width: `${(count / maxClass) * 100}%`, backgroundColor: meta.color }}
+                      />
+                    </div>
                   </div>
                 </div>
               );
             })}
             {classCounts.unassigned > 0 && (
-              <div className="flex items-baseline justify-between pt-1 text-xs text-zinc-500">
+              <div className="flex items-baseline justify-between border-t border-white/5 pt-3 text-sm text-zinc-500">
                 <span>尚未設定職業</span>
                 <span className="font-mono tabular-nums">{classCounts.unassigned}</span>
               </div>
