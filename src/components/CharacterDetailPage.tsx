@@ -508,12 +508,6 @@ export function CharacterDetailPage({
                         {faction.name}
                       </span>
                     )}
-                    <RoleMultiSelect
-                      roles={roles}
-                      editable={isEditorMode}
-                      onChange={(next) => onUpdateCharacter(withUpdatedRoles(character, next))}
-                    />
-                    <StatusBadge status={character.status} />
                     {genderZh && (
                       <span
                         title={genderBilingual}
@@ -522,6 +516,11 @@ export function CharacterDetailPage({
                         {genderZh}
                       </span>
                     )}
+                    <RoleMultiSelect
+                      roles={roles}
+                      editable={isEditorMode}
+                      onChange={(next) => onUpdateCharacter(withUpdatedRoles(character, next))}
+                    />
                   </div>
 
                   <div className="flex flex-wrap items-baseline gap-3 pt-1">
@@ -623,6 +622,9 @@ export function CharacterDetailPage({
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 靈感草稿 <strong className="text-zinc-100">{character.drafts.length}</strong>
               </span>
+              <div className="ml-auto">
+                <StatusBadge status={character.status} />
+              </div>
             </div>
           </div>
         </div>
