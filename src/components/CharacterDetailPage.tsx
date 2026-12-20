@@ -533,11 +533,6 @@ export function CharacterDetailPage({
                         {character.englishName}
                       </span>
                     )}
-                    {character.title && (
-                      <span className="rounded-full border border-zinc-700 bg-zinc-800/70 px-3 py-0.5 text-xs font-medium text-zinc-200">
-                        「{character.title}」
-                      </span>
-                    )}
                   </div>
                 </div>
 
@@ -559,7 +554,7 @@ export function CharacterDetailPage({
               {/* Meta Key-Value Row */}
               <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5 sm:grid-cols-4 [&>div]:bg-zinc-950/70 [&>div]:p-3.5">
                 <div>
-                  <div className="text-[0.6875rem] text-zinc-500">職階</div>
+                  <div className="text-[0.6875rem] text-zinc-500">稱號</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100">
                     {character.classTitle || '—'}
                   </div>
@@ -1715,7 +1710,7 @@ export function CharacterDetailPage({
         }
       >
         <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="角色名">
               <input
                 className={inputClass}
@@ -1728,13 +1723,6 @@ export function CharacterDetailPage({
                 className={inputClass}
                 value={heroDraft.englishName}
                 onChange={(e) => setHeroDraft({ ...heroDraft, englishName: e.target.value })}
-              />
-            </Field>
-            <Field label="稱號">
-              <input
-                className={inputClass}
-                value={heroDraft.title}
-                onChange={(e) => setHeroDraft({ ...heroDraft, title: e.target.value })}
               />
             </Field>
           </div>
@@ -1752,7 +1740,7 @@ export function CharacterDetailPage({
                 ))}
               </select>
             </Field>
-            <Field label="職階">
+            <Field label="稱號">
               <input
                 className={inputClass}
                 value={heroDraft.classTitle}

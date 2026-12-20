@@ -419,7 +419,7 @@ export function RosterPage({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋 ID、角色名、英文名、職階、武器或玩法關鍵字..."
+                placeholder="搜尋 ID、角色名、英文名、稱號、武器或玩法關鍵字..."
                 className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
               />
             </div>
@@ -634,7 +634,7 @@ export function RosterPage({
                 <div className="flex flex-1 flex-col px-4 pt-1 pb-4">
                   <div className="flex items-center justify-between gap-2">
                     <p className="truncate text-xs text-zinc-300">
-                      {char.classTitle || '未定職階'}
+                      {char.classTitle || '未定稱號'}
                       {char.defaultWeapon ? <span className="text-zinc-500"> · {char.defaultWeapon}</span> : ''}
                     </p>
                     <div className="flex shrink-0 flex-wrap justify-end gap-1">
@@ -789,7 +789,7 @@ export function RosterPage({
               </Field>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="角色名">
                 <input
                   className={inputClass}
@@ -806,18 +806,10 @@ export function RosterPage({
                   placeholder="例如：Athena"
                 />
               </Field>
-              <Field label="稱號">
-                <input
-                  className={inputClass}
-                  value={editingChar.title}
-                  onChange={(e) => setEditingChar({ ...editingChar, title: e.target.value })}
-                  placeholder="例如：永冬之盾"
-                />
-              </Field>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <Field label="職階">
+              <Field label="稱號">
                 <input
                   className={inputClass}
                   value={editingChar.classTitle}

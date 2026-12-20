@@ -413,7 +413,7 @@ export function HomePage({
                     <div className="absolute inset-x-0 top-0 h-0.5" style={{ backgroundColor: accent }} />
                     <div className="absolute inset-x-0 bottom-0 p-2.5">
                       <div className="font-serif text-sm font-bold text-zinc-50">{c.name}</div>
-                      <div className="truncate text-[0.625rem] text-zinc-400">{c.classTitle || '未定職階'}</div>
+                      <div className="truncate text-[0.625rem] text-zinc-400">{c.classTitle || '未定稱號'}</div>
                     </div>
                   </div>
                 </button>

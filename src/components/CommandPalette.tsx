@@ -140,7 +140,7 @@ export function CommandPalette({
                 onClose();
               }
             }}
-            placeholder="搜尋角色名、英文名、ID、職階、勢力…"
+            placeholder="搜尋角色名、英文名、ID、稱號、勢力…"
             className="h-14 flex-1 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
           />
           <kbd className="rounded border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 font-mono text-[0.625rem] text-zinc-500">

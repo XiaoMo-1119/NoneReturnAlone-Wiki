@@ -81,9 +81,8 @@ export function renderCharacterMarkdown(c, faction) {
   const lines = [
     `# ${c.id}｜${displayName}${c.englishName ? ` (${c.englishName})` : ''}`,
     '',
-    `- **稱號**：${val(c.title)}`,
     `- **勢力**：${faction ? `${faction.name} (${faction.id})` : c.factionId}`,
-    `- **職階**：${val(c.classTitle)}`,
+    `- **稱號**：${val(c.classTitle)}`,
     `- **定位**：${roles.length ? roles.join(' / ') : '—'}`,
     `- **性別**：${val(genderText)}`,
     `- **預設武器**：${val(c.defaultWeapon)}`,
@@ -261,7 +260,7 @@ export function generateAllAiFiles(db) {
     '',
     '# 角色總覽表',
     '',
-    '| ID | 角色名 | 英文名 | 勢力 | 職階 | 定位 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 角色名 | 英文名 | 勢力 | 稱號 | 定位 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {
