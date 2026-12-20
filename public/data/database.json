@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "角色設計手冊｜勢力、角色、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-20T08:34:22.261Z",
+    "updatedAt": "2026-12-20T10:54:30.303Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -46,25 +46,6 @@
       "motto": "「凡帝國疆土，皆在人類意志之下。」"
     },
     {
-      "id": "D",
-      "name": "蒼龍島",
-      "englishName": "Azure Dragon Isle",
-      "symbol": "蒼龍",
-      "mainRace": "人類",
-      "region": "大陸東側外的大離島",
-      "style": "江湖俠氣、內功身法、機關道術",
-      "elements": "",
-      "colors": "無",
-      "namingRule": "",
-      "notes": "",
-      "accentColor": "#5b6cf0",
-      "flagImage": "images/factions/D-flag-mxuquhbu.png",
-      "iconLightImage": "",
-      "iconDarkImage": "",
-      "sortOrder": 2,
-      "motto": "「山河有脈，天地有序。逆其道者，必受其殃。」"
-    },
-    {
       "id": "G",
       "name": "灰隼公會",
       "englishName": "Ashfalcon Guild",
@@ -80,8 +61,27 @@
       "flagImage": "images/factions/G-flag-mxuqum1g.png",
       "iconLightImage": "",
       "iconDarkImage": "",
-      "sortOrder": 3,
+      "sortOrder": 2,
       "motto": "「死人領不了錢，所以記得活著回來。」"
+    },
+    {
+      "id": "D",
+      "name": "蒼龍島",
+      "englishName": "Azure Dragon Isle",
+      "symbol": "蒼龍",
+      "mainRace": "人類",
+      "region": "大陸東側外的大離島",
+      "style": "江湖俠氣、內功身法、機關道術",
+      "elements": "",
+      "colors": "無",
+      "namingRule": "",
+      "notes": "",
+      "accentColor": "#5b6cf0",
+      "flagImage": "images/factions/D-flag-mxuquhbu.png",
+      "iconLightImage": "",
+      "iconDarkImage": "",
+      "sortOrder": 3,
+      "motto": "「山河有脈，天地有序。逆其道者，必受其殃。」"
     }
   ],
   "characters": [
