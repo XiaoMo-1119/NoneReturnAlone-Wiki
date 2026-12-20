@@ -300,14 +300,9 @@ export default function App() {
               aria-label="回到首頁"
             >
               <BrandMark className="size-9 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
-              <div>
-                <div className="font-display text-sm leading-tight font-bold tracking-[0.12em] text-zinc-50">
-                  {db?.meta.projectName || 'NoneReturnAlone'}
-                </div>
-                <div className="hidden text-[10px] leading-tight tracking-wider text-zinc-500 sm:block">
-                  角色與系統設計手冊
-                </div>
-              </div>
+              <span className="font-display text-lg leading-none font-bold tracking-[0.08em] text-zinc-50 sm:text-xl">
+                {db?.meta.projectName || 'NoneReturnAlone'}
+              </span>
             </button>
 
             <nav aria-label="主導覽" className="hidden items-center gap-0.5 md:flex">

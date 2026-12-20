@@ -129,11 +129,6 @@ export function HomePage({
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="animate-fade-up">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 font-display text-[11px] font-semibold tracking-[0.25em] text-sky-200 uppercase">
-              <span className="size-1.5 animate-glow rounded-full bg-sky-300" />
-              Design Codex · {db.meta.version || 'V1'}
-            </div>
-
             <h1 className="font-display text-5xl leading-[0.95] font-bold tracking-wide sm:text-6xl xl:text-7xl">
               <span className="block text-zinc-100">None Return</span>
               <span className="text-gilded block">Alone</span>
