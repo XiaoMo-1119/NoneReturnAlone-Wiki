@@ -5,7 +5,7 @@
 ## Core Data Endpoints
 - [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)
 - [完整結構化 JSON 資料庫](./data/database.json)
-- [所有勢力背景 Markdown](./characters/factions.md)
+- [所有勢力背景 Markdown](./factions.md)
 
 ## Characters
 - [M001 雅典娜 (Athena)](./characters/M001.md): 密涅瓦修會 · 守護聖騎 · Tank · 討論中 — 舉盾展開屏障，掩護身後隊友。

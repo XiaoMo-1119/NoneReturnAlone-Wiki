@@ -225,7 +225,7 @@ export function generateAllAiFiles(db) {
 
   // 2. Factions markdown
   const factionsMd = renderFactionMarkdown(db.factions);
-  files.set('characters/factions.md', factionsMd);
+  files.set('factions.md', factionsMd);
 
   // 3. llms.txt (index)
   const llmsLines = [
@@ -236,7 +236,7 @@ export function generateAllAiFiles(db) {
     '## Core Data Endpoints',
     '- [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)',
     '- [完整結構化 JSON 資料庫](./data/database.json)',
-    '- [所有勢力背景 Markdown](./characters/factions.md)',
+    '- [所有勢力背景 Markdown](./factions.md)',
     '',
     '## Characters',
   ];
@@ -296,6 +296,13 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve
 if (isMain) {
   const db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
   const files = generateAllAiFiles(db);
+  // Remove character files for characters that no longer exist in the database.
+  const charDir = path.join(PUBLIC_DIR, 'characters');
+  if (fs.existsSync(charDir)) {
+    for (const name of fs.readdirSync(charDir)) {
+      if (name.endsWith('.md') && !files.has(`characters/${name}`)) fs.unlinkSync(path.join(charDir, name));
+    }
+  }
   for (const [relPath, content] of files.entries()) {
     const outPath = path.join(PUBLIC_DIR, relPath);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
