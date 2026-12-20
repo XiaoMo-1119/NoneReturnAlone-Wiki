@@ -142,7 +142,6 @@ export function RosterPage({
   const [factionFilter, setFactionFilter] = useState<string>(initialFactionFilter || 'ALL');
   const [roleFilter, setRoleFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
-  const [hideReservedEmpty, setHideReservedEmpty] = useState(false);
 
   const [reorderMode, setReorderMode] = useState(false);
   const [draggedId, setDraggedId] = useState<string | null>(null);
@@ -174,13 +173,11 @@ export function RosterPage({
     search.trim() !== '' ||
     factionFilter !== 'ALL' ||
     roleFilter !== 'ALL' ||
-    statusFilter !== 'ALL' ||
-    hideReservedEmpty;
+    statusFilter !== 'ALL';
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return sortedAll.filter((c) => {
-      if (hideReservedEmpty && !c.name && !c.classTitle && c.weapons.length === 0) return false;
       if (factionFilter !== 'ALL' && c.factionId !== factionFilter) return false;
       if (roleFilter !== 'ALL' && !getCharacterRoles(c).includes(roleFilter as Exclude<typeof ROLE_OPTIONS[number], ''>)) {
         return false;
@@ -203,7 +200,7 @@ export function RosterPage({
       }
       return true;
     });
-  }, [sortedAll, factionFilter, roleFilter, statusFilter, search, hideReservedEmpty, factionMap]);
+  }, [sortedAll, factionFilter, roleFilter, statusFilter, search, factionMap]);
 
   const moveByOffset = (charId: string, delta: number) => {
     const ids = sortedAll.map((c) => c.id);
@@ -311,7 +308,6 @@ export function RosterPage({
                   setFactionFilter('ALL');
                   setRoleFilter('ALL');
                   setStatusFilter('ALL');
-                  setHideReservedEmpty(false);
                 }
                 setReorderMode((v) => !v);
               }}
@@ -456,16 +452,6 @@ export function RosterPage({
                   </option>
                 ))}
               </select>
-
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-400 hover:text-zinc-200">
-                <input
-                  type="checkbox"
-                  checked={hideReservedEmpty}
-                  onChange={(e) => setHideReservedEmpty(e.target.checked)}
-                  className="rounded border-zinc-700 bg-zinc-900 text-sky-500"
-                />
-                隱藏空白預留
-              </label>
             </div>
           </div>
         </div>
@@ -494,7 +480,6 @@ export function RosterPage({
               setFactionFilter('ALL');
               setRoleFilter('ALL');
               setStatusFilter('ALL');
-              setHideReservedEmpty(false);
             }}
             className="mt-4 rounded-lg border border-zinc-700 bg-zinc-800 px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-700"
           >
