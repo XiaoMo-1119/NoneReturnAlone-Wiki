@@ -15,27 +15,56 @@ function val(v: unknown, fallback = '—'): string {
   return s || fallback;
 }
 
-export function renderFactionMarkdown(factions: FactionRecord[]): string {
+function factionBodyLines(f: FactionRecord, members: CharacterRecord[], h: string): string[] {
+  const lines: string[] = [];
+  lines.push(`- **象徵**：${val(f.symbol)}`);
+  lines.push(`- **主要種族**：${val(f.mainRace)}`);
+  lines.push(`- **所在區域**：${val(f.region)}`);
+  lines.push(`- **勢力風格**：${val(f.style)}`);
+  lines.push(`- **代表元素**：${val(f.elements)}`);
+  lines.push(`- **代表色**：${val(f.colors)}`);
+  lines.push(`- **命名制度**：${val(f.namingRule)}`);
+  if (f.motto) lines.push(`- **勢力標語**：${f.motto}`);
+  if (f.notes) lines.push(`- **備註**：${f.notes}`);
+  if (f.flagImage) lines.push(`- **旗幟圖檔**：\`${f.flagImage}\``);
+  if (f.lore) lines.push('', `${h} 勢力介紹`, '', f.lore.trim());
+  const details = (f.details || []).filter((row) => row.label || row.value);
+  if (details.length) {
+    lines.push('', `${h} 設定資料`, '');
+    for (const row of details) lines.push(`- **${row.label || '設定'}**：${val(row.value)}`);
+  }
+  const gallery = (f.gallery || []).filter((img) => img.path);
+  if (gallery.length) {
+    lines.push('', `${h} 圖庫與截圖`, '');
+    for (const img of gallery) lines.push(`- \`${img.path}\`${img.caption ? `：${img.caption}` : ''}`);
+  }
+  if (members.length) {
+    lines.push('', `${h} 所屬角色`, '');
+    for (const c of members) {
+      lines.push(`- [${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}](../characters/${c.id}.md)${c.classTitle ? `：${c.classTitle}` : ''}`);
+    }
+  }
+  lines.push('');
+  return lines;
+}
+
+function factionMembers(f: FactionRecord, characters: CharacterRecord[]): CharacterRecord[] {
+  return characters.filter((c) => c.factionId === f.id).sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
+/** One markdown page per faction (factions/<id>.md). */
+export function renderSingleFactionMarkdown(f: FactionRecord, characters: CharacterRecord[] = []): string {
+  const lines = [`# ${f.id}｜${f.name}${f.englishName ? ` (${f.englishName})` : ''}`, ''];
+  lines.push(...factionBodyLines(f, factionMembers(f, characters), '##'));
+  return lines.join('\n');
+}
+
+/** All factions in one block (used inside llms-full.txt). */
+export function renderFactionMarkdown(factions: FactionRecord[], characters: CharacterRecord[] = []): string {
   const lines = ['# 勢力背景（Factions）', ''];
   for (const f of [...factions].sort((a, b) => a.sortOrder - b.sortOrder)) {
     lines.push(`## ${f.id}｜${f.name}${f.englishName ? ` (${f.englishName})` : ''}`);
-    lines.push(`- **象徵**：${val(f.symbol)}`);
-    lines.push(`- **主要種族**：${val(f.mainRace)}`);
-    lines.push(`- **所在區域**：${val(f.region)}`);
-    lines.push(`- **勢力風格**：${val(f.style)}`);
-    lines.push(`- **代表元素**：${val(f.elements)}`);
-    lines.push(`- **代表色**：${val(f.colors)}`);
-    lines.push(`- **命名制度**：${val(f.namingRule)}`);
-    if (f.motto) lines.push(`- **勢力標語**：${f.motto}`);
-    for (const row of f.details || []) {
-      if (row.label || row.value) lines.push(`- **${row.label || '設定'}**：${val(row.value)}`);
-    }
-    if (f.notes) lines.push(`- **備註**：${f.notes}`);
-    if (f.flagImage) lines.push(`- **旗幟圖檔**：\`${f.flagImage}\``);
-    if (f.iconLightImage) lines.push(`- **白底/淺色圖示**：\`${f.iconLightImage}\``);
-    if (f.iconDarkImage) lines.push(`- **黑底/深色圖示**：\`${f.iconDarkImage}\``);
-    if (f.lore) lines.push('', '#### 勢力介紹', '', f.lore.trim());
-    lines.push('');
+    lines.push(...factionBodyLines(f, factionMembers(f, characters), '###'));
   }
   return lines.join('\n');
 }
@@ -203,8 +232,11 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   }
 
   // Factions markdown
-  const factionsMd = renderFactionMarkdown(db.factions);
-  files.push({ path: 'factions.md', content: factionsMd });
+  const sortedFactions = [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder);
+  for (const f of sortedFactions) {
+    files.push({ path: `factions/${f.id}.md`, content: renderSingleFactionMarkdown(f, db.characters) });
+  }
+  const factionsMd = renderFactionMarkdown(db.factions, db.characters);
 
   // llms.txt
   const llmsLines = [
@@ -215,7 +247,11 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     '## Core Data Endpoints',
     '- [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)',
     '- [完整結構化 JSON 資料庫](./data/database.json)',
-    '- [所有勢力背景 Markdown](./factions.md)',
+    '',
+    '## Factions',
+    ...sortedFactions.map(
+      (f) => `- [${f.id} ${f.name}${f.englishName ? ` (${f.englishName})` : ''}](./factions/${f.id}.md)${f.motto ? `: ${f.motto}` : ''}`
+    ),
     '',
     '## Characters',
   ];
