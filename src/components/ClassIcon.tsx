@@ -32,14 +32,9 @@ const CLASS_PATHS: Record<Exclude<ClassType, ''>, React.ReactNode> = {
       <path d="M12 6.2l1.6 4.2 4.2 1.6-4.2 1.6L12 17.8l-1.6-4.2L6.2 12l4.2-1.6z" />
     </>
   ),
-  // 救贖使：聖光之心
+  // 救贖使：外框十字
   Redeemer: (
-    <>
-      <path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z" />
-      <path d="M12 10.5v6" />
-      <path d="M9 13.5h6" />
-      <path d="M9.5 3.6h5" />
-    </>
+    <path d="M9.25 3h5.5v6.25H21v5.5h-6.25V21h-5.5v-6.25H3v-5.5h6.25z" />
   ),
   // 戰術家：戰旗
   Tactician: (
