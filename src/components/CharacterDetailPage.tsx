@@ -904,10 +904,9 @@ export function CharacterDetailPage({
           )
         }
       >
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatTile label="基礎生命值" value={character.stats.hp} unit="HP" />
           <StatTile label="耐力上限" value={character.stats.stamina} unit="STA" />
-          <StatTile label="移速倍率" value={character.stats.moveSpeedMult} unit="×" />
           <StatTile label="閃避消耗" value={character.stats.dodgeCost} unit="STA" />
           <StatTile label="仇恨倍率" value={character.stats.threatMult} unit="×" />
         </div>
@@ -2083,13 +2082,6 @@ export function CharacterDetailPage({
                 className={cn(inputClass, 'font-mono')}
                 value={statsDraft.stamina}
                 onChange={(e) => setStatsDraft({ ...statsDraft, stamina: e.target.value })}
-              />
-            </Field>
-            <Field label="移速倍率">
-              <input
-                className={cn(inputClass, 'font-mono')}
-                value={statsDraft.moveSpeedMult}
-                onChange={(e) => setStatsDraft({ ...statsDraft, moveSpeedMult: e.target.value })}
               />
             </Field>
             <Field label="閃避消耗">
