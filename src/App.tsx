@@ -305,29 +305,29 @@ export default function App() {
               </span>
             </button>
 
-            <nav aria-label="主導覽" className="hidden items-center gap-1 md:flex">
+            <nav aria-label="主導覽" className="hidden items-center gap-0.5 md:flex">
               <NavTab
                 active={route.view === 'home'}
-                icon={<Home className="size-[1.05rem]" />}
+                icon={<Home className="size-5" />}
                 label="首頁"
                 onClick={() => navigate('#/')}
               />
               <NavTab
                 active={route.view === 'roster' || route.view === 'character'}
-                icon={<Users className="size-[1.05rem]" />}
+                icon={<Users className="size-5" />}
                 label="角色名冊"
                 onClick={() => navigate('#/roster')}
               />
               <NavTab
                 active={route.view === 'factions'}
-                icon={<Flag className="size-[1.05rem]" />}
+                icon={<Flag className="size-5" />}
                 label="勢力背景"
                 onClick={() => navigate('#/factions')}
               />
               {canEdit && (
                 <NavTab
                   active={route.view === 'ai'}
-                  icon={<Bot className="size-[1.05rem]" />}
+                  icon={<Bot className="size-5" />}
                   label="AI 讀取與規範"
                   onClick={() => navigate('#/ai')}
                 />
@@ -689,7 +689,7 @@ function NavTab({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative inline-flex items-center gap-2 rounded-lg px-3.5 py-2 whitespace-nowrap text-[0.9375rem] font-medium transition-colors',
+        'relative inline-flex h-16 items-center gap-2.5 px-4 whitespace-nowrap text-lg font-medium transition-colors',
         active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
@@ -698,7 +698,7 @@ function NavTab({
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-x-0 -bottom-3 transition-opacity duration-300',
+          'pointer-events-none absolute inset-x-0 bottom-0 transition-opacity duration-300',
           active ? 'opacity-100' : 'opacity-0'
         )}
       >
