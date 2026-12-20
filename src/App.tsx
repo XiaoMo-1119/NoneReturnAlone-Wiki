@@ -335,7 +335,7 @@ export default function App() {
                 <NavTab
                   active={route.view === 'ai'}
                   icon={<Bot className="size-5" />}
-                  label="AI 讀取與規範"
+                  label="AI"
                   onClick={() => navigate('#/ai')}
                 />
               )}
@@ -351,8 +351,8 @@ export default function App() {
               aria-label="快速搜尋"
             >
               <Search className="size-[1.05rem]" />
-              <span className="hidden whitespace-nowrap 2xl:inline">搜尋角色、勢力…</span>
-              <kbd className="hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500 2xl:inline">
+              <span className={cn('hidden whitespace-nowrap', !canEdit && '2xl:inline')}>搜尋角色、勢力…</span>
+              <kbd className={cn('hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500', !canEdit && '2xl:inline')}>
                 Ctrl K
               </kbd>
             </button>
