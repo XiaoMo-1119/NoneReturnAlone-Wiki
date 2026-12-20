@@ -143,7 +143,7 @@ export function CommandPalette({
             placeholder="搜尋角色名、英文名、ID、職階、勢力…"
             className="h-14 flex-1 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
           />
-          <kbd className="rounded border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500">
+          <kbd className="rounded border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 font-mono text-[0.625rem] text-zinc-500">
             Esc
           </kbd>
         </div>
@@ -158,7 +158,7 @@ export function CommandPalette({
             return (
               <li key={item.key}>
                 {header && (
-                  <div className="px-3 pt-3 pb-1.5 font-display text-[10px] font-semibold tracking-[0.25em] text-zinc-500 uppercase">
+                  <div className="px-3 pt-3 pb-1.5 font-display text-[0.625rem] font-semibold tracking-[0.25em] text-zinc-500 uppercase">
                     {header}
                   </div>
                 )}
@@ -192,7 +192,7 @@ export function CommandPalette({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium text-zinc-100">{item.title}</span>
-                    <span className="block truncate text-[11px] text-zinc-500">{item.subtitle}</span>
+                    <span className="block truncate text-[0.6875rem] text-zinc-500">{item.subtitle}</span>
                   </span>
                   {idx === active && <CornerDownLeft className="size-3.5 shrink-0 text-sky-300" />}
                 </button>
@@ -200,7 +200,7 @@ export function CommandPalette({
             );
           })}
         </ul>
-        <div className="flex items-center gap-4 border-t border-zinc-800 px-4 py-2 text-[10px] text-zinc-500">
+        <div className="flex items-center gap-4 border-t border-zinc-800 px-4 py-2 text-[0.625rem] text-zinc-500">
           <span>
             <kbd className="font-mono">↑↓</kbd> 選擇
           </span>

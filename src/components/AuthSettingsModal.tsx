@@ -80,8 +80,8 @@ export function AuthSettingsModal({
                   <span
                     className={
                       localAvailable
-                        ? 'rounded bg-emerald-500/15 px-1.5 py-0.5 text-[11px] font-medium text-emerald-300'
-                        : 'rounded bg-zinc-800 px-1.5 py-0.5 text-[11px] text-zinc-400'
+                        ? 'rounded bg-emerald-500/15 px-1.5 py-0.5 text-[0.6875rem] font-medium text-emerald-300'
+                        : 'rounded bg-zinc-800 px-1.5 py-0.5 text-[0.6875rem] text-zinc-400'
                     }
                   >
                     {localAvailable ? '已偵測到本機伺服器' : '未啟動本機伺服器'}

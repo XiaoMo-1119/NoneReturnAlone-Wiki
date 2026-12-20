@@ -345,7 +345,7 @@ export default function App() {
             >
               <Search className="size-3.5" />
               <span className="hidden lg:inline">搜尋角色、勢力…</span>
-              <kbd className="hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[10px] text-zinc-500 lg:inline">
+              <kbd className="hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] text-zinc-500 lg:inline">
                 Ctrl K
               </kbd>
             </button>
@@ -634,7 +634,7 @@ export default function App() {
               type="button"
               onClick={() => (item.hash ? navigate(item.hash) : setPaletteOpen(true))}
               className={cn(
-                'relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-medium transition-colors',
+                'relative flex flex-col items-center gap-0.5 py-2.5 text-[0.625rem] font-medium transition-colors',
                 item.active ? 'text-sky-300' : 'text-zinc-500'
               )}
             >

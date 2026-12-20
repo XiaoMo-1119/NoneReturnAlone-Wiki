@@ -379,7 +379,7 @@ export function RosterPage({
               )}
             >
               全部勢力
-              <span className="font-mono text-[11px] tabular-nums opacity-75">{characters.length}</span>
+              <span className="font-mono text-[0.6875rem] tabular-nums opacity-75">{characters.length}</span>
             </button>
             {sortedFactions.map((f) => {
               const count = characters.filter((c) => c.factionId === f.id).length;
@@ -406,7 +406,7 @@ export function RosterPage({
                 >
                   <FactionGlyph factionId={f.id} color={f.accentColor || '#22d3ee'} className="size-4" />
                   <span>{f.name}</span>
-                  <span className="font-mono text-[11px] tabular-nums opacity-70">{count}</span>
+                  <span className="font-mono text-[0.6875rem] tabular-nums opacity-70">{count}</span>
                 </button>
               );
             })}
@@ -565,7 +565,7 @@ export function RosterPage({
                         {char.name || '（未命名角色）'}
                       </h3>
                       {char.englishName && (
-                        <span className="block truncate font-display text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
+                        <span className="block truncate font-display text-[0.6875rem] tracking-[0.18em] text-zinc-400 uppercase">
                           {char.englishName}
                         </span>
                       )}
@@ -589,7 +589,7 @@ export function RosterPage({
 
                   {/* Top-left ID + Faction */}
                   <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                    <span className="rounded-md bg-zinc-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-200 ring-1 ring-white/10 backdrop-blur">
+                    <span className="rounded-md bg-zinc-950/80 px-2 py-0.5 font-mono text-[0.6875rem] font-semibold text-zinc-200 ring-1 ring-white/10 backdrop-blur">
                       {char.id}
                     </span>
                   </div>
@@ -650,7 +650,7 @@ export function RosterPage({
 
                   {/* Footer metrics + Editor quick actions */}
                   <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-3 sm:mt-3">
-                    <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-500 tabular-nums">
+                    <div className="flex items-center gap-3 font-mono text-[0.6875rem] text-zinc-500 tabular-nums">
                       <span title="武器數量" className="inline-flex items-center gap-1">
                         <Swords className="size-3" />
                         {char.weapons.length}
@@ -676,7 +676,7 @@ export function RosterPage({
                           type="button"
                           onClick={(e) => openQuickEditModal(char, e)}
                           aria-label={`快速編輯 ${char.name || char.id}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/80 px-2 py-1 text-[11px] font-medium text-zinc-200 hover:border-sky-500/60 hover:text-sky-200"
+                          className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/80 px-2 py-1 text-[0.6875rem] font-medium text-zinc-200 hover:border-sky-500/60 hover:text-sky-200"
                         >
                           <Pencil className="size-3" />
                           編輯
@@ -694,7 +694,7 @@ export function RosterPage({
                         </button>
                       </div>
                     ) : (
-                      <span className="-translate-x-1 text-[11px] font-medium text-sky-300 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
+                      <span className="-translate-x-1 text-[0.6875rem] font-medium text-sky-300 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
                         查看檔案 →
                       </span>
                     )}
@@ -844,7 +844,7 @@ export function RosterPage({
             </div>
 
             <Field label="角色定位（可多選）" hint="點擊 + 新增多個定位">
-              <div className="flex min-h-[38px] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
+              <div className="flex min-h-[2.375rem] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
                 <RoleMultiSelect
                   size="md"
                   editable

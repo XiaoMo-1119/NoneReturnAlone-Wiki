@@ -126,7 +126,7 @@ export function AiHubPage({
                 </div>
 
                 <div className="space-y-2">
-                  <div className="truncate rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono text-[11px] text-zinc-400">
+                  <div className="truncate rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono text-[0.6875rem] text-zinc-400">
                     {fullUrl}
                   </div>
                   <div className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export function AiHubPage({
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-sm font-bold text-zinc-100">{g.operation}</h3>
                   {g.location && (
-                    <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-400">
+                    <span className="rounded bg-zinc-800 px-2 py-0.5 text-[0.6875rem] text-zinc-400">
                       {g.location}
                     </span>
                   )}

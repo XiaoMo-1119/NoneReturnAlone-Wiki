@@ -60,7 +60,7 @@ export function RoleBadge({ role, subtle = false }: { role: RoleType | string; s
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold',
+        'inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-[0.6875rem] font-semibold',
         styles[role] || 'bg-zinc-800 text-zinc-300 border-zinc-700'
       )}
     >
@@ -135,7 +135,7 @@ export function RoleMultiSelect({
           key={r}
           className={cn(
             'inline-flex items-center gap-1 rounded border font-mono font-semibold',
-            size === 'md' ? 'px-2 py-0.5 text-xs' : 'px-1.5 py-0.5 text-[11px]',
+            size === 'md' ? 'px-2 py-0.5 text-xs' : 'px-1.5 py-0.5 text-[0.6875rem]',
             roleStyleMap[r] || 'bg-zinc-800 text-zinc-200 border-zinc-700'
           )}
         >
@@ -158,7 +158,7 @@ export function RoleMultiSelect({
           onClick={() => setOpen((v) => !v)}
           className={cn(
             'inline-flex items-center gap-0.5 rounded border border-dashed border-zinc-600 bg-zinc-950 font-medium text-zinc-300 transition-colors hover:border-sky-400 hover:bg-sky-500/10 hover:text-sky-200',
-            size === 'md' ? 'px-2 py-0.5 text-xs' : 'px-1.5 py-0.5 text-[11px]'
+            size === 'md' ? 'px-2 py-0.5 text-xs' : 'px-1.5 py-0.5 text-[0.6875rem]'
           )}
         >
           <Plus className="size-3" />
@@ -307,7 +307,7 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
       title={mouse ? `滑鼠${mouse.label}（${key}）` : typeGlyph ? typeGlyph.title : key || '未綁定按鍵'}
     >
       {isUlt && (
-        <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-sky-400 px-1.5 text-[9px] leading-4 font-bold tracking-wider text-zinc-950">
+        <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-sky-400 px-1.5 text-[0.5625rem] leading-4 font-bold tracking-wider text-zinc-950">
           ULT
         </span>
       )}
@@ -315,7 +315,7 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
       {typeGlyph ? (
         <>
           {typeGlyph.glyph}
-          <span className="text-[10px] font-medium text-zinc-400">{type}</span>
+          <span className="text-[0.625rem] font-medium text-zinc-400">{type}</span>
         </>
       ) : mouse ? (
         <MouseGlyph part={mouse.part} />
@@ -323,7 +323,7 @@ export function KeybindBadge({ keybind, type }: { keybind: string; type?: string
         <span
           className={cn(
             'flex items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] font-sans font-semibold text-zinc-50 shadow-[inset_0_-2px_0_rgb(255_255_255/0.08)]',
-            key.length <= 1 ? 'size-11 text-lg' : key.length <= 3 ? 'h-10 min-w-11 px-2 text-sm' : 'h-9 min-w-12 px-1.5 text-[10px]',
+            key.length <= 1 ? 'size-11 text-lg' : key.length <= 3 ? 'h-10 min-w-11 px-2 text-sm' : 'h-9 min-w-12 px-1.5 text-[0.625rem]',
             !key && 'text-zinc-500',
             isUlt && 'border-sky-400/70 text-sky-200'
           )}
@@ -464,7 +464,7 @@ export function Field({
     <label className={cn('block space-y-1.5', className)}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-xs font-medium text-zinc-300">{label}</span>
-        {hint && <span className="text-[11px] text-zinc-500">{hint}</span>}
+        {hint && <span className="text-[0.6875rem] text-zinc-500">{hint}</span>}
       </div>
       {children}
     </label>
@@ -518,7 +518,7 @@ export function ImageDropzone({
     >
       <Upload className={cn('mb-1.5 text-zinc-400', compact ? 'size-4' : 'size-5')} />
       <span className="text-xs font-medium">{label}</span>
-      <span className="mt-0.5 text-[11px] text-zinc-500">支援 PNG / JPG / WebP / GIF / SVG</span>
+      <span className="mt-0.5 text-[0.6875rem] text-zinc-500">支援 PNG / JPG / WebP / GIF / SVG</span>
       <input
         ref={inputRef}
         type="file"
@@ -548,7 +548,7 @@ export function PageHeader({
   return (
     <div className="flex animate-fade-up flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <div className="mb-2 flex items-center gap-2 font-display text-[11px] font-semibold tracking-[0.3em] text-sky-400/90 uppercase">
+        <div className="mb-2 flex items-center gap-2 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-sky-400/90 uppercase">
           <span className="h-px w-6 bg-sky-400/60" />
           {eyebrow}
         </div>

@@ -232,7 +232,7 @@ export function FactionsPage({
                       ) : (
                         <Flag className="size-6 text-zinc-700" />
                       )}
-                      <span className="relative mt-2 text-[10px] text-zinc-500">勢力旗幟</span>
+                      <span className="relative mt-2 text-[0.625rem] text-zinc-500">勢力旗幟</span>
                     </div>
                     {(isEditorMode || lightIconUrl) && (
                       <div className="flex w-24 shrink-0 flex-col items-center justify-center rounded-xl border border-white/5 bg-zinc-950/60 p-2.5 sm:w-auto">
@@ -241,7 +241,7 @@ export function FactionsPage({
                         ) : (
                           <span className="font-mono text-xs text-zinc-700">WHITE</span>
                         )}
-                        <span className="mt-1 text-[10px] text-zinc-500">勢力圖示 (白)</span>
+                        <span className="mt-1 text-[0.625rem] text-zinc-500">勢力圖示 (白)</span>
                       </div>
                     )}
                     {(isEditorMode || darkIconUrl) && (
@@ -251,7 +251,7 @@ export function FactionsPage({
                         ) : (
                           <span className="font-mono text-xs text-zinc-500">BLACK</span>
                         )}
-                        <span className="mt-1 text-[10px] text-zinc-700">勢力圖示 (黑)</span>
+                        <span className="mt-1 text-[0.625rem] text-zinc-700">勢力圖示 (黑)</span>
                       </div>
                     )}
                   </div>
@@ -311,7 +311,7 @@ export function FactionsPage({
               <Field label="卡片代表色">
                 <input
                   type="color"
-                  className="h-[38px] w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-950 p-1"
+                  className="h-[2.375rem] w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-950 p-1"
                   value={modal.draft.accentColor || '#38bdf8'}
                   onChange={(e) =>
                     setModal({ ...modal, draft: { ...modal.draft, accentColor: e.target.value } })
@@ -472,7 +472,7 @@ export function FactionsPage({
 function MetaRow({ label, value, full = false }: { label: string; value?: string; full?: boolean }) {
   return (
     <div className={cn('rounded-lg border border-white/5 bg-zinc-950/50 px-3 py-2', full && 'col-span-2')}>
-      <div className="text-[10px] font-medium text-zinc-500">{label}</div>
+      <div className="text-[0.625rem] font-medium text-zinc-500">{label}</div>
       <div className={cn('mt-0.5 text-pretty text-xs', value ? 'text-zinc-200' : 'text-zinc-600')}>
         {value || '—'}
       </div>
