@@ -108,6 +108,8 @@ export interface FactionRecord {
   elements: string;
   colors: string;
   namingRule: string;
+  /** 勢力標語／代表台詞，顯示在勢力卡片最下方 */
+  motto?: string;
   notes: string;
   accentColor: string;
   flagImage: string;

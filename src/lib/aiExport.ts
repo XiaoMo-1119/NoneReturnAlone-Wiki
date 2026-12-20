@@ -26,6 +26,7 @@ export function renderFactionMarkdown(factions: FactionRecord[]): string {
     lines.push(`- **代表元素**：${val(f.elements)}`);
     lines.push(`- **代表色**：${val(f.colors)}`);
     lines.push(`- **命名制度**：${val(f.namingRule)}`);
+    if (f.motto) lines.push(`- **勢力標語**：${f.motto}`);
     if (f.notes) lines.push(`- **備註**：${f.notes}`);
     if (f.flagImage) lines.push(`- **旗幟圖檔**：\`${f.flagImage}\``);
     if (f.iconLightImage) lines.push(`- **白底/淺色圖示**：\`${f.iconLightImage}\``);

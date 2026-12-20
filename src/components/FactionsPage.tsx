@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, Flag, Pencil, Plus, Trash2, Users } from 'lucide-react';
+import { ArrowDown, ArrowUp, Flag, Pencil, Plus, Quote, Trash2, Users } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import type { CharacterRecord, FactionRecord } from '../types/schema';
@@ -102,6 +102,7 @@ export function FactionsPage({
         {sorted.map((f, idx) => {
           const memberCount = characters.filter((c) => c.factionId === f.id).length;
           const flagUrl = resolveAssetUrl(f.flagImage, pendingUploads);
+          const accent = f.accentColor || '#22d3ee';
 
           return (
             <div
@@ -234,6 +235,31 @@ export function FactionsPage({
                     </div>
                   </div>
                 </div>
+
+                {/* 勢力標語（與角色台詞同樣式） */}
+                {f.motto ? (
+                  <figure
+                    className="relative mt-3 rounded-xl border-l-2 px-5 py-3.5"
+                    style={{
+                      borderColor: `${accent}b3`,
+                      background: `linear-gradient(90deg, ${accent}1f, transparent)`,
+                    }}
+                  >
+                    <Quote className="absolute top-3 right-4 size-8 opacity-20" style={{ color: accent }} />
+                    <blockquote className="text-pretty font-serif text-base text-zinc-100">{f.motto}</blockquote>
+                    <figcaption className="mt-1 text-[0.6875rem] text-zinc-500">— {f.name}</figcaption>
+                  </figure>
+                ) : (
+                  isEditorMode && (
+                    <button
+                      type="button"
+                      onClick={() => setModal({ index: idx, draft: { ...f } })}
+                      className="mt-3 w-full rounded-xl border border-dashed border-zinc-700/80 px-5 py-3 text-left text-xs text-zinc-500 transition-colors hover:border-sky-500/60 hover:text-sky-200"
+                    >
+                      ＋ 新增勢力標語
+                    </button>
+                  )
+                )}
               </div>
             </div>
           );
@@ -375,6 +401,14 @@ export function FactionsPage({
                 onChange={(e) =>
                   setModal({ ...modal, draft: { ...modal.draft, namingRule: e.target.value } })
                 }
+              />
+            </Field>
+            <Field label="勢力標語">
+              <input
+                className={cn(inputClass, 'font-serif')}
+                placeholder="例如：「我們守望，直到最後一盞燈熄滅。」"
+                value={modal.draft.motto || ''}
+                onChange={(e) => setModal({ ...modal, draft: { ...modal.draft, motto: e.target.value } })}
               />
             </Field>
             <Field label="備註">
