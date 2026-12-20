@@ -32,12 +32,12 @@ export const CLASS_OPTIONS: Exclude<ClassType, ''>[] = [
   'Tactician',
 ];
 export const CLASS_META: Record<Exclude<ClassType, ''>, { zh: string; en: string; color: string }> = {
-  Guardian: { zh: '守護者', en: 'Guardian', color: '#60a5fa' },
-  Conqueror: { zh: '征服者', en: 'Conqueror', color: '#fb923c' },
-  Predator: { zh: '追獵者', en: 'Predator', color: '#f87171' },
-  Arcanist: { zh: '秘法師', en: 'Arcanist', color: '#c084fc' },
-  Redeemer: { zh: '救贖使', en: 'Redeemer', color: '#4ade80' },
-  Tactician: { zh: '戰術家', en: 'Tactician', color: '#7dd3fc' },
+  Guardian: { zh: '守護者', en: 'Guardian', color: '#6aa0e6' },
+  Conqueror: { zh: '征服者', en: 'Conqueror', color: '#f99326' },
+  Predator: { zh: '追獵者', en: 'Predator', color: '#e05a5f' },
+  Arcanist: { zh: '秘法師', en: 'Arcanist', color: '#a97bd6' },
+  Redeemer: { zh: '救贖使', en: 'Redeemer', color: '#4cc495' },
+  Tactician: { zh: '戰術家', en: 'Tactician', color: '#55b6c8' },
 };
 
 export function getClassLabel(c: { classType?: ClassType | string }): string {

@@ -432,7 +432,7 @@ export function HomePage({
                   <div className="flex items-baseline justify-between text-xs">
                     <span className="inline-flex items-center gap-1.5 text-zinc-300">
                       <span style={{ color: meta.color }}>
-                        <ClassIcon cls={cls} className="size-3.5" />
+                        <ClassIcon cls={cls} className="size-6" />
                       </span>
                       <span className="font-semibold" style={{ color: meta.color }}>
                         {meta.zh}

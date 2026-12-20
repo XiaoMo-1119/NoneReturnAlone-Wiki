@@ -437,7 +437,7 @@ export function RosterPage({
                     >
                       {meta && (
                         <span style={{ color: meta.color }} className={cn(!active && 'opacity-70')}>
-                          <ClassIcon cls={r} className="size-3.5" />
+                          <ClassIcon cls={r} className="size-5" />
                         </span>
                       )}
                       {meta ? meta.zh : '全職業'}
