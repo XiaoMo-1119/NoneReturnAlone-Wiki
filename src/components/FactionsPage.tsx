@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, Flag, Pencil, Plus, Trash2, Users } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, Flag, Pencil, Plus, Quote, Trash2, Users } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import type { CharacterRecord, FactionRecord } from '../types/schema';
@@ -12,6 +12,7 @@ export function FactionsPage({
   isEditorMode,
   pendingUploads,
   onJumpToFactionRoster,
+  onOpenFaction,
   onUpdateFactions,
   onQueueUpload,
 }: {
@@ -20,6 +21,7 @@ export function FactionsPage({
   isEditorMode: boolean;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onJumpToFactionRoster: (factionId: string) => void;
+  onOpenFaction: (factionId: string) => void;
   onUpdateFactions: (next: FactionRecord[]) => void;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
@@ -40,11 +42,11 @@ export function FactionsPage({
     onUpdateFactions(copy.map((f, i) => ({ ...f, sortOrder: i })));
   };
 
-  const handleSave = () => {
+  const handleSave = (draft: FactionRecord) => {
     if (!modal) return;
-    const id = modal.draft.id.trim().toUpperCase();
+    const id = draft.id.trim().toUpperCase();
     if (!id) return;
-    const payload = { ...modal.draft, id };
+    const payload = { ...draft, id };
     const copy = [...sorted];
     if (modal.index === null) {
       copy.push({ ...payload, sortOrder: copy.length });
@@ -102,6 +104,7 @@ export function FactionsPage({
         {sorted.map((f, idx) => {
           const memberCount = characters.filter((c) => c.factionId === f.id).length;
           const flagUrl = resolveAssetUrl(f.flagImage, pendingUploads);
+          const accent = f.accentColor || '#22d3ee';
 
           return (
             <div
@@ -129,7 +132,12 @@ export function FactionsPage({
               />
               <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => onOpenFaction(f.id)}
+                    className="group/title min-w-0 text-left"
+                    title={`開啟${f.name}的勢力頁`}
+                  >
                     <div className="flex items-center gap-3">
                       <span
                         className="font-display text-4xl leading-none font-bold"
@@ -137,7 +145,9 @@ export function FactionsPage({
                       >
                         {f.id}
                       </span>
-                      <h2 className="font-serif text-2xl font-bold text-zinc-50">{f.name}</h2>
+                      <h2 className="font-serif text-2xl font-bold text-zinc-50 transition-colors group-hover/title:text-white group-hover/title:underline group-hover/title:decoration-1 group-hover/title:underline-offset-4">
+                        {f.name}
+                      </h2>
                     </div>
                     {f.englishName && (
                       <p
@@ -147,7 +157,7 @@ export function FactionsPage({
                         {f.englishName}
                       </p>
                     )}
-                  </div>
+                  </button>
 
                   <div className="flex items-center gap-1.5">
                     <button
@@ -234,6 +244,41 @@ export function FactionsPage({
                     </div>
                   </div>
                 </div>
+
+                {/* 勢力標語（與角色台詞同樣式） */}
+                {f.motto ? (
+                  <figure
+                    className="relative mt-3 rounded-xl border-l-2 px-5 py-3.5"
+                    style={{
+                      borderColor: `${accent}b3`,
+                      background: `linear-gradient(90deg, ${accent}1f, transparent)`,
+                    }}
+                  >
+                    <Quote className="absolute top-3 right-4 size-8 opacity-20" style={{ color: accent }} />
+                    <blockquote className="text-pretty font-serif text-base text-zinc-100">{f.motto}</blockquote>
+                    <figcaption className="mt-1 text-[0.6875rem] text-zinc-500">— {f.name}</figcaption>
+                  </figure>
+                ) : (
+                  isEditorMode && (
+                    <button
+                      type="button"
+                      onClick={() => setModal({ index: idx, draft: { ...f } })}
+                      className="mt-3 w-full rounded-xl border border-dashed border-zinc-700/80 px-5 py-3 text-left text-xs text-zinc-500 transition-colors hover:border-sky-500/60 hover:text-sky-200"
+                    >
+                      ＋ 新增勢力標語
+                    </button>
+                  )
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => onOpenFaction(f.id)}
+                  className="mt-auto inline-flex items-center justify-center gap-1.5 self-end rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-white/5"
+                  style={{ color: accent }}
+                >
+                  查看完整勢力頁
+                  <ArrowRight className="size-3.5" />
+                </button>
               </div>
             </div>
           );
@@ -241,171 +286,16 @@ export function FactionsPage({
       </div>
 
       {/* Faction Edit Modal */}
-      <Modal
-        open={Boolean(modal)}
-        onClose={() => setModal(null)}
-        title={modal?.index === null ? '新增勢力' : `編輯勢力｜${modal?.draft.id} ${modal?.draft.name}`}
-        footer={
-          <>
-            <button
-              type="button"
-              onClick={() => setModal(null)}
-              className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
-            >
-              取消
-            </button>
-            <button
-              type="button"
-              onClick={handleSave}
-              className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
-            >
-              儲存勢力
-            </button>
-          </>
-        }
-      >
-        {modal && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-              <Field label="勢力 ID *" hint="例如 M, E, D">
-                <input
-                  className={cn(inputClass, 'font-mono')}
-                  disabled={modal.index !== null}
-                  value={modal.draft.id}
-                  onChange={(e) =>
-                    setModal({ ...modal, draft: { ...modal.draft, id: e.target.value.toUpperCase() } })
-                  }
-                />
-              </Field>
-              <Field label="勢力名稱" className="sm:col-span-2">
-                <input
-                  className={inputClass}
-                  value={modal.draft.name}
-                  onChange={(e) =>
-                    setModal({ ...modal, draft: { ...modal.draft, name: e.target.value } })
-                  }
-                />
-              </Field>
-              <Field label="卡片代表色">
-                <input
-                  type="color"
-                  className="h-[2.375rem] w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-950 p-1"
-                  value={modal.draft.accentColor || '#38bdf8'}
-                  onChange={(e) =>
-                    setModal({ ...modal, draft: { ...modal.draft, accentColor: e.target.value } })
-                  }
-                />
-              </Field>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Field label="英文名">
-                <input
-                  className={inputClass}
-                  value={modal.draft.englishName}
-                  onChange={(e) =>
-                    setModal({ ...modal, draft: { ...modal.draft, englishName: e.target.value } })
-                  }
-                />
-              </Field>
-              <Field label="象徵">
-                <input
-                  className={inputClass}
-                  value={modal.draft.symbol}
-                  onChange={(e) =>
-                    setModal({ ...modal, draft: { ...modal.draft, symbol: e.target.value } })
-                  }
-                />
-              </Field>
-              <Field label="主要種族">
-                <input
-                  className={inputClass}
-                  value={modal.draft.mainRace}
-                  onChange={(e) =>
-                    setModal({ ...modal, draft: { ...modal.draft, mainRace: e.target.value } })
-                  }
-                />
-              </Field>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <Field label="所在區域">
-                <input
-                  className={inputClass}
-                  value={modal.draft.region}
-                  onChange={(e) =>
-                    setModal({ ...modal, draft: { ...modal.draft, region: e.target.value } })
-                  }
-                />
-              </Field>
-              <Field label="代表元素">
-                <input
-                  className={inputClass}
-                  value={modal.draft.elements}
-                  onChange={(e) =>
-                    setModal({ ...modal, draft: { ...modal.draft, elements: e.target.value } })
-                  }
-                />
-              </Field>
-            </div>
-
-            <Field label="勢力風格">
-              <input
-                className={inputClass}
-                value={modal.draft.style}
-                onChange={(e) =>
-                  setModal({ ...modal, draft: { ...modal.draft, style: e.target.value } })
-                }
-              />
-            </Field>
-            <Field label="代表色（文字描述）">
-              <input
-                className={inputClass}
-                value={modal.draft.colors}
-                onChange={(e) =>
-                  setModal({ ...modal, draft: { ...modal.draft, colors: e.target.value } })
-                }
-              />
-            </Field>
-            <Field label="命名制度">
-              <textarea
-                rows={2}
-                className={inputClass}
-                value={modal.draft.namingRule}
-                onChange={(e) =>
-                  setModal({ ...modal, draft: { ...modal.draft, namingRule: e.target.value } })
-                }
-              />
-            </Field>
-            <Field label="備註">
-              <textarea
-                rows={2}
-                className={inputClass}
-                value={modal.draft.notes}
-                onChange={(e) =>
-                  setModal({ ...modal, draft: { ...modal.draft, notes: e.target.value } })
-                }
-              />
-            </Field>
-
-            {/* Flag Upload */}
-            <div className="grid grid-cols-1 gap-3">
-              <div className="space-y-2">
-                <span className="text-xs font-medium text-zinc-300">勢力旗幟</span>
-                <ImageDropzone
-                  compact
-                  label="上傳旗幟"
-                  onFile={async (file) => {
-                    const up = await prepareImageUpload(file, 'factions', `${modal.draft.id || 'f'}-flag`);
-                    onQueueUpload(up);
-                    setModal({ ...modal, draft: { ...modal.draft, flagImage: up.path } });
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
-      </Modal>
+      {modal && (
+        <FactionEditModal
+          key={modal.index ?? 'new'}
+          initial={modal.draft}
+          isNew={modal.index === null}
+          onClose={() => setModal(null)}
+          onSave={handleSave}
+          onQueueUpload={onQueueUpload}
+        />
+      )}
 
       <ConfirmDialog
         open={Boolean(confirmDelete)}
@@ -431,5 +321,195 @@ function MetaRow({ label, value, full = false }: { label: string; value?: string
         {value || '—'}
       </div>
     </div>
+  );
+}
+
+/** 勢力基本資料編輯視窗（勢力列表與勢力頁共用） */
+export function FactionEditModal({
+  initial,
+  isNew,
+  onClose,
+  onSave,
+  onQueueUpload,
+}: {
+  initial: FactionRecord;
+  isNew: boolean;
+  onClose: () => void;
+  onSave: (draft: FactionRecord) => void;
+  onQueueUpload: (upload: PendingBinaryUpload) => void;
+}) {
+  const [draft, setDraft] = useState<FactionRecord>(initial);
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={isNew ? '新增勢力' : `編輯勢力｜${draft.id} ${draft.name}`}
+      footer={
+        <>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            onClick={() => onSave(draft)}
+            className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
+          >
+            儲存勢力
+          </button>
+        </>
+      }
+    >
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+              <Field label="勢力 ID *" hint="例如 M, E, D">
+                <input
+                  className={cn(inputClass, 'font-mono')}
+                  disabled={!isNew}
+                  value={draft.id}
+                  onChange={(e) =>
+                    setDraft({ ...draft, id: e.target.value.toUpperCase() })
+                  }
+                />
+              </Field>
+              <Field label="勢力名稱" className="sm:col-span-2">
+                <input
+                  className={inputClass}
+                  value={draft.name}
+                  onChange={(e) =>
+                    setDraft({ ...draft, name: e.target.value })
+                  }
+                />
+              </Field>
+              <Field label="卡片代表色">
+                <input
+                  type="color"
+                  className="h-[2.375rem] w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-950 p-1"
+                  value={draft.accentColor || '#38bdf8'}
+                  onChange={(e) =>
+                    setDraft({ ...draft, accentColor: e.target.value })
+                  }
+                />
+              </Field>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <Field label="英文名">
+                <input
+                  className={inputClass}
+                  value={draft.englishName}
+                  onChange={(e) =>
+                    setDraft({ ...draft, englishName: e.target.value })
+                  }
+                />
+              </Field>
+              <Field label="象徵">
+                <input
+                  className={inputClass}
+                  value={draft.symbol}
+                  onChange={(e) =>
+                    setDraft({ ...draft, symbol: e.target.value })
+                  }
+                />
+              </Field>
+              <Field label="主要種族">
+                <input
+                  className={inputClass}
+                  value={draft.mainRace}
+                  onChange={(e) =>
+                    setDraft({ ...draft, mainRace: e.target.value })
+                  }
+                />
+              </Field>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field label="所在區域">
+                <input
+                  className={inputClass}
+                  value={draft.region}
+                  onChange={(e) =>
+                    setDraft({ ...draft, region: e.target.value })
+                  }
+                />
+              </Field>
+              <Field label="代表元素">
+                <input
+                  className={inputClass}
+                  value={draft.elements}
+                  onChange={(e) =>
+                    setDraft({ ...draft, elements: e.target.value })
+                  }
+                />
+              </Field>
+            </div>
+
+            <Field label="勢力風格">
+              <input
+                className={inputClass}
+                value={draft.style}
+                onChange={(e) =>
+                  setDraft({ ...draft, style: e.target.value })
+                }
+              />
+            </Field>
+            <Field label="代表色（文字描述）">
+              <input
+                className={inputClass}
+                value={draft.colors}
+                onChange={(e) =>
+                  setDraft({ ...draft, colors: e.target.value })
+                }
+              />
+            </Field>
+            <Field label="命名制度">
+              <textarea
+                rows={2}
+                className={inputClass}
+                value={draft.namingRule}
+                onChange={(e) =>
+                  setDraft({ ...draft, namingRule: e.target.value })
+                }
+              />
+            </Field>
+            <Field label="勢力標語">
+              <input
+                className={cn(inputClass, 'font-serif')}
+                placeholder="例如：「我們守望，直到最後一盞燈熄滅。」"
+                value={draft.motto || ''}
+                onChange={(e) => setDraft({ ...draft, motto: e.target.value })}
+              />
+            </Field>
+            <Field label="備註">
+              <textarea
+                rows={2}
+                className={inputClass}
+                value={draft.notes}
+                onChange={(e) =>
+                  setDraft({ ...draft, notes: e.target.value })
+                }
+              />
+            </Field>
+
+            {/* Flag Upload */}
+            <div className="grid grid-cols-1 gap-3">
+              <div className="space-y-2">
+                <span className="text-xs font-medium text-zinc-300">勢力旗幟</span>
+                <ImageDropzone
+                  compact
+                  label="上傳旗幟"
+                  onFile={async (file) => {
+                    const up = await prepareImageUpload(file, 'factions', `${draft.id || 'f'}-flag`);
+                    onQueueUpload(up);
+                    setDraft({ ...draft, flagImage: up.path });
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+    </Modal>
   );
 }

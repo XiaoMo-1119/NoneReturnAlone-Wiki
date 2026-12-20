@@ -28,6 +28,7 @@ import { AuthSettingsModal } from './components/AuthSettingsModal';
 import { RosterPage } from './components/RosterPage';
 import { CharacterDetailPage } from './components/CharacterDetailPage';
 import { FactionsPage } from './components/FactionsPage';
+import { FactionDetailPage } from './components/FactionDetailPage';
 import { AiHubPage } from './components/AiHubPage';
 import { HomePage } from './components/HomePage';
 import { CommandPalette } from './components/CommandPalette';
@@ -38,6 +39,7 @@ type RouteState =
   | { view: 'roster'; faction?: string }
   | { view: 'character'; id: string }
   | { view: 'factions' }
+  | { view: 'faction'; id: string }
   | { view: 'ai' };
 
 function parseHash(): RouteState {
@@ -47,11 +49,11 @@ function parseHash(): RouteState {
   if (parts[0] === 'character' && parts[1]) {
     return { view: 'character', id: decodeURIComponent(parts[1]) };
   }
-  if (parts[0] === 'roster') return { view: 'roster' };
+  if (parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: decodeURIComponent(parts[1]) } : { view: 'roster' };
   if (parts[0] === 'factions') return { view: 'factions' };
   if (parts[0] === 'ai') return { view: 'ai' };
   if (parts[0] === 'faction' && parts[1]) {
-    return { view: 'roster', faction: decodeURIComponent(parts[1]) };
+    return { view: 'faction', id: decodeURIComponent(parts[1]) };
   }
   return { view: 'home' };
 }
@@ -301,7 +303,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('#/')}
-              className="group flex items-center gap-3 text-left"
+              className="group flex shrink-0 items-center gap-3 text-left"
               aria-label="回到首頁"
             >
               <BrandMark className="size-11 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
@@ -324,7 +326,7 @@ export default function App() {
                 onClick={() => navigate('#/roster')}
               />
               <NavTab
-                active={route.view === 'factions'}
+                active={route.view === 'factions' || route.view === 'faction'}
                 icon={<Flag className="size-5" />}
                 label="勢力背景"
                 onClick={() => navigate('#/factions')}
@@ -349,8 +351,8 @@ export default function App() {
               aria-label="快速搜尋"
             >
               <Search className="size-[1.05rem]" />
-              <span className="hidden whitespace-nowrap xl:inline">搜尋角色、勢力…</span>
-              <kbd className="hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500 xl:inline">
+              <span className="hidden whitespace-nowrap 2xl:inline">搜尋角色、勢力…</span>
+              <kbd className="hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500 2xl:inline">
                 Ctrl K
               </kbd>
             </button>
@@ -472,7 +474,7 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main key={route.view === 'character' ? `c-${route.id}` : route.view} className="mx-auto w-full max-w-7xl flex-1 animate-fade-in px-4 py-6 pb-24 sm:px-6 md:pb-10">
+      <main key={route.view === 'character' ? `c-${route.id}` : route.view === 'faction' ? `f-${route.id}` : route.view === 'roster' ? `r-${route.faction || ''}` : route.view} className="mx-auto w-full max-w-7xl flex-1 animate-fade-in px-4 py-6 pb-24 sm:px-6 md:pb-10">
         {loading ? (
           <div className="space-y-4 py-12">
             <div className="h-8 w-48 animate-pulse rounded-lg bg-zinc-900" />
@@ -536,11 +538,41 @@ export default function App() {
             isEditorMode={isEditorMode}
             pendingUploads={pendingUploads}
             onJumpToFactionRoster={(factionId) =>
-              navigate(`#/faction/${encodeURIComponent(factionId)}`)
+              navigate(`#/roster/${encodeURIComponent(factionId)}`)
             }
+            onOpenFaction={(factionId) => navigate(`#/faction/${encodeURIComponent(factionId)}`)}
             onUpdateFactions={updateFactions}
             onQueueUpload={queueUpload}
           />
+        ) : route.view === 'faction' ? (
+          (() => {
+            const f = db.factions.find((x) => x.id === route.id);
+            return f ? (
+              <FactionDetailPage
+                faction={f}
+                factions={db.factions}
+                characters={db.characters}
+                isEditorMode={isEditorMode}
+                pendingUploads={pendingUploads}
+                onUpdateFaction={(next) =>
+                  updateFactions(db.factions.map((x) => (x.id === f.id ? next : x)))
+                }
+                onQueueUpload={queueUpload}
+                onNavigate={navigate}
+              />
+            ) : (
+              <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center">
+                <p className="text-sm text-zinc-300">找不到勢力「{route.id}」。</p>
+                <button
+                  type="button"
+                  onClick={() => navigate('#/factions')}
+                  className="mt-4 rounded-lg bg-sky-500 px-4 py-1.5 text-xs font-semibold text-zinc-950"
+                >
+                  返回勢力背景
+                </button>
+              </div>
+            );
+          })()
         ) : !canEdit ? (
           <div className="mx-auto max-w-md py-16 text-center">
             <Lock className="mx-auto size-8 text-sky-400" />
@@ -627,7 +659,7 @@ export default function App() {
                 icon: Users,
                 active: route.view === 'roster' || route.view === 'character',
               },
-              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' },
+              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' },
               { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: route.view === 'ai' },
             ] as const
           )

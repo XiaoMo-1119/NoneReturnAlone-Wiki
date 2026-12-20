@@ -408,7 +408,7 @@ export function CharacterDetailPage({
               {copiedAi ? '已複製給 AI' : '複製 AI Markdown'}
             </button>
             <a
-              href={`./ai/${character.id}.md`}
+              href={`./characters/${character.id}.md`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 font-mono text-xs text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
@@ -904,11 +904,10 @@ export function CharacterDetailPage({
           )
         }
       >
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <StatTile label="基礎生命值" value={character.stats.hp} unit="HP" />
           <StatTile label="耐力上限" value={character.stats.stamina} unit="STA" />
           <StatTile label="閃避消耗" value={character.stats.dodgeCost} unit="STA" />
-          <StatTile label="仇恨倍率" value={character.stats.threatMult} unit="×" />
         </div>
 
         {(character.stats.uniqueResource || character.stats.resourceRule || character.stats.notes) && (
@@ -2069,7 +2068,7 @@ export function CharacterDetailPage({
         }
       >
         <div className="space-y-3">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Field label="基礎生命值">
               <input
                 className={cn(inputClass, 'font-mono')}
@@ -2089,13 +2088,6 @@ export function CharacterDetailPage({
                 className={cn(inputClass, 'font-mono')}
                 value={statsDraft.dodgeCost}
                 onChange={(e) => setStatsDraft({ ...statsDraft, dodgeCost: e.target.value })}
-              />
-            </Field>
-            <Field label="仇恨倍率">
-              <input
-                className={cn(inputClass, 'font-mono')}
-                value={statsDraft.threatMult}
-                onChange={(e) => setStatsDraft({ ...statsDraft, threatMult: e.target.value })}
               />
             </Field>
           </div>
@@ -3327,7 +3319,7 @@ function WeaponImageSlot({
   );
 }
 
-function SectionBlock({
+export function SectionBlock({
   id,
   icon,
   title,
@@ -3366,7 +3358,7 @@ function SectionBlock({
   );
 }
 
-function EmptyState({
+export function EmptyState({
   text,
   actionLabel,
   onAction,

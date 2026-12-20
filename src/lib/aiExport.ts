@@ -26,10 +26,15 @@ export function renderFactionMarkdown(factions: FactionRecord[]): string {
     lines.push(`- **代表元素**：${val(f.elements)}`);
     lines.push(`- **代表色**：${val(f.colors)}`);
     lines.push(`- **命名制度**：${val(f.namingRule)}`);
+    if (f.motto) lines.push(`- **勢力標語**：${f.motto}`);
+    for (const row of f.details || []) {
+      if (row.label || row.value) lines.push(`- **${row.label || '設定'}**：${val(row.value)}`);
+    }
     if (f.notes) lines.push(`- **備註**：${f.notes}`);
     if (f.flagImage) lines.push(`- **旗幟圖檔**：\`${f.flagImage}\``);
     if (f.iconLightImage) lines.push(`- **白底/淺色圖示**：\`${f.iconLightImage}\``);
     if (f.iconDarkImage) lines.push(`- **黑底/深色圖示**：\`${f.iconDarkImage}\``);
+    if (f.lore) lines.push('', '#### 勢力介紹', '', f.lore.trim());
     lines.push('');
   }
   return lines.join('\n');
@@ -87,10 +92,10 @@ export function renderCharacterMarkdown(
 
   const s = c.stats;
   lines.push('## 基礎數值');
-  lines.push('| 基礎生命值 | 耐力上限 | 閃避消耗 | 仇恨倍率 | 專屬資源 | 資源上限 |');
-  lines.push('|---:|---:|---:|---:|---|---:|');
+  lines.push('| 基礎生命值 | 耐力上限 | 閃避消耗 | 專屬資源 | 資源上限 |');
+  lines.push('|---:|---:|---:|---|---:|');
   lines.push(
-    `| ${val(s.hp)} | ${val(s.stamina)} | ${val(s.dodgeCost)} | ${val(s.threatMult)} | ${val(s.uniqueResource)} | ${val(s.resourceMax)} |`
+    `| ${val(s.hp)} | ${val(s.stamina)} | ${val(s.dodgeCost)} | ${val(s.uniqueResource)} | ${val(s.resourceMax)} |`
   );
   if (s.resourceRule) lines.push(`- **資源取得與消耗**：${s.resourceRule}`);
   if (s.notes) lines.push(`- **數值備註**：${s.notes}`);
@@ -192,14 +197,14 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   // Per-character markdown
   for (const c of sortedChars) {
     files.push({
-      path: `ai/${c.id}.md`,
+      path: `characters/${c.id}.md`,
       content: renderCharacterMarkdown(c, factionMap.get(c.factionId), db.changelogs),
     });
   }
 
   // Factions markdown
   const factionsMd = renderFactionMarkdown(db.factions);
-  files.push({ path: 'ai/factions.md', content: factionsMd });
+  files.push({ path: 'characters/factions.md', content: factionsMd });
 
   // llms.txt
   const llmsLines = [
@@ -210,7 +215,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     '## Core Data Endpoints',
     '- [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)',
     '- [完整結構化 JSON 資料庫](./data/database.json)',
-    '- [所有勢力背景 Markdown](./ai/factions.md)',
+    '- [所有勢力背景 Markdown](./characters/factions.md)',
     '',
     '## Characters',
   ];
@@ -220,7 +225,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
     const meta = [f?.name, c.classTitle, roles.join('/'), c.status].filter(Boolean).join(' · ');
     llmsLines.push(
-      `- [${label}](./ai/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`
+      `- [${label}](./characters/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`
     );
   }
   llmsLines.push('');
