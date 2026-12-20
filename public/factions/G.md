@@ -14,6 +14,6 @@
 
 - [G001 布蘭登 (Bram)](../characters/G001.md)：鎖鏈格鬥家
 - [G002 未命名](../characters/G002.md)：鍊金術師
-- [G003 未命名](../characters/G003.md)：武士
+- [G003 未命名](../characters/G003.md)
 - [G004 未命名](../characters/G004.md)
 - [G005 卡爾 (Kael)](../characters/G005.md)：賞金獵手

@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "角色設計手冊｜勢力、角色、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-20T15:49:05.249Z",
+    "updatedAt": "2026-12-20T16:00:06.222Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -359,7 +359,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Guardian"
     },
     {
       "id": "M002",
@@ -462,7 +463,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Redeemer"
     },
     {
       "id": "M003",
@@ -571,7 +573,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Predator"
     },
     {
       "id": "M004",
@@ -681,7 +684,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Arcanist"
     },
     {
       "id": "M005",
@@ -752,7 +756,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Conqueror"
     },
     {
       "id": "M006",
@@ -877,7 +882,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Conqueror"
     },
     {
       "id": "E002",
@@ -988,7 +994,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Redeemer"
     },
     {
       "id": "E003",
@@ -1059,7 +1066,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Tactician"
     },
     {
       "id": "E004",
@@ -1143,7 +1151,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Predator"
     },
     {
       "id": "E005",
@@ -1213,7 +1222,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Predator"
     },
     {
       "id": "D001",
@@ -1315,7 +1325,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Conqueror"
     },
     {
       "id": "D002",
@@ -1394,7 +1405,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Redeemer"
     },
     {
       "id": "D003",
@@ -1474,7 +1486,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Tactician"
     },
     {
       "id": "D004",
@@ -1657,7 +1670,8 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Predator"
     },
     {
       "id": "G001",
@@ -1801,11 +1815,11 @@
       "englishName": "",
       "title": "",
       "factionId": "G",
-      "classTitle": "武士",
+      "classTitle": "",
       "primaryRole": "DPS",
       "secondaryRole": "",
       "status": "討論中",
-      "defaultWeapon": "太刀",
+      "defaultWeapon": "",
       "gameplaySummary": "",
       "gender": "Male",
       "sortOrder": 18,
