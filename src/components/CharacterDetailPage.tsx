@@ -2069,7 +2069,7 @@ export function CharacterDetailPage({
         }
       >
         <div className="space-y-3">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Field label="基礎生命值">
               <input
                 className={cn(inputClass, 'font-mono')}
