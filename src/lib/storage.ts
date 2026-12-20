@@ -1,5 +1,6 @@
 import type { DesignDatabase } from '../types/schema';
 import { buildAllTextFiles } from './aiExport';
+import { deepEqual, mergeDatabases, type ConflictChoice, type MergeConflict } from './merge';
 
 export interface GitHubConfig {
   owner: string;
@@ -280,39 +281,64 @@ let saveQueue: Promise<unknown> = Promise.resolve();
  * Commits database.json, llms.txt, llms-full.txt, characters/*.md, factions/*.md, and all newly uploaded images in ONE commit!
  * 多次呼叫會依序排隊執行。
  */
+export interface SaveResult {
+  commitSha: string;
+  commitUrl: string;
+  /** 實際存進 GitHub 的版本（已與別人同時間的修改合併） */
+  saved: DesignDatabase;
+  /** 這次存檔時有合併到其他人的修改 */
+  mergedRemote: boolean;
+}
+
+/** 有衝突時詢問使用者；回傳 null 代表取消存檔 */
+export type ConflictResolver = (
+  conflicts: MergeConflict[]
+) => Promise<Record<string, ConflictChoice> | null>;
+
+/**
+ * Atomic multi-file commit via GitHub Git Data API (Blobs -> Tree -> Commit -> Update Ref).
+ * Commits database.json, llms.txt, llms-full.txt, characters/*.md, factions/*.md, and all newly uploaded images in ONE commit!
+ * 多次呼叫會依序排隊執行。
+ *
+ * 多人同時編輯：存檔前會讀取 GitHub 上最新的 database.json，
+ * 與 base（上次載入或存檔的版本）做三方合併，只套用自己改過的部分；
+ * 兩邊改到同一欄位時呼叫 resolveConflicts 讓使用者選擇。
+ */
 export function saveToGitHub(
   cfg: GitHubConfig,
+  base: DesignDatabase,
   db: DesignDatabase,
   pendingUploads: PendingBinaryUpload[],
+  resolveConflicts: ConflictResolver,
   commitMessage = 'chore(design-hub): update game design data and AI docs'
-): Promise<{ commitSha: string; commitUrl: string }> {
-  const run = saveQueue.then(
-    () => saveToGitHubNow(cfg, db, pendingUploads, commitMessage),
-    () => saveToGitHubNow(cfg, db, pendingUploads, commitMessage)
-  );
+): Promise<SaveResult> {
+  const go = () => saveToGitHubNow(cfg, base, db, pendingUploads, resolveConflicts, commitMessage);
+  const run = saveQueue.then(go, go);
   saveQueue = run.catch(() => undefined);
   return run;
 }
 
+async function fetchDatabaseAt(cfg: GitHubConfig, sha: string, prefix: string): Promise<DesignDatabase> {
+  const r = await fetch(`${ghApiBase(cfg)}/contents/${prefix}data/database.json?ref=${encodeURIComponent(sha)}`, {
+    headers: { ...ghHeaders(cfg.token), Accept: 'application/vnd.github.raw+json' },
+    cache: 'no-store',
+  });
+  if (!r.ok) throw new Error(`讀取 GitHub 上最新的資料失敗（HTTP ${r.status}）`);
+  return (await r.json()) as DesignDatabase;
+}
+
 async function saveToGitHubNow(
   cfg: GitHubConfig,
+  base: DesignDatabase,
   db: DesignDatabase,
   pendingUploads: PendingBinaryUpload[],
+  resolveConflicts: ConflictResolver,
   commitMessage: string
-): Promise<{ commitSha: string; commitUrl: string }> {
+): Promise<SaveResult> {
   const headers = ghHeaders(cfg.token);
   const apiBase = ghApiBase(cfg);
   const branch = cfg.branch || 'main';
   const prefix = cfg.publicPrefix ? `${cfg.publicPrefix.replace(/^\/+|\/+$/g, '')}/` : '';
-
-  const stampedDb: DesignDatabase = {
-    ...db,
-    meta: { ...db.meta, updatedAt: new Date().toISOString() },
-  };
-
-  // 1. Create blobs for all text files + binary image uploads (只需上傳一次，重試時沿用)
-  const textFiles = buildAllTextFiles(stampedDb);
-  const treeItems: Array<{ path: string; mode: '100644'; type: 'blob'; sha: string }> = [];
 
   const createBlob = async (content: string, encoding: 'utf-8' | 'base64'): Promise<string> => {
     const r = await fetch(`${apiBase}/git/blobs`, {
@@ -329,29 +355,59 @@ async function saveToGitHubNow(
   };
 
   // Batch blobs with modest concurrency (5 at a time) to avoid GitHub secondary rate limits
-  const tasks: Array<() => Promise<void>> = [];
-  for (const tf of textFiles) {
-    tasks.push(async () => {
-      const sha = await createBlob(tf.content, 'utf-8');
-      treeItems.push({ path: `${prefix}${tf.path}`, mode: '100644', type: 'blob', sha });
-    });
-  }
-  for (const bin of pendingUploads) {
-    tasks.push(async () => {
-      const sha = await createBlob(bin.base64, 'base64');
-      treeItems.push({ path: `${prefix}${bin.path}`, mode: '100644', type: 'blob', sha });
-    });
-  }
-  const CONCURRENCY = 5;
-  for (let i = 0; i < tasks.length; i += CONCURRENCY) {
-    await Promise.all(tasks.slice(i, i + CONCURRENCY).map((fn) => fn()));
-  }
+  const runLimited = async (tasks: Array<() => Promise<void>>) => {
+    const CONCURRENCY = 5;
+    for (let i = 0; i < tasks.length; i += CONCURRENCY) {
+      await Promise.all(tasks.slice(i, i + CONCURRENCY).map((fn) => fn()));
+    }
+  };
 
-  // 2–5. 以最新版本為基礎建立 tree / commit 並更新分支；被拒時自動重試
+  // 1. 圖檔 blob 只需上傳一次，重試時沿用
+  const imageItems: Array<{ path: string; mode: '100644'; type: 'blob'; sha: string }> = [];
+  await runLimited(
+    pendingUploads.map((bin) => async () => {
+      const sha = await createBlob(bin.base64, 'base64');
+      imageItems.push({ path: `${prefix}${bin.path}`, mode: '100644', type: 'blob', sha });
+    })
+  );
+
+  // 文字檔 blob 依內容快取，合併結果沒變時不必重傳
+  const textBlobCache = new Map<string, string>();
+  const resolutions: Record<string, ConflictChoice> = {};
+
+  // 2–5. 以最新版本為基礎：合併 → 建立 tree / commit → 更新分支；被拒時自動重試
   const MAX_ATTEMPTS = 8;
   let lastError = '';
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const parentSha = await resolveHeadSha(cfg);
+
+    // 與 GitHub 上最新版本合併
+    const theirs = await fetchDatabaseAt(cfg, parentSha, prefix);
+    let result = mergeDatabases(base, db, theirs, resolutions);
+    while (result.conflicts.length > 0) {
+      const picked = await resolveConflicts(result.conflicts);
+      if (!picked) throw new Error('已取消儲存，你的修改仍保留在畫面上。');
+      Object.assign(resolutions, picked);
+      result = mergeDatabases(base, db, theirs, resolutions);
+    }
+    const mergedRemote = !deepEqual({ ...base, meta: { ...base.meta, updatedAt: '' } }, { ...theirs, meta: { ...theirs.meta, updatedAt: '' } });
+    const stampedDb: DesignDatabase = {
+      ...result.merged,
+      meta: { ...result.merged.meta, updatedAt: new Date().toISOString() },
+    };
+
+    const textItems: Array<{ path: string; mode: '100644'; type: 'blob'; sha: string }> = [];
+    await runLimited(
+      buildAllTextFiles(stampedDb).map((tf) => async () => {
+        let sha = textBlobCache.get(tf.content);
+        if (!sha) {
+          sha = await createBlob(tf.content, 'utf-8');
+          textBlobCache.set(tf.content, sha);
+        }
+        textItems.push({ path: `${prefix}${tf.path}`, mode: '100644', type: 'blob', sha });
+      })
+    );
+    const treeItems = [...textItems, ...imageItems];
 
     const commitRes = await fetch(`${apiBase}/git/commits/${parentSha}`, { headers, cache: 'no-store' });
     if (!commitRes.ok) {
@@ -391,6 +447,8 @@ async function saveToGitHubNow(
       return {
         commitSha: newCommitData.sha,
         commitUrl: `https://github.com/${cfg.owner}/${cfg.repo}/commit/${newCommitData.sha}`,
+        saved: stampedDb,
+        mergedRemote,
       };
     }
 
