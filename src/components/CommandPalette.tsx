@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Bot, CornerDownLeft, Flag, Home, Search, Users } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
-import { getCharacterRoles, type DesignDatabase } from '../types/schema';
+import { CLASS_META, type DesignDatabase } from '../types/schema';
 import { resolveAssetUrl } from './ui';
 
 type Item = {
@@ -62,11 +62,11 @@ export function CommandPalette({
           key: `c-${c.id}`,
           group: '角色',
           title: c.name || '（未命名角色）',
-          subtitle: [c.id, f?.name, c.classTitle, getCharacterRoles(c).join('/')].filter(Boolean).join(' · '),
+          subtitle: [c.id, f?.name, c.classTitle, c.classType ? CLASS_META[c.classType].zh : ''].filter(Boolean).join(' · '),
           hash: `#/character/${encodeURIComponent(c.id)}`,
           accent: f?.accentColor,
           image: c.coverImage ? resolveAssetUrl(c.coverImage, pendingUploads) : undefined,
-          haystack: [c.id, c.name, c.englishName, c.title, c.classTitle, c.defaultWeapon, f?.name, ...getCharacterRoles(c)]
+          haystack: [c.id, c.name, c.englishName, c.title, c.classTitle, c.defaultWeapon, f?.name, ...(c.classType ? [CLASS_META[c.classType].zh, CLASS_META[c.classType].en] : [])]
             .join(' ')
             .toLowerCase(),
         };

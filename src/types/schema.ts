@@ -21,6 +21,30 @@ export const DESIGN_STATUS_OPTIONS: DesignStatus[] = [
 export type RoleType = 'Tank' | 'DPS' | 'Sup' | 'CC' | '';
 export const ROLE_OPTIONS: Exclude<RoleType, ''>[] = ['Tank', 'DPS', 'Sup', 'CC'];
 
+/** 職業：每個角色只有一個 */
+export type ClassType = 'Guardian' | 'Conqueror' | 'Predator' | 'Arcanist' | 'Redeemer' | 'Tactician' | '';
+export const CLASS_OPTIONS: Exclude<ClassType, ''>[] = [
+  'Guardian',
+  'Conqueror',
+  'Predator',
+  'Arcanist',
+  'Redeemer',
+  'Tactician',
+];
+export const CLASS_META: Record<Exclude<ClassType, ''>, { zh: string; en: string; color: string }> = {
+  Guardian: { zh: '守護者', en: 'Guardian', color: '#60a5fa' },
+  Conqueror: { zh: '征服者', en: 'Conqueror', color: '#fb923c' },
+  Predator: { zh: '追獵者', en: 'Predator', color: '#f87171' },
+  Arcanist: { zh: '秘法師', en: 'Arcanist', color: '#c084fc' },
+  Redeemer: { zh: '救贖使', en: 'Redeemer', color: '#4ade80' },
+  Tactician: { zh: '戰術家', en: 'Tactician', color: '#7dd3fc' },
+};
+
+export function getClassLabel(c: { classType?: ClassType | string }): string {
+  const meta = c.classType ? CLASS_META[c.classType as Exclude<ClassType, ''>] : undefined;
+  return meta ? `${meta.zh} (${meta.en})` : '';
+}
+
 export type GenderType = 'Female' | 'Male' | 'Other' | '';
 export const GENDER_OPTIONS: Array<{ value: Exclude<GenderType, ''>; zh: string; en: string; label: string }> = [
   { value: 'Female', zh: '女', en: 'Female', label: '女 (Female)' },
@@ -262,9 +286,12 @@ export interface CharacterRecord {
   title: string;
   factionId: string;
   classTitle: string;
+  /** 職業（唯一） */
+  classType?: ClassType;
+  /** 舊版定位（已停用，僅保留資料） */
   roles?: RoleType[];
-  primaryRole: RoleType;
-  secondaryRole: RoleType;
+  primaryRole?: RoleType;
+  secondaryRole?: RoleType;
   status: DesignStatus;
   defaultWeapon: string;
   gameplaySummary: string;

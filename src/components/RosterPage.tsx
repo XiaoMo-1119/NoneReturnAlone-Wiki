@@ -18,12 +18,12 @@ import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import {
   DESIGN_STATUS_OPTIONS,
   GENDER_OPTIONS,
-  getCharacterRoles,
+  CLASS_META,
+  CLASS_OPTIONS,
   getEffectiveVisualSlots,
   normalizeGender,
-  ROLE_OPTIONS,
-  withUpdatedRoles,
   type CharacterRecord,
+  type ClassType,
   type DesignStatus,
   type FactionRecord,
   type GenderType,
@@ -35,20 +35,12 @@ import {
   inputClass,
   Modal,
   resolveAssetUrl,
-  RoleBadge,
-  RoleMultiSelect,
   PageHeader,
   StatusBadge,
 } from './ui';
 import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
-
-const ROLE_FILTER_ACTIVE: Record<string, string> = {
-  Tank: 'bg-blue-500/20 font-semibold text-blue-200 ring-1 ring-blue-500/50',
-  DPS: 'bg-rose-500/20 font-semibold text-rose-200 ring-1 ring-rose-500/50',
-  Sup: 'bg-emerald-500/20 font-semibold text-emerald-200 ring-1 ring-emerald-500/50',
-  CC: 'bg-violet-500/20 font-semibold text-violet-200 ring-1 ring-violet-500/50',
-};
+import { ClassBadge, ClassIcon, ClassPicker } from './ClassIcon';
 
 function suggestNextId(factionId: string, characters: CharacterRecord[]): string {
   const prefix = (factionId || 'M').toUpperCase();
@@ -71,9 +63,7 @@ function createEmptyCharacter(factionId: string, characters: CharacterRecord[]):
     title: '',
     factionId,
     classTitle: '',
-    roles: ['DPS'],
-    primaryRole: 'DPS',
-    secondaryRole: '',
+    classType: '',
     status: '靈感提案',
     defaultWeapon: '',
     gameplaySummary: '',
@@ -179,7 +169,7 @@ export function RosterPage({
     const q = search.trim().toLowerCase();
     return sortedAll.filter((c) => {
       if (factionFilter !== 'ALL' && c.factionId !== factionFilter) return false;
-      if (roleFilter !== 'ALL' && !getCharacterRoles(c).includes(roleFilter as Exclude<typeof ROLE_OPTIONS[number], ''>)) {
+      if (roleFilter !== 'ALL' && (c.classType || '') !== roleFilter) {
         return false;
       }
       if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
@@ -422,21 +412,38 @@ export function RosterPage({
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex rounded-lg border border-zinc-800 bg-zinc-950 p-0.5">
-                {(['ALL', ...ROLE_OPTIONS] as const).map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setRoleFilter(r)}
-                    className={cn(
-                      'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-                      roleFilter === r
-                        ? ROLE_FILTER_ACTIVE[r] || 'bg-sky-500 font-semibold text-zinc-950'
-                        : 'text-zinc-400 hover:text-zinc-200'
-                    )}
-                  >
-                    {r === 'ALL' ? '全定位' : r}
-                  </button>
-                ))}
+                {(['ALL', ...CLASS_OPTIONS] as const).map((r) => {
+                  const meta = r === 'ALL' ? undefined : CLASS_META[r];
+                  const active = roleFilter === r;
+                  return (
+                    <button
+                      key={r}
+                      type="button"
+                      title={meta ? `${meta.zh} ${meta.en}` : '全部職業'}
+                      onClick={() => setRoleFilter(r)}
+                      className={cn(
+                        'inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors',
+                        active
+                          ? meta
+                            ? 'font-semibold'
+                            : 'bg-sky-500 font-semibold text-zinc-950'
+                          : 'text-zinc-400 hover:text-zinc-200'
+                      )}
+                      style={
+                        active && meta
+                          ? { color: meta.color, backgroundColor: `${meta.color}22`, boxShadow: `inset 0 0 0 1px ${meta.color}80` }
+                          : undefined
+                      }
+                    >
+                      {meta && (
+                        <span style={{ color: meta.color }} className={cn(!active && 'opacity-70')}>
+                          <ClassIcon cls={r} className="size-3.5" />
+                        </span>
+                      )}
+                      {meta ? meta.zh : '全職業'}
+                    </button>
+                  );
+                })}
               </div>
 
               <select
@@ -623,9 +630,7 @@ export function RosterPage({
                       {char.defaultWeapon ? <span className="text-zinc-500"> · {char.defaultWeapon}</span> : ''}
                     </p>
                     <div className="flex shrink-0 flex-wrap justify-end gap-1">
-                      {getCharacterRoles(char).map((r, i) => (
-                        <RoleBadge key={r} role={r} subtle={i > 0} />
-                      ))}
+                      <ClassBadge cls={char.classType} />
                     </div>
                   </div>
 
@@ -820,13 +825,13 @@ export function RosterPage({
               </Field>
             </div>
 
-            <Field label="角色定位（可多選）" hint="點擊 + 新增多個定位">
+            <Field label="職業" hint="每個角色只有一個職業">
               <div className="flex min-h-[2.375rem] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
-                <RoleMultiSelect
+                <ClassPicker
                   size="md"
                   editable
-                  roles={getCharacterRoles(editingChar)}
-                  onChange={(next) => setEditingChar(withUpdatedRoles(editingChar, next))}
+                  value={editingChar.classType}
+                  onChange={(next: ClassType) => setEditingChar({ ...editingChar, classType: next })}
                 />
               </div>
             </Field>

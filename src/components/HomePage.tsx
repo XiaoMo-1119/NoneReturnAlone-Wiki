@@ -4,18 +4,12 @@ import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
   DESIGN_STATUS_OPTIONS,
-  getCharacterRoles,
-  ROLE_OPTIONS,
+  CLASS_META,
+  CLASS_OPTIONS,
   type DesignDatabase,
 } from '../types/schema';
 import { resolveAssetUrl } from './ui';
-
-const ROLE_META: Record<string, { label: string; bar: string; text: string }> = {
-  Tank: { label: '坦克', bar: 'bg-blue-400', text: 'text-blue-300' },
-  DPS: { label: '輸出', bar: 'bg-rose-400', text: 'text-rose-300' },
-  Sup: { label: '支援', bar: 'bg-emerald-400', text: 'text-emerald-300' },
-  CC: { label: '控場', bar: 'bg-violet-400', text: 'text-violet-300' },
-};
+import { ClassIcon } from './ClassIcon';
 
 const STATUS_BAR: Record<string, string> = {
   已定案: 'bg-emerald-400',
@@ -84,14 +78,15 @@ export function HomePage({
     ];
   }, [db]);
 
-  const roleCounts = useMemo(() => {
+  const classCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const c of db.characters) {
-      for (const r of getCharacterRoles(c)) counts.set(r, (counts.get(r) || 0) + 1);
-    }
-    return ROLE_OPTIONS.map((r) => ({ role: r, count: counts.get(r) || 0 }));
+    for (const c of db.characters) counts.set(c.classType || '', (counts.get(c.classType || '') || 0) + 1);
+    return {
+      rows: CLASS_OPTIONS.map((cls) => ({ cls, count: counts.get(cls) || 0 })),
+      unassigned: counts.get('') || 0,
+    };
   }, [db.characters]);
-  const maxRole = Math.max(1, ...roleCounts.map((r) => r.count));
+  const maxClass = Math.max(1, ...classCounts.rows.map((r) => r.count));
 
   const statusCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -426,30 +421,41 @@ export function HomePage({
         <div className="panel rounded-2xl p-5">
           <h3 className="flex items-center gap-2 font-serif text-base font-bold text-zinc-100">
             <Swords className="size-4 text-sky-400" />
-            隊伍定位分布
+            職業分布
           </h3>
-          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">一名角色可兼任多個定位</p>
+          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">每個角色一個職業</p>
           <div className="mt-4 space-y-3">
-            {roleCounts.map(({ role, count }) => {
-              const meta = ROLE_META[role];
+            {classCounts.rows.map(({ cls, count }) => {
+              const meta = CLASS_META[cls];
               return (
-                <div key={role}>
+                <div key={cls}>
                   <div className="flex items-baseline justify-between text-xs">
-                    <span className="text-zinc-300">
-                      <span className={cn('mr-1.5 font-mono font-semibold', meta?.text)}>{role}</span>
-                      {meta?.label}
+                    <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                      <span style={{ color: meta.color }}>
+                        <ClassIcon cls={cls} className="size-3.5" />
+                      </span>
+                      <span className="font-semibold" style={{ color: meta.color }}>
+                        {meta.zh}
+                      </span>
+                      <span className="font-display text-[0.625rem] tracking-wider text-zinc-500">{meta.en}</span>
                     </span>
                     <span className="font-mono text-zinc-400 tabular-nums">{count}</span>
                   </div>
                   <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-zinc-800">
                     <div
-                      className={cn('h-full rounded-full', meta?.bar)}
-                      style={{ width: `${(count / maxRole) * 100}%` }}
+                      className="h-full rounded-full"
+                      style={{ width: `${(count / maxClass) * 100}%`, backgroundColor: meta.color }}
                     />
                   </div>
                 </div>
               );
             })}
+            {classCounts.unassigned > 0 && (
+              <div className="flex items-baseline justify-between pt-1 text-xs text-zinc-500">
+                <span>尚未設定職業</span>
+                <span className="font-mono tabular-nums">{classCounts.unassigned}</span>
+              </div>
+            )}
           </div>
         </div>
 

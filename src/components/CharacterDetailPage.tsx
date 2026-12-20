@@ -40,14 +40,12 @@ import {
   MAX_WEAPON_IMAGES,
   withWeaponImages,
   GENDER_OPTIONS,
-  getCharacterRoles,
   getEffectiveVisualSlots,
   IMAGE_CATEGORY_OPTIONS,
   KEYBIND_OPTIONS,
   normalizeGender,
   SKILL_TYPE_OPTIONS,
   VISUAL_SLOT_DEFS,
-  withUpdatedRoles,
   type ChangelogEntry,
   type CharacterImage,
   type CharacterProfile,
@@ -73,12 +71,12 @@ import {
   KeybindBadge,
   Modal,
   resolveAssetUrl,
-  RoleMultiSelect,
   StatusBadge,
 } from './ui';
 import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
 import { StorySection } from './StorySection';
+import { ClassPicker } from './ClassIcon';
 
 const SECTION_LINKS = [
   { id: 'sec-gallery', label: '圖庫' },
@@ -325,7 +323,6 @@ export function CharacterDetailPage({
   }, [character.talents]);
 
   const coverSrc = resolveAssetUrl(character.coverImage || visualSlots.portrait, pendingUploads);
-  const roles = getCharacterRoles(character);
   const genderZh = formatGenderZh(character.gender);
   const genderBilingual = formatGenderBilingual(character.gender);
 
@@ -518,10 +515,11 @@ export function CharacterDetailPage({
                         {genderZh}
                       </span>
                     )}
-                    <RoleMultiSelect
-                      roles={roles}
+                    <ClassPicker
+                      size="md"
+                      value={character.classType}
                       editable={isEditorMode}
-                      onChange={(next) => onUpdateCharacter(withUpdatedRoles(character, next))}
+                      onChange={(next) => onUpdateCharacter({ ...character, classType: next })}
                     />
                   </div>
 
@@ -1761,13 +1759,13 @@ export function CharacterDetailPage({
               />
             </Field>
           </div>
-          <Field label="角色定位（可多選）" hint="點擊 + 新增多個定位">
+          <Field label="職業" hint="每個角色只有一個職業">
             <div className="flex min-h-[2.375rem] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
-              <RoleMultiSelect
+              <ClassPicker
                 size="md"
                 editable
-                roles={getCharacterRoles(heroDraft)}
-                onChange={(next) => setHeroDraft(withUpdatedRoles(heroDraft, next))}
+                value={heroDraft.classType}
+                onChange={(next) => setHeroDraft({ ...heroDraft, classType: next })}
               />
             </div>
           </Field>
