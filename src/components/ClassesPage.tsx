@@ -1,12 +1,16 @@
-import { useState } from 'react';
-import { BookOpen, Crosshair, Heart, Image as ImageIcon, Pencil, RefreshCw, ShieldHalf, Sparkles, Swords, Wind, X, Zap, type LucideIcon } from 'lucide-react';
+import React, { useState } from 'react';
+import { BookOpen, Crosshair, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Swords, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
   CLASS_META,
   CLASS_OPTIONS,
   createClassTreeTemplate,
+  emptyClassPassive,
   emptyClassRecord,
+  emptyClassSkill,
   emptyClassStats,
+  type ClassPassive,
+  type ClassSkill,
   type ClassStats,
   type ClassRecord,
   type ClassType,
@@ -51,8 +55,21 @@ export function ClassesPage({
     : emptyClassRecord(current);
   const st = rec.stats;
   const resourceIconSrc = resolveAssetUrl(st.resourceIcon, pendingUploads);
+  const passive: ClassPassive = { ...emptyClassPassive(), ...(rec.passive || {}) };
+  const skills: ClassSkill[] = rec.skills || [];
   const classWeapons = weapons.filter((w) => w.classes.includes(current));
   const [draft, setDraft] = useState<ClassRecord | null>(null);
+  const [skillDraft, setSkillDraft] = useState<{ skill: ClassSkill; isNew: boolean } | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+
+  const saveSkill = (skill: ClassSkill, isNew: boolean) => {
+    const next = isNew ? [...skills, skill] : skills.map((k) => (k.id === skill.id ? skill : k));
+    onUpdateClass({ ...rec, skills: next });
+  };
+  const deleteSkill = (id: string) => {
+    onUpdateClass({ ...rec, skills: skills.filter((k) => k.id !== id) });
+    setPendingDelete(null);
+  };
 
   return (
     <div className="space-y-6">
@@ -136,7 +153,7 @@ export function ClassesPage({
           {isEditorMode && (
             <button
               type="button"
-              onClick={() => setDraft({ ...rec, stats: { ...rec.stats } })}
+              onClick={() => setDraft({ ...rec, stats: { ...rec.stats }, passive: { ...passive } })}
               className="inline-flex items-center gap-1.5 self-center rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60 sm:absolute sm:top-6 sm:right-6"
             >
               <Pencil className="size-3.5" />
@@ -161,10 +178,10 @@ export function ClassesPage({
           {st.notes && <p className="mt-3 text-xs text-zinc-400">備註：{st.notes}</p>}
         </div>
 
-        {/* 專屬資源 */}
+        {/* 職業核心（資料欄位沿用 uniqueResource / resource*） */}
         <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
           <h2 className="mb-3 flex items-baseline gap-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
-            專屬資源
+            職業核心
             <span
               className={cn('font-sans text-base font-bold tracking-normal normal-case', st.uniqueResource ? '' : 'text-zinc-600')}
               style={st.uniqueResource ? { color: meta.color } : undefined}
@@ -175,7 +192,7 @@ export function ClassesPage({
           <div className="grid grid-cols-[5.5rem_1fr] gap-3 sm:grid-cols-[6.5rem_12rem_1fr]">
             <div className="row-span-2 flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70 sm:row-span-1">
               {resourceIconSrc ? (
-                <img src={resourceIconSrc} alt={st.uniqueResource || '專屬資源圖示'} className="size-full object-contain p-1.5" />
+                <img src={resourceIconSrc} alt={st.uniqueResource || '職業核心圖示'} className="size-full object-contain p-1.5" />
               ) : (
                 <ImageIcon className="size-7 text-zinc-700" />
               )}
@@ -190,20 +207,94 @@ export function ClassesPage({
           </div>
         </div>
 
-        <div className="relative grid gap-4 border-t border-white/5 px-6 py-6 sm:px-10 md:grid-cols-2">
-          {[
-            { icon: BookOpen, title: '被動', hint: '職業被動能力' },
-            { icon: Sparkles, title: '技能庫（Q / E）', hint: '職業小技能池（隨等級解鎖，出發前自由選 2 招）；M5 大招（3 選 1）於下方天賦樹三線選配' },
-          ].map((s) => (
-            <div key={s.title} className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-zinc-200">
-                <s.icon className="size-4" style={{ color: meta.color }} />
-                {s.title}
-              </div>
-              <p className="mt-2 text-xs text-zinc-500">{s.hint}</p>
-              <p className="mt-3 text-xs text-zinc-600">尚未填寫</p>
+        {/* 被動 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <SectionHeading label="被動" name={passive.name} color={meta.color} />
+          <AbilityRow
+            iconSrc={resolveAssetUrl(passive.icon, pendingUploads)}
+            iconAlt={passive.name || '被動圖示'}
+            description={passive.description}
+            descriptionLabel="效果"
+          />
+        </div>
+
+        {/* 技能庫：放在天賦樹上方，先看基礎技能，再看天賦怎麼強化 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="flex items-baseline gap-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+              技能庫
+              <span className="font-mono text-xs tracking-normal text-zinc-500 tabular-nums">{skills.length}</span>
+            </h2>
+            {isEditorMode && (
+              <button
+                type="button"
+                onClick={() => setSkillDraft({ skill: emptyClassSkill(), isNew: true })}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60"
+              >
+                <Plus className="size-3.5" />
+                新增技能
+              </button>
+            )}
+          </div>
+          {skills.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4 text-xs text-zinc-500">
+              {isEditorMode ? '還沒有技能，按右上角「新增技能」開始。' : '技能尚未公開。'}
+            </p>
+          ) : (
+            <div className="space-y-5">
+              {skills.map((k) => (
+                <div key={k.id}>
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <span
+                      className={cn('text-base font-bold', k.name ? '' : 'text-zinc-600')}
+                      style={k.name ? { color: meta.color } : undefined}
+                    >
+                      {k.name || '尚未命名'}
+                    </span>
+                    {isEditorMode && (
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          title="編輯技能"
+                          onClick={() => setSkillDraft({ skill: { ...k }, isNew: false })}
+                          className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                        >
+                          <Pencil className="size-3.5" />
+                        </button>
+                        {pendingDelete === k.id ? (
+                          <button
+                            type="button"
+                            onClick={() => deleteSkill(k.id)}
+                            onBlur={() => setPendingDelete(null)}
+                            autoFocus
+                            className="rounded-md bg-rose-500/15 px-2 py-1 text-xs font-semibold text-rose-300 hover:bg-rose-500/25"
+                          >
+                            確定刪除？
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            title="刪除技能"
+                            onClick={() => setPendingDelete(k.id)}
+                            className="rounded-md p-1.5 text-zinc-400 hover:bg-rose-500/10 hover:text-rose-300"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                  <AbilityRow
+                    iconSrc={resolveAssetUrl(k.icon, pendingUploads)}
+                    iconAlt={k.name || '技能圖示'}
+                    middle={<StatTile label="技能消耗" value={k.cost} unit="" color={meta.color} text />}
+                    description={k.description}
+                    descriptionLabel="效果"
+                  />
+                </div>
+              ))}
             </div>
-          ))}
+          )}
         </div>
 
         {/* 職業專屬天賦樹（精簡版《暗潮》三路交叉樹） */}
@@ -308,7 +399,7 @@ export function ClassesPage({
                 </Field>
               ))}
             </div>
-            <Field label="專屬資源圖示">
+            <Field label="職業核心圖示">
               <div className="flex items-center gap-3">
                 <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
                   {draft.stats.resourceIcon ? (
@@ -341,7 +432,7 @@ export function ClassesPage({
               </div>
             </Field>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <Field label="專屬資源名稱">
+              <Field label="職業核心名稱">
                 <input
                   className={inputClass}
                   value={draft.stats.uniqueResource}
@@ -365,6 +456,35 @@ export function ClassesPage({
                 onChange={(e) => setDraft({ ...draft, stats: { ...draft.stats, resourceRule: e.target.value } })}
               />
             </Field>
+            <div className="border-t border-zinc-800 pt-3 text-sm font-semibold text-zinc-200">被動</div>
+            <IconField
+              label="被動圖示"
+              value={draft.passive?.icon || ''}
+              pendingUploads={pendingUploads}
+              onClear={() => setDraft({ ...draft, passive: { ...emptyClassPassive(), ...draft.passive, icon: '' } })}
+              onFile={async (file) => {
+                const up = await prepareImageUpload(file, 'items', `${draft.id}-passive`);
+                onQueueUpload(up);
+                setDraft((d) => (d ? { ...d, passive: { ...emptyClassPassive(), ...d.passive, icon: up.path } } : d));
+              }}
+            />
+            <Field label="被動名稱">
+              <input
+                className={inputClass}
+                value={draft.passive?.name || ''}
+                onChange={(e) => setDraft({ ...draft, passive: { ...emptyClassPassive(), ...draft.passive, name: e.target.value } })}
+              />
+            </Field>
+            <Field label="被動效果">
+              <textarea
+                rows={3}
+                className={inputClass}
+                value={draft.passive?.description || ''}
+                onChange={(e) =>
+                  setDraft({ ...draft, passive: { ...emptyClassPassive(), ...draft.passive, description: e.target.value } })
+                }
+              />
+            </Field>
             <Field label="備註">
               <input
                 className={inputClass}
@@ -375,7 +495,176 @@ export function ClassesPage({
           </div>
         </Modal>
       )}
+
+      {skillDraft && (
+        <Modal
+          open
+          onClose={() => setSkillDraft(null)}
+          title={`${skillDraft.isNew ? '新增技能' : '編輯技能'}｜${meta.zh}`}
+          footer={
+            <>
+              <button
+                type="button"
+                onClick={() => setSkillDraft(null)}
+                className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  saveSkill(skillDraft.skill, skillDraft.isNew);
+                  setSkillDraft(null);
+                }}
+                className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
+              >
+                {skillDraft.isNew ? '新增' : '套用修改'}
+              </button>
+            </>
+          }
+        >
+          <div className="space-y-3">
+            <IconField
+              label="技能圖示"
+              value={skillDraft.skill.icon}
+              pendingUploads={pendingUploads}
+              onClear={() => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, icon: '' } })}
+              onFile={async (file) => {
+                const up = await prepareImageUpload(file, 'items', `${current}-${skillDraft.skill.id}`);
+                onQueueUpload(up);
+                setSkillDraft((d) => (d ? { ...d, skill: { ...d.skill, icon: up.path } } : d));
+              }}
+            />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field label="技能名稱">
+                <input
+                  className={inputClass}
+                  value={skillDraft.skill.name}
+                  onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, name: e.target.value } })}
+                />
+              </Field>
+              <Field label="技能消耗">
+                <input
+                  className={inputClass}
+                  value={skillDraft.skill.cost}
+                  onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, cost: e.target.value } })}
+                  placeholder="例如：30 聖能、冷卻 12 秒"
+                />
+              </Field>
+            </div>
+            <Field label="效果">
+              <textarea
+                rows={4}
+                className={inputClass}
+                value={skillDraft.skill.description}
+                onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, description: e.target.value } })}
+              />
+            </Field>
+          </div>
+        </Modal>
+      )}
     </div>
+  );
+}
+
+/** 區塊標題：小標 + 彩色名稱 */
+function SectionHeading({ label, name, color }: { label: string; name: string; color: string }) {
+  return (
+    <h2 className="mb-3 flex items-baseline gap-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+      {label}
+      <span
+        className={cn('font-sans text-base font-bold tracking-normal normal-case', name ? '' : 'text-zinc-600')}
+        style={name ? { color } : undefined}
+      >
+        {name || '尚未命名'}
+      </span>
+    </h2>
+  );
+}
+
+/** 與職業核心同款的一列：方形圖示、（可選）中間數值、效果說明 */
+function AbilityRow({
+  iconSrc,
+  iconAlt,
+  middle,
+  description,
+  descriptionLabel,
+}: {
+  iconSrc: string;
+  iconAlt: string;
+  middle?: React.ReactNode;
+  description: string;
+  descriptionLabel: string;
+}) {
+  return (
+    <div
+      className={cn(
+        'grid gap-3',
+        middle ? 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_12rem_1fr]' : 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
+      )}
+    >
+      <div
+        className={cn(
+          'flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70',
+          middle && 'row-span-2 sm:row-span-1'
+        )}
+      >
+        {iconSrc ? (
+          <img src={iconSrc} alt={iconAlt} className="size-full object-contain p-1.5" />
+        ) : (
+          <ImageIcon className="size-7 text-zinc-700" />
+        )}
+      </div>
+      {middle}
+      <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
+        <div className="text-[0.6875rem] text-zinc-500">{descriptionLabel}</div>
+        <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
+          {description || '—'}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** 圖示上傳欄位（預覽 + 移除 + 拖曳上傳） */
+function IconField({
+  label,
+  value,
+  pendingUploads,
+  onClear,
+  onFile,
+}: {
+  label: string;
+  value: string;
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onClear: () => void;
+  onFile: (file: File) => void | Promise<void>;
+}) {
+  return (
+    <Field label={label}>
+      <div className="flex items-center gap-3">
+        <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
+          {value ? (
+            <>
+              <img src={resolveAssetUrl(value, pendingUploads)} alt="" className="size-full object-contain p-1.5" />
+              <button
+                type="button"
+                title="移除圖示"
+                onClick={onClear}
+                className="absolute top-1 right-1 rounded-md bg-black/70 p-0.5 text-zinc-300 hover:text-white"
+              >
+                <X className="size-3.5" />
+              </button>
+            </>
+          ) : (
+            <ImageIcon className="size-6 text-zinc-700" />
+          )}
+        </div>
+        <div className="flex-1">
+          <ImageDropzone compact label="拖曳或點擊上傳圖檔" onFile={onFile} />
+        </div>
+      </div>
+    </Field>
   );
 }
 

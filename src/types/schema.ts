@@ -415,6 +415,10 @@ export interface ClassRecord {
   /** 定位與玩法簡介 */
   summary: string;
   stats: ClassStats;
+  /** 職業被動（一個） */
+  passive?: ClassPassive;
+  /** 技能庫（Q / E 小技能池，可新增／刪除） */
+  skills?: ClassSkill[];
   /** 此職業專屬的《暗潮》式三路交叉天賦樹 */
   talentTree?: TalentTreeDef;
 }
@@ -699,6 +703,30 @@ export function emptyClassStats(): ClassStats {
     damageReduction: '',
     notes: '',
   };
+}
+
+/** 職業被動：圖示、名稱、效果 */
+export interface ClassPassive {
+  name: string;
+  icon: string;
+  description: string;
+}
+
+export function emptyClassPassive(): ClassPassive {
+  return { name: '', icon: '', description: '' };
+}
+
+/** 技能庫中的一招：圖示、名稱、技能消耗、效果 */
+export interface ClassSkill {
+  id: string;
+  name: string;
+  icon: string;
+  cost: string;
+  description: string;
+}
+
+export function emptyClassSkill(): ClassSkill {
+  return { id: `skill-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name: '', icon: '', cost: '', description: '' };
 }
 
 export function emptyClassRecord(id: Exclude<ClassType, ''>): ClassRecord {
