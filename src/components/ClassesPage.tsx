@@ -154,7 +154,7 @@ export function ClassesPage({
             <StatTile icon={RefreshCw} color="#a3e635" label="耐力恢復" value={st.staminaRegen} unit="/s" />
             <StatTile icon={Wind} color="#38bdf8" label="衝刺移速（m/s）" value={st.sprintSpeed} unit="m/s" />
             <StatTile icon={Crosshair} color="#fb923c" label="爆擊機率" value={st.critChance} unit="%" />
-            <StatTile icon={ShieldHalf} color="#a78bfa" label="受到傷害" value={st.damageReduction} unit="%" signColor />
+            <StatTile icon={ShieldHalf} color="#a78bfa" label="基礎減傷" value={st.damageReduction} unit="%" />
           </div>
           {st.notes && <p className="mt-3 text-xs text-zinc-400">備註：{st.notes}</p>}
         </div>
@@ -178,7 +178,7 @@ export function ClassesPage({
                 <ImageIcon className="size-7 text-zinc-700" />
               )}
             </div>
-            <StatTile label="基礎上限" value={st.resourceMax} unit="" />
+            <StatTile label="基礎上限" value={st.resourceMax} unit="" color={meta.color} />
             <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
               <div className="text-[0.6875rem] text-zinc-500">回復方式或速度</div>
               <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', st.resourceRule ? 'text-zinc-100' : 'text-zinc-600')}>
@@ -279,7 +279,7 @@ export function ClassesPage({
                   ['staminaRegen', '耐力恢復（每秒）'],
                   ['sprintSpeed', '衝刺移速（m/s）'],
                   ['critChance', '爆擊機率（%）'],
-                  ['damageReduction', '受到傷害（%，負數為減傷）'],
+                  ['damageReduction', '基礎減傷（%）'],
                 ] as [keyof ClassStats, string][]
               ).map(([k, label]) => (
                 <Field key={k} label={label}>
@@ -369,7 +369,6 @@ function StatTile({
   text = false,
   icon: Icon,
   color,
-  signColor = false,
 }: {
   label: string;
   value?: string;
@@ -377,11 +376,10 @@ function StatTile({
   text?: boolean;
   icon?: LucideIcon;
   color?: string;
-  /** 負數顯示綠色、正數顯示紅色、0 不變 */
-  signColor?: boolean;
 }) {
-  const num = signColor && value ? Number(value.replace(/[%\s]/g, '')) : NaN;
-  const signClass = !Number.isNaN(num) && num !== 0 ? (num < 0 ? 'text-emerald-400' : 'text-red-400') : '';
+  // 數字用該欄圖示的顏色；0 顯示為黯淡灰色
+  const num = value ? Number(value.replace(/[%\s]/g, '')) : NaN;
+  const valueColor = value && color && num !== 0 ? color : undefined;
   return (
     <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
       <div className="flex items-center gap-1.5 text-[0.6875rem] text-zinc-400">
@@ -400,10 +398,11 @@ function StatTile({
           className={cn(
             'font-bold',
             text ? 'text-lg' : 'font-display font-mono text-2xl',
-            value ? signClass || 'text-zinc-50' : 'text-zinc-600'
+            !value ? 'text-zinc-600' : num === 0 ? 'text-zinc-500' : 'text-zinc-50'
           )}
+          style={valueColor ? { color: valueColor } : undefined}
         >
-          {value && signClass === 'text-red-400' && !value.trim().startsWith('+') ? `+${value.trim()}` : value || '—'}
+          {value || '—'}
         </span>
         {value && unit && <span className="font-mono text-[0.6875rem] text-zinc-500">{unit}</span>}
       </div>
