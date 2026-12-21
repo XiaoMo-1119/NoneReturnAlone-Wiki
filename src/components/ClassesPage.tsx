@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Pencil, Sparkles, Swords } from 'lucide-react';
+import { BookOpen, Crosshair, Heart, Pencil, RefreshCw, ShieldHalf, Sparkles, Swords, Wind, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
   CLASS_META,
@@ -146,12 +146,12 @@ export function ClassesPage({
             基礎數值
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-            <StatTile label="基礎生命值" value={st.hp} unit="HP" />
-            <StatTile label="基礎耐力" value={st.stamina} unit="STA" />
-            <StatTile label="耐力恢復" value={st.staminaRegen} unit="/s" />
-            <StatTile label="衝刺移速（m/s）" value={st.sprintSpeed} unit="m/s" />
-            <StatTile label="爆擊機率" value={st.critChance} unit="%" />
-            <StatTile label="基礎減傷" value={st.damageReduction} unit="%" />
+            <StatTile icon={Heart} color="#f87171" label="基礎生命值" value={st.hp} unit="HP" />
+            <StatTile icon={Zap} color="#facc15" label="基礎耐力" value={st.stamina} unit="STA" />
+            <StatTile icon={RefreshCw} color="#a3e635" label="耐力恢復" value={st.staminaRegen} unit="/s" />
+            <StatTile icon={Wind} color="#38bdf8" label="衝刺移速（m/s）" value={st.sprintSpeed} unit="m/s" />
+            <StatTile icon={Crosshair} color="#fb923c" label="爆擊機率" value={st.critChance} unit="%" />
+            <StatTile icon={ShieldHalf} color="#a78bfa" label="基礎減傷" value={st.damageReduction} unit="%" />
           </div>
           {st.notes && <p className="mt-3 text-xs text-zinc-400">備註：{st.notes}</p>}
         </div>
@@ -320,10 +320,34 @@ export function ClassesPage({
   );
 }
 
-function StatTile({ label, value, unit, text = false }: { label: string; value?: string; unit: string; text?: boolean }) {
+function StatTile({
+  label,
+  value,
+  unit,
+  text = false,
+  icon: Icon,
+  color,
+}: {
+  label: string;
+  value?: string;
+  unit: string;
+  text?: boolean;
+  icon?: LucideIcon;
+  color?: string;
+}) {
   return (
     <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
-      <div className="text-[0.6875rem] text-zinc-500">{label}</div>
+      <div className="flex items-center gap-1.5 text-[0.6875rem] text-zinc-400">
+        {Icon && (
+          <span
+            className="flex size-6 shrink-0 items-center justify-center rounded-md"
+            style={{ color, backgroundColor: `${color}1f` }}
+          >
+            <Icon className="size-3.5" />
+          </span>
+        )}
+        {label}
+      </div>
       <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
         <span
           className={cn(
