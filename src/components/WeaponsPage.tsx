@@ -128,7 +128,7 @@ export function WeaponsPage({
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((w) => (
             <WeaponCard
               key={w.id}
@@ -190,22 +190,33 @@ export function WeaponsPage({
   );
 }
 
-/** 一把武器的卡片：武器頁與職業頁共用 */
+/** 一把武器的卡片（預覽）：武器頁與職業頁共用，點擊開啟完整內容彈窗 */
 export function WeaponCard({
   weapon: w,
   pendingUploads,
   actions,
-  hideClasses = false,
 }: {
   weapon: WeaponDef;
   pendingUploads: Map<string, PendingBinaryUpload>;
   actions?: ReactNode;
-  hideClasses?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
   const img = resolveAssetUrl(w.images[0], pendingUploads);
   return (
-    <article id={`weapon-${w.id}`} className="panel flex flex-col overflow-hidden rounded-2xl">
-      <div className="flex gap-4 p-4">
+    <>
+      <article
+        id={`weapon-${w.id}`}
+        role="button"
+        tabIndex={0}
+        onClick={() => setOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpen(true);
+          }
+        }}
+        className="panel flex cursor-pointer gap-4 rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-[0_16px_36px_-20px_rgba(34,211,238,0.6)] focus-visible:outline-2 focus-visible:outline-sky-400"
+      >
         <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
           {img ? (
             <img src={img} alt={w.name} className="size-full object-contain" />
@@ -222,53 +233,120 @@ export function WeaponCard({
               </div>
               <p className="mt-0.5 font-mono text-[0.6875rem] text-zinc-500">{w.id}</p>
             </div>
-            {actions && <div className="flex shrink-0 items-center gap-0.5">{actions}</div>}
+            {actions && (
+              <div className="flex shrink-0 items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
+                {actions}
+              </div>
+            )}
           </div>
-          {w.summary && <p className="mt-2 text-pretty text-sm text-zinc-300">{w.summary}</p>}
-          {!hideClasses && (
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {w.classes.length === 0 ? (
-                <span className="text-xs text-zinc-500">尚未指定職業</span>
+          {w.summary && <p className="mt-2 line-clamp-2 text-pretty text-sm text-zinc-300">{w.summary}</p>}
+          <WeaponClassBadges classes={w.classes} />
+        </div>
+      </article>
+
+      {open && <WeaponDetailModal weapon={w} pendingUploads={pendingUploads} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+function WeaponClassBadges({ classes }: { classes: WeaponDef['classes'] }) {
+  return (
+    <div className="mt-2.5 flex flex-wrap gap-1.5">
+      {classes.length === 0 ? (
+        <span className="text-xs text-zinc-500">尚未指定職業</span>
+      ) : (
+        CLASS_OPTIONS.filter((c) => classes.includes(c)).map((c) => <ClassBadge key={c} cls={c} />)
+      )}
+    </div>
+  );
+}
+
+/** 武器完整內容彈窗 */
+function WeaponDetailModal({
+  weapon: w,
+  pendingUploads,
+  onClose,
+}: {
+  weapon: WeaponDef;
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onClose: () => void;
+}) {
+  const images = w.images.map((p) => resolveAssetUrl(p, pendingUploads)).filter(Boolean);
+  const [active, setActive] = useState(0);
+  return (
+    <Modal open onClose={onClose} maxWidth="max-w-3xl" title={w.name || '未命名武器'}>
+      <div className="space-y-5">
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="flex shrink-0 flex-col gap-2">
+            <div className="flex size-44 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
+              {images[active] ? (
+                <img src={images[active]} alt={w.name} className="size-full object-contain" />
               ) : (
-                CLASS_OPTIONS.filter((c) => w.classes.includes(c)).map((c) => <ClassBadge key={c} cls={c} />)
+                <Swords className="size-10 text-zinc-700" />
               )}
             </div>
-          )}
-        </div>
-      </div>
-
-      <dl className="divide-y divide-white/5 border-t border-white/5">
-        {WEAPON_INPUTS.map((row) => {
-          const val = w[row.key];
-          return (
-            <div key={row.key} className="grid grid-cols-[7.5rem_1fr] gap-3 px-4 py-2.5 sm:grid-cols-[9.5rem_1fr]">
-              <dt className="flex flex-col gap-1">
-                <span className="text-xs font-semibold text-zinc-300">{row.label}</span>
-                <span className="flex flex-wrap gap-1">
-                  {row.keys.map((k) => (
-                    <kbd
-                      key={k}
-                      className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-px font-mono text-[0.625rem] text-zinc-400"
-                    >
-                      {k}
-                    </kbd>
-                  ))}
-                </span>
-              </dt>
-              <dd className={cn('text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-200' : 'text-zinc-600')}>
-                {val || '—'}
-              </dd>
+            {images.length > 1 && (
+              <div className="flex gap-2">
+                {images.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActive(i)}
+                    className={cn(
+                      'size-12 overflow-hidden rounded-lg border bg-zinc-950',
+                      i === active ? 'border-sky-500' : 'border-zinc-800 opacity-70 hover:opacity-100'
+                    )}
+                  >
+                    <img src={src} alt="" className="size-full object-contain" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge status={w.status} />
+              <span className="font-mono text-xs text-zinc-500">{w.id}</span>
             </div>
-          );
-        })}
+            {w.summary && <p className="mt-3 text-pretty text-sm text-zinc-200">{w.summary}</p>}
+            <WeaponClassBadges classes={w.classes} />
+          </div>
+        </div>
+
+        <dl className="divide-y divide-white/5 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/40">
+          {WEAPON_INPUTS.map((row) => {
+            const val = w[row.key];
+            return (
+              <div key={row.key} className="grid grid-cols-[7.5rem_1fr] gap-3 px-4 py-3 sm:grid-cols-[9.5rem_1fr]">
+                <dt className="flex flex-col gap-1">
+                  <span className="text-sm font-semibold text-zinc-200">{row.label}</span>
+                  <span className="flex flex-wrap gap-1">
+                    {row.keys.map((k) => (
+                      <kbd
+                        key={k}
+                        className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-px font-mono text-[0.625rem] text-zinc-400"
+                      >
+                        {k}
+                      </kbd>
+                    ))}
+                  </span>
+                </dt>
+                <dd className={cn('text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-100' : 'text-zinc-600')}>
+                  {val || '—'}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+
         {w.notes && (
-          <div className="px-4 py-2.5 text-xs text-zinc-400">
+          <p className="text-sm text-zinc-400">
             <span className="font-semibold text-zinc-500">備註　</span>
             {w.notes}
-          </div>
+          </p>
         )}
-      </dl>
-    </article>
+      </div>
+    </Modal>
   );
 }
 

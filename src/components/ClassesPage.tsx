@@ -191,7 +191,7 @@ export function ClassesPage({
               還沒有武器標記這個職業。到武器頁編輯武器，勾選「{meta.zh}」就會出現在這裡。
             </p>
           ) : (
-            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {classWeapons.map((w) => (
                 <WeaponCard key={w.id} weapon={w} pendingUploads={pendingUploads} />
               ))}
