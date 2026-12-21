@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-21T18:42:05.544Z",
+    "updatedAt": "2026-12-21T18:48:54.972Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -526,8 +526,8 @@
       "gallery": [],
       "profile": {
         "race": "精靈",
-        "age": "",
-        "height": "",
+        "age": "171 (27)",
+        "height": "172",
         "hairAndEyes": "銀灰長髮、深藍眼",
         "outfitAndColors": "白兜帽、靛藍輕甲，銀半面具可卸下。",
         "personality": "寡言，記得每個受審者的名字。",
@@ -871,7 +871,7 @@
       "gallery": [],
       "profile": {
         "race": "精靈",
-        "age": "",
+        "age": "132 (23)",
         "height": "",
         "hairAndEyes": "淺金棕短髮、藍綠眼",
         "outfitAndColors": "白色斜裁短披風，腰繫星圖與信筒。",
