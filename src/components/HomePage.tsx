@@ -334,7 +334,6 @@ export function HomePage({
         />
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
           {sortedFactions.map((f) => {
-            const memberCount = sortedChars.filter((c) => c.factionId === f.id).length;
             const accent = f.accentColor || '#e4b444';
             const flag = resolveAssetUrl(f.flagImage, pendingUploads);
             return (
@@ -363,13 +362,10 @@ export function HomePage({
                 <div className="relative min-w-0">
                   <div className="truncate font-serif text-base font-bold text-zinc-50">{f.name}</div>
                   <div
-                    className="truncate font-display text-[0.625rem] tracking-[0.2em] uppercase"
+                    className="mt-0.5 line-clamp-2 min-h-[1.72rem] font-display text-[0.625rem] leading-snug tracking-[0.2em] uppercase"
                     style={{ color: accent }}
                   >
                     {f.englishName || f.id}
-                  </div>
-                  <div className="mt-0.5 text-[0.6875rem] text-zinc-500 tabular-nums group-hover:text-zinc-300">
-                    {memberCount} 名英雄
                   </div>
                 </div>
               </button>
