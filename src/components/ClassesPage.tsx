@@ -8,7 +8,10 @@ import {
   type CharacterStats,
   type ClassRecord,
   type ClassType,
+  type WeaponDef,
 } from '../types/schema';
+import type { PendingBinaryUpload } from '../lib/storage';
+import { WeaponCard } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
 import { Field, inputClass, Modal } from './ui';
 
@@ -21,17 +24,24 @@ export function ClassesPage({
   classes,
   isEditorMode,
   onUpdateClass,
+  weapons,
+  pendingUploads,
+  onOpenWeapons,
 }: {
   selected?: string;
   onSelect: (cls: ClassKey) => void;
   classes: ClassRecord[];
   isEditorMode: boolean;
   onUpdateClass: (rec: ClassRecord) => void;
+  weapons: WeaponDef[];
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onOpenWeapons: () => void;
 }) {
   const current: ClassKey = CLASS_OPTIONS.includes(selected as ClassKey) ? (selected as ClassKey) : CLASS_OPTIONS[0];
   const meta = CLASS_META[current];
   const rec = classes.find((c) => c.id === current) || emptyClassRecord(current);
   const st = rec.stats;
+  const classWeapons = weapons.filter((w) => w.classes.includes(current));
   const [draft, setDraft] = useState<ClassRecord | null>(null);
 
   return (
@@ -144,11 +154,10 @@ export function ClassesPage({
           )}
         </div>
 
-        <div className="relative grid gap-4 border-t border-white/5 px-6 py-6 sm:px-10 md:grid-cols-3">
+        <div className="relative grid gap-4 border-t border-white/5 px-6 py-6 sm:px-10 md:grid-cols-2">
           {[
             { icon: BookOpen, title: '被動', hint: '職業被動能力' },
             { icon: Sparkles, title: '技能庫', hint: '6～12 招，開局選 3 招' },
-            { icon: Swords, title: '可用武器', hint: '此職業可裝備的武器' },
           ].map((s) => (
             <div key={s.title} className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-zinc-200">
@@ -159,6 +168,35 @@ export function ClassesPage({
               <p className="mt-3 text-xs text-zinc-600">尚未填寫</p>
             </div>
           ))}
+        </div>
+
+        {/* 可用武器：武器頁標記了此職業的武器 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-200">
+              <Swords className="size-4" style={{ color: meta.color }} />
+              可用武器
+              <span className="font-mono text-xs text-zinc-500 tabular-nums">{classWeapons.length}</span>
+            </h2>
+            <button
+              type="button"
+              onClick={onOpenWeapons}
+              className="text-xs text-zinc-400 underline-offset-4 hover:text-sky-300 hover:underline"
+            >
+              前往武器頁
+            </button>
+          </div>
+          {classWeapons.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4 text-xs text-zinc-500">
+              還沒有武器標記這個職業。到武器頁編輯武器，勾選「{meta.zh}」就會出現在這裡。
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              {classWeapons.map((w) => (
+                <WeaponCard key={w.id} weapon={w} pendingUploads={pendingUploads} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -362,6 +362,48 @@ export interface DesignDatabase {
   guidelines: GuidelineEntry[];
   /** 職業資料（職業制）；舊資料可能沒有 */
   classes?: ClassRecord[];
+  /** 武器資料（職業制），可標記多個職業 */
+  weapons?: WeaponDef[];
+}
+
+/** 職業制武器：武器層的四個操作 */
+export interface WeaponDef {
+  id: string;
+  name: string;
+  status: DesignStatus;
+  /** 可使用此武器的職業（可複選） */
+  classes: Exclude<ClassType, ''>[];
+  /** 一句話描述武器風格 */
+  summary: string;
+  /** 主攻擊 LMB：輕點連段 */
+  primaryTap: string;
+  /** 主攻擊 LMB：按住蓄力 */
+  primaryHold: string;
+  /** 特殊動作 RMB：格擋、招架、瞄準、引導等 */
+  secondaryAction: string;
+  /** 武器機制 R：換彈、切屏障、納刀…，可留空 */
+  weaponMechanism: string;
+  /** 武器技能 Mouse4 / C */
+  weaponSkill: string;
+  notes: string;
+  images: string[];
+}
+
+export function emptyWeaponDef(id: string): WeaponDef {
+  return {
+    id,
+    name: '',
+    status: '靈感提案',
+    classes: [],
+    summary: '',
+    primaryTap: '',
+    primaryHold: '',
+    secondaryAction: '',
+    weaponMechanism: '',
+    weaponSkill: '',
+    notes: '',
+    images: [],
+  };
 }
 
 /** 一個職業的設定 */
