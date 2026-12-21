@@ -428,7 +428,7 @@ export interface ClassStats {
   resourceRule: string;
   /** 爆擊機率（%） */
   critChance: string;
-  /** 基礎減傷（%） */
+  /** 受到傷害（%）：負數＝受到較少傷害，正數＝受到較多傷害（欄位名沿用舊的 damageReduction） */
   damageReduction: string;
   notes: string;
 }
