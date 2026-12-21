@@ -365,6 +365,8 @@ export interface DesignDatabase {
   classes?: ClassRecord[];
   /** 武器資料（職業制），可標記多個職業 */
   weapons?: WeaponDef[];
+  /** 全職業通用的五象限勢力星盤 */
+  factionStarMap?: TalentTreeDef;
 }
 
 /** 職業制武器：武器層的四個操作 */
@@ -413,6 +415,255 @@ export interface ClassRecord {
   /** 定位與玩法簡介 */
   summary: string;
   stats: ClassStats;
+  /** 此職業專屬的《暗潮》式三路交叉天賦樹 */
+  talentTree?: TalentTreeDef;
+}
+
+/** 天賦樹／勢力星盤的節點類型 */
+export type TalentNodeKind =
+  | 'minor'
+  | 'aura'
+  | 'ultimate'
+  | 'abilityMod'
+  | 'keystone'
+  | 'unlock'
+  | 'starSlot';
+
+export const TALENT_NODE_KIND_META: Record<
+  TalentNodeKind,
+  { label: string; short: string; defaultCost: number; desc: string }
+> = {
+  minor: { label: '小節點', short: '基礎', defaultCost: 1, desc: '基礎屬性微調（血量、耐力、爆擊、閃避延遲等）' },
+  aura: { label: '團隊光環', short: '光環', defaultCost: 1, desc: '全隊光環效果（同群組 3 選 1 互斥）' },
+  ultimate: { label: '職業大招', short: '大招', defaultCost: 1, desc: 'M5 職業大招（左／中／右三線 3 選 1 互斥）' },
+  abilityMod: { label: '大招改造', short: '改造', defaultCost: 1, desc: '掛載於對應職業大招下方的專屬質變分支節點' },
+  keystone: { label: '核心基石', short: '基石', defaultCost: 1, desc: '底層流派核心循環（同群組 3 選 1 互斥）' },
+  unlock: { label: '永久解鎖', short: '解鎖', defaultCost: 0, desc: '不佔星槽的正向收藏（武器、外觀、重骰／排除／勢力信物）' },
+  starSlot: { label: '星槽後勤', short: '星槽', defaultCost: 1, desc: '佔用有限星槽的遠征後勤與規則強化，出發前自由混搭' },
+};
+
+export interface TalentNodeDef {
+  id: string;
+  name: string;
+  kind: TalentNodeKind;
+  /** 畫布座標（職業樹 0..1000 x 0..920；星盤 -480..480 x -480..480，中心為 0,0） */
+  x: number;
+  y: number;
+  /** 職業樹：'left' | 'mid' | 'right'；勢力星盤：勢力 ID（如 'MO'|'OE'|'DI'|'AG'|'TA'） */
+  group?: string;
+  /** 互斥群組（同群組在試點模式只能選 1 個，如 'aura'、'keystone'） */
+  exclusiveGroup?: string;
+  /** 消耗點數或星槽數（unlock 類型預設 0） */
+  cost: number;
+  /** 最大等級（預設 1） */
+  maxRank: number;
+  /** 前置節點 ID（空陣列表示起點；任一前置點亮即可解鎖，支援交叉匯聚） */
+  prereqIds: string[];
+  effect: string;
+  notes?: string;
+  status?: DesignStatus;
+}
+
+export interface TalentTreeDef {
+  layout: 'classTree' | 'starMap';
+  /** 試點模擬點數／星槽上限 */
+  budget: number;
+  nodes: TalentNodeDef[];
+}
+
+/** 產生《暗潮》式三線交叉職業天賦樹骨架範本（含左中右三線 M5 大招 3 選 1 與專屬改造，共 29 節點、預算 16 點） */
+export function createClassTreeTemplate(classId: Exclude<ClassType, ''>): TalentTreeDef {
+  const prefix = classId.slice(0, 3).toUpperCase();
+  const n = (
+    suffix: string,
+    name: string,
+    kind: TalentNodeKind,
+    x: number,
+    y: number,
+    group: string,
+    prereqIds: string[],
+    effect: string,
+    exclusiveGroup?: string
+  ): TalentNodeDef => ({
+    id: `${prefix}-${suffix}`,
+    name,
+    kind,
+    x,
+    y,
+    group,
+    exclusiveGroup,
+    cost: 1,
+    maxRank: 1,
+    prereqIds,
+    effect,
+    status: '靈感提案',
+  });
+
+  return {
+    layout: 'classTree',
+    budget: 16,
+    nodes: [
+      // Tier 1：三線起點
+      n('L1', '左線起點', 'minor', 200, 80, 'left', [], '基礎生存／防禦小節點（可自由修改）'),
+      n('M1', '中線起點', 'minor', 500, 80, 'mid', [], '基礎資源／機動小節點（可自由修改）'),
+      n('R1', '右線起點', 'minor', 800, 80, 'right', [], '基礎輸出／爆擊小節點（可自由修改）'),
+
+      // Tier 2：分歧小節點
+      n('L2', '穩固架勢', 'minor', 140, 185, 'left', [`${prefix}-L1`], '耐力恢復或格擋效率提升'),
+      n('LM2', '交叉節點 A', 'minor', 350, 185, 'mid', [`${prefix}-L1`, `${prefix}-M1`], '左／中線橋接小節點'),
+      n('MR2', '交叉節點 B', 'minor', 650, 185, 'mid', [`${prefix}-M1`, `${prefix}-R1`], '中／右線橋接小節點'),
+      n('R2', '銳利節奏', 'minor', 860, 185, 'right', [`${prefix}-R1`], '爆擊機率或閃避延遲縮短'),
+
+      // Tier 3：團隊光環（3 選 1 互斥）
+      n('A1', '光環：堅守陣線', 'aura', 200, 310, 'left', [`${prefix}-L2`, `${prefix}-LM2`], '團隊防禦向光環（同種光環不疊加）', 'aura'),
+      n('A2', '光環：戰術協同', 'aura', 500, 310, 'mid', [`${prefix}-LM2`, `${prefix}-MR2`], '團隊機能／資源向光環（同種光環不疊加）', 'aura'),
+      n('A3', '光環：鋒芒壓制', 'aura', 800, 310, 'right', [`${prefix}-MR2`, `${prefix}-R2`], '團隊輸出向光環（同種光環不疊加）', 'aura'),
+
+      // Tier 4：中段交叉小節點
+      n('L4', '前排強化', 'minor', 160, 425, 'left', [`${prefix}-A1`], '基礎生命值或減傷強化'),
+      n('M4A', '跨線節點 C', 'minor', 360, 425, 'mid', [`${prefix}-A1`, `${prefix}-A2`], '允許從左線光環跨向中線大招'),
+      n('M4B', '跨線節點 D', 'minor', 640, 425, 'mid', [`${prefix}-A2`, `${prefix}-A3`], '允許從中線光環跨向右線大招'),
+      n('R4', '破敵強化', 'minor', 840, 425, 'right', [`${prefix}-A3`], '傷害或技能冷卻縮減'),
+
+      // Tier 5：M5 職業大招（左／中／右三線 3 選 1 互斥）
+      n('U1', '大招 I（左線）', 'ultimate', 200, 560, 'left', [`${prefix}-L4`, `${prefix}-M4A`], 'M5 職業終極技 A（團隊防禦／支援流向，3 選 1）', 'ultimate'),
+      n('U2', '大招 II（中線）', 'ultimate', 500, 560, 'mid', [`${prefix}-M4A`, `${prefix}-M4B`], 'M5 職業終極技 B（戰術控場／資源流向，3 選 1）', 'ultimate'),
+      n('U3', '大招 III（右線）', 'ultimate', 800, 560, 'right', [`${prefix}-M4B`, `${prefix}-R4`], 'M5 職業終極技 C（極限爆發／獨狼流向，3 選 1）', 'ultimate'),
+
+      // Tier 6：各招大招專屬改造節點（僅前置對應大招，換大招會自動退回）
+      n('UM1A', '大招 I・改造 A', 'abilityMod', 130, 695, 'left', [`${prefix}-U1`], '大招 I 專屬質變分支 A'),
+      n('UM1B', '大招 I・改造 B', 'abilityMod', 270, 695, 'left', [`${prefix}-U1`], '大招 I 專屬質變分支 B'),
+      n('UM2A', '大招 II・改造 A', 'abilityMod', 430, 695, 'mid', [`${prefix}-U2`], '大招 II 專屬質變分支 A'),
+      n('UM2B', '大招 II・改造 B', 'abilityMod', 570, 695, 'mid', [`${prefix}-U2`], '大招 II 專屬質變分支 B'),
+      n('UM3A', '大招 III・改造 A', 'abilityMod', 730, 695, 'right', [`${prefix}-U3`], '大招 III 專屬質變分支 A'),
+      n('UM3B', '大招 III・改造 B', 'abilityMod', 870, 695, 'right', [`${prefix}-U3`], '大招 III 專屬質變分支 B'),
+
+      // Tier 7：底層橋接（直接由三招大招或專屬改造跨線匯聚至核心基石）
+      n('L7', '流派收束 I', 'minor', 260, 830, 'left', [`${prefix}-U1`, `${prefix}-UM1A`, `${prefix}-UM1B`, `${prefix}-U2`], '流派收束小節點'),
+      n('M7', '流派收束 II', 'minor', 500, 830, 'mid', [`${prefix}-U1`, `${prefix}-U2`, `${prefix}-UM2A`, `${prefix}-UM2B`, `${prefix}-U3`], '中央跨線收束小節點'),
+      n('R7', '流派收束 III', 'minor', 740, 830, 'right', [`${prefix}-U2`, `${prefix}-U3`, `${prefix}-UM3A`, `${prefix}-UM3B`], '流派收束小節點'),
+
+      // Tier 8：核心基石（3 選 1 互斥）
+      n('K1', '核心基石：壁壘', 'keystone', 200, 960, 'left', [`${prefix}-L7`, `${prefix}-M7`], '流派核心循環基石 A（3 選 1）', 'keystone'),
+      n('K2', '核心基石：均衡', 'keystone', 500, 960, 'mid', [`${prefix}-L7`, `${prefix}-M7`, `${prefix}-R7`], '流派核心循環基石 B（3 選 1）', 'keystone'),
+      n('K3', '核心基石：極限', 'keystone', 800, 960, 'right', [`${prefix}-M7`, `${prefix}-R7`], '流派核心循環基石 C（3 選 1）', 'keystone'),
+    ],
+  };
+}
+
+/** 產生《夢之形》式五象限勢力星盤範本（5 勢力 × 永久解鎖＋星槽星群，星槽上限 6） */
+export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef {
+  const sorted = [...factions].sort((a, b) => a.sortOrder - b.sortOrder);
+  const sectors: Array<{ id: string; name: string }> = [
+    ...sorted.slice(0, 5).map((f) => ({ id: f.id, name: f.name })),
+  ];
+  while (sectors.length < 5) {
+    const idx = sectors.length + 1;
+    sectors.push({ id: `F${idx}`, name: `第五勢力` });
+  }
+
+  const nodes: TalentNodeDef[] = [];
+  const polar = (deg: number, r: number) => {
+    const rad = (deg * Math.PI) / 180;
+    return { x: Math.round(Math.cos(rad) * r), y: Math.round(Math.sin(rad) * r) };
+  };
+
+  sectors.forEach((sec, idx) => {
+    const baseAngle = -90 + idx * 72; // 由正上方開始，順時針每 72° 一象限
+    const p1 = polar(baseAngle, 130);
+    const p2L = polar(baseAngle - 16, 235);
+    const p2R = polar(baseAngle + 16, 235);
+    const p3 = polar(baseAngle, 325);
+    const p4L = polar(baseAngle - 18, 415);
+    const p4R = polar(baseAngle + 18, 415);
+
+    nodes.push(
+      {
+        id: `STAR-${sec.id}-U1`,
+        name: `${sec.name}・勢力信物`,
+        kind: 'unlock',
+        x: p1.x,
+        y: p1.y,
+        group: sec.id,
+        cost: 0,
+        maxRank: 1,
+        prereqIds: [],
+        effect: `永久解鎖（不佔星槽）：出發前可選擇配戴「${sec.name}信物」，提高該勢力英雄祝福出現權重。`,
+        status: '靈感提案',
+      },
+      {
+        id: `STAR-${sec.id}-S1`,
+        name: `${sec.name}・遠征支援 I`,
+        kind: 'starSlot',
+        x: p2L.x,
+        y: p2L.y,
+        group: sec.id,
+        cost: 1,
+        maxRank: 1,
+        prereqIds: [`STAR-${sec.id}-U1`],
+        effect: '佔用 1 星槽：填入該勢力的基礎後勤支援效果。',
+        status: '靈感提案',
+      },
+      {
+        id: `STAR-${sec.id}-U2`,
+        name: `${sec.name}・勢力軍械庫`,
+        kind: 'unlock',
+        x: p2R.x,
+        y: p2R.y,
+        group: sec.id,
+        cost: 0,
+        maxRank: 1,
+        prereqIds: [`STAR-${sec.id}-U1`],
+        effect: `永久解鎖（不佔星槽）：解鎖${sec.name}勢力武器與招牌外觀套裝。`,
+        status: '靈感提案',
+      },
+      {
+        id: `STAR-${sec.id}-S2`,
+        name: `${sec.name}・戰術星紋`,
+        kind: 'starSlot',
+        x: p3.x,
+        y: p3.y,
+        group: sec.id,
+        cost: 1,
+        maxRank: 1,
+        prereqIds: [`STAR-${sec.id}-S1`, `STAR-${sec.id}-U2`],
+        effect: '佔用 1 星槽：中階遠征規則改造（例如重骰、補給或事件增益）。',
+        status: '靈感提案',
+      },
+      {
+        id: `STAR-${sec.id}-S3`,
+        name: `${sec.name}・高階星輝 A`,
+        kind: 'starSlot',
+        x: p4L.x,
+        y: p4L.y,
+        group: sec.id,
+        cost: 2,
+        maxRank: 1,
+        prereqIds: [`STAR-${sec.id}-S2`],
+        effect: '佔用 2 星槽：高階勢力核心後勤強化。',
+        status: '靈感提案',
+      },
+      {
+        id: `STAR-${sec.id}-U3`,
+        name: `${sec.name}・卡池排除許可`,
+        kind: 'unlock',
+        x: p4R.x,
+        y: p4R.y,
+        group: sec.id,
+        cost: 0,
+        maxRank: 1,
+        prereqIds: [`STAR-${sec.id}-S2`],
+        effect: '永久解鎖（不佔星槽）：解鎖局內三選一排除（Banish）或進階自訂外觀色票。',
+        status: '靈感提案',
+      }
+    );
+  });
+
+  return {
+    layout: 'starMap',
+    budget: 6,
+    nodes,
+  };
 }
 
 /** 職業基礎數值 */

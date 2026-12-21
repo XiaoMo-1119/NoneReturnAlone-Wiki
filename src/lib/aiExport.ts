@@ -1,14 +1,37 @@
 import {
+  CLASS_META,
   formatGenderBilingual,
   getClassLabel,
   getEffectiveVisualSlots,
+  TALENT_NODE_KIND_META,
   VISUAL_SLOT_DEFS,
   type ChangelogEntry,
   type CharacterRecord,
   type DesignDatabase,
   type FactionRecord,
+  type TalentTreeDef,
   getWeaponImages,
 } from '../types/schema';
+
+function renderTalentTreeLines(title: string, tree: TalentTreeDef | undefined): string[] {
+  if (!tree || !tree.nodes || tree.nodes.length === 0) return [];
+  const budgetLabel = tree.layout === 'starMap' ? '星槽上限' : '天賦點上限';
+  const lines = [
+    `## ${title}`,
+    `- **模式**：${tree.layout === 'starMap' ? '五象限勢力星盤' : '三線交叉職業天賦樹'} ｜ **${budgetLabel}**：${tree.budget} ｜ **節點數**：${tree.nodes.length}`,
+    '',
+    '| ID | 名稱 | 類型 | 分組 | 互斥 | 消耗 | 上限 | 前置 | 進度 | 效果 |',
+    '|---|---|---|---|---|---:|---:|---|---|---|',
+  ];
+  for (const n of tree.nodes) {
+    const kindLabel = TALENT_NODE_KIND_META[n.kind]?.label || n.kind;
+    lines.push(
+      `| ${n.id} | ${val(n.name)} | ${kindLabel} | ${val(n.group)} | ${val(n.exclusiveGroup)} | ${n.kind === 'unlock' ? 0 : n.cost} | ${n.maxRank} | ${n.prereqIds.length ? n.prereqIds.join(', ') : '起點'} | ${val(n.status)} | ${val(n.effect).replace(/\|/g, '｜').replace(/\n/g, ' ')} |`
+    );
+  }
+  lines.push('');
+  return lines;
+}
 
 function val(v: unknown, fallback = '—'): string {
   const s = String(v ?? '').trim();
@@ -295,6 +318,22 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     );
   }
   fullLines.push('', '---', '');
+  const talentSections: string[] = [];
+  if (db.factionStarMap && db.factionStarMap.nodes.length > 0) {
+    talentSections.push(...renderTalentTreeLines('五象限勢力星盤（全職業通用）', db.factionStarMap));
+  }
+  for (const cls of db.classes || []) {
+    if (cls.talentTree && cls.talentTree.nodes.length > 0) {
+      const m = CLASS_META[cls.id];
+      talentSections.push(
+        ...renderTalentTreeLines(`${m ? `${m.zh} (${m.en})` : cls.id}・職業天賦樹`, cls.talentTree)
+      );
+    }
+  }
+  if (talentSections.length > 0) {
+    fullLines.push('# 局外養成：職業天賦樹與勢力星盤', '', ...talentSections, '---', '');
+  }
+
   for (const c of sortedChars) {
     fullLines.push(renderCharacterMarkdown(c, factionMap.get(c.factionId), db.changelogs));
     fullLines.push('---', '');

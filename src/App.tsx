@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Bot,
   CheckCircle2,
+  Compass,
   ExternalLink,
   Flag,
   Home,
@@ -40,6 +41,7 @@ import { ConflictModal } from './components/ConflictModal';
 import { ClassesPage } from './components/ClassesPage';
 import { WeaponsPage } from './components/WeaponsPage';
 import { heroId, moveHero, resolveFactionId, resolveHeroId } from './lib/heroIds';
+import { StarMapPage } from './components/StarMapPage';
 import { mergeDatabases, type ConflictChoice, type MergeConflict } from './lib/merge';
 
 type RouteState =
@@ -51,6 +53,7 @@ type RouteState =
   | { view: 'faction'; id: string }
   | { view: 'classes'; cls?: string }
   | { view: 'weapons' }
+  | { view: 'starmap' }
   | { view: 'ai' };
 
 function parseHash(): RouteState {
@@ -63,6 +66,7 @@ function parseHash(): RouteState {
   if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: resolveFactionId(decodeURIComponent(parts[1])) } : { view: 'roster' };
   if (parts[0] === 'factions') return parts[1] === 'manage' ? { view: 'factionsManage' } : { view: 'factions' };
   if (parts[0] === 'weapons') return { view: 'weapons' };
+  if (parts[0] === 'starmap') return { view: 'starmap' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
   if (parts[0] === 'ai') return { view: 'ai' };
   if (parts[0] === 'faction' && parts[1]) {
@@ -351,7 +355,7 @@ export default function App() {
               aria-label="回到首頁"
             >
               <BrandMark className="size-11 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
-              <span className="font-display text-xl leading-none font-bold tracking-[0.08em] text-zinc-50 sm:text-2xl md:hidden xl:inline">
+              <span className="font-display text-xl leading-none font-bold tracking-[0.08em] text-zinc-50 sm:text-2xl md:hidden 2xl:inline">
                 {db?.meta.projectName || 'NoneReturnAlone'}
               </span>
             </button>
@@ -374,6 +378,12 @@ export default function App() {
                 icon={<Swords className="size-5" />}
                 label="武器"
                 onClick={() => navigate('#/weapons')}
+              />
+              <NavTab
+                active={route.view === 'starmap'}
+                icon={<Compass className="size-5" />}
+                label="星盤"
+                onClick={() => navigate('#/starmap')}
               />
               <NavTab
                 active={route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage'}
@@ -439,9 +449,10 @@ export default function App() {
               onClick={() => setAuthModalOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-sm font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
               aria-label={canEdit ? '儲存設定' : '編輯者登入'}
+              title={canEdit ? '儲存設定' : '編輯者登入'}
             >
               <Lock className="size-[1.05rem]" />
-              <span className="hidden whitespace-nowrap lg:inline">{canEdit ? '儲存設定' : '編輯者登入'}</span>
+              <span className={cn('hidden whitespace-nowrap', canEdit ? "" : "lg:inline")}>{canEdit ? '儲存設定' : '編輯者登入'}</span>
             </button>
           </div>
         </div>
@@ -621,6 +632,13 @@ export default function App() {
             onQueueUpload={queueUpload}
             onUpdateWeapons={(next) => setDb((prev) => (prev ? { ...prev, weapons: next } : prev))}
           />
+        ) : route.view === 'starmap' ? (
+          <StarMapPage
+            starMap={db.factionStarMap}
+            factions={db.factions}
+            isEditorMode={isEditorMode}
+            onUpdateStarMap={(next) => setDb((prev) => (prev ? { ...prev, factionStarMap: next } : prev))}
+          />
         ) : route.view === 'factionsManage' ? (
           <FactionsPage
             factions={db.factions}
@@ -753,12 +771,13 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-6' : 'grid-cols-5')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-7' : 'grid-cols-6')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
               { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: route.view === 'classes' },
               { key: 'weapons', hash: '#/weapons', label: '武器', icon: Swords, active: route.view === 'weapons' },
+              { key: 'starmap', hash: '#/starmap', label: '星盤', icon: Compass, active: route.view === 'starmap' },
               { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage' },
               {
                 key: 'roster',
@@ -836,11 +855,11 @@ function NavTab({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative inline-flex h-16 items-center gap-2 px-2.5 whitespace-nowrap text-base font-medium transition-colors 2xl:text-lg',
+        'relative inline-flex h-16 items-center gap-1.5 px-2 whitespace-nowrap text-base font-medium transition-colors min-[1800px]:gap-2 min-[1800px]:px-2.5',
         active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
-      <span className="hidden lg:inline-flex">{icon}</span>
+      <span className="hidden min-[1440px]:inline-flex">{icon}</span>
       <span>{label}</span>
       <span
         aria-hidden="true"

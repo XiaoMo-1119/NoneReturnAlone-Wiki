@@ -39,6 +39,37 @@ function getClassLabel(c) {
   return CLASS_META[c.classType] || '';
 }
 
+const TALENT_KIND_LABELS = {
+  minor: '小節點',
+  aura: '團隊光環',
+  ultimate: '職業大招',
+  abilityMod: '大招改造',
+  keystone: '核心基石',
+  unlock: '永久解鎖',
+  starSlot: '星槽後勤',
+};
+
+function renderTalentTreeLines(title, tree) {
+  if (!tree || !Array.isArray(tree.nodes) || tree.nodes.length === 0) return [];
+  const budgetLabel = tree.layout === 'starMap' ? '星槽上限' : '天賦點上限';
+  const lines = [
+    `## ${title}`,
+    `- **模式**：${tree.layout === 'starMap' ? '五象限勢力星盤' : '三線交叉職業天賦樹'} ｜ **${budgetLabel}**：${tree.budget} ｜ **節點數**：${tree.nodes.length}`,
+    '',
+    '| ID | 名稱 | 類型 | 分組 | 互斥 | 消耗 | 上限 | 前置 | 進度 | 效果 |',
+    '|---|---|---|---|---|---:|---:|---|---|---|',
+  ];
+  for (const n of tree.nodes) {
+    const kindLabel = TALENT_KIND_LABELS[n.kind] || n.kind;
+    const prereqs = Array.isArray(n.prereqIds) && n.prereqIds.length ? n.prereqIds.join(', ') : '起點';
+    lines.push(
+      `| ${n.id} | ${val(n.name)} | ${kindLabel} | ${val(n.group)} | ${val(n.exclusiveGroup)} | ${n.kind === 'unlock' ? 0 : n.cost} | ${n.maxRank} | ${prereqs} | ${val(n.status)} | ${val(n.effect).replace(/\|/g, '｜').replace(/\n/g, ' ')} |`
+    );
+  }
+  lines.push('');
+  return lines;
+}
+
 function getEffectiveVisualSlots(c) {
   const s = c.visualSlots;
   return {
@@ -314,6 +345,21 @@ export function generateAllAiFiles(db) {
     );
   }
   fullLines.push('', '---', '');
+  const talentSections = [];
+  if (db.factionStarMap && Array.isArray(db.factionStarMap.nodes) && db.factionStarMap.nodes.length > 0) {
+    talentSections.push(...renderTalentTreeLines('五象限勢力星盤（全職業通用）', db.factionStarMap));
+  }
+  for (const cls of db.classes || []) {
+    if (cls.talentTree && Array.isArray(cls.talentTree.nodes) && cls.talentTree.nodes.length > 0) {
+      talentSections.push(
+        ...renderTalentTreeLines(`${CLASS_META[cls.id] || cls.id}・職業天賦樹`, cls.talentTree)
+      );
+    }
+  }
+  if (talentSections.length > 0) {
+    fullLines.push('# 局外養成：職業天賦樹與勢力星盤', '', ...talentSections, '---', '');
+  }
+
   for (const c of sortedChars) {
     fullLines.push(renderCharacterMarkdown(c, factionMap.get(c.factionId)));
     fullLines.push('---', '');
