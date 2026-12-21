@@ -411,24 +411,40 @@ export interface ClassRecord {
   id: Exclude<ClassType, ''>;
   /** 定位與玩法簡介 */
   summary: string;
-  stats: CharacterStats;
+  stats: ClassStats;
 }
 
-export function emptyStats(): CharacterStats {
+/** 職業基礎數值 */
+export interface ClassStats {
+  hp: string;
+  stamina: string;
+  /** 耐力恢復（每秒） */
+  staminaRegen: string;
+  moveSpeed: string;
+  sprintSpeed: string;
+  uniqueResource: string;
+  resourceMax: string;
+  resourceRule: string;
+  /** 爆擊機率（%） */
+  critChance: string;
+  notes: string;
+}
+
+export function emptyClassStats(): ClassStats {
   return {
     hp: '',
-    initialShield: '',
     stamina: '',
-    moveSpeedMult: '',
-    dodgeCost: '',
-    threatMult: '',
+    staminaRegen: '',
+    moveSpeed: '',
+    sprintSpeed: '',
     uniqueResource: '',
     resourceMax: '',
     resourceRule: '',
+    critChance: '',
     notes: '',
   };
 }
 
 export function emptyClassRecord(id: Exclude<ClassType, ''>): ClassRecord {
-  return { id, summary: '', stats: emptyStats() };
+  return { id, summary: '', stats: emptyClassStats() };
 }

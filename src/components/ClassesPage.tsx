@@ -5,7 +5,8 @@ import {
   CLASS_META,
   CLASS_OPTIONS,
   emptyClassRecord,
-  type CharacterStats,
+  emptyClassStats,
+  type ClassStats,
   type ClassRecord,
   type ClassType,
   type WeaponDef,
@@ -39,7 +40,11 @@ export function ClassesPage({
 }) {
   const current: ClassKey = CLASS_OPTIONS.includes(selected as ClassKey) ? (selected as ClassKey) : CLASS_OPTIONS[0];
   const meta = CLASS_META[current];
-  const rec = classes.find((c) => c.id === current) || emptyClassRecord(current);
+  const found = classes.find((c) => c.id === current);
+  // 舊資料可能缺欄位，補上預設值
+  const rec: ClassRecord = found
+    ? { ...found, stats: { ...emptyClassStats(), ...(found.stats as Partial<ClassStats>) } }
+    : emptyClassRecord(current);
   const st = rec.stats;
   const classWeapons = weapons.filter((w) => w.classes.includes(current));
   const [draft, setDraft] = useState<ClassRecord | null>(null);
@@ -140,11 +145,14 @@ export function ClassesPage({
           <h2 className="mb-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
             基礎數值
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
             <StatTile label="基礎生命值" value={st.hp} unit="HP" />
-            <StatTile label="耐力上限" value={st.stamina} unit="STA" />
-            <StatTile label="閃避消耗" value={st.dodgeCost} unit="STA" />
+            <StatTile label="基礎耐力" value={st.stamina} unit="STA" />
+            <StatTile label="耐力恢復" value={st.staminaRegen} unit="/s" />
+            <StatTile label="基礎移速" value={st.moveSpeed} unit="m/s" />
+            <StatTile label="衝刺移速" value={st.sprintSpeed} unit="m/s" />
             <StatTile label="專屬資源" value={st.uniqueResource} unit={st.resourceMax ? `上限 ${st.resourceMax}` : ''} text />
+            <StatTile label="爆擊機率" value={st.critChance} unit="%" />
           </div>
           {(st.resourceRule || st.notes) && (
             <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 text-sm">
@@ -241,9 +249,12 @@ export function ClassesPage({
               {(
                 [
                   ['hp', '基礎生命值'],
-                  ['stamina', '耐力上限'],
-                  ['dodgeCost', '閃避消耗'],
-                ] as [keyof CharacterStats, string][]
+                  ['stamina', '基礎耐力'],
+                  ['staminaRegen', '耐力恢復（每秒）'],
+                  ['moveSpeed', '基礎移速（m/s）'],
+                  ['sprintSpeed', '衝刺移速（m/s）'],
+                  ['critChance', '爆擊機率（%）'],
+                ] as [keyof ClassStats, string][]
               ).map(([k, label]) => (
                 <Field key={k} label={label}>
                   <input
