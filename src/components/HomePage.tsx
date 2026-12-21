@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Bot, Flag, ScrollText, Sparkles, Swords, Users } from 'lucide-react';
+import { ArrowRight, Bot, Flag, ScrollText, Shield, Sparkles, Swords, Users } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
@@ -142,20 +142,20 @@ export function HomePage({
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => onNavigate('#/roster')}
+                onClick={() => onNavigate('#/classes')}
                 className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-cyan-300 to-cyan-500 px-5 py-2.5 text-sm font-bold text-zinc-950 shadow-[0_0_30px_-6px_rgb(34_211_238/0.7)] transition-all hover:from-cyan-200 hover:to-cyan-400 hover:shadow-[0_0_40px_-4px_rgb(34_211_238/0.9)]"
               >
-                <Users className="size-4" />
-                瀏覽角色名冊
+                <Shield className="size-4" />
+                職業預覽
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('#/factions')}
+                onClick={() => onNavigate('#/weapons')}
                 className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/40 bg-cyan-400/5 px-5 py-2.5 text-sm font-semibold text-cyan-100 backdrop-blur transition-colors hover:border-cyan-300/80 hover:bg-cyan-400/10"
               >
-                <Flag className="size-4" />
-                探索勢力
+                <Swords className="size-4" />
+                查看武器
               </button>
               {showAi && (
               <button
