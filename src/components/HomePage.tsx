@@ -188,14 +188,23 @@ export function HomePage({
               <div className="relative rounded-t-[10rem] rounded-b-2xl border border-sky-300/30 bg-zinc-950 p-1.5 shadow-2xl shadow-black/60">
                 <div className="relative isolate aspect-[3/4] overflow-hidden rounded-t-[9.6rem] rounded-b-xl bg-zinc-950 [clip-path:inset(0_round_9.6rem_9.6rem_0.75rem_0.75rem)]">
                   {heroSrc ? (
-                    <div className="absolute inset-x-0 top-0 bottom-1">
-                      <img
-                        key={hero.id}
-                        src={heroSrc}
-                        alt={hero.name || hero.id}
-                        className="size-full animate-fade-in object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                    <>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+                        style={{
+                          background: `radial-gradient(ellipse 90% 68% at 50% 28%, color-mix(in oklab, ${heroFaction?.accentColor || '#e4b444'} 34%, transparent), color-mix(in oklab, ${heroFaction?.accentColor || '#e4b444'} 12%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${heroFaction?.accentColor || '#e4b444'} 14%, rgb(9 9 11)) 0%, rgb(14 14 18) 68%, rgb(9 9 11) 100%)`,
+                        }}
                       />
-                    </div>
+                      <div className="absolute inset-x-0 top-0 bottom-1">
+                        <img
+                          key={hero.id}
+                          src={heroSrc}
+                          alt={hero.name || hero.id}
+                          className="size-full animate-fade-in object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                      </div>
+                    </>
                   ) : (
                     <div className="flex size-full items-center justify-center font-display text-5xl text-zinc-700">
                       {hero.id}
@@ -412,14 +421,23 @@ export function HomePage({
                   onClick={() => onNavigate(`#/hero/${encodeURIComponent(c.id)}`)}
                   className="group relative w-36 shrink-0 snap-start overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left transition-all hover:-translate-y-0.5 hover:border-zinc-600"
                 >
-                  <div className="relative aspect-[3/4] overflow-hidden">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-zinc-950">
                     {src ? (
-                      <img
-                        src={src}
-                        alt={c.name}
-                        loading="lazy"
-                        className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      />
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-500 group-hover:opacity-100"
+                          style={{
+                            background: `radial-gradient(ellipse 90% 72% at 50% 28%, color-mix(in oklab, ${accent} 34%, transparent), color-mix(in oklab, ${accent} 12%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(15 15 19) 68%, rgb(9 9 11) 100%)`,
+                          }}
+                        />
+                        <img
+                          src={src}
+                          alt={c.name}
+                          loading="lazy"
+                          className="relative z-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </>
                     ) : (
                       <Silhouette accent={accent} flag={f ? resolveAssetUrl(f.flagImage, pendingUploads) : ''} />
                     )}

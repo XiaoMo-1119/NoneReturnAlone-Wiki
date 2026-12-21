@@ -461,11 +461,20 @@ export function CharacterDetailPage({
               )}
             >
               {coverSrc ? (
-                <img
-                  src={coverSrc}
-                  alt={character.name || character.id}
-                  className="size-full object-cover object-top transition-transform duration-700 group-hover/cover:scale-[1.04]"
-                />
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-500 group-hover/cover:opacity-100"
+                    style={{
+                      background: `radial-gradient(ellipse 92% 70% at 50% 26%, color-mix(in oklab, ${accent} 32%, transparent), color-mix(in oklab, ${accent} 11%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(14 14 18) 72%, rgb(9 9 11) 100%)`,
+                    }}
+                  />
+                  <img
+                    src={coverSrc}
+                    alt={character.name || character.id}
+                    className="relative z-0 size-full object-cover object-top transition-transform duration-700 group-hover/cover:scale-[1.04]"
+                  />
+                </>
               ) : (
                 <div className="relative size-full">
                   <Silhouette
