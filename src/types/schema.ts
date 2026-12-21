@@ -422,6 +422,8 @@ export interface ClassStats {
   staminaRegen: string;
   sprintSpeed: string;
   uniqueResource: string;
+  /** 專屬資源圖示（圖片路徑） */
+  resourceIcon: string;
   resourceMax: string;
   resourceRule: string;
   /** 爆擊機率（%） */
@@ -438,6 +440,7 @@ export function emptyClassStats(): ClassStats {
     staminaRegen: '',
     sprintSpeed: '',
     uniqueResource: '',
+    resourceIcon: '',
     resourceMax: '',
     resourceRule: '',
     critChance: '',

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Crosshair, Heart, Pencil, RefreshCw, ShieldHalf, Sparkles, Swords, Wind, Zap, type LucideIcon } from 'lucide-react';
+import { BookOpen, Crosshair, Heart, Image as ImageIcon, Pencil, RefreshCw, ShieldHalf, Sparkles, Swords, Wind, X, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
   CLASS_META,
@@ -11,10 +11,10 @@ import {
   type ClassType,
   type WeaponDef,
 } from '../types/schema';
-import type { PendingBinaryUpload } from '../lib/storage';
+import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import { WeaponCard } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
-import { Field, inputClass, Modal } from './ui';
+import { Field, ImageDropzone, inputClass, Modal, resolveAssetUrl } from './ui';
 
 type ClassKey = Exclude<ClassType, ''>;
 
@@ -28,6 +28,7 @@ export function ClassesPage({
   weapons,
   pendingUploads,
   onOpenWeapons,
+  onQueueUpload,
 }: {
   selected?: string;
   onSelect: (cls: ClassKey) => void;
@@ -37,6 +38,7 @@ export function ClassesPage({
   weapons: WeaponDef[];
   pendingUploads: Map<string, PendingBinaryUpload>;
   onOpenWeapons: () => void;
+  onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
   const current: ClassKey = CLASS_OPTIONS.includes(selected as ClassKey) ? (selected as ClassKey) : CLASS_OPTIONS[0];
   const meta = CLASS_META[current];
@@ -46,6 +48,7 @@ export function ClassesPage({
     ? { ...found, stats: { ...emptyClassStats(), ...(found.stats as Partial<ClassStats>) } }
     : emptyClassRecord(current);
   const st = rec.stats;
+  const resourceIconSrc = resolveAssetUrl(st.resourceIcon, pendingUploads);
   const classWeapons = weapons.filter((w) => w.classes.includes(current));
   const [draft, setDraft] = useState<ClassRecord | null>(null);
 
@@ -167,7 +170,14 @@ export function ClassesPage({
               {st.uniqueResource || '尚未命名'}
             </span>
           </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[12rem_1fr]">
+          <div className="grid grid-cols-[5.5rem_1fr] gap-3 sm:grid-cols-[6.5rem_12rem_1fr]">
+            <div className="row-span-2 flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70 sm:row-span-1">
+              {resourceIconSrc ? (
+                <img src={resourceIconSrc} alt={st.uniqueResource || '專屬資源圖示'} className="size-full object-contain p-1.5" />
+              ) : (
+                <ImageIcon className="size-7 text-zinc-700" />
+              )}
+            </div>
             <StatTile label="基礎上限" value={st.resourceMax} unit="" />
             <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
               <div className="text-[0.6875rem] text-zinc-500">回復方式或速度</div>
@@ -281,6 +291,38 @@ export function ClassesPage({
                 </Field>
               ))}
             </div>
+            <Field label="專屬資源圖示">
+              <div className="flex items-center gap-3">
+                <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
+                  {draft.stats.resourceIcon ? (
+                    <>
+                      <img src={resolveAssetUrl(draft.stats.resourceIcon, pendingUploads)} alt="" className="size-full object-contain p-1.5" />
+                      <button
+                        type="button"
+                        title="移除圖示"
+                        onClick={() => setDraft({ ...draft, stats: { ...draft.stats, resourceIcon: '' } })}
+                        className="absolute top-1 right-1 rounded-md bg-black/70 p-0.5 text-zinc-300 hover:text-white"
+                      >
+                        <X className="size-3.5" />
+                      </button>
+                    </>
+                  ) : (
+                    <ImageIcon className="size-6 text-zinc-700" />
+                  )}
+                </div>
+                <div className="flex-1">
+                  <ImageDropzone
+                    compact
+                    label="拖曳或點擊上傳技能圖檔"
+                    onFile={async (file) => {
+                      const up = await prepareImageUpload(file, 'items', `${draft.id}-resource`);
+                      onQueueUpload(up);
+                      setDraft((d) => (d ? { ...d, stats: { ...d.stats, resourceIcon: up.path } } : d));
+                    }}
+                  />
+                </div>
+              </div>
+            </Field>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="專屬資源名稱">
                 <input
