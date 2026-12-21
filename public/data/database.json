@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-21T19:33:36.204Z",
+    "updatedAt": "2026-12-21T23:21:02.500Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -2136,7 +2136,7 @@
       "gameplaySummary": "把棺盾豎成掩體，護住救援位置，再以盾身推開包圍。",
       "gender": "Female",
       "sortOrder": 24,
-      "coverImage": "",
+      "coverImage": "images/heroes/AG01-portrait-mxxwbrz4.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2182,7 +2182,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/AG01-portrait-mxxwbrz4.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2202,7 +2202,7 @@
       "gameplaySummary": "靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。",
       "gender": "Male",
       "sortOrder": 25,
-      "coverImage": "",
+      "coverImage": "images/heroes/AG02-portrait-mxxwbzaa.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2257,7 +2257,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/AG02-portrait-mxxwbzaa.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2277,7 +2277,7 @@
       "gameplaySummary": "收刀觀察對方起手，在攻擊將至時拔刀反斬，轉身納刀。",
       "gender": "Male",
       "sortOrder": 26,
-      "coverImage": "",
+      "coverImage": "images/heroes/AG03-portrait-mxxwc96j.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2323,7 +2323,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/AG03-portrait-mxxwc96j.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2343,7 +2343,7 @@
       "gameplaySummary": "借地形攀躍切入，以雙匕首刺擊後排，再迅速脫離。",
       "gender": "Female",
       "sortOrder": 27,
-      "coverImage": "",
+      "coverImage": "images/heroes/AG04-portrait-mxxwcisq.png",
       "gallery": [],
       "profile": {
         "race": "貓亞人",
@@ -2389,7 +2389,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/AG04-portrait-mxxwcisq.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2409,7 +2409,7 @@
       "gameplaySummary": "可設置陷阱",
       "gender": "Male",
       "sortOrder": 28,
-      "coverImage": "",
+      "coverImage": "images/heroes/AG05-portrait-mxxwcqjy.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2464,7 +2464,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/AG05-portrait-mxxwcqjy.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2484,7 +2484,7 @@
       "gameplaySummary": "解除魔典的鎖鏈，借古代遺物改變詛咒的範圍與爆發方式。",
       "gender": "Female",
       "sortOrder": 29,
-      "coverImage": "",
+      "coverImage": "images/heroes/AG06-portrait-mxxwcu3h.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2530,7 +2530,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/AG06-portrait-mxxwcu3h.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2550,7 +2550,7 @@
       "gameplaySummary": "臨場混合藥劑並投瓶，依傷勢選擇急救或淨化，留意混藥的副作用。",
       "gender": "Male",
       "sortOrder": 30,
-      "coverImage": "",
+      "coverImage": "images/heroes/AG07-portrait-mxxwd1nw.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2596,7 +2596,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/AG07-portrait-mxxwd1nw.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2616,7 +2616,7 @@
       "gameplaySummary": "遣機械隼偵察動向，沿撤退路線設伏，引追兵踏入陷阱。",
       "gender": "Male",
       "sortOrder": 31,
-      "coverImage": "",
+      "coverImage": "images/heroes/AG08-portrait-mxxwdcex.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2662,7 +2662,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/AG08-portrait-mxxwdcex.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2682,7 +2682,7 @@
       "gameplaySummary": "架起大盾掩護同伴後撤，以戰錘擊退突破防線的敵人。",
       "gender": "Male",
       "sortOrder": 32,
-      "coverImage": "",
+      "coverImage": "images/heroes/TA01-portrait-mxxwe3sk.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2728,7 +2728,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/TA01-portrait-mxxwe3sk.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2748,7 +2748,7 @@
       "gameplaySummary": "以大斧橫掃近身群敵，負傷後喚醒狼靈，接續猛烈劈擊。",
       "gender": "Male",
       "sortOrder": 33,
-      "coverImage": "",
+      "coverImage": "images/heroes/TA02-portrait-mxxwe7ro.png",
       "gallery": [],
       "profile": {
         "race": "狼亞人",
@@ -2794,7 +2794,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/TA02-portrait-mxxwe7ro.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2814,7 +2814,7 @@
       "gameplaySummary": "以長劍接招轉守為攻，讓染血荊棘沿劍鋒延伸，追刺露出的破綻。",
       "gender": "Male",
       "sortOrder": 34,
-      "coverImage": "",
+      "coverImage": "images/heroes/TA03-portrait-mxxwebtg.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -2860,7 +2860,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/TA03-portrait-mxxwebtg.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2880,7 +2880,7 @@
       "gameplaySummary": "追索重傷獵物，化作鴉影穿過敵群，以雙鐮交剪收割。",
       "gender": "Female",
       "sortOrder": 35,
-      "coverImage": "",
+      "coverImage": "images/heroes/TA04-portrait-mxxweerq.png",
       "gallery": [],
       "profile": {
         "race": "渡鴉亞人",
@@ -2926,7 +2926,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/TA04-portrait-mxxweerq.png",
         "front": "",
         "left": "",
         "right": "",
@@ -2946,7 +2946,7 @@
       "gameplaySummary": "瞄準敵群間的直線投出貫穿矛，移動到落點撿回投矛再戰。",
       "gender": "Male",
       "sortOrder": 36,
-      "coverImage": "",
+      "coverImage": "images/heroes/TA05-portrait-mxxweizk.png",
       "gallery": [],
       "profile": {
         "race": "鹿亞人",
@@ -2992,7 +2992,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/TA05-portrait-mxxweizk.png",
         "front": "",
         "left": "",
         "right": "",
@@ -3012,7 +3012,7 @@
       "gameplaySummary": "讓根鬚沿地面蔓延纏住敵群，再引發根腐，讓腐朽向周圍擴散。",
       "gender": "Male",
       "sortOrder": 37,
-      "coverImage": "",
+      "coverImage": "images/heroes/TA06-portrait-mxxwelq4.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -3058,7 +3058,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/TA06-portrait-mxxwelq4.png",
         "front": "",
         "left": "",
         "right": "",
@@ -3078,7 +3078,7 @@
       "gameplaySummary": "以祭刀獻出自身生命，將聖杯積蓄的生機分給重傷同伴。",
       "gender": "Female",
       "sortOrder": 38,
-      "coverImage": "",
+      "coverImage": "images/heroes/TA07-portrait-mxxweopd.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -3124,7 +3124,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/TA07-portrait-mxxweopd.png",
         "front": "",
         "left": "",
         "right": "",
@@ -3144,7 +3144,7 @@
       "gameplaySummary": "用長短不同的號聲指揮氏族，標記集結位置與全隊進攻時機。",
       "gender": "Female",
       "sortOrder": 39,
-      "coverImage": "",
+      "coverImage": "images/heroes/TA08-portrait-mxxwer66.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -3190,7 +3190,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/heroes/TA08-portrait-mxxwer66.png",
         "front": "",
         "left": "",
         "right": "",
