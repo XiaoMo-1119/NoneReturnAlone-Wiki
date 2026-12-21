@@ -11,7 +11,7 @@ import {
 import { resolveAssetUrl } from './ui';
 import { ClassIcon } from './ClassIcon';
 
-const STATUS_BAR: Record<string, string> = {
+export const STATUS_BAR: Record<string, string> = {
   已定案: 'bg-emerald-400',
   等待測試: 'bg-blue-400',
   初稿完成: 'bg-teal-400',

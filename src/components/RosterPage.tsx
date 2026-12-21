@@ -41,6 +41,7 @@ import {
 import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
 import { ClassBadge, ClassIcon, ClassPicker } from './ClassIcon';
+import { StatusFilter } from './StatusFilter';
 
 function suggestNextId(factionId: string, characters: CharacterRecord[]): string {
   const prefix = (factionId || 'M').toUpperCase();
@@ -132,6 +133,11 @@ export function RosterPage({
   const [factionFilter, setFactionFilter] = useState<string>(initialFactionFilter || 'ALL');
   const [roleFilter, setRoleFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const statusCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const c of characters) m.set(c.status, (m.get(c.status) || 0) + 1);
+    return m;
+  }, [characters]);
 
   const [reorderMode, setReorderMode] = useState(false);
   const [draggedId, setDraggedId] = useState<string | null>(null);
@@ -352,19 +358,19 @@ export function RosterPage({
 
       {/* Filter Bar */}
       {!reorderMode && (
-        <div className="panel space-y-3 rounded-2xl p-3 sm:p-4">
+        <div className="panel relative z-20 space-y-3 rounded-2xl p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setFactionFilter('ALL')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+                'inline-flex items-center gap-2 self-stretch rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors',
                 factionFilter === 'ALL'
                   ? 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
                   : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
               )}
             >
-              全部勢力
+              全勢力
               <span className="font-mono text-[0.6875rem] tabular-nums opacity-75">{characters.length}</span>
             </button>
             {sortedFactions.map((f) => {
@@ -384,81 +390,69 @@ export function RosterPage({
                       : undefined
                   }
                   className={cn(
-                    'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+                    'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors',
                     active
                       ? 'font-semibold text-zinc-50'
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                   )}
                 >
-                  <FactionGlyph factionId={f.id} color={f.accentColor || '#22d3ee'} className="size-4" />
+                  <FactionGlyph factionId={f.id} color={f.accentColor || '#22d3ee'} className="size-7" />
                   <span>{f.name}</span>
                   <span className="font-mono text-[0.6875rem] tabular-nums opacity-70">{count}</span>
                 </button>
               );
             })}
+
           </div>
 
-          <div className="flex flex-col gap-3 md:flex-row md:items-center">
-            <div className="relative flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex flex-wrap rounded-lg border border-zinc-800 bg-zinc-950 p-0.5">
+              {(['ALL', ...CLASS_OPTIONS] as const).map((r) => {
+                const meta = r === 'ALL' ? undefined : CLASS_META[r];
+                const active = roleFilter === r;
+                return (
+                  <button
+                    key={r}
+                    type="button"
+                    title={meta ? `${meta.zh} ${meta.en}` : '全部職業'}
+                    onClick={() => setRoleFilter(r)}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
+                      active
+                        ? meta
+                          ? 'font-semibold'
+                          : 'bg-sky-500 font-semibold text-zinc-950'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    )}
+                    style={
+                      active && meta
+                        ? { color: meta.color, backgroundColor: `${meta.color}22`, boxShadow: `inset 0 0 0 1px ${meta.color}80` }
+                        : undefined
+                    }
+                  >
+                    {meta && (
+                      <span style={{ color: meta.color }} className={cn(!active && 'opacity-70')}>
+                        <ClassIcon cls={r} className="size-7" />
+                      </span>
+                    )}
+                    {meta ? meta.zh : '全職業'}
+                  </button>
+                );
+              })}
+            </div>
+
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-500" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋 ID、角色名、英文名、稱號、武器或玩法關鍵字..."
+                placeholder="搜尋角色、ID、武器..."
                 className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
               />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-lg border border-zinc-800 bg-zinc-950 p-0.5">
-                {(['ALL', ...CLASS_OPTIONS] as const).map((r) => {
-                  const meta = r === 'ALL' ? undefined : CLASS_META[r];
-                  const active = roleFilter === r;
-                  return (
-                    <button
-                      key={r}
-                      type="button"
-                      title={meta ? `${meta.zh} ${meta.en}` : '全部職業'}
-                      onClick={() => setRoleFilter(r)}
-                      className={cn(
-                        'inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors',
-                        active
-                          ? meta
-                            ? 'font-semibold'
-                            : 'bg-sky-500 font-semibold text-zinc-950'
-                          : 'text-zinc-400 hover:text-zinc-200'
-                      )}
-                      style={
-                        active && meta
-                          ? { color: meta.color, backgroundColor: `${meta.color}22`, boxShadow: `inset 0 0 0 1px ${meta.color}80` }
-                          : undefined
-                      }
-                    >
-                      {meta && (
-                        <span style={{ color: meta.color }} className={cn(!active && 'opacity-70')}>
-                          <ClassIcon cls={r} className="size-5" />
-                        </span>
-                      )}
-                      {meta ? meta.zh : '全職業'}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <select
-                aria-label="篩選設計進度"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200 focus:border-sky-500 focus:outline-none"
-              >
-                <option value="ALL">全部進度</option>
-                {DESIGN_STATUS_OPTIONS.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
             </div>
           </div>
         </div>
@@ -470,7 +464,14 @@ export function RosterPage({
           <span className="font-mono text-zinc-300 tabular-nums">
             {filtered.length} / {characters.length}
           </span>
-          <span className="h-px flex-1 bg-gradient-to-r from-zinc-800 to-transparent" />
+          <span className="h-px min-w-4 flex-1 bg-gradient-to-r from-zinc-800 to-transparent" />
+          <StatusFilter
+            value={statusFilter}
+            onChange={setStatusFilter}
+            counts={statusCounts}
+            total={characters.length}
+            className="relative z-20 shrink-0"
+          />
         </div>
       )}
 
@@ -562,21 +563,11 @@ export function RosterPage({
                         </span>
                       )}
                     </div>
-                    {faction &&
-                      (flagSrc ? (
-                        <img
-                          src={flagSrc}
-                          alt={faction.name}
-                          title={faction.name}
-                          className="h-14 shrink-0 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:-translate-y-0.5"
-                        />
-                      ) : (
-                        <span
-                          title={faction.name}
-                          className="mb-1 size-3 shrink-0 rounded-full"
-                          style={{ backgroundColor: accent }}
-                        />
-                      ))}
+                    {faction && (
+                      <span title={faction.name} className="mb-0.5 shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:-translate-y-0.5">
+                        <FactionGlyph factionId={faction.id} color={accent} className="size-11" />
+                      </span>
+                    )}
                   </div>
 
                   {/* Top-left ID + Faction */}

@@ -28,7 +28,9 @@ function formatGenderBilingual(v) {
 const CLASS_META = {
   Guardian: '守護者 (Guardian)',
   Conqueror: '征服者 (Conqueror)',
+  Duelist: '決鬥家 (Duelist)',
   Predator: '追獵者 (Predator)',
+  Deadeye: '神射手 (Deadeye)',
   Arcanist: '秘法師 (Arcanist)',
   Redeemer: '救贖使 (Redeemer)',
   Tactician: '戰術家 (Tactician)',

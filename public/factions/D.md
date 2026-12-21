@@ -8,7 +8,7 @@
 - **代表色**：無
 - **命名制度**：—
 - **勢力標語**：「山河有脈，天地有序。逆其道者，必受其殃。」
-- **旗幟圖檔**：`images/factions/D-flag-mxuquhbu.png`
+- **旗幟圖檔**：`images/factions/D-flag-v2.png`
 
 ## 所屬角色
 
