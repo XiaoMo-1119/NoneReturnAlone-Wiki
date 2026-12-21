@@ -578,6 +578,16 @@ export default function App() {
           )
         ) : route.view === 'classes' ? (
           <ClassesPage
+            classes={db.classes || []}
+            isEditorMode={isEditorMode}
+            onUpdateClass={(rec) =>
+              setDb((prev) => {
+                if (!prev) return prev;
+                const list = prev.classes || [];
+                const exists = list.some((c) => c.id === rec.id);
+                return { ...prev, classes: exists ? list.map((c) => (c.id === rec.id ? rec : c)) : [...list, rec] };
+              })
+            }
             selected={route.cls}
             onSelect={(c) => {
               window.history.replaceState(null, '', `#/classes/${c}`);

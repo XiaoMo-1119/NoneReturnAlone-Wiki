@@ -360,4 +360,33 @@ export interface DesignDatabase {
   characters: CharacterRecord[];
   changelogs: ChangelogEntry[];
   guidelines: GuidelineEntry[];
+  /** 職業資料（職業制）；舊資料可能沒有 */
+  classes?: ClassRecord[];
+}
+
+/** 一個職業的設定 */
+export interface ClassRecord {
+  id: Exclude<ClassType, ''>;
+  /** 定位與玩法簡介 */
+  summary: string;
+  stats: CharacterStats;
+}
+
+export function emptyStats(): CharacterStats {
+  return {
+    hp: '',
+    initialShield: '',
+    stamina: '',
+    moveSpeedMult: '',
+    dodgeCost: '',
+    threatMult: '',
+    uniqueResource: '',
+    resourceMax: '',
+    resourceRule: '',
+    notes: '',
+  };
+}
+
+export function emptyClassRecord(id: Exclude<ClassType, ''>): ClassRecord {
+  return { id, summary: '', stats: emptyStats() };
 }

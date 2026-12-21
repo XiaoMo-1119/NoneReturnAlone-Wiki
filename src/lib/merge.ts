@@ -28,6 +28,7 @@ const TOP_LABELS: Record<string, string> = {
   meta: '網站設定',
   characters: '角色',
   factions: '勢力',
+  classes: '職業',
   guidelines: '設計規範',
   changelogs: '更新紀錄',
 };
