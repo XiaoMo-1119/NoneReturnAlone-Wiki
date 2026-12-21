@@ -15,20 +15,20 @@
 ## Characters
 - [M001 雅典娜 (Athena)](./characters/M001.md): 密涅瓦修會 · 守護聖騎 · 守護者 (Guardian) · 討論中 — 舉盾展開屏障，掩護身後隊友。
 - [M002 赫斯提亞 (Hestia)](./characters/M002.md): 密涅瓦修會 · 修女 · 救贖使 (Redeemer) · 討論中 — 範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制
-- [M003 阿爾忒彌斯 (Artemis)](./characters/M003.md): 密涅瓦修會 · 遊俠 · 追獵者 (Predator) · 討論中
+- [M003 阿爾忒彌斯 (Artemis)](./characters/M003.md): 密涅瓦修會 · 遊俠 · 神射手 (Deadeye) · 討論中
 - [M004 赫卡忒 (Hecate)](./characters/M004.md): 密涅瓦修會 · 秘術師 · 秘法師 (Arcanist) · 討論中
 - [M005 阿瑞斯 (Ares)](./characters/M005.md): 密涅瓦修會 · 先鋒 · 征服者 (Conqueror) · 討論中
-- [M006 珀爾修斯 (Perseus)](./characters/M006.md): 密涅瓦修會 · 魔法劍士 · 討論中 — 「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。
+- [M006 珀爾修斯 (Perseus)](./characters/M006.md): 密涅瓦修會 · 魔法劍士 · 決鬥家 (Duelist) · 討論中 — 「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。
 - [E001 盧修斯 (Lucius)](./characters/E001.md): 黑曜帝國 · 禁衛軍團長 · 征服者 (Conqueror) · 討論中
 - [E002 伊蓮娜 (Elena)](./characters/E002.md): 黑曜帝國 · 戰地軍醫官 · 救贖使 (Redeemer) · 討論中
 - [E003 艾薇亞娜 (Aviana)](./characters/E003.md): 黑曜帝國 · 帝國指揮官 · 戰術家 (Tactician) · 討論中
-- [E004 雷蒙德 (Raymond)](./characters/E004.md): 黑曜帝國 · 重火力軍官 · 追獵者 (Predator) · 討論中
+- [E004 雷蒙德 (Raymond)](./characters/E004.md): 黑曜帝國 · 重火力軍官 · 神射手 (Deadeye) · 討論中
 - [E005 薇絲帕 (Vespera)](./characters/E005.md): 黑曜帝國 · 暗殺者 · 追獵者 (Predator) · 討論中
 - [D001 墨鳶](./characters/D001.md): 蒼龍島 · 巾幗女將 · 征服者 (Conqueror) · 討論中 — 有戰意值
 - [D002 慕容雨](./characters/D002.md): 蒼龍島 · 藥王谷聖女 · 救贖使 (Redeemer) · 討論中 — 優雅靈動
 - [D003 玄微](./characters/D003.md): 蒼龍島 · 符陣師 · 戰術家 (Tactician) · 討論中 — 以符陣提供團隊加速與護盾、用定身符控場
-- [D004 白無痕](./characters/D004.md): 蒼龍島 · 劍客 · 討論中 — 講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
-- [D005 唐嵐](./characters/D005.md): 蒼龍島 · 墨家唐門機關 · 追獵者 (Predator) · 討論中 — 墨家 / 唐門風格
+- [D004 白無痕](./characters/D004.md): 蒼龍島 · 劍客 · 決鬥家 (Duelist) · 討論中 — 講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
+- [D005 唐嵐](./characters/D005.md): 蒼龍島 · 墨家唐門機關 · 神射手 (Deadeye) · 討論中 — 墨家 / 唐門風格
 - [G001 布蘭登 (Bram)](./characters/G001.md): 灰隼公會 · 鎖鏈格鬥家 · 討論中 — 靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。
 - [G002 未命名](./characters/G002.md): 灰隼公會 · 鍊金術師 · 討論中
 - [G003 未命名](./characters/G003.md): 灰隼公會 · 討論中
