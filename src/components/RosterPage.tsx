@@ -603,7 +603,7 @@ export function RosterPage({
                 </div>
 
                 {/* Card Body */}
-                <div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-1 pb-2.5">
+                <div className="relative z-10 -mt-1 flex flex-1 flex-col gap-1.5 bg-zinc-900 px-2.5 pt-2 pb-2.5">
                   <p className={cn('truncate text-xs font-semibold tracking-wide', char.classTitle ? 'text-zinc-100' : 'text-zinc-500')}>
                     {char.classTitle || '未定稱號'}
                   </p>
