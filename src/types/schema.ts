@@ -722,11 +722,13 @@ export interface ClassSkill {
   name: string;
   icon: string;
   cost: string;
+  /** 冷卻時間（秒） */
+  cooldown?: string;
   description: string;
 }
 
 export function emptyClassSkill(): ClassSkill {
-  return { id: `skill-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name: '', icon: '', cost: '', description: '' };
+  return { id: `skill-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name: '', icon: '', cost: '', cooldown: '', description: '' };
 }
 
 export function emptyClassRecord(id: Exclude<ClassType, ''>): ClassRecord {
