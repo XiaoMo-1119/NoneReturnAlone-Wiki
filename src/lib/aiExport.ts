@@ -217,7 +217,7 @@ export function renderCharacterMarkdown(
 
 export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; content: string }> {
   const factionMap = new Map(db.factions.map((f) => [f.id, f]));
-  const sortedChars = [...db.characters].sort((a, b) => a.sortOrder - b.sortOrder);
+  const sortedChars = [...db.heroes].sort((a, b) => a.sortOrder - b.sortOrder);
 
   const files: Array<{ path: string; content: string }> = [];
 
@@ -238,9 +238,9 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   // Factions markdown
   const sortedFactions = [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder);
   for (const f of sortedFactions) {
-    files.push({ path: `factions/${f.id}.md`, content: renderSingleFactionMarkdown(f, db.characters) });
+    files.push({ path: `factions/${f.id}.md`, content: renderSingleFactionMarkdown(f, db.heroes) });
   }
-  const factionsMd = renderFactionMarkdown(db.factions, db.characters);
+  const factionsMd = renderFactionMarkdown(db.factions, db.heroes);
 
   // llms.txt
   const llmsLines = [

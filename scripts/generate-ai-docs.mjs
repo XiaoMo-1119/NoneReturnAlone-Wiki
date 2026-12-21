@@ -247,7 +247,7 @@ export function renderCharacterMarkdown(c, faction) {
 
 export function generateAllAiFiles(db) {
   const factionMap = new Map(db.factions.map((f) => [f.id, f]));
-  const sortedChars = [...db.characters].sort((a, b) => a.sortOrder - b.sortOrder);
+  const sortedChars = [...db.heroes].sort((a, b) => a.sortOrder - b.sortOrder);
 
   const files = new Map();
 
@@ -259,9 +259,9 @@ export function generateAllAiFiles(db) {
   // 2. Factions markdown
   const sortedFactions = [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder);
   for (const f of sortedFactions) {
-    files.set(`factions/${f.id}.md`, renderSingleFactionMarkdown(f, db.characters));
+    files.set(`factions/${f.id}.md`, renderSingleFactionMarkdown(f, db.heroes));
   }
-  const factionsMd = renderFactionMarkdown(db.factions, db.characters);
+  const factionsMd = renderFactionMarkdown(db.factions, db.heroes);
 
   // 3. llms.txt (index)
   const llmsLines = [

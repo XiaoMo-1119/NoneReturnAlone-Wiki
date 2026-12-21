@@ -265,7 +265,7 @@ export default function App() {
   // Mutators
   const addCharacter = (char: CharacterRecord) => {
     setDb((prev) =>
-      prev ? { ...prev, characters: [...prev.characters, { ...char, sortOrder: prev.characters.length }] } : prev
+      prev ? { ...prev, heroes: [...prev.heroes, { ...char, sortOrder: prev.heroes.length }] } : prev
     );
   };
 
@@ -274,7 +274,7 @@ export default function App() {
       prev
         ? {
             ...prev,
-            characters: prev.characters.map((c) => (c.id === updated.id ? updated : c)),
+            heroes: prev.heroes.map((c) => (c.id === updated.id ? updated : c)),
           }
         : prev
     );
@@ -285,7 +285,7 @@ export default function App() {
       prev
         ? {
             ...prev,
-            characters: prev.characters
+            heroes: prev.heroes
               .filter((c) => c.id !== id)
               .map((c, idx) => ({ ...c, sortOrder: idx })),
           }
@@ -296,14 +296,14 @@ export default function App() {
   const reorderCharacters = (orderedIds: string[]) => {
     setDb((prev) => {
       if (!prev) return prev;
-      const map = new Map(prev.characters.map((c) => [c.id, c]));
+      const map = new Map(prev.heroes.map((c) => [c.id, c]));
       const nextChars = orderedIds
         .map((id, idx) => {
           const item = map.get(id);
           return item ? { ...item, sortOrder: idx } : null;
         })
         .filter(Boolean) as CharacterRecord[];
-      return { ...prev, characters: nextChars };
+      return { ...prev, heroes: nextChars };
     });
   };
 
@@ -321,7 +321,7 @@ export default function App() {
 
   const activeCharacter =
     route.view === 'character' && db
-      ? db.characters.find((c) => c.id === route.id) || null
+      ? db.heroes.find((c) => c.id === route.id) || null
       : null;
 
   const canEdit = localAvailable || Boolean(ghConfig.token);
@@ -549,7 +549,7 @@ export default function App() {
           <HomePage db={db} pendingUploads={pendingUploads} onNavigate={navigate} showAi={canEdit} />
         ) : route.view === 'roster' ? (
           <RosterPage
-            characters={db.characters}
+            characters={db.heroes}
             factions={db.factions}
             isEditorMode={isEditorMode}
             initialFactionFilter={route.faction || 'ALL'}
@@ -565,7 +565,7 @@ export default function App() {
           activeCharacter ? (
             <CharacterDetailPage
               character={activeCharacter}
-              allCharacters={db.characters}
+              allCharacters={db.heroes}
               factions={db.factions}
               changelogs={db.changelogs}
               showAiTools={canEdit}
@@ -621,7 +621,7 @@ export default function App() {
         ) : route.view === 'factionsManage' ? (
           <FactionsPage
             factions={db.factions}
-            characters={db.characters}
+            characters={db.heroes}
             isEditorMode={isEditorMode}
             pendingUploads={pendingUploads}
             onJumpToFactionRoster={(factionId) =>
@@ -652,7 +652,7 @@ export default function App() {
                 embedded
                 faction={f}
                 factions={db.factions}
-                characters={db.characters}
+                characters={db.heroes}
                 isEditorMode={isEditorMode}
                 pendingUploads={pendingUploads}
                 onUpdateFaction={(next) =>

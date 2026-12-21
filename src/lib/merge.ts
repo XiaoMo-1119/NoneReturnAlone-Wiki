@@ -1,4 +1,4 @@
-import type { DesignDatabase } from '../types/schema';
+import { normalizeDatabase, type DesignDatabase } from '../types/schema';
 
 /**
  * 三方合併（base = 上次載入／存檔時的版本，mine = 我現在的版本，theirs = GitHub 上最新版本）。
@@ -26,7 +26,7 @@ export interface MergeResult {
 
 const TOP_LABELS: Record<string, string> = {
   meta: '網站設定',
-  characters: '英雄',
+  heroes: '英雄',
   factions: '勢力',
   classes: '職業',
   weapons: '武器',
@@ -183,7 +183,9 @@ function merge3(
 }
 
 /** 存檔時間戳每次都會變，不參與合併 */
-function withoutTimestamp(db: DesignDatabase): DesignDatabase {
+function withoutTimestamp(raw: DesignDatabase): DesignDatabase {
+  // 舊格式（characters）先轉成 heroes 再合併
+  const db = normalizeDatabase(raw);
   return { ...db, meta: { ...db.meta, updatedAt: '' } };
 }
 

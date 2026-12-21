@@ -50,11 +50,11 @@ export function CommandPalette({
     const factionMap = new Map(db.factions.map((f) => [f.id, f]));
     const pages: Item[] = [
       { key: 'p-home', group: '頁面', title: '首頁', subtitle: '手冊總覽', hash: '#/', icon: <Home className="size-4" />, haystack: '首頁 home' },
-      { key: 'p-roster', group: '頁面', title: '英雄名冊', subtitle: `${db.characters.length} 位英雄`, hash: '#/heroes', icon: <Users className="size-4" />, haystack: '英雄 名冊 roster' },
+      { key: 'p-roster', group: '頁面', title: '英雄名冊', subtitle: `${db.heroes.length} 位英雄`, hash: '#/heroes', icon: <Users className="size-4" />, haystack: '英雄 名冊 roster' },
       { key: 'p-factions', group: '頁面', title: '勢力背景', subtitle: `${db.factions.length} 個勢力`, hash: '#/factions', icon: <Flag className="size-4" />, haystack: '勢力 factions' },
       { key: 'p-ai', group: '頁面', title: 'AI 讀取與規範', subtitle: 'llms.txt、Markdown 與 JSON', hash: '#/ai', icon: <Bot className="size-4" />, haystack: 'ai llms 規範 json markdown' },
     ];
-    const chars: Item[] = [...db.characters]
+    const chars: Item[] = [...db.heroes]
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((c) => {
         const f = factionMap.get(c.factionId);

@@ -42,8 +42,8 @@ export function HomePage({
   showAi?: boolean;
 }) {
   const sortedChars = useMemo(
-    () => [...db.characters].sort((a, b) => a.sortOrder - b.sortOrder),
-    [db.characters]
+    () => [...db.heroes].sort((a, b) => a.sortOrder - b.sortOrder),
+    [db.heroes]
   );
   const sortedFactions = useMemo(
     () => [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder),
@@ -80,21 +80,21 @@ export function HomePage({
 
   const classCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const c of db.characters) counts.set(c.classType || '', (counts.get(c.classType || '') || 0) + 1);
+    for (const c of db.heroes) counts.set(c.classType || '', (counts.get(c.classType || '') || 0) + 1);
     return {
       rows: CLASS_OPTIONS.map((cls) => ({ cls, count: counts.get(cls) || 0 })),
       unassigned: counts.get('') || 0,
     };
-  }, [db.characters]);
+  }, [db.heroes]);
   const maxClass = Math.max(1, ...classCounts.rows.map((r) => r.count));
 
   const statusCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const c of db.characters) counts.set(c.status, (counts.get(c.status) || 0) + 1);
+    for (const c of db.heroes) counts.set(c.status, (counts.get(c.status) || 0) + 1);
     return DESIGN_STATUS_OPTIONS.map((s) => ({ status: s, count: counts.get(s) || 0 })).filter(
       (s) => s.count > 0
     );
-  }, [db.characters]);
+  }, [db.heroes]);
 
 
   return (
@@ -378,7 +378,7 @@ export function HomePage({
               onClick={() => onNavigate('#/heroes')}
               className="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200"
             >
-              查看全部 {db.characters.length} 位 <ArrowRight className="size-3.5" />
+              查看全部 {db.heroes.length} 位 <ArrowRight className="size-3.5" />
             </button>
           }
         />
@@ -475,7 +475,7 @@ export function HomePage({
                 key={status}
                 title={`${status} ${count}`}
                 className={cn('h-full first:rounded-l-full last:rounded-r-full', STATUS_BAR[status] || 'bg-zinc-500')}
-                style={{ width: `${(count / db.characters.length) * 100}%` }}
+                style={{ width: `${(count / db.heroes.length) * 100}%` }}
               />
             ))}
           </div>
@@ -489,7 +489,7 @@ export function HomePage({
                 <span className="font-mono text-zinc-400 tabular-nums">
                   {count}
                   <span className="ml-1 text-zinc-600">
-                    ({Math.round((count / db.characters.length) * 100)}%)
+                    ({Math.round((count / db.heroes.length) * 100)}%)
                   </span>
                 </span>
               </li>

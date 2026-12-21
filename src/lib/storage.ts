@@ -1,4 +1,4 @@
-import type { DesignDatabase } from '../types/schema';
+import { normalizeDatabase, type DesignDatabase } from '../types/schema';
 import { buildAllTextFiles } from './aiExport';
 import { deepEqual, mergeDatabases, type ConflictChoice, type MergeConflict } from './merge';
 
@@ -98,7 +98,7 @@ export async function fetchDatabase(ghConfig?: GitHubConfig): Promise<DesignData
         cache: 'no-store',
       });
       if (res.ok) {
-        return (await res.json()) as DesignDatabase;
+        return normalizeDatabase((await res.json()) as DesignDatabase);
       }
     } catch {
       // Fallback to static file
@@ -109,7 +109,7 @@ export async function fetchDatabase(ghConfig?: GitHubConfig): Promise<DesignData
   if (!res.ok) {
     throw new Error(`無法載入資料庫（HTTP ${res.status}）`);
   }
-  return (await res.json()) as DesignDatabase;
+  return normalizeDatabase((await res.json()) as DesignDatabase);
 }
 
 export async function verifyGitHubConnection(
@@ -324,7 +324,7 @@ async function fetchDatabaseAt(cfg: GitHubConfig, sha: string, prefix: string): 
     cache: 'no-store',
   });
   if (!r.ok) throw new Error(`讀取 GitHub 上最新的資料失敗（HTTP ${r.status}）`);
-  return (await r.json()) as DesignDatabase;
+  return normalizeDatabase((await r.json()) as DesignDatabase);
 }
 
 async function saveToGitHubNow(
