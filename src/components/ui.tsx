@@ -3,6 +3,7 @@ import { Plus, Upload, X } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { type DesignStatus } from '../types/schema';
 import type { PendingBinaryUpload } from '../lib/storage';
+import { StatusIcon } from './StatusIcon';
 
 export function resolveAssetUrl(
   path: string | undefined,
@@ -31,11 +32,12 @@ export function StatusBadge({ status, className }: { status: DesignStatus | stri
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap',
         styles[label] || 'bg-zinc-800 text-zinc-400 border-zinc-700',
         className
       )}
     >
+      {status && <StatusIcon status={label} colored={false} className="size-3.5" />}
       {label}
     </span>
   );

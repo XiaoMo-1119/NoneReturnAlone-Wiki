@@ -1,36 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  BadgeCheck,
-  Ban,
-  Check,
-  ChevronDown,
-  CircleDashed,
-  FlaskConical,
-  Layers,
-  Lightbulb,
-  MessagesSquare,
-  PencilLine,
-  type LucideIcon,
-} from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { DESIGN_STATUS_OPTIONS } from '../types/schema';
-
-const STATUS_ICON: Record<string, { icon: LucideIcon; color: string }> = {
-  ALL: { icon: Layers, color: 'text-sky-400' },
-  尚未設計: { icon: CircleDashed, color: 'text-zinc-400' },
-  靈感提案: { icon: Lightbulb, color: 'text-indigo-400' },
-  討論中: { icon: MessagesSquare, color: 'text-amber-400' },
-  初稿完成: { icon: PencilLine, color: 'text-teal-400' },
-  等待測試: { icon: FlaskConical, color: 'text-blue-400' },
-  已定案: { icon: BadgeCheck, color: 'text-emerald-400' },
-  已廢棄: { icon: Ban, color: 'text-rose-500' },
-};
-
-function StatusIcon({ status }: { status: string }) {
-  const meta = STATUS_ICON[status] || STATUS_ICON.ALL;
-  const Icon = meta.icon;
-  return <Icon className={cn('size-4 shrink-0', meta.color)} />;
-}
+import { StatusIcon } from './StatusIcon';
 
 /** 設計進度篩選：跟勢力按鈕同風格的下拉選單 */
 export function StatusFilter({
@@ -86,7 +58,7 @@ export function StatusFilter({
             : 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700 hover:text-zinc-100'
         )}
       >
-        <StatusIcon status={value} />
+        <StatusIcon status={active ? value : 'ALL'} />
         <span>{active ? value : '全部進度'}</span>
         <ChevronDown className={cn('size-4 text-zinc-500 transition-transform', open && 'rotate-180')} />
       </button>

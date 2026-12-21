@@ -563,21 +563,11 @@ export function RosterPage({
                         </span>
                       )}
                     </div>
-                    {faction &&
-                      (flagSrc ? (
-                        <img
-                          src={flagSrc}
-                          alt={faction.name}
-                          title={faction.name}
-                          className="h-14 shrink-0 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:-translate-y-0.5"
-                        />
-                      ) : (
-                        <span
-                          title={faction.name}
-                          className="mb-1 size-3 shrink-0 rounded-full"
-                          style={{ backgroundColor: accent }}
-                        />
-                      ))}
+                    {faction && (
+                      <span title={faction.name} className="mb-0.5 shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:-translate-y-0.5">
+                        <FactionGlyph factionId={faction.id} color={accent} className="size-11" />
+                      </span>
+                    )}
                   </div>
 
                   {/* Top-left ID + Faction */}
