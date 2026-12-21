@@ -178,7 +178,7 @@ export function ClassesPage({
                 <ImageIcon className="size-7 text-zinc-700" />
               )}
             </div>
-            <StatTile label="基礎上限" value={st.resourceMax} unit="" />
+            <StatTile label="基礎上限" value={st.resourceMax} unit="" color={meta.color} />
             <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
               <div className="text-[0.6875rem] text-zinc-500">回復方式或速度</div>
               <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', st.resourceRule ? 'text-zinc-100' : 'text-zinc-600')}>
@@ -377,7 +377,7 @@ function StatTile({
   icon?: LucideIcon;
   color?: string;
 }) {
-  // 數字用該欄圖示的顏色；0 維持白色
+  // 數字用該欄圖示的顏色；0 顯示為黯淡灰色
   const num = value ? Number(value.replace(/[%\s]/g, '')) : NaN;
   const valueColor = value && color && num !== 0 ? color : undefined;
   return (
@@ -398,7 +398,7 @@ function StatTile({
           className={cn(
             'font-bold',
             text ? 'text-lg' : 'font-display font-mono text-2xl',
-            value ? 'text-zinc-50' : 'text-zinc-600'
+            !value ? 'text-zinc-600' : num === 0 ? 'text-zinc-500' : 'text-zinc-50'
           )}
           style={valueColor ? { color: valueColor } : undefined}
         >
