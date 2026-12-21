@@ -149,9 +149,9 @@ export function ClassesPage({
             <StatTile label="基礎生命值" value={st.hp} unit="HP" />
             <StatTile label="基礎耐力" value={st.stamina} unit="STA" />
             <StatTile label="耐力恢復" value={st.staminaRegen} unit="/s" />
-            <StatTile label="基礎移速（m/s）" value={st.moveSpeed} unit="m/s" />
             <StatTile label="衝刺移速（m/s）" value={st.sprintSpeed} unit="m/s" />
             <StatTile label="爆擊機率" value={st.critChance} unit="%" />
+            <StatTile label="基礎減傷" value={st.damageReduction} unit="%" />
           </div>
           {st.notes && <p className="mt-3 text-xs text-zinc-400">備註：{st.notes}</p>}
         </div>
@@ -267,9 +267,9 @@ export function ClassesPage({
                   ['hp', '基礎生命值'],
                   ['stamina', '基礎耐力'],
                   ['staminaRegen', '耐力恢復（每秒）'],
-                  ['moveSpeed', '基礎移速（m/s）'],
                   ['sprintSpeed', '衝刺移速（m/s）'],
                   ['critChance', '爆擊機率（%）'],
+                  ['damageReduction', '基礎減傷（%）'],
                 ] as [keyof ClassStats, string][]
               ).map(([k, label]) => (
                 <Field key={k} label={label}>

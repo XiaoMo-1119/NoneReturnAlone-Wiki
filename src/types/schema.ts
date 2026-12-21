@@ -420,13 +420,14 @@ export interface ClassStats {
   stamina: string;
   /** 耐力恢復（每秒） */
   staminaRegen: string;
-  moveSpeed: string;
   sprintSpeed: string;
   uniqueResource: string;
   resourceMax: string;
   resourceRule: string;
   /** 爆擊機率（%） */
   critChance: string;
+  /** 基礎減傷（%） */
+  damageReduction: string;
   notes: string;
 }
 
@@ -435,12 +436,12 @@ export function emptyClassStats(): ClassStats {
     hp: '',
     stamina: '',
     staminaRegen: '',
-    moveSpeed: '',
     sprintSpeed: '',
     uniqueResource: '',
     resourceMax: '',
     resourceRule: '',
     critChance: '',
+    damageReduction: '',
     notes: '',
   };
 }
