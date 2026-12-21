@@ -79,12 +79,9 @@ import { StorySection } from './StorySection';
 import { ClassPicker } from './ClassIcon';
 
 const SECTION_LINKS = [
-  { id: 'sec-gallery', label: '圖庫' },
+  { id: 'sec-gallery', label: '立繪' },
   { id: 'sec-profile', label: '人物設定' },
   { id: 'sec-story', label: '角色故事' },
-  { id: 'sec-stats', label: '基礎數值' },
-  { id: 'sec-weapons', label: '武器設計' },
-  { id: 'sec-skills', label: '基礎技能' },
   { id: 'sec-talents', label: '局外天賦' },
   { id: 'sec-upgrades', label: '局內強化' },
   { id: 'sec-drafts', label: '靈感草稿' },
@@ -551,24 +548,11 @@ export function CharacterDetailPage({
               </div>
 
               {/* Meta Key-Value Row */}
-              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5 sm:grid-cols-4 [&>div]:bg-zinc-950/70 [&>div]:p-3.5">
+              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5 [&>div]:bg-zinc-950/70 [&>div]:p-3.5">
                 <div>
                   <div className="text-[0.6875rem] text-zinc-500">稱號</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100">
                     {character.classTitle || '—'}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[0.6875rem] text-zinc-500">預設武器</div>
-                  <div className="mt-0.5 text-sm font-semibold text-zinc-100">
-                    {character.defaultWeapon || '—'}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[0.6875rem] text-zinc-500">專屬資源</div>
-                  <div className="mt-0.5 text-sm font-semibold text-zinc-100">
-                    {character.stats.uniqueResource || '—'}
-                    {character.stats.resourceMax ? ` (上限 ${character.stats.resourceMax})` : ''}
                   </div>
                 </div>
                 <div>
@@ -578,14 +562,6 @@ export function CharacterDetailPage({
                     {character.profile.height ? ` · ${character.profile.height} cm` : ''}
                   </div>
                 </div>
-              </div>
-
-              {/* Gameplay Summary */}
-              <div>
-                <h2 className="text-xs font-semibold uppercase text-zinc-500">玩法定位與核心體驗</h2>
-                <p className="mt-1.5 text-pretty text-sm leading-relaxed text-zinc-200">
-                  {character.gameplaySummary || '尚未填寫玩法簡介。'}
-                </p>
               </div>
 
               {/* Quote Callout if present */}
@@ -605,19 +581,10 @@ export function CharacterDetailPage({
             {/* Quick Counts Summary */}
             <div className="flex flex-wrap items-center gap-2 border-t border-white/5 pt-3 text-xs text-zinc-400 tabular-nums [&>span]:bg-zinc-950/60">
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
-                武器 <strong className="text-zinc-100">{character.weapons.length}</strong>
-              </span>
-              <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
-                技能 <strong className="text-zinc-100">{character.skills.length}</strong>
-              </span>
-              <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 局外天賦 <strong className="text-zinc-100">{character.talents.length}</strong>
               </span>
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 局內強化 <strong className="text-zinc-100">{character.upgrades.length}</strong>
-              </span>
-              <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
-                圖庫 <strong className="text-zinc-100">{totalImageCount}</strong>
               </span>
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 靈感草稿 <strong className="text-zinc-100">{character.drafts.length}</strong>
@@ -634,10 +601,9 @@ export function CharacterDetailPage({
       <SectionBlock
         id="sec-gallery"
         icon={<ImageIcon className="size-4 text-sky-400" />}
-        title="視覺圖庫與參考設定圖"
-        count={totalImageCount}
+        title="角色立繪"
         action={
-          isEditorMode && (
+          false && (
             <button
               type="button"
               onClick={() =>
@@ -662,8 +628,8 @@ export function CharacterDetailPage({
         }
       >
         {/* 5 Fixed Slots: 立繪 / 前視圖 / 左視圖 / 右視圖 / 後視圖 */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {VISUAL_SLOT_DEFS.map((def) => {
+        <div className="grid max-w-xs grid-cols-1 gap-3">
+          {VISUAL_SLOT_DEFS.filter((def) => def.label === '立繪').map((def) => {
             const slotPath = visualSlots[def.key];
             const src = resolveAssetUrl(slotPath, pendingUploads);
             const isCover = Boolean(slotPath && character.coverImage === slotPath);
@@ -715,7 +681,7 @@ export function CharacterDetailPage({
         </div>
 
         {/* Extra Reference Gallery (only shown in viewer mode if items exist) */}
-        {(extraGallery.length > 0 || isEditorMode) && (
+        {false && (
           <div className="mt-5 border-t border-zinc-800/80 pt-4">
             <div className="mb-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -894,419 +860,6 @@ export function CharacterDetailPage({
         emptyText="還沒有角色故事。可以寫出身、經歷、加入勢力的契機等。"
         onSave={(story) => onUpdateCharacter({ ...character, story })}
       />
-
-      {/* SECTION 3: BASE STATS */}
-      <SectionBlock
-        id="sec-stats"
-        icon={<Shield className="size-4 text-sky-400" />}
-        title="基礎數值與專屬資源"
-        action={
-          isEditorMode && (
-            <button
-              type="button"
-              onClick={() => {
-                setStatsDraft({ ...character.stats });
-                setEditStatsOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60"
-            >
-              <Pencil className="size-3.5" />
-              編輯數值
-            </button>
-          )
-        }
-      >
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <StatTile label="基礎生命值" value={character.stats.hp} unit="HP" />
-          <StatTile label="耐力上限" value={character.stats.stamina} unit="STA" />
-          <StatTile label="閃避消耗" value={character.stats.dodgeCost} unit="STA" />
-        </div>
-
-        {(character.stats.uniqueResource || character.stats.resourceRule || character.stats.notes) && (
-          <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950/70 p-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-zinc-400">專屬資源</span>
-              <span className="rounded bg-sky-500/15 px-2 py-0.5 text-xs font-semibold text-sky-200">
-                {character.stats.uniqueResource || '尚未命名'}
-              </span>
-              {character.stats.resourceMax && (
-                <span className="font-mono text-xs text-zinc-300 tabular-nums">
-                  上限 {character.stats.resourceMax}
-                </span>
-              )}
-            </div>
-            {character.stats.resourceRule && (
-              <p className="mt-2 text-pretty text-sm text-zinc-200">{character.stats.resourceRule}</p>
-            )}
-            {character.stats.notes && (
-              <p className="mt-1.5 text-xs text-zinc-400">備註：{character.stats.notes}</p>
-            )}
-          </div>
-        )}
-      </SectionBlock>
-
-      {/* SECTION 4: WEAPONS (WITH INLINE IMAGE SUPPORT) */}
-      <SectionBlock
-        id="sec-weapons"
-        icon={<Swords className="size-4 text-sky-400" />}
-        title="專屬武器設計"
-        count={character.weapons.length}
-        action={
-          isEditorMode && (
-            <button
-              type="button"
-              onClick={() =>
-                setWeaponModal({
-                  index: null,
-                  draft: {
-                    id: `${character.id}-W${String(character.weapons.length + 1).padStart(2, '0')}`,
-                    name: '',
-                    status: '靈感提案',
-                    combatStyle: '',
-                    lmbCombo: '',
-                    chargeAttack: '',
-                    rmbAction: '',
-                    rAction: '',
-                    guardAttack: '',
-                    enhancedMove: '',
-                    enhancedEffect: '',
-                    notes: '',
-                    image: '',
-                  },
-                })
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-sky-400"
-            >
-              <Plus className="size-3.5" />
-              新增武器
-            </button>
-          )
-        }
-      >
-        {character.weapons.length === 0 ? (
-          <EmptyState text="尚未建立專屬武器資料。" />
-        ) : (
-          <div className="space-y-3">
-            {character.weapons.map((w, idx) => {
-              const weaponImgPaths = getWeaponImages(w);
-              const weaponImgSrcs = weaponImgPaths.map((p) => resolveAssetUrl(p, pendingUploads));
-              const showMediaColumn = weaponImgPaths.length > 0 || isEditorMode;
-
-              return (
-                <div
-                  key={w.id}
-                  className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-zinc-900 px-2 py-0.5 font-mono text-xs font-semibold text-zinc-300 ring-1 ring-zinc-700">
-                        {w.id}
-                      </span>
-                      <h3 className="text-base font-bold text-zinc-100">{w.name || '未命名武器'}</h3>
-                      {w.combatStyle && (
-                        <span className="rounded-md bg-zinc-800 px-2 py-0.5 text-xs text-zinc-300">
-                          {w.combatStyle}
-                        </span>
-                      )}
-                      <StatusBadge status={w.status} />
-                    </div>
-
-                    {isEditorMode && (
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          aria-label="上移武器"
-                          disabled={idx === 0}
-                          onClick={() =>
-                            onUpdateCharacter({
-                              ...character,
-                              weapons: reorderArray(character.weapons, idx, -1),
-                            })
-                          }
-                          className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 disabled:opacity-30"
-                        >
-                          <ArrowUp className="size-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="下移武器"
-                          disabled={idx === character.weapons.length - 1}
-                          onClick={() =>
-                            onUpdateCharacter({
-                              ...character,
-                              weapons: reorderArray(character.weapons, idx, 1),
-                            })
-                          }
-                          className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 disabled:opacity-30"
-                        >
-                          <ArrowDown className="size-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="編輯武器"
-                          onClick={() => setWeaponModal({ index: idx, draft: { ...w } })}
-                          className="rounded p-1.5 text-zinc-300 hover:bg-zinc-800"
-                        >
-                          <Pencil className="size-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="刪除武器"
-                          onClick={() =>
-                            setConfirmDelete({
-                              title: `刪除武器「${w.name || w.id}」？`,
-                              description: '將從此角色的武器清單中移除。',
-                              onConfirm: () => {
-                                onUpdateCharacter({
-                                  ...character,
-                                  weapons: character.weapons.filter((_, i) => i !== idx),
-                                });
-                                setConfirmDelete(null);
-                              },
-                            })
-                          }
-                          className="rounded p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
-                        >
-                          <Trash2 className="size-3.5" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  <div
-                    className={cn(
-                      'mt-3 grid grid-cols-1 gap-4',
-                      showMediaColumn && 'md:grid-cols-[200px_1fr]'
-                    )}
-                  >
-                    {showMediaColumn && (
-                      <WeaponImageSlot
-                        srcs={weaponImgSrcs}
-                        weaponLabel={w.name || w.id}
-                        isEditorMode={isEditorMode}
-                        onPreview={(i) => {
-                          if (weaponImgPaths[i]) openLightboxByPath(weaponImgPaths[i]);
-                        }}
-                        onAddFile={(file) => handleWeaponImageUpload(idx, file)}
-                        onReplaceFile={(i, file) => handleWeaponImageUpload(idx, file, i)}
-                        onRemove={(i) => handleWeaponImageRemove(idx, i)}
-                      />
-                    )}
-
-                    <div className="flex flex-col justify-between gap-2.5">
-                      {(w.lmbCombo ||
-                        w.chargeAttack ||
-                        w.rmbAction ||
-                        w.rAction ||
-                        w.guardAttack ||
-                        w.enhancedMove) ? (
-                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                          {w.lmbCombo && <MiniSpec label="左鍵連段 (LMB)" value={w.lmbCombo} />}
-                          {w.chargeAttack && <MiniSpec label="蓄力攻擊" value={w.chargeAttack} />}
-                          {w.rmbAction && <MiniSpec label="右鍵操作 (RMB)" value={w.rmbAction} />}
-                          {w.rAction && <MiniSpec label="R 武器操作" value={w.rAction} />}
-                          {w.guardAttack && <MiniSpec label="防禦時攻擊" value={w.guardAttack} />}
-                          {(w.enhancedMove || w.enhancedEffect) && (
-                            <MiniSpec
-                              label={`強化招式：${w.enhancedMove || '—'}`}
-                              value={w.enhancedEffect || '—'}
-                              highlight
-                            />
-                          )}
-                        </div>
-                      ) : (
-                        <p className="text-xs text-zinc-500">尚未填寫武器招式細節。</p>
-                      )}
-
-                      {w.notes && <p className="text-xs text-zinc-400">備註：{w.notes}</p>}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </SectionBlock>
-
-      {/* SECTION 5: SKILLS */}
-      <SectionBlock
-        id="sec-skills"
-        icon={<Sparkles className="size-4 text-sky-400" />}
-        title="基礎技能設計"
-        count={character.skills.length}
-        action={
-          isEditorMode && (
-            <button
-              type="button"
-              onClick={() =>
-                setSkillModal({
-                  index: null,
-                  draft: {
-                    id: `${character.id}-S${String(character.skills.length + 1).padStart(2, '0')}`,
-                    name: '',
-                    type: '主動',
-                    keybind: 'Q',
-                    coreEffect: '',
-                    cooldownSec: '',
-                    durationSec: '',
-                    radiusM: '',
-                    dashM: '',
-                    widthM: '',
-                    specialRules: '',
-                    status: '靈感提案',
-                    sourceVersion: 'V1.2',
-                  },
-                })
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-sky-400"
-            >
-              <Plus className="size-3.5" />
-              新增技能
-            </button>
-          )
-        }
-      >
-        {character.skills.length === 0 ? (
-          <EmptyState text="尚未建立基礎技能資料。" />
-        ) : (
-          <div className="space-y-3">
-            {character.skills.map((sk, idx) => {
-              const metrics = [
-                sk.cooldownSec && { k: '冷卻', v: `${sk.cooldownSec}s` },
-                sk.durationSec && { k: '持續', v: `${sk.durationSec}s` },
-                sk.radiusM && { k: '半徑', v: `${sk.radiusM}m` },
-                sk.dashM && { k: '位移', v: `${sk.dashM}m` },
-                sk.widthM && { k: '寬度', v: `${sk.widthM}m` },
-              ].filter(Boolean) as Array<{ k: string; v: string }>;
-
-              return (
-                <div
-                  key={sk.id}
-                  className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex items-start gap-3">
-                      <KeybindBadge keybind={sk.keybind} type={sk.type} />
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base font-bold text-zinc-100">
-                            {sk.name || '未命名技能'}
-                          </h3>
-                          <span className="font-mono text-xs text-zinc-500">{sk.id}</span>
-                          {sk.type && (
-                            <span className="rounded bg-zinc-800 px-2 py-0.5 text-[0.6875rem] font-medium text-zinc-300">
-                              {sk.type}
-                            </span>
-                          )}
-                          <StatusBadge status={sk.status} />
-                          {sk.sourceVersion && (
-                            <span className="font-mono text-[0.6875rem] text-zinc-500">
-                              {sk.sourceVersion}
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1.5 text-pretty text-sm leading-relaxed text-zinc-200">
-                          {sk.coreEffect || '尚未填寫核心效果。'}
-                        </p>
-                      </div>
-                    </div>
-
-                    {isEditorMode && (
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          aria-label="上移技能"
-                          disabled={idx === 0}
-                          onClick={() =>
-                            onUpdateCharacter({
-                              ...character,
-                              skills: reorderArray(character.skills, idx, -1),
-                            })
-                          }
-                          className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 disabled:opacity-30"
-                        >
-                          <ArrowUp className="size-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="下移技能"
-                          disabled={idx === character.skills.length - 1}
-                          onClick={() =>
-                            onUpdateCharacter({
-                              ...character,
-                              skills: reorderArray(character.skills, idx, 1),
-                            })
-                          }
-                          className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 disabled:opacity-30"
-                        >
-                          <ArrowDown className="size-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="編輯技能"
-                          onClick={() => setSkillModal({ index: idx, draft: { ...sk } })}
-                          className="rounded p-1.5 text-zinc-300 hover:bg-zinc-800"
-                        >
-                          <Pencil className="size-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="刪除技能"
-                          onClick={() =>
-                            setConfirmDelete({
-                              title: `刪除技能「${sk.name || sk.id}」？`,
-                              description: '將從此角色的技能清單中移除。',
-                              onConfirm: () => {
-                                onUpdateCharacter({
-                                  ...character,
-                                  skills: character.skills.filter((_, i) => i !== idx),
-                                });
-                                setConfirmDelete(null);
-                              },
-                            })
-                          }
-                          className="rounded p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
-                        >
-                          <Trash2 className="size-3.5" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {metrics.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {metrics.map((m) => {
-                        const meta = METRIC_STYLE[m.k];
-                        const Icon = meta?.icon;
-                        return (
-                          <span
-                            key={m.k}
-                            className={cn(
-                              'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs tabular-nums',
-                              meta?.chip || 'border-zinc-800 bg-zinc-900 text-zinc-300'
-                            )}
-                          >
-                            {Icon && <Icon className="size-3.5" />}
-                            <span className="font-medium">{m.k}</span>
-                            <span className="font-mono font-bold text-zinc-50">{m.v}</span>
-                          </span>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {sk.specialRules && (
-                    <div className="mt-3 rounded-lg border border-zinc-800/80 bg-zinc-900/60 px-3 py-2 text-xs leading-relaxed text-zinc-400">
-                      <span className="font-semibold text-zinc-300">特殊判定與限制：</span>
-                      {sk.specialRules}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </SectionBlock>
 
       {/* SECTION 6: OUT-OF-RUN TALENTS */}
       <SectionBlock
@@ -1801,22 +1354,7 @@ export function CharacterDetailPage({
                 ))}
               </select>
             </Field>
-            <Field label="預設武器">
-              <input
-                className={inputClass}
-                value={heroDraft.defaultWeapon}
-                onChange={(e) => setHeroDraft({ ...heroDraft, defaultWeapon: e.target.value })}
-              />
-            </Field>
           </div>
-          <Field label="玩法簡介">
-            <textarea
-              rows={3}
-              className={inputClass}
-              value={heroDraft.gameplaySummary}
-              onChange={(e) => setHeroDraft({ ...heroDraft, gameplaySummary: e.target.value })}
-            />
-          </Field>
         </div>
       </Modal>
 
