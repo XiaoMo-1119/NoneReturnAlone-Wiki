@@ -511,16 +511,25 @@ export function RosterPage({
                 )}
               >
                 {/* Cover / Portrait Area */}
-                <div className="relative -mb-px aspect-[4/5] w-full overflow-hidden bg-zinc-900">
+                <div className="relative -mb-px aspect-[4/5] w-full overflow-hidden bg-zinc-950">
                   {coverSrc ? (
-                    <div className="absolute inset-x-0 top-0 bottom-1 overflow-hidden">
-                      <img
-                        src={coverSrc}
-                        alt={char.name || char.id}
-                        loading="lazy"
-                        className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
+                    <>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-500 group-hover:opacity-100"
+                        style={{
+                          background: `radial-gradient(ellipse 90% 72% at 50% 28%, color-mix(in oklab, ${accent} 34%, transparent), color-mix(in oklab, ${accent} 12%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(15 15 19) 68%, rgb(24 24 27) 100%)`,
+                        }}
                       />
-                    </div>
+                      <div className="relative z-0 size-full overflow-hidden pb-1">
+                        <img
+                          src={coverSrc}
+                          alt={char.name || char.id}
+                          loading="lazy"
+                          className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
+                        />
+                      </div>
+                    </>
                   ) : (
                     <Silhouette accent={accent} flag={flagSrc} />
                   )}

@@ -429,14 +429,23 @@ export function FactionDetailPage({
                   onClick={() => onNavigate(`#/hero/${encodeURIComponent(c.id)}`)}
                   className="group overflow-hidden rounded-xl border border-white/5 bg-zinc-950/60 text-left transition-colors hover:border-sky-500/50"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-zinc-900">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-zinc-950">
                     {src ? (
-                      <img
-                        src={src}
-                        alt={c.name}
-                        loading="lazy"
-                        className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      />
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-500 group-hover:opacity-100"
+                          style={{
+                            background: `radial-gradient(ellipse 90% 72% at 50% 28%, color-mix(in oklab, ${accent} 34%, transparent), color-mix(in oklab, ${accent} 12%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(15 15 19) 70%, rgb(9 9 11) 100%)`,
+                          }}
+                        />
+                        <img
+                          src={src}
+                          alt={c.name}
+                          loading="lazy"
+                          className="relative z-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </>
                     ) : (
                       <Silhouette accent={accent} flag={flagUrl} />
                     )}
