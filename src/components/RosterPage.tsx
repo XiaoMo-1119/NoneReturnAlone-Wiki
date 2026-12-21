@@ -358,13 +358,13 @@ export function RosterPage({
               type="button"
               onClick={() => setFactionFilter('ALL')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+                'inline-flex items-center gap-2 self-stretch rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors',
                 factionFilter === 'ALL'
                   ? 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
                   : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
               )}
             >
-              全部勢力
+              全勢力
               <span className="font-mono text-[0.6875rem] tabular-nums opacity-75">{characters.length}</span>
             </button>
             {sortedFactions.map((f) => {
