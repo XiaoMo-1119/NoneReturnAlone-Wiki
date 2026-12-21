@@ -41,6 +41,7 @@ import {
 import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
 import { ClassBadge, ClassIcon, ClassPicker } from './ClassIcon';
+import { StatusFilter } from './StatusFilter';
 
 function suggestNextId(factionId: string, characters: CharacterRecord[]): string {
   const prefix = (factionId || 'M').toUpperCase();
@@ -132,6 +133,11 @@ export function RosterPage({
   const [factionFilter, setFactionFilter] = useState<string>(initialFactionFilter || 'ALL');
   const [roleFilter, setRoleFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const statusCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const c of characters) m.set(c.status, (m.get(c.status) || 0) + 1);
+    return m;
+  }, [characters]);
 
   const [reorderMode, setReorderMode] = useState(false);
   const [draggedId, setDraggedId] = useState<string | null>(null);
@@ -352,7 +358,7 @@ export function RosterPage({
 
       {/* Filter Bar */}
       {!reorderMode && (
-        <div className="panel space-y-3 rounded-2xl p-3 sm:p-4">
+        <div className="panel relative z-20 space-y-3 rounded-2xl p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -448,19 +454,12 @@ export function RosterPage({
                 className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
               />
             </div>
-            <select
-              aria-label="篩選設計進度"
+            <StatusFilter
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="ml-auto rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-200 focus:border-sky-500 focus:outline-none"
-            >
-              <option value="ALL">全部進度</option>
-              {DESIGN_STATUS_OPTIONS.map((st) => (
-                <option key={st} value={st}>
-                  {st}
-                </option>
-              ))}
-            </select>
+              onChange={setStatusFilter}
+              counts={statusCounts}
+              total={characters.length}
+            />
           </div>
         </div>
       )}
