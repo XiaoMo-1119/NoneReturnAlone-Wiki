@@ -80,7 +80,7 @@ import { ClassPicker } from './ClassIcon';
 
 const SECTION_LINKS = [
   { id: 'sec-profile', label: '人物設定' },
-  { id: 'sec-story', label: '角色故事' },
+  { id: 'sec-story', label: '英雄故事' },
   { id: 'sec-talents', label: '局外天賦' },
   { id: 'sec-upgrades', label: '局內強化' },
   { id: 'sec-drafts', label: '靈感草稿' },
@@ -226,7 +226,7 @@ export function CharacterDetailPage({
   };
 
   const handleSlotUpload = async (slotKey: VisualSlotKey, file: File) => {
-    const up = await prepareImageUpload(file, 'characters', `${character.id}-${slotKey}`);
+    const up = await prepareImageUpload(file, 'heroes', `${character.id}-${slotKey}`);
     onQueueUpload(up);
     const nextSlots = { ...visualSlots, [slotKey]: up.path };
     const shouldUpdateCover = slotKey === 'portrait' || !character.coverImage;
@@ -343,7 +343,7 @@ export function CharacterDetailPage({
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-zinc-100"
             >
               <ArrowLeft className="size-3.5" />
-              角色名冊
+              英雄名冊
             </button>
             <div className="flex items-center gap-1">
               <button
@@ -351,7 +351,7 @@ export function CharacterDetailPage({
                 disabled={!prevChar}
                 onClick={() => prevChar && onSelectCharacter(prevChar.id)}
                 title={prevChar ? `上一位：${prevChar.id} ${prevChar.name}` : undefined}
-                aria-label={prevChar ? `上一位角色：${prevChar.name || prevChar.id}` : '沒有上一位角色'}
+                aria-label={prevChar ? `上一位英雄：${prevChar.name || prevChar.id}` : '沒有上一位英雄'}
                 className="inline-flex max-w-36 items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-sky-500/60 hover:text-sky-100 disabled:pointer-events-none disabled:opacity-30"
               >
                 <ChevronLeft className="size-3.5 shrink-0" />
@@ -362,7 +362,7 @@ export function CharacterDetailPage({
                 disabled={!nextChar}
                 onClick={() => nextChar && onSelectCharacter(nextChar.id)}
                 title={nextChar ? `下一位：${nextChar.id} ${nextChar.name}` : undefined}
-                aria-label={nextChar ? `下一位角色：${nextChar.name || nextChar.id}` : '沒有下一位角色'}
+                aria-label={nextChar ? `下一位英雄：${nextChar.name || nextChar.id}` : '沒有下一位英雄'}
                 className="inline-flex max-w-36 items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-sky-500/60 hover:text-sky-100 disabled:pointer-events-none disabled:opacity-30"
               >
                 <span className="truncate">{nextChar ? nextChar.name || nextChar.id : '—'}</span>
@@ -372,7 +372,7 @@ export function CharacterDetailPage({
           </div>
 
           {/* Quick section jump pills */}
-          <nav aria-label="角色段落導覽" className="hidden flex-wrap items-center gap-1 xl:flex">
+          <nav aria-label="英雄段落導覽" className="hidden flex-wrap items-center gap-1 xl:flex">
             {SECTION_LINKS.filter((s) => s.id !== 'sec-story' || character.story || isEditorMode).map((s) => (
               <button
                 key={s.id}
@@ -403,7 +403,7 @@ export function CharacterDetailPage({
               {copiedAi ? '已複製給 AI' : '複製 AI Markdown'}
             </button>
             <a
-              href={`./characters/${character.id}.md`}
+              href={`./heroes/${character.id}.md`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 font-mono text-xs text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
@@ -473,7 +473,7 @@ export function CharacterDetailPage({
                     flag={faction ? resolveAssetUrl(faction.flagImage, pendingUploads) : ''}
                   />
                   <span className="absolute inset-x-0 bottom-4 text-center text-xs text-zinc-500">
-                    尚未上傳角色立繪
+                    尚未上傳英雄立繪
                   </span>
                 </div>
               )}
@@ -521,7 +521,7 @@ export function CharacterDetailPage({
 
                   <div className="flex flex-wrap items-baseline gap-3 pt-1">
                     <h1 className="font-serif text-balance text-4xl font-bold text-zinc-50 sm:text-5xl">
-                      {character.name || '（未命名角色）'}
+                      {character.name || '（未命名英雄）'}
                     </h1>
                     {character.englishName && (
                       <span className="font-display text-lg tracking-[0.2em] text-sky-400 uppercase">
@@ -643,12 +643,12 @@ export function CharacterDetailPage({
       {/* CHARACTER STORY */}
       <StorySection
         id="sec-story"
-        title="角色故事"
+        title="英雄故事"
         subjectName={character.name || character.id}
         text={character.story}
         accent={faction?.accentColor || '#22d3ee'}
         isEditorMode={isEditorMode}
-        emptyText="還沒有角色故事。可以寫出身、經歷、加入勢力的契機等。"
+        emptyText="還沒有英雄故事。可以寫出身、經歷、加入勢力的契機等。"
         onSave={(story) => onUpdateCharacter({ ...character, story })}
       />
 
@@ -732,7 +732,7 @@ export function CharacterDetailPage({
                               onClick={() =>
                                 setConfirmDelete({
                                   title: `刪除天賦「${t.name || t.id}」？`,
-                                  description: '將從此角色的局外天賦清單中移除。',
+                                  description: '將從此英雄的局外天賦清單中移除。',
                                   onConfirm: () => {
                                     onUpdateCharacter({
                                       ...character,
@@ -841,7 +841,7 @@ export function CharacterDetailPage({
                         onClick={() =>
                           setConfirmDelete({
                             title: `刪除局內強化「${u.name || u.id}」？`,
-                            description: '將從此角色的局內強化清單中移除。',
+                            description: '將從此英雄的局內強化清單中移除。',
                             onConfirm: () => {
                               onUpdateCharacter({
                                 ...character,
@@ -908,7 +908,7 @@ export function CharacterDetailPage({
         }
       >
         {character.drafts.length === 0 ? (
-          <EmptyState text="此角色目前沒有靈感草稿。" />
+          <EmptyState text="此英雄目前沒有靈感草稿。" />
         ) : (
           <div className="space-y-2">
             {character.drafts.map((d, idx) => (
@@ -1066,7 +1066,7 @@ export function CharacterDetailPage({
       >
         <div className="space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field label="角色名">
+            <Field label="英雄名">
               <input
                 className={inputClass}
                 value={heroDraft.name}
@@ -1103,7 +1103,7 @@ export function CharacterDetailPage({
               />
             </Field>
           </div>
-          <Field label="職業" hint="每個角色只有一個職業">
+          <Field label="職業" hint="每個英雄只有一個職業">
             <div className="flex min-h-[2.375rem] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
               <ClassPicker
                 size="md"
@@ -1195,7 +1195,7 @@ export function CharacterDetailPage({
             <ImageDropzone
               label={imageModal.draft.path ? '拖曳或點擊更換圖片' : '拖曳或點擊選擇圖片檔'}
               onFile={async (file) => {
-                const up = await prepareImageUpload(file, 'characters', `${character.id}-ref`);
+                const up = await prepareImageUpload(file, 'heroes', `${character.id}-ref`);
                 onQueueUpload(up);
                 setImageModal({
                   ...imageModal,
@@ -1269,7 +1269,7 @@ export function CharacterDetailPage({
                 onChange={(e) => setImageModal({ ...imageModal, setAsCover: e.target.checked })}
                 className="rounded border-zinc-700 bg-zinc-900 text-sky-500"
               />
-              同時將這張圖設為角色總覽封面立繪
+              同時將這張圖設為英雄總覽封面立繪
             </label>
           </div>
         )}

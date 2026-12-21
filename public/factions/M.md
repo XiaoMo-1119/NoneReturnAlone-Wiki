@@ -10,11 +10,11 @@
 - **勢力標語**：「只要還有人尚未歸來，守望便不會結束。」
 - **旗幟圖檔**：`images/factions/M-flag-v2.png`
 
-## 所屬角色
+## 所屬英雄
 
-- [M001 雅典娜 (Athena)](../characters/M001.md)：守護聖騎
-- [M002 赫斯提亞 (Hestia)](../characters/M002.md)：修女
-- [M003 阿爾忒彌斯 (Artemis)](../characters/M003.md)：雪原遊俠
-- [M004 赫卡忒 (Hecate)](../characters/M004.md)：幽夜觀星者
-- [M005 阿瑞斯 (Ares)](../characters/M005.md)：先鋒
-- [M006 珀爾修斯 (Perseus)](../characters/M006.md)：魔法劍士
+- [M001 雅典娜 (Athena)](../heroes/M001.md)：守護聖騎
+- [M002 赫斯提亞 (Hestia)](../heroes/M002.md)：修女
+- [M003 阿爾忒彌斯 (Artemis)](../heroes/M003.md)：雪原遊俠
+- [M004 赫卡忒 (Hecate)](../heroes/M004.md)：幽夜觀星者
+- [M005 阿瑞斯 (Ares)](../heroes/M005.md)：先鋒
+- [M006 珀爾修斯 (Perseus)](../heroes/M006.md)：魔法劍士

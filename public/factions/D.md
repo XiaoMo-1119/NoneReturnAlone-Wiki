@@ -10,10 +10,10 @@
 - **勢力標語**：「山河有脈，天地有序。逆其道者，必受其殃。」
 - **旗幟圖檔**：`images/factions/D-flag-v2.png`
 
-## 所屬角色
+## 所屬英雄
 
-- [D001 墨鳶](../characters/D001.md)：巾幗女將
-- [D002 慕容雨](../characters/D002.md)：藥王谷聖女
-- [D003 玄微](../characters/D003.md)：符陣師
-- [D004 白無痕](../characters/D004.md)：劍客
-- [D005 唐嵐](../characters/D005.md)：墨家唐門機關
+- [D001 墨鳶](../heroes/D001.md)：巾幗女將
+- [D002 慕容雨](../heroes/D002.md)：藥王谷聖女
+- [D003 玄微](../heroes/D003.md)：符陣師
+- [D004 白無痕](../heroes/D004.md)：劍客
+- [D005 唐嵐](../heroes/D005.md)：墨家唐門機關

@@ -11,7 +11,7 @@ export interface GitHubConfig {
 }
 
 export interface PendingBinaryUpload {
-  path: string; // relative to public/, e.g. "images/characters/M001-1234.webp"
+  path: string; // relative to public/, e.g. "images/heroes/M001-1234.webp"
   base64: string; // raw base64 without data: prefix
   previewUrl: string; // object/data URL for immediate UI display
 }
@@ -278,7 +278,7 @@ let saveQueue: Promise<unknown> = Promise.resolve();
 
 /**
  * Atomic multi-file commit via GitHub Git Data API (Blobs -> Tree -> Commit -> Update Ref).
- * Commits database.json, llms.txt, llms-full.txt, characters/*.md, factions/*.md, and all newly uploaded images in ONE commit!
+ * Commits database.json, llms.txt, llms-full.txt, heroes/*.md, factions/*.md, and all newly uploaded images in ONE commit!
  * 多次呼叫會依序排隊執行。
  */
 export interface SaveResult {
@@ -297,7 +297,7 @@ export type ConflictResolver = (
 
 /**
  * Atomic multi-file commit via GitHub Git Data API (Blobs -> Tree -> Commit -> Update Ref).
- * Commits database.json, llms.txt, llms-full.txt, characters/*.md, factions/*.md, and all newly uploaded images in ONE commit!
+ * Commits database.json, llms.txt, llms-full.txt, heroes/*.md, factions/*.md, and all newly uploaded images in ONE commit!
  * 多次呼叫會依序排隊執行。
  *
  * 多人同時編輯：存檔前會讀取 GitHub 上最新的 database.json，
@@ -464,7 +464,7 @@ async function saveToGitHubNow(
 
 export async function prepareImageUpload(
   file: File,
-  folder: 'characters' | 'factions' | 'items',
+  folder: 'heroes' | 'factions' | 'items',
   slugPrefix: string
 ): Promise<PendingBinaryUpload> {
   const safeSlug = slugPrefix.replace(/[^a-zA-Z0-9_-]/g, '_');

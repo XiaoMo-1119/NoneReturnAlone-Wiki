@@ -124,7 +124,7 @@ export function AuthSettingsModal({
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
                 Token 僅儲存在你目前瀏覽器的 <code className="text-zinc-300">localStorage</code>，絕不會寫入程式碼。
                 存檔時會自動將 <code className="text-zinc-300">database.json</code>、圖片、
-                <code className="text-zinc-300">llms.txt</code> 與角色 Markdown 合併成單一 Commit 推送至 GitHub。
+                <code className="text-zinc-300">llms.txt</code> 與英雄 Markdown 合併成單一 Commit 推送至 GitHub。
               </p>
             </div>
           </div>

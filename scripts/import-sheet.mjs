@@ -23,7 +23,7 @@ function cell(row, idx) {
 }
 
 function copyAthenaAssets() {
-  const destDir = path.join(PUBLIC_DIR, 'images', 'characters');
+  const destDir = path.join(PUBLIC_DIR, 'images', 'heroes');
   fs.mkdirSync(destDir, { recursive: true });
   const assets = [
     { src: 'Portrait.png', dest: 'M001-portrait.png', label: '雅典娜 頭像立繪', category: '立繪' },
@@ -43,7 +43,7 @@ function copyAthenaAssets() {
     if (fs.existsSync(destPath)) {
       gallery.push({
         id: `img-${item.dest.replace(/\.[^.]+$/, '')}`,
-        path: `images/characters/${item.dest}`,
+        path: `images/heroes/${item.dest}`,
         label: item.label,
         category: item.category,
         note: `從專案 Athena/${item.src} 匯入`,
@@ -165,7 +165,7 @@ function ensureChar(id, fallbackName = '') {
   return c;
 }
 
-// 1. 角色總覽
+// 1. 英雄總覽（試算表分頁仍叫「角色總覽」）
 (sheets['角色總覽'] || []).slice(1).forEach((r, idx) => {
   const id = cell(r, 0);
   if (!id) return;
@@ -349,7 +349,7 @@ const characters = Array.from(charMap.values()).sort((a, b) => a.sortOrder - b.s
 const database = {
   meta: {
     projectName: 'NoneReturnAlone',
-    subtitle: '角色設計手冊｜勢力、角色、武器與技能資料庫',
+    subtitle: '英雄設計手冊｜勢力、英雄、武器與技能資料庫',
     version: 'V1.2',
     updatedAt: new Date().toISOString(),
     aiReadingPolicy:

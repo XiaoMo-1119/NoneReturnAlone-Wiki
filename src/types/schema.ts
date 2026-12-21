@@ -18,7 +18,7 @@ export const DESIGN_STATUS_OPTIONS: DesignStatus[] = [
   '已廢棄',
 ];
 
-/** 職業：每個角色只有一個 */
+/** 職業：每個英雄只有一個 */
 export type ClassType =
   | 'Guardian'
   | 'Conqueror'
@@ -301,7 +301,7 @@ export interface CharacterRecord {
   status: DesignStatus;
   defaultWeapon: string;
   gameplaySummary: string;
-  /** 角色故事長文（以空行分段） */
+  /** 英雄故事長文（以空行分段） */
   story?: string;
   gender: GenderType | 'F' | 'M';
   sortOrder: number;

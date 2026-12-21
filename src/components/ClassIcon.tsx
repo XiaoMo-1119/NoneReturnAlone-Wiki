@@ -48,7 +48,7 @@ export function ClassBadge({
   );
 }
 
-/** 職業選擇器（每個角色只有一個職業） */
+/** 職業選擇器（每個英雄只有一個職業） */
 export function ClassPicker({
   value,
   editable,

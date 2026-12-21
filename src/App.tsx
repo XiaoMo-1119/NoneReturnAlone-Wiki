@@ -56,10 +56,10 @@ function parseHash(): RouteState {
   const hash = window.location.hash.replace(/^#\/?/, '');
   if (!hash || hash === '') return { view: 'home' };
   const parts = hash.split('/');
-  if (parts[0] === 'character' && parts[1]) {
+  if ((parts[0] === 'hero' || parts[0] === 'character') && parts[1]) {
     return { view: 'character', id: decodeURIComponent(parts[1]) };
   }
-  if (parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: decodeURIComponent(parts[1]) } : { view: 'roster' };
+  if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: decodeURIComponent(parts[1]) } : { view: 'roster' };
   if (parts[0] === 'factions') return parts[1] === 'manage' ? { view: 'factionsManage' } : { view: 'factions' };
   if (parts[0] === 'weapons') return { view: 'weapons' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
@@ -381,8 +381,8 @@ export default function App() {
               <NavTab
                 active={route.view === 'roster' || route.view === 'character'}
                 icon={<Users className="size-5" />}
-                label="角色名冊"
-                onClick={() => navigate('#/roster')}
+                label="英雄名冊"
+                onClick={() => navigate('#/heroes')}
               />
               {canEdit && (
                 <NavTab
@@ -404,7 +404,7 @@ export default function App() {
               aria-label="快速搜尋"
             >
               <Search className="size-[1.05rem]" />
-              <span className={cn('hidden whitespace-nowrap', !canEdit && 'min-[2200px]:inline')}>搜尋角色、勢力…</span>
+              <span className={cn('hidden whitespace-nowrap', !canEdit && 'min-[2200px]:inline')}>搜尋英雄、勢力…</span>
               <kbd className={cn('hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500', !canEdit && 'min-[2200px]:inline')}>
                 Ctrl K
               </kbd>
@@ -453,7 +453,7 @@ export default function App() {
               <span>
                 有尚未發布的修改
                 {pendingUploads.size > 0 ? `（含 ${pendingUploads.size} 張待上傳圖檔）` : ''}
-                。儲存時會同步自動更新 <code className="text-sky-300">llms.txt</code> 與所有角色 AI
+                。儲存時會同步自動更新 <code className="text-sky-300">llms.txt</code> 與所有英雄 AI
                 文件。
               </span>
             </div>
@@ -554,7 +554,7 @@ export default function App() {
             isEditorMode={isEditorMode}
             initialFactionFilter={route.faction || 'ALL'}
             pendingUploads={pendingUploads}
-            onSelectCharacter={(id) => navigate(`#/character/${encodeURIComponent(id)}`)}
+            onSelectCharacter={(id) => navigate(`#/hero/${encodeURIComponent(id)}`)}
             onAddCharacter={addCharacter}
             onUpdateCharacter={updateCharacter}
             onDeleteCharacter={deleteCharacter}
@@ -571,20 +571,20 @@ export default function App() {
               showAiTools={canEdit}
               isEditorMode={isEditorMode}
               pendingUploads={pendingUploads}
-              onBack={() => navigate('#/roster')}
-              onSelectCharacter={(id) => navigate(`#/character/${encodeURIComponent(id)}`)}
+              onBack={() => navigate('#/heroes')}
+              onSelectCharacter={(id) => navigate(`#/hero/${encodeURIComponent(id)}`)}
               onUpdateCharacter={updateCharacter}
               onQueueUpload={queueUpload}
             />
           ) : (
             <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center">
-              <p className="text-sm text-zinc-300">找不到角色 ID「{route.id}」。</p>
+              <p className="text-sm text-zinc-300">找不到英雄 ID「{route.id}」。</p>
               <button
                 type="button"
-                onClick={() => navigate('#/roster')}
+                onClick={() => navigate('#/heroes')}
                 className="mt-4 rounded-lg bg-sky-500 px-4 py-1.5 text-xs font-semibold text-zinc-950"
               >
-                返回角色名冊
+                返回英雄名冊
               </button>
             </div>
           )
@@ -625,7 +625,7 @@ export default function App() {
             isEditorMode={isEditorMode}
             pendingUploads={pendingUploads}
             onJumpToFactionRoster={(factionId) =>
-              navigate(`#/roster/${encodeURIComponent(factionId)}`)
+              navigate(`#/heroes/${encodeURIComponent(factionId)}`)
             }
             onOpenFaction={(factionId) => navigate(`#/faction/${encodeURIComponent(factionId)}`)}
             onUpdateFactions={updateFactions}
@@ -759,8 +759,8 @@ export default function App() {
               { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage' },
               {
                 key: 'roster',
-                hash: '#/roster',
-                label: '角色',
+                hash: '#/heroes',
+                label: '英雄',
                 icon: Users,
                 active: route.view === 'roster' || route.view === 'character',
               },

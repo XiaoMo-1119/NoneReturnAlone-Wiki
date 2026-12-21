@@ -10,10 +10,10 @@
 - **勢力標語**：「凡帝國疆土，皆在人類意志之下。」
 - **旗幟圖檔**：`images/factions/E-flag-mxuqu9kb.png`
 
-## 所屬角色
+## 所屬英雄
 
-- [E001 盧修斯 (Lucius)](../characters/E001.md)：禁衛軍團長
-- [E002 伊蓮娜 (Elena)](../characters/E002.md)：戰地軍醫官
-- [E003 艾薇亞娜 (Aviana)](../characters/E003.md)：帝國指揮官
-- [E004 雷蒙德 (Raymond)](../characters/E004.md)：重火力軍官
-- [E005 薇絲帕 (Vespera)](../characters/E005.md)：暗殺者
+- [E001 盧修斯 (Lucius)](../heroes/E001.md)：禁衛軍團長
+- [E002 伊蓮娜 (Elena)](../heroes/E002.md)：戰地軍醫官
+- [E003 艾薇亞娜 (Aviana)](../heroes/E003.md)：帝國指揮官
+- [E004 雷蒙德 (Raymond)](../heroes/E004.md)：重火力軍官
+- [E005 薇絲帕 (Vespera)](../heroes/E005.md)：暗殺者

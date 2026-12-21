@@ -1,4 +1,4 @@
-# NoneReturnAlone｜完整遊戲角色與系統設計手冊
+# NoneReturnAlone｜完整遊戲英雄與系統設計手冊
 
 - **版本**：V1.2
 - **最後更新**：2026-12-21T14:15:00.654Z
@@ -19,14 +19,14 @@
 - **勢力標語**：「只要還有人尚未歸來，守望便不會結束。」
 - **旗幟圖檔**：`images/factions/M-flag-v2.png`
 
-### 所屬角色
+### 所屬英雄
 
-- [M001 雅典娜 (Athena)](../characters/M001.md)：守護聖騎
-- [M002 赫斯提亞 (Hestia)](../characters/M002.md)：修女
-- [M003 阿爾忒彌斯 (Artemis)](../characters/M003.md)：雪原遊俠
-- [M004 赫卡忒 (Hecate)](../characters/M004.md)：幽夜觀星者
-- [M005 阿瑞斯 (Ares)](../characters/M005.md)：先鋒
-- [M006 珀爾修斯 (Perseus)](../characters/M006.md)：魔法劍士
+- [M001 雅典娜 (Athena)](../heroes/M001.md)：守護聖騎
+- [M002 赫斯提亞 (Hestia)](../heroes/M002.md)：修女
+- [M003 阿爾忒彌斯 (Artemis)](../heroes/M003.md)：雪原遊俠
+- [M004 赫卡忒 (Hecate)](../heroes/M004.md)：幽夜觀星者
+- [M005 阿瑞斯 (Ares)](../heroes/M005.md)：先鋒
+- [M006 珀爾修斯 (Perseus)](../heroes/M006.md)：魔法劍士
 
 ## E｜黑曜帝國 (Obsidian Empire)
 - **象徵**：黑狼
@@ -39,13 +39,13 @@
 - **勢力標語**：「凡帝國疆土，皆在人類意志之下。」
 - **旗幟圖檔**：`images/factions/E-flag-mxuqu9kb.png`
 
-### 所屬角色
+### 所屬英雄
 
-- [E001 盧修斯 (Lucius)](../characters/E001.md)：禁衛軍團長
-- [E002 伊蓮娜 (Elena)](../characters/E002.md)：戰地軍醫官
-- [E003 艾薇亞娜 (Aviana)](../characters/E003.md)：帝國指揮官
-- [E004 雷蒙德 (Raymond)](../characters/E004.md)：重火力軍官
-- [E005 薇絲帕 (Vespera)](../characters/E005.md)：暗殺者
+- [E001 盧修斯 (Lucius)](../heroes/E001.md)：禁衛軍團長
+- [E002 伊蓮娜 (Elena)](../heroes/E002.md)：戰地軍醫官
+- [E003 艾薇亞娜 (Aviana)](../heroes/E003.md)：帝國指揮官
+- [E004 雷蒙德 (Raymond)](../heroes/E004.md)：重火力軍官
+- [E005 薇絲帕 (Vespera)](../heroes/E005.md)：暗殺者
 
 ## D｜蒼龍島 (Azure Dragon Isle)
 - **象徵**：蒼龍
@@ -58,13 +58,13 @@
 - **勢力標語**：「山河有脈，天地有序。逆其道者，必受其殃。」
 - **旗幟圖檔**：`images/factions/D-flag-v2.png`
 
-### 所屬角色
+### 所屬英雄
 
-- [D001 墨鳶](../characters/D001.md)：巾幗女將
-- [D002 慕容雨](../characters/D002.md)：藥王谷聖女
-- [D003 玄微](../characters/D003.md)：符陣師
-- [D004 白無痕](../characters/D004.md)：劍客
-- [D005 唐嵐](../characters/D005.md)：墨家唐門機關
+- [D001 墨鳶](../heroes/D001.md)：巾幗女將
+- [D002 慕容雨](../heroes/D002.md)：藥王谷聖女
+- [D003 玄微](../heroes/D003.md)：符陣師
+- [D004 白無痕](../heroes/D004.md)：劍客
+- [D005 唐嵐](../heroes/D005.md)：墨家唐門機關
 
 ## G｜灰隼公會 (Ashfalcon Guild)
 - **象徵**：獵鷹
@@ -77,19 +77,19 @@
 - **勢力標語**：「死人領不了錢，所以記得活著回來。」
 - **旗幟圖檔**：`images/factions/G-flag-mxuqum1g.png`
 
-### 所屬角色
+### 所屬英雄
 
-- [G001 布蘭登 (Bram)](../characters/G001.md)：鎖鏈格鬥家
-- [G002 未命名](../characters/G002.md)：鍊金術師
-- [G003 未命名](../characters/G003.md)
-- [G004 未命名](../characters/G004.md)
-- [G005 卡爾 (Kael)](../characters/G005.md)：賞金獵手
+- [G001 布蘭登 (Bram)](../heroes/G001.md)：鎖鏈格鬥家
+- [G002 未命名](../heroes/G002.md)：鍊金術師
+- [G003 未命名](../heroes/G003.md)
+- [G004 未命名](../heroes/G004.md)
+- [G005 卡爾 (Kael)](../heroes/G005.md)：賞金獵手
 
 ---
 
-# 角色總覽表
+# 英雄總覽表
 
-| ID | 角色名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |
+| ID | 英雄名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |
 |---|---|---|---|---|---|---|---|---|---|
 | M001 | 雅典娜 | Athena | 密涅瓦修會 | 守護聖騎 | 守護者 (Guardian) | 女 (Female) | 討論中 | 劍盾 | 舉盾展開屏障，掩護身後隊友。 |
 | M002 | 赫斯提亞 | Hestia | 密涅瓦修會 | 修女 | 救贖使 (Redeemer) | 女 (Female) | 討論中 | 神聖權杖 | 範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制 |
@@ -126,8 +126,8 @@
 - **玩法簡介**：舉盾展開屏障，掩護身後隊友。
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/M001-portrait-mxxcwr82.png`
-- [立繪 / Portrait] `images/characters/M001-portrait-mxxcwr82.png`
+- **封面立繪**：`images/heroes/M001-portrait-mxxcwr82.png`
+- [立繪 / Portrait] `images/heroes/M001-portrait-mxxcwr82.png`
 
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：152 (25) ｜ **身高(cm)**：180
@@ -230,8 +230,8 @@
 - **玩法簡介**：範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/M002-portrait-mxx6l2hi.png`
-- [立繪 / Portrait] `images/characters/M002-portrait-mxx6l2hi.png`
+- **封面立繪**：`images/heroes/M002-portrait-mxx6l2hi.png`
+- [立繪 / Portrait] `images/heroes/M002-portrait-mxx6l2hi.png`
 
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：143 (24) ｜ **身高(cm)**：160
@@ -278,8 +278,8 @@
 - **玩法簡介**：—
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/M003-portrait-mxx6l6fl.png`
-- [立繪 / Portrait] `images/characters/M003-portrait-mxx6l6fl.png`
+- **封面立繪**：`images/heroes/M003-portrait-mxx6l6fl.png`
+- [立繪 / Portrait] `images/heroes/M003-portrait-mxx6l6fl.png`
 
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：128 (23) ｜ **身高(cm)**：169
@@ -328,8 +328,8 @@
 - **玩法簡介**：—
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/M004-portrait-mxx6lc0c.png`
-- [立繪 / Portrait] `images/characters/M004-portrait-mxx6lc0c.png`
+- **封面立繪**：`images/heroes/M004-portrait-mxx6lc0c.png`
+- [立繪 / Portrait] `images/heroes/M004-portrait-mxx6lc0c.png`
 
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：164 (26) ｜ **身高(cm)**：174
@@ -373,8 +373,8 @@
 - **玩法簡介**：—
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/M005-portrait-mxx6lnnk.png`
-- [立繪 / Portrait] `images/characters/M005-portrait-mxx6lnnk.png`
+- **封面立繪**：`images/heroes/M005-portrait-mxx6lnnk.png`
+- [立繪 / Portrait] `images/heroes/M005-portrait-mxx6lnnk.png`
 
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：183 (28) ｜ **身高(cm)**：194
@@ -415,8 +415,8 @@
 - **玩法簡介**：「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/M006-portrait-mxx6ljkt.png`
-- [立繪 / Portrait] `images/characters/M006-portrait-mxx6ljkt.png`
+- **封面立繪**：`images/heroes/M006-portrait-mxx6ljkt.png`
+- [立繪 / Portrait] `images/heroes/M006-portrait-mxx6ljkt.png`
 
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：117 (22) ｜ **身高(cm)**：183
@@ -455,8 +455,8 @@
 - **玩法簡介**：—
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/E001-portrait-mxx6luft.png`
-- [立繪 / Portrait] `images/characters/E001-portrait-mxx6luft.png`
+- **封面立繪**：`images/heroes/E001-portrait-mxx6luft.png`
+- [立繪 / Portrait] `images/heroes/E001-portrait-mxx6luft.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -496,8 +496,8 @@
 - **玩法簡介**：—
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/E002-portrait-mxx6lxss.png`
-- [立繪 / Portrait] `images/characters/E002-portrait-mxx6lxss.png`
+- **封面立繪**：`images/heroes/E002-portrait-mxx6lxss.png`
+- [立繪 / Portrait] `images/heroes/E002-portrait-mxx6lxss.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -540,8 +540,8 @@
 - **玩法簡介**：—
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/E003-portrait-mxx6m17t.png`
-- [立繪 / Portrait] `images/characters/E003-portrait-mxx6m17t.png`
+- **封面立繪**：`images/heroes/E003-portrait-mxx6m17t.png`
+- [立繪 / Portrait] `images/heroes/E003-portrait-mxx6m17t.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -581,8 +581,8 @@
 - **玩法簡介**：—
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/E004-portrait-mxx6m44z.png`
-- [立繪 / Portrait] `images/characters/E004-portrait-mxx6m44z.png`
+- **封面立繪**：`images/heroes/E004-portrait-mxx6m44z.png`
+- [立繪 / Portrait] `images/heroes/E004-portrait-mxx6m44z.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -625,8 +625,8 @@
 - **玩法簡介**：—
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/E005-portrait-mxx6m7tb.png`
-- [立繪 / Portrait] `images/characters/E005-portrait-mxx6m7tb.png`
+- **封面立繪**：`images/heroes/E005-portrait-mxx6m7tb.png`
+- [立繪 / Portrait] `images/heroes/E005-portrait-mxx6m7tb.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -666,8 +666,8 @@
 - **玩法簡介**：有戰意值
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/D001-portrait-mxx6maaf.png`
-- [立繪 / Portrait] `images/characters/D001-portrait-mxx6maaf.png`
+- **封面立繪**：`images/heroes/D001-portrait-mxx6maaf.png`
+- [立繪 / Portrait] `images/heroes/D001-portrait-mxx6maaf.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -716,8 +716,8 @@
 - **玩法簡介**：優雅靈動
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/D002-portrait-mxx6me8w.png`
-- [立繪 / Portrait] `images/characters/D002-portrait-mxx6me8w.png`
+- **封面立繪**：`images/heroes/D002-portrait-mxx6me8w.png`
+- [立繪 / Portrait] `images/heroes/D002-portrait-mxx6me8w.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -760,8 +760,8 @@
 - **玩法簡介**：以符陣提供團隊加速與護盾、用定身符控場
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/D003-portrait-mxx6mg4h.png`
-- [立繪 / Portrait] `images/characters/D003-portrait-mxx6mg4h.png`
+- **封面立繪**：`images/heroes/D003-portrait-mxx6mg4h.png`
+- [立繪 / Portrait] `images/heroes/D003-portrait-mxx6mg4h.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -804,8 +804,8 @@
 - **玩法簡介**：講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/D004-portrait-mxx6mic8.png`
-- [立繪 / Portrait] `images/characters/D004-portrait-mxx6mic8.png`
+- **封面立繪**：`images/heroes/D004-portrait-mxx6mic8.png`
+- [立繪 / Portrait] `images/heroes/D004-portrait-mxx6mic8.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -848,8 +848,8 @@
 - **玩法簡介**：墨家 / 唐門風格
 
 ## 視覺與圖庫
-- **封面立繪**：`images/characters/D005-portrait-mxx6mms0.png`
-- [立繪 / Portrait] `images/characters/D005-portrait-mxx6mms0.png`
+- **封面立繪**：`images/heroes/D005-portrait-mxx6mms0.png`
+- [立繪 / Portrait] `images/heroes/D005-portrait-mxx6mms0.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
