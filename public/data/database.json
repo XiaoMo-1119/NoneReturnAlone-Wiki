@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "角色設計手冊｜勢力、角色、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-21T07:01:31.464Z",
+    "updatedAt": "2026-12-21T11:19:21.754Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -369,7 +369,7 @@
       "gameplaySummary": "範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制",
       "gender": "Female",
       "sortOrder": 1,
-      "coverImage": "",
+      "coverImage": "images/characters/M002-portrait-mxx6l2hi.png",
       "gallery": [],
       "profile": {
         "race": "精靈",
@@ -448,7 +448,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/M002-portrait-mxx6l2hi.png",
         "front": "",
         "left": "",
         "right": "",
@@ -468,7 +468,7 @@
       "gameplaySummary": "",
       "gender": "Female",
       "sortOrder": 2,
-      "coverImage": "",
+      "coverImage": "images/characters/M003-portrait-mxx6l6fl.png",
       "gallery": [],
       "profile": {
         "race": "精靈",
@@ -553,7 +553,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/M003-portrait-mxx6l6fl.png",
         "front": "",
         "left": "",
         "right": "",
@@ -573,7 +573,7 @@
       "gameplaySummary": "",
       "gender": "Female",
       "sortOrder": 3,
-      "coverImage": "",
+      "coverImage": "images/characters/M004-portrait-mxx6lc0c.png",
       "gallery": [],
       "profile": {
         "race": "精靈",
@@ -628,7 +628,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/M004-portrait-mxx6lc0c.png",
         "front": "",
         "left": "",
         "right": "",
@@ -648,7 +648,7 @@
       "gameplaySummary": "",
       "gender": "Male",
       "sortOrder": 4,
-      "coverImage": "",
+      "coverImage": "images/characters/M005-portrait-mxx6lnnk.png",
       "gallery": [],
       "profile": {
         "race": "精靈",
@@ -694,7 +694,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/M005-portrait-mxx6lnnk.png",
         "front": "",
         "left": "",
         "right": "",
@@ -714,7 +714,7 @@
       "gameplaySummary": "「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。",
       "gender": "Male",
       "sortOrder": 5,
-      "coverImage": "",
+      "coverImage": "images/characters/M006-portrait-mxx6ljkt.png",
       "gallery": [],
       "profile": {
         "race": "精靈",
@@ -745,7 +745,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/M006-portrait-mxx6ljkt.png",
         "front": "",
         "left": "",
         "right": "",
@@ -765,7 +765,7 @@
       "gameplaySummary": "",
       "gender": "Male",
       "sortOrder": 6,
-      "coverImage": "",
+      "coverImage": "images/characters/E001-portrait-mxx6luft.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -811,7 +811,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/E001-portrait-mxx6luft.png",
         "front": "",
         "left": "",
         "right": "",
@@ -831,7 +831,7 @@
       "gameplaySummary": "",
       "gender": "Female",
       "sortOrder": 7,
-      "coverImage": "",
+      "coverImage": "images/characters/E002-portrait-mxx6lxss.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -918,7 +918,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/E002-portrait-mxx6lxss.png",
         "front": "",
         "left": "",
         "right": "",
@@ -938,7 +938,7 @@
       "gameplaySummary": "",
       "gender": "Female",
       "sortOrder": 8,
-      "coverImage": "",
+      "coverImage": "images/characters/E003-portrait-mxx6m17t.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -984,7 +984,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/E003-portrait-mxx6m17t.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1004,7 +1004,7 @@
       "gameplaySummary": "",
       "gender": "Male",
       "sortOrder": 9,
-      "coverImage": "",
+      "coverImage": "images/characters/E004-portrait-mxx6m44z.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1064,7 +1064,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/E004-portrait-mxx6m44z.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1084,7 +1084,7 @@
       "gameplaySummary": "",
       "gender": "Female",
       "sortOrder": 10,
-      "coverImage": "",
+      "coverImage": "images/characters/E005-portrait-mxx6m7tb.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1130,7 +1130,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/E005-portrait-mxx6m7tb.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1150,7 +1150,7 @@
       "gameplaySummary": "有戰意值",
       "gender": "Female",
       "sortOrder": 11,
-      "coverImage": "",
+      "coverImage": "images/characters/D001-portrait-mxx6maaf.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1227,7 +1227,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/D001-portrait-mxx6maaf.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1247,7 +1247,7 @@
       "gameplaySummary": "優雅靈動",
       "gender": "Female",
       "sortOrder": 12,
-      "coverImage": "",
+      "coverImage": "images/characters/D002-portrait-mxx6me8w.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1302,7 +1302,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/D002-portrait-mxx6me8w.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1322,7 +1322,7 @@
       "gameplaySummary": "以符陣提供團隊加速與護盾、用定身符控場",
       "gender": "Male",
       "sortOrder": 13,
-      "coverImage": "",
+      "coverImage": "images/characters/D003-portrait-mxx6mg4h.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1377,7 +1377,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/D003-portrait-mxx6mg4h.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1397,7 +1397,7 @@
       "gameplaySummary": "講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流",
       "gender": "Male",
       "sortOrder": 14,
-      "coverImage": "",
+      "coverImage": "images/characters/D004-portrait-mxx6mic8.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1463,7 +1463,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/D004-portrait-mxx6mic8.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1483,7 +1483,7 @@
       "gameplaySummary": "墨家 / 唐門風格",
       "gender": "Female",
       "sortOrder": 15,
-      "coverImage": "",
+      "coverImage": "images/characters/D005-portrait-mxx6mms0.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1552,7 +1552,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "",
+        "portrait": "images/characters/D005-portrait-mxx6mms0.png",
         "front": "",
         "left": "",
         "right": "",

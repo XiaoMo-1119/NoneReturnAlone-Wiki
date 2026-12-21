@@ -1,7 +1,7 @@
 # NoneReturnAlone｜完整遊戲角色與系統設計手冊
 
 - **版本**：V1.2
-- **最後更新**：2026-12-21T07:01:31.464Z
+- **最後更新**：2026-12-21T11:19:21.754Z
 - **AI 閱讀規則**：請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。
 
 ---
@@ -229,6 +229,10 @@
 - **設計進度**：討論中
 - **玩法簡介**：範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制
 
+## 視覺與圖庫
+- **封面立繪**：`images/characters/M002-portrait-mxx6l2hi.png`
+- [立繪 / Portrait] `images/characters/M002-portrait-mxx6l2hi.png`
+
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：143 (24) ｜ **身高(cm)**：160
 - **髮型與瞳色**：蜜桃粉短髮，髮尾內彎至下巴，蜂蜜色眼睛。
@@ -272,6 +276,10 @@
 - **預設武器**：長弓
 - **設計進度**：討論中
 - **玩法簡介**：—
+
+## 視覺與圖庫
+- **封面立繪**：`images/characters/M003-portrait-mxx6l6fl.png`
+- [立繪 / Portrait] `images/characters/M003-portrait-mxx6l6fl.png`
 
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：128 (23) ｜ **身高(cm)**：169
@@ -319,6 +327,10 @@
 - **設計進度**：討論中
 - **玩法簡介**：—
 
+## 視覺與圖庫
+- **封面立繪**：`images/characters/M004-portrait-mxx6lc0c.png`
+- [立繪 / Portrait] `images/characters/M004-portrait-mxx6lc0c.png`
+
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：164 (26) ｜ **身高(cm)**：174
 - **髮型與瞳色**：墨紫長直髮，齊瀏海，淡紫色眼睛。鬢邊別著金色星軌髮飾。
@@ -360,6 +372,10 @@
 - **設計進度**：討論中
 - **玩法簡介**：—
 
+## 視覺與圖庫
+- **封面立繪**：`images/characters/M005-portrait-mxx6lnnk.png`
+- [立繪 / Portrait] `images/characters/M005-portrait-mxx6lnnk.png`
+
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：183 (28) ｜ **身高(cm)**：194
 - **髮型與瞳色**：赤銅色短髮向後梳起，琥珀色眼睛，一側眉毛有道缺口，膚色古銅。
@@ -398,6 +414,10 @@
 - **設計進度**：討論中
 - **玩法簡介**：「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。
 
+## 視覺與圖庫
+- **封面立繪**：`images/characters/M006-portrait-mxx6ljkt.png`
+- [立繪 / Portrait] `images/characters/M006-portrait-mxx6ljkt.png`
+
 ## 人物設定
 - **種族**：精靈 ｜ **年齡**：117 (22) ｜ **身高(cm)**：183
 - **髮型與瞳色**：藍黑色短髮自然微捲，額前碎髮略顯凌亂，海藍色眼睛。
@@ -433,6 +453,10 @@
 - **預設武器**：巨劍
 - **設計進度**：討論中
 - **玩法簡介**：—
+
+## 視覺與圖庫
+- **封面立繪**：`images/characters/E001-portrait-mxx6luft.png`
+- [立繪 / Portrait] `images/characters/E001-portrait-mxx6luft.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -470,6 +494,10 @@
 - **預設武器**：藥劑步槍
 - **設計進度**：討論中
 - **玩法簡介**：—
+
+## 視覺與圖庫
+- **封面立繪**：`images/characters/E002-portrait-mxx6lxss.png`
+- [立繪 / Portrait] `images/characters/E002-portrait-mxx6lxss.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -511,6 +539,10 @@
 - **設計進度**：討論中
 - **玩法簡介**：—
 
+## 視覺與圖庫
+- **封面立繪**：`images/characters/E003-portrait-mxx6m17t.png`
+- [立繪 / Portrait] `images/characters/E003-portrait-mxx6m17t.png`
+
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
 - **髮型與瞳色**：—
@@ -547,6 +579,10 @@
 - **預設武器**：狙擊步槍
 - **設計進度**：討論中
 - **玩法簡介**：—
+
+## 視覺與圖庫
+- **封面立繪**：`images/characters/E004-portrait-mxx6m44z.png`
+- [立繪 / Portrait] `images/characters/E004-portrait-mxx6m44z.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -588,6 +624,10 @@
 - **設計進度**：討論中
 - **玩法簡介**：—
 
+## 視覺與圖庫
+- **封面立繪**：`images/characters/E005-portrait-mxx6m7tb.png`
+- [立繪 / Portrait] `images/characters/E005-portrait-mxx6m7tb.png`
+
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
 - **髮型與瞳色**：—
@@ -624,6 +664,10 @@
 - **預設武器**：方天畫戟
 - **設計進度**：討論中
 - **玩法簡介**：有戰意值
+
+## 視覺與圖庫
+- **封面立繪**：`images/characters/D001-portrait-mxx6maaf.png`
+- [立繪 / Portrait] `images/characters/D001-portrait-mxx6maaf.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -671,6 +715,10 @@
 - **設計進度**：討論中
 - **玩法簡介**：優雅靈動
 
+## 視覺與圖庫
+- **封面立繪**：`images/characters/D002-portrait-mxx6me8w.png`
+- [立繪 / Portrait] `images/characters/D002-portrait-mxx6me8w.png`
+
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
 - **髮型與瞳色**：—
@@ -710,6 +758,10 @@
 - **預設武器**：靈符
 - **設計進度**：討論中
 - **玩法簡介**：以符陣提供團隊加速與護盾、用定身符控場
+
+## 視覺與圖庫
+- **封面立繪**：`images/characters/D003-portrait-mxx6mg4h.png`
+- [立繪 / Portrait] `images/characters/D003-portrait-mxx6mg4h.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
@@ -751,6 +803,10 @@
 - **設計進度**：討論中
 - **玩法簡介**：講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
 
+## 視覺與圖庫
+- **封面立繪**：`images/characters/D004-portrait-mxx6mic8.png`
+- [立繪 / Portrait] `images/characters/D004-portrait-mxx6mic8.png`
+
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
 - **髮型與瞳色**：—
@@ -790,6 +846,10 @@
 - **預設武器**：連弩
 - **設計進度**：討論中
 - **玩法簡介**：墨家 / 唐門風格
+
+## 視覺與圖庫
+- **封面立繪**：`images/characters/D005-portrait-mxx6mms0.png`
+- [立繪 / Portrait] `images/characters/D005-portrait-mxx6mms0.png`
 
 ## 人物設定
 - **種族**：人類 ｜ **年齡**：— ｜ **身高(cm)**：—
