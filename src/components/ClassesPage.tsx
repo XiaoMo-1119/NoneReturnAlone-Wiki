@@ -149,8 +149,8 @@ export function ClassesPage({
             <StatTile label="基礎生命值" value={st.hp} unit="HP" />
             <StatTile label="基礎耐力" value={st.stamina} unit="STA" />
             <StatTile label="耐力恢復" value={st.staminaRegen} unit="/s" />
-            <StatTile label="基礎移速" value={st.moveSpeed} unit="m/s" />
-            <StatTile label="衝刺移速" value={st.sprintSpeed} unit="m/s" />
+            <StatTile label="基礎移速（m/s）" value={st.moveSpeed} unit="m/s" />
+            <StatTile label="衝刺移速（m/s）" value={st.sprintSpeed} unit="m/s" />
             <StatTile label="爆擊機率" value={st.critChance} unit="%" />
           </div>
           {st.notes && <p className="mt-3 text-xs text-zinc-400">備註：{st.notes}</p>}
