@@ -31,6 +31,7 @@ import { RosterPage } from './components/RosterPage';
 import { CharacterDetailPage } from './components/CharacterDetailPage';
 import { FactionsPage } from './components/FactionsPage';
 import { FactionDetailPage } from './components/FactionDetailPage';
+import { FactionTabs } from './components/FactionTabs';
 import { AiHubPage } from './components/AiHubPage';
 import { HomePage } from './components/HomePage';
 import { CommandPalette } from './components/CommandPalette';
@@ -45,6 +46,7 @@ type RouteState =
   | { view: 'roster'; faction?: string }
   | { view: 'character'; id: string }
   | { view: 'factions' }
+  | { view: 'factionsManage' }
   | { view: 'faction'; id: string }
   | { view: 'classes'; cls?: string }
   | { view: 'weapons' }
@@ -58,7 +60,7 @@ function parseHash(): RouteState {
     return { view: 'character', id: decodeURIComponent(parts[1]) };
   }
   if (parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: decodeURIComponent(parts[1]) } : { view: 'roster' };
-  if (parts[0] === 'factions') return { view: 'factions' };
+  if (parts[0] === 'factions') return parts[1] === 'manage' ? { view: 'factionsManage' } : { view: 'factions' };
   if (parts[0] === 'weapons') return { view: 'weapons' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
   if (parts[0] === 'ai') return { view: 'ai' };
@@ -371,7 +373,7 @@ export default function App() {
                 onClick={() => navigate('#/weapons')}
               />
               <NavTab
-                active={route.view === 'factions' || route.view === 'faction'}
+                active={route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage'}
                 icon={<Flag className="size-5" />}
                 label="勢力背景"
                 onClick={() => navigate('#/factions')}
@@ -529,7 +531,7 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main key={route.view === 'character' ? `c-${route.id}` : route.view === 'faction' ? `f-${route.id}` : route.view === 'roster' ? `r-${route.faction || ''}` : route.view} className="mx-auto w-full max-w-7xl flex-1 animate-fade-in px-4 py-6 pb-24 sm:px-6 md:pb-10">
+      <main key={route.view === 'character' ? `c-${route.id}` : route.view === 'faction' ? 'factions' : route.view === 'roster' ? `r-${route.faction || ''}` : route.view} className="mx-auto w-full max-w-7xl flex-1 animate-fade-in px-4 py-6 pb-24 sm:px-6 md:pb-10">
         {loading ? (
           <div className="space-y-4 py-12">
             <div className="h-8 w-48 animate-pulse rounded-lg bg-zinc-900" />
@@ -616,7 +618,7 @@ export default function App() {
             onQueueUpload={queueUpload}
             onUpdateWeapons={(next) => setDb((prev) => (prev ? { ...prev, weapons: next } : prev))}
           />
-        ) : route.view === 'factions' ? (
+        ) : route.view === 'factionsManage' ? (
           <FactionsPage
             factions={db.factions}
             characters={db.characters}
@@ -629,11 +631,25 @@ export default function App() {
             onUpdateFactions={updateFactions}
             onQueueUpload={queueUpload}
           />
-        ) : route.view === 'faction' ? (
+        ) : route.view === 'faction' || route.view === 'factions' ? (
           (() => {
-            const f = db.factions.find((x) => x.id === route.id);
+            const sortedFactions = [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder);
+            const f = route.view === 'faction' ? db.factions.find((x) => x.id === route.id) : sortedFactions[0];
             return f ? (
+              <div className="space-y-6">
+              <FactionTabs
+                factions={sortedFactions}
+                current={f.id}
+                isEditorMode={isEditorMode}
+                onManage={() => navigate('#/factions/manage')}
+                onSelect={(id) => {
+                  window.history.replaceState(null, '', `#/faction/${encodeURIComponent(id)}`);
+                  setRoute({ view: 'faction', id });
+                }}
+              />
               <FactionDetailPage
+                key={f.id}
+                embedded
                 faction={f}
                 factions={db.factions}
                 characters={db.characters}
@@ -645,9 +661,10 @@ export default function App() {
                 onQueueUpload={queueUpload}
                 onNavigate={navigate}
               />
+              </div>
             ) : (
               <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center">
-                <p className="text-sm text-zinc-300">找不到勢力「{route.id}」。</p>
+                <p className="text-sm text-zinc-300">找不到勢力「{route.view === 'faction' ? route.id : ''}」。</p>
                 <button
                   type="button"
                   onClick={() => navigate('#/factions')}
@@ -739,7 +756,7 @@ export default function App() {
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
               { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: route.view === 'classes' },
               { key: 'weapons', hash: '#/weapons', label: '武器', icon: Swords, active: route.view === 'weapons' },
-              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' },
+              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage' },
               {
                 key: 'roster',
                 hash: '#/roster',

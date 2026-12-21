@@ -45,6 +45,7 @@ export function FactionDetailPage({
   onUpdateFaction,
   onQueueUpload,
   onNavigate,
+  embedded = false,
 }: {
   faction: FactionRecord;
   factions: FactionRecord[];
@@ -54,6 +55,8 @@ export function FactionDetailPage({
   onUpdateFaction: (next: FactionRecord) => void;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
   onNavigate: (hash: string) => void;
+  /** 嵌在勢力分頁下：隱藏返回與上一個／下一個按鈕 */
+  embedded?: boolean;
 }) {
   const accent = faction.accentColor || '#22d3ee';
   const flagUrl = resolveAssetUrl(faction.flagImage, pendingUploads);
@@ -117,7 +120,7 @@ export function FactionDetailPage({
       {/* Sticky sub-nav */}
       <div className="sticky top-16 z-20 -mx-4 border-b border-white/5 bg-zinc-950/80 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className={cn('flex items-center gap-2', embedded && 'hidden')}>
             <button
               type="button"
               onClick={() => onNavigate('#/factions')}
