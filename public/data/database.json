@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "角色設計手冊｜勢力、角色、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-21T11:19:21.754Z",
+    "updatedAt": "2026-12-21T11:48:25.626Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -2047,6 +2047,144 @@
       "operation": "資料來源",
       "location": "角色設計想法草書.csv、角色設計討論",
       "instruction": "原稿中的雙定位依書寫順序拆為主、副欄。角色進度是整理時的判斷。角色總覽以原稿為主，雅典娜的技能與數值保留為測試提案。"
+    }
+  ],
+  "classes": [
+    {
+      "id": "Guardian",
+      "summary": "團隊最穩固的正面防線，專精承傷、防禦掩護與仇恨掌控。能以格擋、屏障與嘲諷擋下正面狂潮，在危機與倒地救援時為隊友撐出關鍵的安全空間。",
+      "stats": {
+        "hp": "200",
+        "stamina": "200",
+        "staminaRegen": "60",
+        "sprintSpeed": "6.0",
+        "uniqueResource": "",
+        "resourceIcon": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "critChance": "2.5",
+        "damageReduction": "25",
+        "notes": ""
+      }
+    },
+    {
+      "id": "Conqueror",
+      "summary": "以攻代守的侵略型前排，擅長強行突入、破陣壓制與打斷敵軍節奏。能頂著火力撕開盾陣、硬扛重壓並分擔前線壓力，為隊伍強行搶下推進主導權。",
+      "stats": {
+        "hp": "200",
+        "stamina": "150",
+        "staminaRegen": "50",
+        "sprintSpeed": "6.2",
+        "uniqueResource": "戰意",
+        "resourceIcon": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "critChance": "5",
+        "damageReduction": "10",
+        "notes": ""
+      }
+    },
+    {
+      "id": "Duelist",
+      "summary": "講究精準操作與攻防節奏的正面近戰輸出。透過俐落閃避、招架反擊與高頻連段緊咬精英與首領，在刀尖上持續打出壓倒性的單體壓制力。",
+      "stats": {
+        "hp": "150",
+        "stamina": "150",
+        "staminaRegen": "75",
+        "sprintSpeed": "6.2",
+        "uniqueResource": "",
+        "resourceIcon": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "critChance": "7.5",
+        "damageReduction": "0",
+        "notes": ""
+      }
+    },
+    {
+      "id": "Predator",
+      "summary": "具備極致機動與瞬間爆發的側翼收割手。專職繞過前排防線、迅速斬首後排弓手、法師與增援目標，在敵軍反應過來前完成獵殺並撤離險境。",
+      "stats": {
+        "hp": "100",
+        "stamina": "150",
+        "staminaRegen": "100",
+        "sprintSpeed": "6.2",
+        "uniqueResource": "",
+        "resourceIcon": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "critChance": "10",
+        "damageReduction": "0",
+        "notes": ""
+      }
+    },
+    {
+      "id": "Deadeye",
+      "summary": "專精距離掌控與精準弱點打擊的遠程物理輸出。能從遠處穩定點殺高危精英與指揮官，以俐落的射擊與裝填節奏持續瓦解敵方關鍵威脅。",
+      "stats": {
+        "hp": "100",
+        "stamina": "100",
+        "staminaRegen": "50",
+        "sprintSpeed": "6.0",
+        "uniqueResource": "",
+        "resourceIcon": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "critChance": "10",
+        "damageReduction": "0",
+        "notes": ""
+      }
+    },
+    {
+      "id": "Arcanist",
+      "summary": "掌控大範圍術式與元素壓制的遠程法術核心。擅長以爆發火力清剿成群怪潮、配合區域控場封鎖戰場，在隊友掩護下傾瀉毀滅性的範圍傷害。",
+      "stats": {
+        "hp": "100",
+        "stamina": "50",
+        "staminaRegen": "50",
+        "sprintSpeed": "6.0",
+        "uniqueResource": "魔力",
+        "resourceIcon": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "critChance": "10",
+        "damageReduction": "0",
+        "notes": ""
+      }
+    },
+    {
+      "id": "Redeemer",
+      "summary": "維繫隊伍命脈的生存後盾，專精穩定治療、護盾防護與異常驅散。能在高壓消耗戰與首領連擊中穩住全隊血線，並大幅提升倒地救援的容錯率。",
+      "stats": {
+        "hp": "120",
+        "stamina": "100",
+        "staminaRegen": "50",
+        "sprintSpeed": "6.0",
+        "uniqueResource": "",
+        "resourceIcon": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "critChance": "2.5",
+        "damageReduction": "0",
+        "notes": ""
+      }
+    },
+    {
+      "id": "Tactician",
+      "summary": "主導戰局節奏的戰場指揮支援，擅長團隊增益、敵方削弱與陣地控場。能透過戰術部署放大隊友戰力、切斷敵軍增援與包夾，將混亂戰局轉化為己方優勢。",
+      "stats": {
+        "hp": "120",
+        "stamina": "100",
+        "staminaRegen": "50",
+        "sprintSpeed": "6.2",
+        "uniqueResource": "",
+        "resourceIcon": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "critChance": "2.5",
+        "damageReduction": "0",
+        "notes": ""
+      }
     }
   ]
 }
