@@ -362,10 +362,19 @@ export function HomePage({
                 <div className="relative min-w-0">
                   <div className="truncate font-serif text-base font-bold text-zinc-50">{f.name}</div>
                   <div
-                    className="mt-0.5 line-clamp-2 min-h-[1.72rem] font-display text-[0.625rem] leading-snug tracking-[0.2em] uppercase"
+                    className="mt-0.5 font-display text-[0.625rem] leading-snug tracking-[0.2em] uppercase"
                     style={{ color: accent }}
                   >
-                    {f.englishName || f.id}
+                    {/* 英文名固定分兩行：第一個字一行，其餘一行 */}
+                    {(() => {
+                      const [first, ...rest] = (f.englishName || f.id).trim().split(/\s+/);
+                      return (
+                        <>
+                          <span className="block truncate">{first}</span>
+                          <span className="block min-h-[1em] truncate">{rest.join(' ')}</span>
+                        </>
+                      );
+                    })()}
                   </div>
                 </div>
               </button>
