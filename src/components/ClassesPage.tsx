@@ -1,0 +1,276 @@
+import { useState } from 'react';
+import { BookOpen, Pencil, Sparkles, Swords } from 'lucide-react';
+import { cn } from '../lib/cn';
+import {
+  CLASS_META,
+  CLASS_OPTIONS,
+  emptyClassRecord,
+  type CharacterStats,
+  type ClassRecord,
+  type ClassType,
+} from '../types/schema';
+import { ClassIcon } from './ClassIcon';
+import { Field, inputClass, Modal } from './ui';
+
+type ClassKey = Exclude<ClassType, ''>;
+
+/** 職業總覽：頂部 8 個職業大分頁，可隨時切換 */
+export function ClassesPage({
+  selected,
+  onSelect,
+  classes,
+  isEditorMode,
+  onUpdateClass,
+}: {
+  selected?: string;
+  onSelect: (cls: ClassKey) => void;
+  classes: ClassRecord[];
+  isEditorMode: boolean;
+  onUpdateClass: (rec: ClassRecord) => void;
+}) {
+  const current: ClassKey = CLASS_OPTIONS.includes(selected as ClassKey) ? (selected as ClassKey) : CLASS_OPTIONS[0];
+  const meta = CLASS_META[current];
+  const rec = classes.find((c) => c.id === current) || emptyClassRecord(current);
+  const st = rec.stats;
+  const [draft, setDraft] = useState<ClassRecord | null>(null);
+
+  return (
+    <div className="space-y-6">
+      {/* 8 個職業分頁 */}
+      <div
+        role="tablist"
+        aria-label="職業"
+        className="panel grid grid-cols-4 gap-1 rounded-2xl p-1.5 lg:grid-cols-8"
+      >
+        {CLASS_OPTIONS.map((cls) => {
+          const m = CLASS_META[cls];
+          const active = cls === current;
+          return (
+            <button
+              key={cls}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onSelect(cls)}
+              style={
+                active
+                  ? {
+                      color: m.color,
+                      backgroundColor: `${m.color}1f`,
+                      boxShadow: `inset 0 0 0 1px ${m.color}99, 0 10px 30px -14px ${m.color}`,
+                    }
+                  : undefined
+              }
+              className={cn(
+                'group flex flex-col items-center gap-1.5 rounded-xl px-2 py-3 transition-all duration-200',
+                active ? 'font-semibold' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100'
+              )}
+            >
+              <ClassIcon
+                cls={cls}
+                className={cn(
+                  'size-10 transition-all duration-200 sm:size-12',
+                  active ? 'scale-105' : 'opacity-60 grayscale-[35%] group-hover:opacity-100 group-hover:grayscale-0'
+                )}
+              />
+              <span className="text-sm sm:text-base">{m.zh}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 選中職業 */}
+      <section
+        key={current}
+        role="tabpanel"
+        style={{ ['--accent' as string]: meta.color }}
+        className="panel relative animate-fade-in overflow-hidden rounded-2xl"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-32 -left-24 size-96 rounded-full opacity-20 blur-3xl"
+          style={{ backgroundColor: meta.color }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-px"
+          style={{ background: `linear-gradient(90deg, transparent, ${meta.color}, transparent)` }}
+        />
+
+        <div className="relative flex flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:items-center sm:px-10 sm:py-10">
+          <ClassIcon cls={current} className="size-28 drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] sm:size-36" />
+          <div className="text-center sm:text-left">
+            <p className="font-display text-xs tracking-[0.35em] text-zinc-400 uppercase">{meta.en}</p>
+            <h1 className="mt-1 font-serif text-4xl font-bold tracking-wide sm:text-5xl" style={{ color: meta.color }}>
+              {meta.zh}
+            </h1>
+            <p
+              className={cn(
+                'mt-3 max-w-xl text-pretty text-sm leading-relaxed whitespace-pre-line',
+                rec.summary ? 'text-zinc-300' : 'text-zinc-500'
+              )}
+            >
+              {rec.summary || '職業定位與玩法簡介尚未填寫。'}
+            </p>
+          </div>
+          {isEditorMode && (
+            <button
+              type="button"
+              onClick={() => setDraft({ ...rec, stats: { ...rec.stats } })}
+              className="inline-flex items-center gap-1.5 self-center rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60 sm:absolute sm:top-6 sm:right-6"
+            >
+              <Pencil className="size-3.5" />
+              編輯職業
+            </button>
+          )}
+        </div>
+
+        {/* 基礎數值 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <h2 className="mb-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+            基礎數值
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <StatTile label="基礎生命值" value={st.hp} unit="HP" />
+            <StatTile label="耐力上限" value={st.stamina} unit="STA" />
+            <StatTile label="閃避消耗" value={st.dodgeCost} unit="STA" />
+            <StatTile label="專屬資源" value={st.uniqueResource} unit={st.resourceMax ? `上限 ${st.resourceMax}` : ''} text />
+          </div>
+          {(st.resourceRule || st.notes) && (
+            <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 text-sm">
+              {st.resourceRule && <p className="text-pretty text-zinc-200">{st.resourceRule}</p>}
+              {st.notes && <p className="mt-1.5 text-xs text-zinc-400">備註：{st.notes}</p>}
+            </div>
+          )}
+        </div>
+
+        <div className="relative grid gap-4 border-t border-white/5 px-6 py-6 sm:px-10 md:grid-cols-3">
+          {[
+            { icon: BookOpen, title: '被動', hint: '職業被動能力' },
+            { icon: Sparkles, title: '技能庫', hint: '6～12 招，開局選 3 招' },
+            { icon: Swords, title: '可用武器', hint: '此職業可裝備的武器' },
+          ].map((s) => (
+            <div key={s.title} className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4">
+              <div className="flex items-center gap-2 text-sm font-semibold text-zinc-200">
+                <s.icon className="size-4" style={{ color: meta.color }} />
+                {s.title}
+              </div>
+              <p className="mt-2 text-xs text-zinc-500">{s.hint}</p>
+              <p className="mt-3 text-xs text-zinc-600">尚未填寫</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {draft && (
+        <Modal
+          open
+          onClose={() => setDraft(null)}
+          title={`編輯職業｜${CLASS_META[draft.id].zh}`}
+          subtitle="空白代表尚無資料，0 代表確定為零。"
+          footer={
+            <>
+              <button
+                type="button"
+                onClick={() => setDraft(null)}
+                className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onUpdateClass(draft);
+                  setDraft(null);
+                }}
+                className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
+              >
+                套用修改
+              </button>
+            </>
+          }
+        >
+          <div className="space-y-3">
+            <Field label="定位與玩法簡介">
+              <textarea
+                rows={3}
+                className={inputClass}
+                value={draft.summary}
+                onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
+              />
+            </Field>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {(
+                [
+                  ['hp', '基礎生命值'],
+                  ['stamina', '耐力上限'],
+                  ['dodgeCost', '閃避消耗'],
+                ] as [keyof CharacterStats, string][]
+              ).map(([k, label]) => (
+                <Field key={k} label={label}>
+                  <input
+                    className={cn(inputClass, 'font-mono')}
+                    value={draft.stats[k]}
+                    onChange={(e) => setDraft({ ...draft, stats: { ...draft.stats, [k]: e.target.value } })}
+                  />
+                </Field>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field label="專屬資源名稱">
+                <input
+                  className={inputClass}
+                  value={draft.stats.uniqueResource}
+                  onChange={(e) => setDraft({ ...draft, stats: { ...draft.stats, uniqueResource: e.target.value } })}
+                  placeholder="例如：聖能、戰意"
+                />
+              </Field>
+              <Field label="資源上限">
+                <input
+                  className={cn(inputClass, 'font-mono')}
+                  value={draft.stats.resourceMax}
+                  onChange={(e) => setDraft({ ...draft, stats: { ...draft.stats, resourceMax: e.target.value } })}
+                />
+              </Field>
+            </div>
+            <Field label="資源規則">
+              <textarea
+                rows={2}
+                className={inputClass}
+                value={draft.stats.resourceRule}
+                onChange={(e) => setDraft({ ...draft, stats: { ...draft.stats, resourceRule: e.target.value } })}
+              />
+            </Field>
+            <Field label="備註">
+              <input
+                className={inputClass}
+                value={draft.stats.notes}
+                onChange={(e) => setDraft({ ...draft, stats: { ...draft.stats, notes: e.target.value } })}
+              />
+            </Field>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+function StatTile({ label, value, unit, text = false }: { label: string; value?: string; unit: string; text?: boolean }) {
+  return (
+    <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
+      <div className="text-[0.6875rem] text-zinc-500">{label}</div>
+      <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
+        <span
+          className={cn(
+            'font-bold',
+            text ? 'text-lg' : 'font-display font-mono text-2xl',
+            value ? 'text-zinc-50' : 'text-zinc-600'
+          )}
+        >
+          {value || '—'}
+        </span>
+        {value && unit && <span className="font-mono text-[0.6875rem] text-zinc-500">{unit}</span>}
+      </div>
+    </div>
+  );
+}
