@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-21T23:21:02.500Z",
+    "updatedAt": "2026-12-21T23:25:12.669Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -1507,7 +1507,7 @@
     {
       "id": "DI01",
       "name": "石鎮嶽",
-      "englishName": "",
+      "englishName": "Zhenyue Shi",
       "title": "",
       "factionId": "DI",
       "classTitle": "金剛武僧",
@@ -1573,7 +1573,7 @@
     {
       "id": "DI02",
       "name": "墨鳶",
-      "englishName": "",
+      "englishName": "Yuan Mo",
       "title": "",
       "factionId": "DI",
       "classTitle": "巾幗女將",
@@ -1670,7 +1670,7 @@
     {
       "id": "DI03",
       "name": "白無痕",
-      "englishName": "",
+      "englishName": "Wuhen Bai",
       "title": "",
       "factionId": "DI",
       "classTitle": "劍客",
@@ -1756,7 +1756,7 @@
     {
       "id": "DI04",
       "name": "夜無聲",
-      "englishName": "",
+      "englishName": "Wusheng Ye",
       "title": "",
       "factionId": "DI",
       "classTitle": "影樓刺客",
@@ -1822,7 +1822,7 @@
     {
       "id": "DI05",
       "name": "唐嵐",
-      "englishName": "",
+      "englishName": "Lan Tang",
       "title": "",
       "factionId": "DI",
       "classTitle": "墨家唐門機關",
@@ -1911,7 +1911,7 @@
     {
       "id": "DI06",
       "name": "洛清霜",
-      "englishName": "",
+      "englishName": "Qingshuang Luo",
       "title": "",
       "factionId": "DI",
       "classTitle": "御劍宗主",
@@ -1977,7 +1977,7 @@
     {
       "id": "DI07",
       "name": "慕容雨",
-      "englishName": "",
+      "englishName": "Yu Murong",
       "title": "",
       "factionId": "DI",
       "classTitle": "藥王谷聖女",
@@ -2052,7 +2052,7 @@
     {
       "id": "DI08",
       "name": "玄微",
-      "englishName": "",
+      "englishName": "Wei Xuan",
       "title": "",
       "factionId": "DI",
       "classTitle": "符陣師",

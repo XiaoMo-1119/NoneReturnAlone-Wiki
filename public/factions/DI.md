@@ -12,11 +12,11 @@
 
 ## 所屬英雄
 
-- [DI01 石鎮嶽](../heroes/DI01.md)：金剛武僧
-- [DI02 墨鳶](../heroes/DI02.md)：巾幗女將
-- [DI03 白無痕](../heroes/DI03.md)：劍客
-- [DI04 夜無聲](../heroes/DI04.md)：影樓刺客
-- [DI05 唐嵐](../heroes/DI05.md)：墨家唐門機關
-- [DI06 洛清霜](../heroes/DI06.md)：御劍宗主
-- [DI07 慕容雨](../heroes/DI07.md)：藥王谷聖女
-- [DI08 玄微](../heroes/DI08.md)：符陣師
+- [DI01 石鎮嶽 (Zhenyue Shi)](../heroes/DI01.md)：金剛武僧
+- [DI02 墨鳶 (Yuan Mo)](../heroes/DI02.md)：巾幗女將
+- [DI03 白無痕 (Wuhen Bai)](../heroes/DI03.md)：劍客
+- [DI04 夜無聲 (Wusheng Ye)](../heroes/DI04.md)：影樓刺客
+- [DI05 唐嵐 (Lan Tang)](../heroes/DI05.md)：墨家唐門機關
+- [DI06 洛清霜 (Qingshuang Luo)](../heroes/DI06.md)：御劍宗主
+- [DI07 慕容雨 (Yu Murong)](../heroes/DI07.md)：藥王谷聖女
+- [DI08 玄微 (Wei Xuan)](../heroes/DI08.md)：符陣師

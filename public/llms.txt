@@ -30,14 +30,14 @@
 - [OE06 維羅妮卡 (Veronica)](./heroes/OE06.md): 黑曜帝國 · 首席魔導技師 · 秘法師 (Arcanist) · 靈感提案 — 遙控浮游砲重排陣列，在交叉掃射與集中轟擊間切換。
 - [OE07 伊蓮娜 (Elena)](./heroes/OE07.md): 黑曜帝國 · 戰地軍醫官 · 救贖使 (Redeemer) · 討論中
 - [OE08 艾薇亞娜 (Aviana)](./heroes/OE08.md): 黑曜帝國 · 帝國指揮官 · 戰術家 (Tactician) · 討論中
-- [DI01 石鎮嶽](./heroes/DI01.md): 潛龍群島 · 金剛武僧 · 守護者 (Guardian) · 靈感提案 — 橫棍架招，以金鐘罩硬接重擊，再掃開逼近隊友的群敵。
-- [DI02 墨鳶](./heroes/DI02.md): 潛龍群島 · 巾幗女將 · 征服者 (Conqueror) · 討論中 — 有戰意值
-- [DI03 白無痕](./heroes/DI03.md): 潛龍群島 · 劍客 · 決鬥家 (Duelist) · 討論中 — 講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
-- [DI04 夜無聲](./heroes/DI04.md): 潛龍群島 · 影樓刺客 · 追獵者 (Predator) · 靈感提案 — 甩出鏈刃勾住目標，借力將自己拉過敵陣，繞背收刃。
-- [DI05 唐嵐](./heroes/DI05.md): 潛龍群島 · 墨家唐門機關 · 神射手 (Deadeye) · 討論中 — 墨家 / 唐門風格
-- [DI06 洛清霜](./heroes/DI06.md): 潛龍群島 · 御劍宗主 · 秘法師 (Arcanist) · 靈感提案 — 以指訣引飛劍離匣，令劍群懸停，再斜落成劍雨封鎖一片區域。
-- [DI07 慕容雨](./heroes/DI07.md): 潛龍群島 · 藥王谷聖女 · 救贖使 (Redeemer) · 討論中 — 優雅靈動
-- [DI08 玄微](./heroes/DI08.md): 潛龍群島 · 符陣師 · 戰術家 (Tactician) · 討論中 — 以符陣提供團隊加速與護盾、用定身符控場
+- [DI01 石鎮嶽 (Zhenyue Shi)](./heroes/DI01.md): 潛龍群島 · 金剛武僧 · 守護者 (Guardian) · 靈感提案 — 橫棍架招，以金鐘罩硬接重擊，再掃開逼近隊友的群敵。
+- [DI02 墨鳶 (Yuan Mo)](./heroes/DI02.md): 潛龍群島 · 巾幗女將 · 征服者 (Conqueror) · 討論中 — 有戰意值
+- [DI03 白無痕 (Wuhen Bai)](./heroes/DI03.md): 潛龍群島 · 劍客 · 決鬥家 (Duelist) · 討論中 — 講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
+- [DI04 夜無聲 (Wusheng Ye)](./heroes/DI04.md): 潛龍群島 · 影樓刺客 · 追獵者 (Predator) · 靈感提案 — 甩出鏈刃勾住目標，借力將自己拉過敵陣，繞背收刃。
+- [DI05 唐嵐 (Lan Tang)](./heroes/DI05.md): 潛龍群島 · 墨家唐門機關 · 神射手 (Deadeye) · 討論中 — 墨家 / 唐門風格
+- [DI06 洛清霜 (Qingshuang Luo)](./heroes/DI06.md): 潛龍群島 · 御劍宗主 · 秘法師 (Arcanist) · 靈感提案 — 以指訣引飛劍離匣，令劍群懸停，再斜落成劍雨封鎖一片區域。
+- [DI07 慕容雨 (Yu Murong)](./heroes/DI07.md): 潛龍群島 · 藥王谷聖女 · 救贖使 (Redeemer) · 討論中 — 優雅靈動
+- [DI08 玄微 (Wei Xuan)](./heroes/DI08.md): 潛龍群島 · 符陣師 · 戰術家 (Tactician) · 討論中 — 以符陣提供團隊加速與護盾、用定身符控場
 - [AG01 葛蕾塔 (Greta)](./heroes/AG01.md): 灰隼公會 · 遺物搬運人 · 守護者 (Guardian) · 靈感提案 — 把棺盾豎成掩體，護住救援位置，再以盾身推開包圍。
 - [AG02 布蘭登 (Bram)](./heroes/AG02.md): 灰隼公會 · 鎖鏈格鬥家 · 征服者 (Conqueror) · 討論中 — 靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。
 - [AG03 朔夜 (Sakuya)](./heroes/AG03.md): 灰隼公會 · 流浪武士 · 決鬥家 (Duelist) · 討論中 — 收刀觀察對方起手，在攻擊將至時拔刀反斬，轉身納刀。
