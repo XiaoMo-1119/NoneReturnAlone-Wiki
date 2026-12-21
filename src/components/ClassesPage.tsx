@@ -4,6 +4,7 @@ import { cn } from '../lib/cn';
 import {
   CLASS_META,
   CLASS_OPTIONS,
+  createClassTreeTemplate,
   emptyClassRecord,
   emptyClassStats,
   type ClassStats,
@@ -14,6 +15,7 @@ import {
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import { WeaponCard } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
+import { TalentGraphCanvas } from './TalentGraphCanvas';
 import { Field, ImageDropzone, inputClass, Modal, resolveAssetUrl } from './ui';
 
 type ClassKey = Exclude<ClassType, ''>;
@@ -191,7 +193,7 @@ export function ClassesPage({
         <div className="relative grid gap-4 border-t border-white/5 px-6 py-6 sm:px-10 md:grid-cols-2">
           {[
             { icon: BookOpen, title: '被動', hint: '職業被動能力' },
-            { icon: Sparkles, title: '技能庫', hint: '6～12 招，開局選 3 招' },
+            { icon: Sparkles, title: '技能庫（Q / E）', hint: '職業小技能池（隨等級解鎖，出發前自由選 2 招）；M5 大招（3 選 1）於下方天賦樹三線選配' },
           ].map((s) => (
             <div key={s.title} className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-zinc-200">
@@ -202,6 +204,21 @@ export function ClassesPage({
               <p className="mt-3 text-xs text-zinc-600">尚未填寫</p>
             </div>
           ))}
+        </div>
+
+        {/* 職業專屬天賦樹（精簡版《暗潮》三路交叉樹） */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <TalentGraphCanvas
+            key={current}
+            tree={rec.talentTree}
+            layout="classTree"
+            accentColor={meta.color}
+            title={`${meta.zh}・職業天賦樹`}
+            subtitle="試點模式：左鍵點亮節點、右鍵／再點退回，自動驗證前置連線、點數上限與光環／大招／基石 3 選 1 互斥（切換大招自動退回舊大招專屬改造）。"
+            isEditorMode={isEditorMode}
+            onCreateTemplate={() => createClassTreeTemplate(current)}
+            onChange={(nextTree) => onUpdateClass({ ...rec, talentTree: nextTree })}
+          />
         </div>
 
         {/* 可用武器：武器頁標記了此職業的武器 */}

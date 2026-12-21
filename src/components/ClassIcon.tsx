@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { CLASS_META, CLASS_OPTIONS, type ClassType } from '../types/schema';
 
-/** 六大職業圖標：使用 public/images/classes/<職業英文>.png（彩色、透明背景） */
+/** 職業圖標以透明邊界置中，另依戟頭與旗桿的視覺重心微調水平位置。 */
 export function ClassIcon({ cls, className }: { cls: ClassType | string; className?: string }) {
   if (!cls || !CLASS_META[cls as Exclude<ClassType, ''>]) return null;
   return (
@@ -12,7 +12,12 @@ export function ClassIcon({ cls, className }: { cls: ClassType | string; classNa
       alt=""
       aria-hidden="true"
       draggable={false}
-      className={cn('size-4 shrink-0 object-contain', className)}
+      className={cn(
+        'size-4 shrink-0 object-contain',
+        cls === 'Conqueror' && '-translate-x-[5.7%]',
+        cls === 'Tactician' && 'translate-x-[6.3%]',
+        className
+      )}
     />
   );
 }
@@ -123,20 +128,6 @@ export function ClassPicker({
               </button>
             );
           })}
-          {value && (
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                onChange?.('');
-                setOpen(false);
-              }}
-              className="mt-1 flex w-full items-center gap-2.5 rounded-md border-t border-zinc-800 px-2.5 py-1.5 text-left text-xs text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
-            >
-              <X className="size-3.5" />
-              清除職業
-            </button>
-          )}
         </div>
       )}
     </div>

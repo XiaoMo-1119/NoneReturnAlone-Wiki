@@ -13,7 +13,7 @@ export type ConflictChoice = 'mine' | 'theirs';
 export interface MergeConflict {
   /** 穩定的路徑字串，用來記住使用者的選擇 */
   key: string;
-  /** 給人看的位置，例如「英雄 M001 雅典娜 › 英雄故事」 */
+  /** 給人看的位置，例如「英雄 MO01 雅典娜 › 英雄故事」 */
   label: string;
   mine: unknown;
   theirs: unknown;
@@ -30,6 +30,7 @@ const TOP_LABELS: Record<string, string> = {
   factions: '勢力',
   classes: '職業',
   weapons: '武器',
+  factionStarMap: '勢力星盤',
   guidelines: '設計規範',
   changelogs: '更新紀錄',
 };
@@ -58,6 +59,14 @@ const FIELD_LABELS: Record<string, string> = {
   weapons: '武器',
   skills: '技能',
   talents: '局外天賦',
+  talentTree: '天賦樹',
+  nodes: '節點',
+  budget: '點數／星槽上限',
+  prereqIds: '前置節點',
+  exclusiveGroup: '互斥群組',
+  effect: '效果',
+  cost: '消耗',
+  maxRank: '最大等級',
   upgrades: '局內強化',
   drafts: '靈感草稿',
   coverImage: '封面圖',

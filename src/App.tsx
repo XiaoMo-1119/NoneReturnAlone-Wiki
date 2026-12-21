@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Bot,
   CheckCircle2,
+  Compass,
   ExternalLink,
   Flag,
   Home,
@@ -39,6 +40,8 @@ import { BrandMark } from './components/ui';
 import { ConflictModal } from './components/ConflictModal';
 import { ClassesPage } from './components/ClassesPage';
 import { WeaponsPage } from './components/WeaponsPage';
+import { heroId, moveHero, resolveFactionId, resolveHeroId } from './lib/heroIds';
+import { StarMapPage } from './components/StarMapPage';
 import { mergeDatabases, type ConflictChoice, type MergeConflict } from './lib/merge';
 
 type RouteState =
@@ -50,6 +53,7 @@ type RouteState =
   | { view: 'faction'; id: string }
   | { view: 'classes'; cls?: string }
   | { view: 'weapons' }
+  | { view: 'starmap' }
   | { view: 'ai' };
 
 function parseHash(): RouteState {
@@ -57,15 +61,16 @@ function parseHash(): RouteState {
   if (!hash || hash === '') return { view: 'home' };
   const parts = hash.split('/');
   if ((parts[0] === 'hero' || parts[0] === 'character') && parts[1]) {
-    return { view: 'character', id: decodeURIComponent(parts[1]) };
+    return { view: 'character', id: resolveHeroId(decodeURIComponent(parts[1])) };
   }
-  if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: decodeURIComponent(parts[1]) } : { view: 'roster' };
+  if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: resolveFactionId(decodeURIComponent(parts[1])) } : { view: 'roster' };
   if (parts[0] === 'factions') return parts[1] === 'manage' ? { view: 'factionsManage' } : { view: 'factions' };
   if (parts[0] === 'weapons') return { view: 'weapons' };
+  if (parts[0] === 'starmap') return { view: 'starmap' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
   if (parts[0] === 'ai') return { view: 'ai' };
   if (parts[0] === 'faction' && parts[1]) {
-    return { view: 'faction', id: decodeURIComponent(parts[1]) };
+    return { view: 'faction', id: resolveFactionId(decodeURIComponent(parts[1])) };
   }
   return { view: 'home' };
 }
@@ -145,10 +150,8 @@ export default function App() {
     let active = true;
     (async () => {
       try {
-        const [localOk, loadedDb] = await Promise.all([
-          checkLocalApiAvailable(),
-          fetchDatabase(loadGitHubConfig()),
-        ]);
+        const localOk = await checkLocalApiAvailable();
+        const loadedDb = await fetchDatabase(localOk ? undefined : loadGitHubConfig());
         if (!active) return;
         setLocalAvailable(localOk);
         // Automatically enable editor mode only if running locally or if user already verified a GitHub token in this browser
@@ -270,14 +273,18 @@ export default function App() {
   };
 
   const updateCharacter = (updated: CharacterRecord) => {
-    setDb((prev) =>
-      prev
-        ? {
-            ...prev,
-            heroes: prev.heroes.map((c) => (c.id === updated.id ? updated : c)),
-          }
-        : prev
-    );
+    const id = heroId(updated.factionId, updated.classType);
+    if (!id || (id !== updated.id && db?.heroes.some(c => c.id === id))) {
+      setToast({ type: 'error', text: id ? id + ' 已有英雄，每個勢力的同一職業限一人。' : '請選擇勢力與職業。' });
+      return false;
+    }
+    const next = moveHero(updated, id);
+    setDb(prev => prev ? {
+      ...prev,
+      heroes: prev.heroes.map(c => c.id === updated.id ? next : c),
+    } : prev);
+    if (id !== updated.id && route.view === 'character') navigate('#/hero/' + encodeURIComponent(id));
+    return true;
   };
 
   const deleteCharacter = (id: string) => {
@@ -321,7 +328,7 @@ export default function App() {
 
   const activeCharacter =
     route.view === 'character' && db
-      ? db.heroes.find((c) => c.id === route.id) || null
+      ? db.heroes.find((c) => c.id === route.id) ?? null
       : null;
 
   const canEdit = localAvailable || Boolean(ghConfig.token);
@@ -371,6 +378,12 @@ export default function App() {
                 icon={<Swords className="size-5" />}
                 label="武器"
                 onClick={() => navigate('#/weapons')}
+              />
+              <NavTab
+                active={route.view === 'starmap'}
+                icon={<Compass className="size-5" />}
+                label="星盤"
+                onClick={() => navigate('#/starmap')}
               />
               <NavTab
                 active={route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage'}
@@ -618,6 +631,13 @@ export default function App() {
             onQueueUpload={queueUpload}
             onUpdateWeapons={(next) => setDb((prev) => (prev ? { ...prev, weapons: next } : prev))}
           />
+        ) : route.view === 'starmap' ? (
+          <StarMapPage
+            starMap={db.factionStarMap}
+            factions={db.factions}
+            isEditorMode={isEditorMode}
+            onUpdateStarMap={(next) => setDb((prev) => (prev ? { ...prev, factionStarMap: next } : prev))}
+          />
         ) : route.view === 'factionsManage' ? (
           <FactionsPage
             factions={db.factions}
@@ -750,12 +770,13 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-6' : 'grid-cols-5')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-7' : 'grid-cols-6')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
               { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: route.view === 'classes' },
               { key: 'weapons', hash: '#/weapons', label: '武器', icon: Swords, active: route.view === 'weapons' },
+              { key: 'starmap', hash: '#/starmap', label: '星盤', icon: Compass, active: route.view === 'starmap' },
               { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage' },
               {
                 key: 'roster',
