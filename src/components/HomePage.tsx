@@ -10,6 +10,7 @@ import {
 } from '../types/schema';
 import { resolveAssetUrl } from './ui';
 import { ClassIcon } from './ClassIcon';
+import { FactionGlyph } from './FactionGlyph';
 
 export const STATUS_BAR: Record<string, string> = {
   已定案: 'bg-emerald-400',
@@ -270,11 +271,57 @@ export function HomePage({
         </div>
       </section>
 
+      {/* ───────── CLASSES ───────── */}
+      <section>
+        <SectionTitle
+          eyebrow="Classes"
+          title="職業一覽"
+          action={
+            <button
+              type="button"
+              onClick={() => onNavigate('#/classes')}
+              className="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200"
+            >
+              完整職業介紹 <ArrowRight className="size-3.5" />
+            </button>
+          }
+        />
+        <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
+          {CLASS_OPTIONS.map((cls) => {
+            const meta = CLASS_META[cls];
+            return (
+              <button
+                key={cls}
+                type="button"
+                onClick={() => onNavigate(`#/classes/${cls}`)}
+                className="group relative flex flex-col items-center gap-2 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/60 px-2 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[color:var(--accent)]"
+                style={{ '--accent': `${meta.color}99` } as React.CSSProperties}
+              >
+                <div
+                  className="absolute inset-0 opacity-30 transition-opacity duration-300 group-hover:opacity-70"
+                  style={{ background: `radial-gradient(100% 70% at 50% 0%, ${meta.color}33, transparent 70%)` }}
+                />
+                <ClassIcon cls={cls} className="relative size-10 transition-transform duration-200 group-hover:scale-110 sm:size-12" />
+                <span className="relative text-center">
+                  <span className="block text-sm font-semibold whitespace-nowrap text-zinc-100 sm:text-base">{meta.zh}</span>
+                  <span
+                    className="block font-display text-[0.625rem] tracking-[0.2em] uppercase"
+                    style={{ color: meta.color }}
+                  >
+                    {meta.en}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* ───────── FACTIONS ───────── */}
       <section>
         <SectionTitle
           eyebrow="Factions"
-          title="四方勢力"
+          title="勢力陣營"
           action={
             <button
               type="button"
@@ -285,9 +332,8 @@ export function HomePage({
             </button>
           }
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
           {sortedFactions.map((f) => {
-            const members = sortedChars.filter((c) => c.factionId === f.id);
             const accent = f.accentColor || '#e4b444';
             const flag = resolveAssetUrl(f.flagImage, pendingUploads);
             return (
@@ -295,71 +341,32 @@ export function HomePage({
                 key={f.id}
                 type="button"
                 onClick={() => onNavigate(`#/faction/${encodeURIComponent(f.id)}`)}
-                className="group relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[color:var(--accent)]"
+                className="group relative flex items-center gap-3 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[color:var(--accent)]"
                 style={{ '--accent': `${accent}99` } as React.CSSProperties}
               >
                 <div
-                  className="absolute inset-0 opacity-40 transition-opacity duration-300 group-hover:opacity-80"
-                  style={{
-                    background: `radial-gradient(120% 70% at 50% 0%, ${accent}33, transparent 70%)`,
-                  }}
+                  className="absolute inset-0 opacity-30 transition-opacity duration-300 group-hover:opacity-70"
+                  style={{ background: `radial-gradient(100% 90% at 0% 50%, ${accent}33, transparent 70%)` }}
                 />
-                {flag && (
-                  <img
-                    src={flag}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-6 -bottom-8 h-44 rotate-12 object-contain opacity-[0.08] transition-all duration-500 group-hover:rotate-6 group-hover:opacity-[0.16]"
-                  />
-                )}
-                <div className="relative flex items-start gap-4">
-                  <div className="flex h-20 w-14 shrink-0 items-center justify-center">
-                    {flag ? (
-                      <img
-                        src={flag}
-                        alt={`${f.name}旗幟`}
-                        className="max-h-20 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
-                      />
-                    ) : (
-                      <Flag className="size-8" style={{ color: accent }} />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-display text-[0.625rem] tracking-[0.25em] uppercase" style={{ color: accent }}>
-                      {f.englishName || f.id}
-                    </div>
-                    <div className="mt-0.5 font-serif text-xl font-bold text-zinc-50">{f.name}</div>
-                    <div className="mt-1 text-xs text-zinc-400">
-                      {[f.symbol && `象徵 ${f.symbol}`, f.mainRace].filter(Boolean).join(' · ')}
-                    </div>
-                  </div>
+                <div className="relative flex h-14 w-10 shrink-0 items-center justify-center">
+                  {flag ? (
+                    <img
+                      src={flag}
+                      alt=""
+                      className="max-h-14 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] transition-transform duration-200 group-hover:scale-110"
+                    />
+                  ) : (
+                    <FactionGlyph factionId={f.id} color={accent} className="size-9" />
+                  )}
                 </div>
-                <p className="relative mt-4 line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-zinc-300">
-                  {f.style || '尚未填寫勢力風格'}
-                </p>
-                <div className="relative mt-4 flex items-center justify-between border-t border-white/5 pt-3">
-                  <div className="flex -space-x-1.5">
-                    {members.slice(0, 5).map((m) => (
-                      <span
-                        key={m.id}
-                        title={m.name || m.id}
-                        className="flex size-7 items-center justify-center overflow-hidden rounded-full border-2 border-zinc-900 bg-zinc-800 font-serif text-[0.6875rem] font-bold text-zinc-200"
-                      >
-                        {m.coverImage ? (
-                          <img
-                            src={resolveAssetUrl(m.coverImage, pendingUploads)}
-                            alt=""
-                            className="size-full object-cover object-top"
-                          />
-                        ) : (
-                          (m.name || m.id).slice(0, 1)
-                        )}
-                      </span>
-                    ))}
+                <div className="relative min-w-0">
+                  <div className="truncate font-serif text-base font-bold text-zinc-50">{f.name}</div>
+                  <div
+                    className="mt-0.5 line-clamp-2 min-h-[1.72rem] font-display text-[0.625rem] leading-snug tracking-[0.2em] uppercase"
+                    style={{ color: accent }}
+                  >
+                    {f.englishName || f.id}
                   </div>
-                  <span className="text-xs font-medium text-zinc-400 tabular-nums group-hover:text-zinc-200">
-                    {members.length} 名成員 →
-                  </span>
                 </div>
               </button>
             );

@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { CLASS_META, CLASS_OPTIONS, type ClassType } from '../types/schema';
 
-/** 職業圖標以透明邊界置中，另依戟頭與旗桿的視覺重心微調水平位置。 */
+/** 職業圖標（512×512 透明 PNG，圖檔本身已處理好置中）。 */
 export function ClassIcon({ cls, className }: { cls: ClassType | string; className?: string }) {
   if (!cls || !CLASS_META[cls as Exclude<ClassType, ''>]) return null;
   return (
@@ -14,8 +14,6 @@ export function ClassIcon({ cls, className }: { cls: ClassType | string; classNa
       draggable={false}
       className={cn(
         'size-4 shrink-0 object-contain',
-        cls === 'Conqueror' && '-translate-x-[5.7%]',
-        cls === 'Tactician' && 'translate-x-[6.3%]',
         className
       )}
     />
