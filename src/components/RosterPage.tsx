@@ -346,7 +346,7 @@ export function RosterPage({
               type="button"
               onClick={() => setFactionFilter('ALL')}
               className={cn(
-                'inline-flex items-center gap-2 self-stretch rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors',
+                'inline-flex flex-[1_1_7rem] items-center justify-center gap-2 self-stretch rounded-lg border px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
                 factionFilter === 'ALL'
                   ? 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
                   : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
@@ -372,7 +372,7 @@ export function RosterPage({
                       : undefined
                   }
                   className={cn(
-                    'inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors',
+                    'inline-flex flex-[1_1_10rem] items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
                     active
                       ? 'font-semibold text-zinc-50'
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
@@ -388,7 +388,7 @@ export function RosterPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex flex-wrap rounded-lg border border-zinc-800 bg-zinc-950 p-0.5">
+            <div className="flex w-full flex-wrap rounded-lg border border-zinc-800 bg-zinc-950 p-0.5">
               {(['ALL', ...CLASS_OPTIONS] as const).map((r) => {
                 const meta = r === 'ALL' ? undefined : CLASS_META[r];
                 const active = classFilter === r;
@@ -399,7 +399,7 @@ export function RosterPage({
                     title={meta ? `${meta.zh} ${meta.en}` : '全部職業'}
                     onClick={() => setClassFilter(r)}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
+                      'inline-flex flex-[1_1_5.5rem] items-center justify-center gap-1.5 rounded-md px-2 sm:flex-[1_1_7rem] sm:px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
                       active
                         ? meta
                           ? 'font-semibold'
@@ -425,28 +425,26 @@ export function RosterPage({
 
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative w-full sm:w-72">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-500" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋英雄、ID、稱號..."
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
-              />
-            </div>
-          </div>
         </div>
       )}
 
       {!reorderMode && (
-        <div className="flex items-center gap-3 text-xs text-zinc-500">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
           <span className="font-display tracking-[0.2em] text-zinc-400 uppercase">Showing</span>
           <span className="font-mono text-zinc-300 tabular-nums">
             {filtered.length} / {characters.length}
           </span>
           <span className="h-px min-w-4 flex-1 bg-gradient-to-r from-zinc-800 to-transparent" />
+          <div className="relative order-last w-full sm:order-none sm:w-72">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="搜尋英雄、ID、稱號..."
+              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
+            />
+          </div>
           <StatusFilter
             value={statusFilter}
             onChange={setStatusFilter}
