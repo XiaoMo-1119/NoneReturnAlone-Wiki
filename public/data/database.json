@@ -92,8 +92,6 @@
       "title": "",
       "factionId": "M",
       "classTitle": "守護聖騎",
-      "primaryRole": "Tank",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "劍盾",
       "gameplaySummary": "舉盾展開屏障，掩護身後隊友。",
@@ -350,9 +348,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "Tank"
-      ],
       "visualSlots": {
         "portrait": "images/characters/M001-cover-mxuqfsrg.png",
         "front": "",
@@ -369,8 +364,6 @@
       "title": "",
       "factionId": "M",
       "classTitle": "修女",
-      "primaryRole": "Sup",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "神聖權杖",
       "gameplaySummary": "範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制",
@@ -454,9 +447,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "Sup"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -473,8 +463,6 @@
       "title": "",
       "factionId": "M",
       "classTitle": "遊俠",
-      "primaryRole": "DPS",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "長弓",
       "gameplaySummary": "",
@@ -564,9 +552,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -583,8 +568,6 @@
       "title": "",
       "factionId": "M",
       "classTitle": "秘術師",
-      "primaryRole": "DPS",
-      "secondaryRole": "CC",
       "status": "討論中",
       "defaultWeapon": "法杖",
       "gameplaySummary": "",
@@ -674,10 +657,6 @@
           "pendingQuestions": "是否採用魔力值待定。"
         }
       ],
-      "roles": [
-        "DPS",
-        "CC"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -694,8 +673,6 @@
       "title": "",
       "factionId": "M",
       "classTitle": "先鋒",
-      "primaryRole": "Tank",
-      "secondaryRole": "DPS",
       "status": "討論中",
       "defaultWeapon": "矛盾",
       "gameplaySummary": "",
@@ -746,10 +723,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "Tank",
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -766,8 +739,6 @@
       "title": "",
       "factionId": "M",
       "classTitle": "魔法劍士",
-      "primaryRole": "DPS",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "騎士劍",
       "gameplaySummary": "「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。",
@@ -803,9 +774,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -821,8 +789,6 @@
       "title": "",
       "factionId": "E",
       "classTitle": "禁衛軍團長",
-      "primaryRole": "Tank",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "巨劍",
       "gameplaySummary": "",
@@ -873,9 +839,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "Tank"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -892,8 +855,6 @@
       "title": "",
       "factionId": "E",
       "classTitle": "戰地軍醫官",
-      "primaryRole": "Sup",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "藥劑步槍",
       "gameplaySummary": "",
@@ -985,9 +946,6 @@
       ],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "Sup"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1004,8 +962,6 @@
       "title": "",
       "factionId": "E",
       "classTitle": "帝國指揮官",
-      "primaryRole": "Sup",
-      "secondaryRole": "DPS",
       "status": "討論中",
       "defaultWeapon": "火銃軍刀",
       "gameplaySummary": "",
@@ -1056,10 +1012,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "Sup",
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1076,8 +1028,6 @@
       "title": "",
       "factionId": "E",
       "classTitle": "重火力軍官",
-      "primaryRole": "DPS",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "狙擊步槍",
       "gameplaySummary": "",
@@ -1142,9 +1092,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1161,8 +1108,6 @@
       "title": "",
       "factionId": "E",
       "classTitle": "暗殺者",
-      "primaryRole": "DPS",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "袖刃",
       "gameplaySummary": "",
@@ -1213,9 +1158,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1232,8 +1174,6 @@
       "title": "",
       "factionId": "D",
       "classTitle": "巾幗女將",
-      "primaryRole": "Tank",
-      "secondaryRole": "DPS",
       "status": "討論中",
       "defaultWeapon": "方天畫戟",
       "gameplaySummary": "有戰意值",
@@ -1315,10 +1255,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "Tank",
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1335,8 +1271,6 @@
       "title": "",
       "factionId": "D",
       "classTitle": "藥王谷聖女",
-      "primaryRole": "Sup",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "飛針飛傘",
       "gameplaySummary": "優雅靈動",
@@ -1396,9 +1330,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "Sup"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1415,8 +1346,6 @@
       "title": "",
       "factionId": "D",
       "classTitle": "符陣師",
-      "primaryRole": "Sup",
-      "secondaryRole": "CC",
       "status": "討論中",
       "defaultWeapon": "靈符",
       "gameplaySummary": "以符陣提供團隊加速與護盾、用定身符控場",
@@ -1476,10 +1405,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "Sup",
-        "CC"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1496,8 +1421,6 @@
       "title": "",
       "factionId": "D",
       "classTitle": "劍客",
-      "primaryRole": "DPS",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "劍",
       "gameplaySummary": "講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流",
@@ -1568,9 +1491,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1586,8 +1506,6 @@
       "title": "",
       "factionId": "D",
       "classTitle": "墨家唐門機關",
-      "primaryRole": "DPS",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "連弩",
       "gameplaySummary": "墨家 / 唐門風格",
@@ -1661,9 +1579,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1680,8 +1595,6 @@
       "title": "",
       "factionId": "G",
       "classTitle": "鎖鏈格鬥家",
-      "primaryRole": "Tank",
-      "secondaryRole": "DPS",
       "status": "討論中",
       "defaultWeapon": "重型拳套",
       "gameplaySummary": "靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。",
@@ -1741,10 +1654,6 @@
           "pendingQuestions": ""
         }
       ],
-      "roles": [
-        "Tank",
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1760,8 +1669,6 @@
       "title": "",
       "factionId": "G",
       "classTitle": "鍊金術師",
-      "primaryRole": "Sup",
-      "secondaryRole": "DPS",
       "status": "討論中",
       "defaultWeapon": "",
       "gameplaySummary": "",
@@ -1797,10 +1704,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "Sup",
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1816,8 +1719,6 @@
       "title": "",
       "factionId": "G",
       "classTitle": "",
-      "primaryRole": "DPS",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "",
       "gameplaySummary": "",
@@ -1868,9 +1769,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1886,8 +1784,6 @@
       "title": "",
       "factionId": "G",
       "classTitle": "",
-      "primaryRole": "DPS",
-      "secondaryRole": "",
       "status": "討論中",
       "defaultWeapon": "雙匕首",
       "gameplaySummary": "",
@@ -1938,9 +1834,6 @@
       "talents": [],
       "upgrades": [],
       "drafts": [],
-      "roles": [
-        "DPS"
-      ],
       "visualSlots": {
         "portrait": "",
         "front": "",
@@ -1956,8 +1849,6 @@
       "title": "",
       "factionId": "G",
       "classTitle": "賞金獵手",
-      "primaryRole": "DPS",
-      "secondaryRole": "CC",
       "status": "討論中",
       "defaultWeapon": "雙槍",
       "gameplaySummary": "可設置陷阱",
@@ -2016,10 +1907,6 @@
           "status": "討論中",
           "pendingQuestions": ""
         }
-      ],
-      "roles": [
-        "DPS",
-        "CC"
       ],
       "visualSlots": {
         "portrait": "",

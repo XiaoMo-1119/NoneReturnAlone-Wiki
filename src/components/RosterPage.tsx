@@ -131,7 +131,7 @@ export function RosterPage({
 }) {
   const [search, setSearch] = useState('');
   const [factionFilter, setFactionFilter] = useState<string>(initialFactionFilter || 'ALL');
-  const [roleFilter, setRoleFilter] = useState<string>('ALL');
+  const [classFilter, setClassFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const statusCounts = useMemo(() => {
     const m = new Map<string, number>();
@@ -168,14 +168,14 @@ export function RosterPage({
   const isFiltered =
     search.trim() !== '' ||
     factionFilter !== 'ALL' ||
-    roleFilter !== 'ALL' ||
+    classFilter !== 'ALL' ||
     statusFilter !== 'ALL';
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return sortedAll.filter((c) => {
       if (factionFilter !== 'ALL' && c.factionId !== factionFilter) return false;
-      if (roleFilter !== 'ALL' && (c.classType || '') !== roleFilter) {
+      if (classFilter !== 'ALL' && (c.classType || '') !== classFilter) {
         return false;
       }
       if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
@@ -196,7 +196,7 @@ export function RosterPage({
       }
       return true;
     });
-  }, [sortedAll, factionFilter, roleFilter, statusFilter, search, factionMap]);
+  }, [sortedAll, factionFilter, classFilter, statusFilter, search, factionMap]);
 
   const moveByOffset = (charId: string, delta: number) => {
     const ids = sortedAll.map((c) => c.id);
@@ -302,7 +302,7 @@ export function RosterPage({
                 if (!reorderMode && isFiltered) {
                   setSearch('');
                   setFactionFilter('ALL');
-                  setRoleFilter('ALL');
+                  setClassFilter('ALL');
                   setStatusFilter('ALL');
                 }
                 setReorderMode((v) => !v);
@@ -409,13 +409,13 @@ export function RosterPage({
             <div className="inline-flex flex-wrap rounded-lg border border-zinc-800 bg-zinc-950 p-0.5">
               {(['ALL', ...CLASS_OPTIONS] as const).map((r) => {
                 const meta = r === 'ALL' ? undefined : CLASS_META[r];
-                const active = roleFilter === r;
+                const active = classFilter === r;
                 return (
                   <button
                     key={r}
                     type="button"
                     title={meta ? `${meta.zh} ${meta.en}` : '全部職業'}
-                    onClick={() => setRoleFilter(r)}
+                    onClick={() => setClassFilter(r)}
                     className={cn(
                       'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
                       active
@@ -486,7 +486,7 @@ export function RosterPage({
             onClick={() => {
               setSearch('');
               setFactionFilter('ALL');
-              setRoleFilter('ALL');
+              setClassFilter('ALL');
               setStatusFilter('ALL');
             }}
             className="mt-4 rounded-lg border border-zinc-700 bg-zinc-800 px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-700"

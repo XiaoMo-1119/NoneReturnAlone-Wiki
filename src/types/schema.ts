@@ -18,9 +18,6 @@ export const DESIGN_STATUS_OPTIONS: DesignStatus[] = [
   '已廢棄',
 ];
 
-export type RoleType = 'Tank' | 'DPS' | 'Sup' | 'CC' | '';
-export const ROLE_OPTIONS: Exclude<RoleType, ''>[] = ['Tank', 'DPS', 'Sup', 'CC'];
-
 /** 職業：每個角色只有一個 */
 export type ClassType =
   | 'Guardian'
@@ -301,10 +298,6 @@ export interface CharacterRecord {
   classTitle: string;
   /** 職業（唯一） */
   classType?: ClassType;
-  /** 舊版定位（已停用，僅保留資料） */
-  roles?: RoleType[];
-  primaryRole?: RoleType;
-  secondaryRole?: RoleType;
   status: DesignStatus;
   defaultWeapon: string;
   gameplaySummary: string;
@@ -322,38 +315,6 @@ export interface CharacterRecord {
   talents: TalentRecord[];
   upgrades: UpgradeRecord[];
   drafts: DraftRecord[];
-}
-
-export function getCharacterRoles(
-  c: Pick<CharacterRecord, 'roles' | 'primaryRole' | 'secondaryRole'>
-): Exclude<RoleType, ''>[] {
-  const source = Array.isArray(c.roles)
-    ? c.roles
-    : [c.primaryRole, c.secondaryRole];
-  const seen = new Set<string>();
-  const result: Exclude<RoleType, ''>[] = [];
-  for (const r of source) {
-    const trimmed = String(r || '').trim() as RoleType;
-    if (trimmed && !seen.has(trimmed)) {
-      seen.add(trimmed);
-      result.push(trimmed);
-    }
-  }
-  return result;
-}
-
-export function withUpdatedRoles<
-  T extends Pick<CharacterRecord, 'roles' | 'primaryRole' | 'secondaryRole'>
->(char: T, nextRoles: RoleType[]): T {
-  const cleaned = Array.from(
-    new Set(nextRoles.map((r) => String(r || '').trim()).filter(Boolean))
-  ) as Exclude<RoleType, ''>[];
-  return {
-    ...char,
-    roles: cleaned,
-    primaryRole: cleaned[0] || '',
-    secondaryRole: cleaned[1] || '',
-  };
 }
 
 export function getEffectiveVisualSlots(c: CharacterRecord): Record<VisualSlotKey, string> {
