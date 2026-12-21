@@ -145,21 +145,37 @@ export function ClassesPage({
           <h2 className="mb-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
             基礎數值
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             <StatTile label="基礎生命值" value={st.hp} unit="HP" />
             <StatTile label="基礎耐力" value={st.stamina} unit="STA" />
             <StatTile label="耐力恢復" value={st.staminaRegen} unit="/s" />
             <StatTile label="基礎移速" value={st.moveSpeed} unit="m/s" />
             <StatTile label="衝刺移速" value={st.sprintSpeed} unit="m/s" />
-            <StatTile label="專屬資源" value={st.uniqueResource} unit={st.resourceMax ? `上限 ${st.resourceMax}` : ''} text />
             <StatTile label="爆擊機率" value={st.critChance} unit="%" />
           </div>
-          {(st.resourceRule || st.notes) && (
-            <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 text-sm">
-              {st.resourceRule && <p className="text-pretty text-zinc-200">{st.resourceRule}</p>}
-              {st.notes && <p className="mt-1.5 text-xs text-zinc-400">備註：{st.notes}</p>}
+          {st.notes && <p className="mt-3 text-xs text-zinc-400">備註：{st.notes}</p>}
+        </div>
+
+        {/* 專屬資源 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <h2 className="mb-3 flex items-baseline gap-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+            專屬資源
+            <span
+              className={cn('font-sans text-base font-bold tracking-normal normal-case', st.uniqueResource ? '' : 'text-zinc-600')}
+              style={st.uniqueResource ? { color: meta.color } : undefined}
+            >
+              {st.uniqueResource || '尚未命名'}
+            </span>
+          </h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[12rem_1fr]">
+            <StatTile label="基礎上限" value={st.resourceMax} unit="" />
+            <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
+              <div className="text-[0.6875rem] text-zinc-500">回復方式或速度</div>
+              <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', st.resourceRule ? 'text-zinc-100' : 'text-zinc-600')}>
+                {st.resourceRule || '—'}
+              </p>
             </div>
-          )}
+          </div>
         </div>
 
         <div className="relative grid gap-4 border-t border-white/5 px-6 py-6 sm:px-10 md:grid-cols-2">
@@ -274,7 +290,7 @@ export function ClassesPage({
                   placeholder="例如：聖能、戰意"
                 />
               </Field>
-              <Field label="資源上限">
+              <Field label="基礎上限">
                 <input
                   className={cn(inputClass, 'font-mono')}
                   value={draft.stats.resourceMax}
@@ -282,7 +298,7 @@ export function ClassesPage({
                 />
               </Field>
             </div>
-            <Field label="資源規則">
+            <Field label="回復方式或速度">
               <textarea
                 rows={2}
                 className={inputClass}
