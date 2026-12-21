@@ -454,12 +454,6 @@ export function RosterPage({
                 className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
               />
             </div>
-            <StatusFilter
-              value={statusFilter}
-              onChange={setStatusFilter}
-              counts={statusCounts}
-              total={characters.length}
-            />
           </div>
         </div>
       )}
@@ -470,7 +464,14 @@ export function RosterPage({
           <span className="font-mono text-zinc-300 tabular-nums">
             {filtered.length} / {characters.length}
           </span>
-          <span className="h-px flex-1 bg-gradient-to-r from-zinc-800 to-transparent" />
+          <span className="h-px min-w-4 flex-1 bg-gradient-to-r from-zinc-800 to-transparent" />
+          <StatusFilter
+            value={statusFilter}
+            onChange={setStatusFilter}
+            counts={statusCounts}
+            total={characters.length}
+            className="relative z-20 shrink-0"
+          />
         </div>
       )}
 

@@ -71,7 +71,7 @@ export function StatusFilter({
       {open && (
         <ul
           role="listbox"
-          className="absolute left-0 z-30 mt-2 w-48 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/95 p-1 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur"
+          className="absolute right-0 z-30 mt-2 w-48 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/95 p-1 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur"
         >
           {items.map((it) => {
             const selected = value === it.key;
