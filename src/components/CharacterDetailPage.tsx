@@ -123,7 +123,7 @@ export function CharacterDetailPage({
   pendingUploads: Map<string, PendingBinaryUpload>;
   onBack: () => void;
   onSelectCharacter: (id: string) => void;
-  onUpdateCharacter: (char: CharacterRecord) => void;
+  onUpdateCharacter: (char: CharacterRecord) => boolean;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
   const faction = factions.find((f) => f.id === character.factionId);
@@ -1054,8 +1054,7 @@ export function CharacterDetailPage({
             <button
               type="button"
               onClick={() => {
-                onUpdateCharacter(heroDraft);
-                setEditHeroOpen(false);
+                if (onUpdateCharacter(heroDraft)) setEditHeroOpen(false);
               }}
               className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
             >

@@ -50,7 +50,7 @@ function getEffectiveVisualSlots(c) {
   };
 }
 
-function factionBodyLines(f, members, h) {
+function factionBodyLines(f, members, h, root = '..') {
   const lines = [];
   lines.push(`- **象徵**：${val(f.symbol)}`);
   lines.push(`- **主要種族**：${val(f.mainRace)}`);
@@ -77,7 +77,7 @@ function factionBodyLines(f, members, h) {
   if (members.length) {
     lines.push('', `${h} 所屬英雄`, '');
     for (const c of members) {
-      lines.push(`- [${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}](../heroes/${c.id}.md)${c.classTitle ? `：${c.classTitle}` : ''}`);
+      lines.push(`- [${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}](${root}/heroes/${c.id}.md)${c.classTitle ? `：${c.classTitle}` : ''}`);
     }
   }
   lines.push('');
@@ -100,7 +100,7 @@ export function renderFactionMarkdown(factions, characters = []) {
   const lines = ['# 勢力背景（Factions）', ''];
   for (const f of [...factions].sort((a, b) => a.sortOrder - b.sortOrder)) {
     lines.push(`## ${f.id}｜${f.name}${f.englishName ? ` (${f.englishName})` : ''}`);
-    lines.push(...factionBodyLines(f, factionMembers(f, characters), '###'));
+    lines.push(...factionBodyLines(f, factionMembers(f, characters), '###', '.'));
   }
   return lines.join('\n');
 }

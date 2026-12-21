@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { CLASS_META, CLASS_OPTIONS, type ClassType } from '../types/schema';
 
@@ -123,20 +123,6 @@ export function ClassPicker({
               </button>
             );
           })}
-          {value && (
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                onChange?.('');
-                setOpen(false);
-              }}
-              className="mt-1 flex w-full items-center gap-2.5 rounded-md border-t border-zinc-800 px-2.5 py-1.5 text-left text-xs text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
-            >
-              <X className="size-3.5" />
-              清除職業
-            </button>
-          )}
         </div>
       )}
     </div>

@@ -13,7 +13,7 @@ export type ConflictChoice = 'mine' | 'theirs';
 export interface MergeConflict {
   /** 穩定的路徑字串，用來記住使用者的選擇 */
   key: string;
-  /** 給人看的位置，例如「英雄 M001 雅典娜 › 英雄故事」 */
+  /** 給人看的位置，例如「英雄 MO01 雅典娜 › 英雄故事」 */
   label: string;
   mine: unknown;
   theirs: unknown;

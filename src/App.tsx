@@ -39,6 +39,7 @@ import { BrandMark } from './components/ui';
 import { ConflictModal } from './components/ConflictModal';
 import { ClassesPage } from './components/ClassesPage';
 import { WeaponsPage } from './components/WeaponsPage';
+import { heroId, moveHero, resolveFactionId, resolveHeroId } from './lib/heroIds';
 import { mergeDatabases, type ConflictChoice, type MergeConflict } from './lib/merge';
 
 type RouteState =
@@ -57,15 +58,15 @@ function parseHash(): RouteState {
   if (!hash || hash === '') return { view: 'home' };
   const parts = hash.split('/');
   if ((parts[0] === 'hero' || parts[0] === 'character') && parts[1]) {
-    return { view: 'character', id: decodeURIComponent(parts[1]) };
+    return { view: 'character', id: resolveHeroId(decodeURIComponent(parts[1])) };
   }
-  if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: decodeURIComponent(parts[1]) } : { view: 'roster' };
+  if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: resolveFactionId(decodeURIComponent(parts[1])) } : { view: 'roster' };
   if (parts[0] === 'factions') return parts[1] === 'manage' ? { view: 'factionsManage' } : { view: 'factions' };
   if (parts[0] === 'weapons') return { view: 'weapons' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
   if (parts[0] === 'ai') return { view: 'ai' };
   if (parts[0] === 'faction' && parts[1]) {
-    return { view: 'faction', id: decodeURIComponent(parts[1]) };
+    return { view: 'faction', id: resolveFactionId(decodeURIComponent(parts[1])) };
   }
   return { view: 'home' };
 }
@@ -145,10 +146,8 @@ export default function App() {
     let active = true;
     (async () => {
       try {
-        const [localOk, loadedDb] = await Promise.all([
-          checkLocalApiAvailable(),
-          fetchDatabase(loadGitHubConfig()),
-        ]);
+        const localOk = await checkLocalApiAvailable();
+        const loadedDb = await fetchDatabase(localOk ? undefined : loadGitHubConfig());
         if (!active) return;
         setLocalAvailable(localOk);
         // Automatically enable editor mode only if running locally or if user already verified a GitHub token in this browser
@@ -270,14 +269,18 @@ export default function App() {
   };
 
   const updateCharacter = (updated: CharacterRecord) => {
-    setDb((prev) =>
-      prev
-        ? {
-            ...prev,
-            heroes: prev.heroes.map((c) => (c.id === updated.id ? updated : c)),
-          }
-        : prev
-    );
+    const id = heroId(updated.factionId, updated.classType);
+    if (!id || (id !== updated.id && db?.heroes.some(c => c.id === id))) {
+      setToast({ type: 'error', text: id ? id + ' 已有英雄，每個勢力的同一職業限一人。' : '請選擇勢力與職業。' });
+      return false;
+    }
+    const next = moveHero(updated, id);
+    setDb(prev => prev ? {
+      ...prev,
+      heroes: prev.heroes.map(c => c.id === updated.id ? next : c),
+    } : prev);
+    if (id !== updated.id && route.view === 'character') navigate('#/hero/' + encodeURIComponent(id));
+    return true;
   };
 
   const deleteCharacter = (id: string) => {
@@ -321,7 +324,7 @@ export default function App() {
 
   const activeCharacter =
     route.view === 'character' && db
-      ? db.heroes.find((c) => c.id === route.id) || null
+      ? db.heroes.find((c) => c.id === route.id) ?? null
       : null;
 
   const canEdit = localAvailable || Boolean(ghConfig.token);

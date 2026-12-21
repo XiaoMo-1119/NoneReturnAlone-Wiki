@@ -355,6 +355,7 @@ export function FactionEditModal({
           </button>
           <button
             type="button"
+            disabled={isNew && !/^[A-Z]{2}$/.test(draft.id)}
             onClick={() => onSave(draft)}
             className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
           >
@@ -365,10 +366,11 @@ export function FactionEditModal({
     >
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-              <Field label="勢力 ID *" hint="例如 M, E, D">
+              <Field label="勢力 ID *" hint="兩個英文字母，例如 MO、OE、DI">
                 <input
                   className={cn(inputClass, 'font-mono')}
                   disabled={!isNew}
+                  maxLength={2}
                   value={draft.id}
                   onChange={(e) =>
                     setDraft({ ...draft, id: e.target.value.toUpperCase() })
