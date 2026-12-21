@@ -390,12 +390,26 @@ export function RosterPage({
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                   )}
                 >
-                  <FactionGlyph factionId={f.id} color={f.accentColor || '#22d3ee'} className="size-4" />
+                  <FactionGlyph factionId={f.id} color={f.accentColor || '#22d3ee'} className="size-5" />
                   <span>{f.name}</span>
                   <span className="font-mono text-[0.6875rem] tabular-nums opacity-70">{count}</span>
                 </button>
               );
             })}
+
+            <select
+              aria-label="篩選設計進度"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="ml-auto rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200 focus:border-sky-500 focus:outline-none"
+            >
+              <option value="ALL">全部進度</option>
+              {DESIGN_STATUS_OPTIONS.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
@@ -446,19 +460,6 @@ export function RosterPage({
                 })}
               </div>
 
-              <select
-                aria-label="篩選設計進度"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200 focus:border-sky-500 focus:outline-none"
-              >
-                <option value="ALL">全部進度</option>
-                {DESIGN_STATUS_OPTIONS.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
             </div>
           </div>
         </div>

@@ -49,6 +49,9 @@ const GLYPHS: Record<string, React.ReactNode> = {
   ),
 };
 
+/** 有圖檔的勢力 ID */
+const FACTION_ICON_IDS = new Set(['M', 'E', 'D', 'G']);
+
 export function FactionGlyph({
   factionId,
   color,
@@ -58,7 +61,20 @@ export function FactionGlyph({
   color?: string;
   className?: string;
 }) {
-  const glyph = GLYPHS[(factionId || '').toUpperCase()];
+  const id = (factionId || '').toUpperCase();
+  // 使用者提供的勢力圖標（public/images/factions/<ID>_icon.png）
+  if (FACTION_ICON_IDS.has(id)) {
+    return (
+      <img
+        src={`./images/factions/${id}_icon.png`}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className={cn('size-4 shrink-0 object-contain', className)}
+      />
+    );
+  }
+  const glyph = GLYPHS[id];
   if (!glyph) {
     return (
       <span
