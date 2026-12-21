@@ -9,6 +9,7 @@ import {
   Lock,
   Search,
   RotateCcw,
+  Shield,
   Save,
   Unlock,
   Users,
@@ -34,6 +35,7 @@ import { HomePage } from './components/HomePage';
 import { CommandPalette } from './components/CommandPalette';
 import { BrandMark } from './components/ui';
 import { ConflictModal } from './components/ConflictModal';
+import { ClassesPage } from './components/ClassesPage';
 import { mergeDatabases, type ConflictChoice, type MergeConflict } from './lib/merge';
 
 type RouteState =
@@ -42,6 +44,7 @@ type RouteState =
   | { view: 'character'; id: string }
   | { view: 'factions' }
   | { view: 'faction'; id: string }
+  | { view: 'classes'; cls?: string }
   | { view: 'ai' };
 
 function parseHash(): RouteState {
@@ -53,6 +56,7 @@ function parseHash(): RouteState {
   }
   if (parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: decodeURIComponent(parts[1]) } : { view: 'roster' };
   if (parts[0] === 'factions') return { view: 'factions' };
+  if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
   if (parts[0] === 'ai') return { view: 'ai' };
   if (parts[0] === 'faction' && parts[1]) {
     return { view: 'faction', id: decodeURIComponent(parts[1]) };
@@ -351,16 +355,22 @@ export default function App() {
                 onClick={() => navigate('#/')}
               />
               <NavTab
-                active={route.view === 'roster' || route.view === 'character'}
-                icon={<Users className="size-5" />}
-                label="角色名冊"
-                onClick={() => navigate('#/roster')}
+                active={route.view === 'classes'}
+                icon={<Shield className="size-5" />}
+                label="職業"
+                onClick={() => navigate('#/classes')}
               />
               <NavTab
                 active={route.view === 'factions' || route.view === 'faction'}
                 icon={<Flag className="size-5" />}
                 label="勢力背景"
                 onClick={() => navigate('#/factions')}
+              />
+              <NavTab
+                active={route.view === 'roster' || route.view === 'character'}
+                icon={<Users className="size-5" />}
+                label="角色名冊"
+                onClick={() => navigate('#/roster')}
               />
               {canEdit && (
                 <NavTab
@@ -566,6 +576,14 @@ export default function App() {
               </button>
             </div>
           )
+        ) : route.view === 'classes' ? (
+          <ClassesPage
+            selected={route.cls}
+            onSelect={(c) => {
+              window.history.replaceState(null, '', `#/classes/${c}`);
+              setRoute({ view: 'classes', cls: c });
+            }}
+          />
         ) : route.view === 'factions' ? (
           <FactionsPage
             factions={db.factions}
@@ -683,10 +701,12 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-4' : 'grid-cols-3')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-5' : 'grid-cols-4')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
+              { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: route.view === 'classes' },
+              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' },
               {
                 key: 'roster',
                 hash: '#/roster',
@@ -694,7 +714,6 @@ export default function App() {
                 icon: Users,
                 active: route.view === 'roster' || route.view === 'character',
               },
-              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' },
               { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: route.view === 'ai' },
             ] as const
           )
