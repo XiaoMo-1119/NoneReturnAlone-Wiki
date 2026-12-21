@@ -620,7 +620,19 @@ export function RosterPage({
                       <span className={cn('font-semibold tracking-wide', char.classTitle ? 'text-zinc-50' : 'text-zinc-500')}>
                         {char.classTitle || '未定稱號'}
                       </span>
-                      {char.defaultWeapon && <span className="text-zinc-300"> · {char.defaultWeapon}</span>}
+                      {char.defaultWeapon && (
+                        <>
+                          <svg
+                            viewBox="0 0 10 10"
+                            aria-hidden
+                            className="mx-1.5 inline-block size-2.5 -translate-y-px align-middle opacity-80"
+                            style={{ color: accent }}
+                          >
+                            <path d="M5 0 Q5.6 4.4 10 5 Q5.6 5.6 5 10 Q4.4 5.6 0 5 Q4.4 4.4 5 0Z" fill="currentColor" />
+                          </svg>
+                          <span className="text-zinc-300">{char.defaultWeapon}</span>
+                        </>
+                      )}
                     </p>
                     <div className="flex shrink-0 flex-wrap justify-end gap-1">
                       <ClassBadge cls={char.classType} />
