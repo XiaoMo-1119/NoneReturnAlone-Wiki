@@ -246,23 +246,25 @@ export function HomePage({
         </div>
 
         {/* Stats strip */}
-        <div className="relative mt-14 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="relative mt-14 flex flex-wrap gap-3">
           {stats.map((s, i) => (
             <button
               type="button"
               key={s.label}
               onClick={() => onNavigate(s.hash)}
-              className="panel animate-fade-up rounded-xl px-4 py-4 text-left transition-colors hover:border-cyan-400/40"
+              className="panel group flex w-full animate-fade-up items-center gap-3.5 rounded-xl py-3 pr-5 pl-3 text-left transition-colors hover:border-cyan-400/40 sm:w-auto sm:min-w-52"
               style={{ animationDelay: `${200 + i * 70}ms` }}
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-zinc-400">{s.label}</span>
-                <s.icon className="size-4 text-sky-400/80" />
-              </div>
-              <div className="mt-1 font-display text-3xl font-bold text-zinc-50 tabular-nums">
-                {s.value}
-              </div>
-              <div className="text-[0.6875rem] text-zinc-500">{s.sub}</div>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-300 ring-1 ring-cyan-400/20 transition-colors group-hover:bg-cyan-400/15">
+                <s.icon className="size-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="flex items-baseline gap-2">
+                  <span className="font-display text-2xl leading-none font-bold text-zinc-50 tabular-nums">{s.value}</span>
+                  <span className="text-xs font-medium text-zinc-300">{s.label}</span>
+                </span>
+                <span className="mt-1 block text-[0.6875rem] text-zinc-500">{s.sub}</span>
+              </span>
             </button>
           ))}
         </div>
