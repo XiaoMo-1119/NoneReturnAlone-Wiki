@@ -616,22 +616,12 @@ export function RosterPage({
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col px-4 pt-1 pb-4">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <p
-                        className={cn(
-                          'truncate text-[0.9375rem] font-semibold tracking-wide',
-                          char.classTitle ? 'text-zinc-50' : 'text-zinc-500'
-                        )}
-                      >
+                    <p className="min-w-0 truncate text-[0.9375rem]">
+                      <span className={cn('font-semibold tracking-wide', char.classTitle ? 'text-zinc-50' : 'text-zinc-500')}>
                         {char.classTitle || '未定稱號'}
-                      </p>
-                      {char.defaultWeapon && (
-                        <p className="mt-0.5 flex items-center gap-1.5 truncate text-[0.8125rem] text-zinc-300">
-                          <Swords className="size-3.5 shrink-0" style={{ color: accent }} />
-                          <span className="truncate">{char.defaultWeapon}</span>
-                        </p>
-                      )}
-                    </div>
+                      </span>
+                      {char.defaultWeapon && <span className="text-zinc-300"> · {char.defaultWeapon}</span>}
+                    </p>
                     <div className="flex shrink-0 flex-wrap justify-end gap-1">
                       <ClassBadge cls={char.classType} />
                     </div>
