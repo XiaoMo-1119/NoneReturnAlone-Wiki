@@ -495,7 +495,7 @@ export function RosterPage({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
           {filtered.map((char, idx) => {
             const faction = factionMap.get(char.factionId);
             const coverSrc = resolveAssetUrl(char.coverImage, pendingUploads);
@@ -523,7 +523,7 @@ export function RosterPage({
                 }}
                 style={{ '--accent': accent, animationDelay: `${Math.min(idx, 12) * 35}ms` } as React.CSSProperties}
                 className={cn(
-                  'group relative isolate flex animate-fade-in flex-col overflow-hidden rounded-2xl border bg-zinc-900 transition-[translate,border-color,box-shadow] duration-300 [backface-visibility:hidden] [transform:translateZ(0)]',
+                  'group relative isolate flex animate-fade-in flex-col overflow-hidden rounded-xl border bg-zinc-900 transition-[translate,border-color,box-shadow] duration-300 [backface-visibility:hidden] [transform:translateZ(0)]',
                   reorderMode
                     ? 'cursor-grab border-zinc-700 active:cursor-grabbing'
                     : 'cursor-pointer border-zinc-800/90 hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_60%,transparent)] hover:shadow-[0_18px_40px_-20px_var(--accent)]',
@@ -552,33 +552,33 @@ export function RosterPage({
                   />
 
                   {/* Name block over the art */}
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-1.5 p-2.5">
                     <div className="min-w-0">
-                      <h3 className="truncate font-serif text-xl font-bold text-zinc-50 drop-shadow">
+                      <h3 className="truncate font-serif text-base font-bold text-zinc-50 drop-shadow">
                         {char.name || '（未命名角色）'}
                       </h3>
                       {char.englishName && (
-                        <span className="block truncate font-display text-[0.6875rem] tracking-[0.18em] text-zinc-400 uppercase">
+                        <span className="block truncate font-display text-[0.5625rem] tracking-[0.14em] text-zinc-400 uppercase">
                           {char.englishName}
                         </span>
                       )}
                     </div>
                     {faction && (
                       <span title={faction.name} className="mb-0.5 shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:-translate-y-0.5">
-                        <FactionGlyph factionId={faction.id} color={accent} className="size-11" />
+                        <FactionGlyph factionId={faction.id} color={accent} className="size-7" />
                       </span>
                     )}
                   </div>
 
                   {/* Top-left ID + Faction */}
-                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                    <span className="rounded-md bg-zinc-950/80 px-2 py-0.5 font-mono text-[0.6875rem] font-semibold text-zinc-200 ring-1 ring-white/10 backdrop-blur">
+                  <div className="absolute top-2 left-2 flex items-center gap-1.5">
+                    <span className="rounded bg-zinc-950/80 px-1.5 py-px font-mono text-[0.625rem] font-semibold text-zinc-200 ring-1 ring-white/10 backdrop-blur">
                       {char.id}
                     </span>
                   </div>
 
                   {/* Top-right Status or Reorder Controls */}
-                  <div className="absolute top-2.5 right-2.5 flex items-center gap-1">
+                  <div className="absolute top-2 right-2 flex items-center gap-1">
                     {isEditorMode && reorderMode ? (
                       <div className="flex items-center gap-1 rounded-lg bg-zinc-950/90 p-1 ring-1 ring-zinc-700">
                         <GripVertical className="size-3.5 text-zinc-400" />
@@ -608,43 +608,27 @@ export function RosterPage({
                         </button>
                       </div>
                     ) : (
-                      <StatusBadge status={char.status} className="bg-zinc-950/80 backdrop-blur" />
+                      <StatusBadge status={char.status} className="gap-0.5 px-1 py-px text-[0.625rem] bg-zinc-950/80 backdrop-blur [&_svg]:size-3" />
                     )}
                   </div>
                 </div>
 
                 {/* Card Body */}
-                <div className="flex flex-1 flex-col px-4 pt-1 pb-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="min-w-0 truncate text-[0.9375rem]">
-                      <span className={cn('font-semibold tracking-wide', char.classTitle ? 'text-zinc-50' : 'text-zinc-500')}>
-                        {char.classTitle || '未定稱號'}
-                      </span>
-                    </p>
-                    <div className="flex shrink-0 flex-wrap justify-end gap-1">
-                      <ClassBadge cls={char.classType} />
-                    </div>
-                  </div>
-
-                  <p className="mt-2.5 line-clamp-2 hidden flex-1 sm:block text-pretty text-xs leading-relaxed text-zinc-400">
-                    {char.profile.quote || '尚無代表台詞。'}
+                <div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-1 pb-2.5">
+                  <p className={cn('truncate text-xs font-semibold tracking-wide', char.classTitle ? 'text-zinc-100' : 'text-zinc-500')}>
+                    {char.classTitle || '未定稱號'}
                   </p>
-
-                  {/* Footer metrics + Editor quick actions */}
-                  <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-3 sm:mt-3">
-                    <div className="flex items-center gap-3 font-mono text-[0.6875rem] text-zinc-500 tabular-nums">
-                    </div>
-
-                    {isEditorMode && !reorderMode ? (
+                  <div className="mt-auto flex items-center justify-between gap-1">
+                    <ClassBadge cls={char.classType} className="gap-0.5 px-1 text-[0.625rem] [&_img]:size-4" />
+                    {isEditorMode && !reorderMode && (
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={(e) => openQuickEditModal(char, e)}
                           aria-label={`快速編輯 ${char.name || char.id}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/80 px-2 py-1 text-[0.6875rem] font-medium text-zinc-200 hover:border-sky-500/60 hover:text-sky-200"
+                          className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/80 p-1 text-[0.6875rem] font-medium text-zinc-200 hover:border-sky-500/60 hover:text-sky-200"
                         >
                           <Pencil className="size-3" />
-                          編輯
                         </button>
                         <button
                           type="button"
@@ -655,13 +639,9 @@ export function RosterPage({
                           aria-label={`刪除 ${char.name || char.id}`}
                           className="rounded-md border border-zinc-800 p-1 text-zinc-500 hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-300"
                         >
-                          <Trash2 className="size-3.5" />
+                          <Trash2 className="size-3" />
                         </button>
                       </div>
-                    ) : (
-                      <span className="-translate-x-1 text-[0.6875rem] font-medium text-sky-300 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
-                        查看檔案 →
-                      </span>
                     )}
                   </div>
                 </div>
