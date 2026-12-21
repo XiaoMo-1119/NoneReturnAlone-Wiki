@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "角色設計手冊｜勢力、角色、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-21T06:55:50.717Z",
+    "updatedAt": "2026-12-21T07:01:31.464Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -462,7 +462,7 @@
       "englishName": "Artemis",
       "title": "",
       "factionId": "M",
-      "classTitle": "遊俠",
+      "classTitle": "雪原遊俠",
       "status": "討論中",
       "defaultWeapon": "長弓",
       "gameplaySummary": "",
@@ -567,7 +567,7 @@
       "englishName": "Hecate",
       "title": "",
       "factionId": "M",
-      "classTitle": "秘術師",
+      "classTitle": "幽夜觀星者",
       "status": "討論中",
       "defaultWeapon": "法杖",
       "gameplaySummary": "",
@@ -612,42 +612,12 @@
           "enhancedMove": "",
           "enhancedEffect": "",
           "notes": "原始草稿"
-        },
-        {
-          "id": "M004-W02",
-          "name": "魔導書",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
         }
       ],
       "skills": [],
       "talents": [],
       "upgrades": [],
       "drafts": [
-        {
-          "id": "M004-DR15",
-          "source": "討論提案",
-          "category": "武器",
-          "content": "魔法水晶。",
-          "status": "靈感提案",
-          "pendingQuestions": "原稿列法杖及魔導書。"
-        },
-        {
-          "id": "M004-DR18",
-          "source": "討論提案",
-          "category": "稱號",
-          "content": "幽夜觀星者。",
-          "status": "靈感提案",
-          "pendingQuestions": ""
-        },
         {
           "id": "M004-DR22",
           "source": "討論提案",

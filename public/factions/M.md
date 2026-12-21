@@ -14,7 +14,7 @@
 
 - [M001 雅典娜 (Athena)](../characters/M001.md)：守護聖騎
 - [M002 赫斯提亞 (Hestia)](../characters/M002.md)：修女
-- [M003 阿爾忒彌斯 (Artemis)](../characters/M003.md)：遊俠
-- [M004 赫卡忒 (Hecate)](../characters/M004.md)：秘術師
+- [M003 阿爾忒彌斯 (Artemis)](../characters/M003.md)：雪原遊俠
+- [M004 赫卡忒 (Hecate)](../characters/M004.md)：幽夜觀星者
 - [M005 阿瑞斯 (Ares)](../characters/M005.md)：先鋒
 - [M006 珀爾修斯 (Perseus)](../characters/M006.md)：魔法劍士
