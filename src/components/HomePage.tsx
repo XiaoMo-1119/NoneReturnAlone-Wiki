@@ -72,9 +72,9 @@ export function HomePage({
       (c) => c.summary.trim() || Object.values(c.stats ?? {}).some((v) => String(v ?? '').trim())
     ).length;
     return [
-      { label: '職業數量', value: CLASS_OPTIONS.length, sub: `已填寫 ${filledClasses} / ${CLASS_OPTIONS.length} 個職業`, icon: Shield, hash: '#/classes' },
-      { label: '武器數量', value: weapons.length, sub: '可標記多個職業共用', icon: Swords, hash: '#/weapons' },
-      { label: '勢力陣營', value: db.factions.length, sub: '各自的旗幟與文化', icon: Flag, hash: '#/factions' },
+      { label: '職業數量', value: CLASS_OPTIONS.length, sub: '多職業相互配合', icon: Shield, hash: '#/classes' },
+      { label: '武器數量', value: weapons.length, sub: '每把武器都有獨有技能', icon: Swords, hash: '#/weapons' },
+      { label: '勢力陣營', value: db.factions.length, sub: '不同勢力有不同增幅', icon: Flag, hash: '#/factions' },
     ];
   }, [db]);
 
