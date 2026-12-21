@@ -123,8 +123,6 @@ function ensureChar(id, fallbackName = '') {
       title: '',
       factionId: inferredFaction,
       classTitle: '',
-      primaryRole: '',
-      secondaryRole: '',
       status: '尚未設計',
       defaultWeapon: '',
       gameplaySummary: '',
@@ -177,8 +175,7 @@ function ensureChar(id, fallbackName = '') {
   const fName = cell(r, 3);
   c.factionId = factionNameToId.get(fName) || id.match(/^[A-Z]+/)?.[0] || 'M';
   c.classTitle = cell(r, 4);
-  c.primaryRole = cell(r, 5);
-  c.secondaryRole = cell(r, 6);
+  // 欄 5、6 是舊的 Tank/DPS 定位，已改用職業 (classType)，不再匯入
   c.status = cell(r, 7) || '討論中';
   c.defaultWeapon = cell(r, 8);
   c.gameplaySummary = cell(r, 9);

@@ -92,6 +92,13 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
+  // 成功訊息 8 秒後自動收起；錯誤訊息保留到手動關閉
+  useEffect(() => {
+    if (toast?.type !== 'success') return;
+    const t = window.setTimeout(() => setToast(null), 8000);
+    return () => window.clearTimeout(t);
+  }, [toast]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -458,13 +465,17 @@ export default function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 sm:bottom-6"
+        >
           <div
             className={cn(
-              'flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs',
+              'pointer-events-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border px-4 py-3 text-sm shadow-[0_18px_50px_-12px_rgba(0,0,0,0.9)] backdrop-blur-md',
               toast.type === 'success'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
-                : 'border-rose-500/30 bg-rose-500/10 text-rose-200'
+                ? 'border-emerald-500/40 bg-[#0c1f1a]/95 text-emerald-100'
+                : 'border-rose-500/40 bg-[#24110f]/95 text-rose-100'
             )}
           >
             <div className="flex items-center gap-2">

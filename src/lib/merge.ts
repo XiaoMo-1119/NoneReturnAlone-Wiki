@@ -41,7 +41,6 @@ const FIELD_LABELS: Record<string, string> = {
   details: '設定資料',
   gallery: '圖庫',
   classTitle: '稱號',
-  roles: '舊定位',
   classType: '職業',
   status: '設計進度',
   gameplaySummary: '玩法簡介',
