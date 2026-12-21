@@ -556,7 +556,7 @@ export function CharacterDetailPage({
               </div>
 
               {/* Meta Key-Value Row */}
-              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5 [&>div]:bg-zinc-950/70 [&>div]:p-3.5">
+              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5 sm:grid-cols-3 [&>div]:bg-zinc-950/70 [&>div]:p-3.5">
                 <div>
                   <div className="text-[0.6875rem] text-zinc-500">稱號</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100">
@@ -564,6 +564,12 @@ export function CharacterDetailPage({
                   </div>
                 </div>
                 <div>
+                  <div className="text-[0.6875rem] text-zinc-500">武器</div>
+                  <div className="mt-0.5 text-sm font-semibold text-zinc-100">
+                    {character.defaultWeapon || '—'}
+                  </div>
+                </div>
+                <div className="col-span-2 sm:col-span-1">
                   <div className="text-[0.6875rem] text-zinc-500">種族 / 身高</div>
                   <div className="mt-0.5 text-sm font-semibold text-zinc-100 tabular-nums">
                     {character.profile.race || '—'}
@@ -1108,6 +1114,13 @@ export function CharacterDetailPage({
                 className={inputClass}
                 value={heroDraft.classTitle}
                 onChange={(e) => setHeroDraft({ ...heroDraft, classTitle: e.target.value })}
+              />
+            </Field>
+            <Field label="武器">
+              <input
+                className={inputClass}
+                value={heroDraft.defaultWeapon || ''}
+                onChange={(e) => setHeroDraft({ ...heroDraft, defaultWeapon: e.target.value })}
               />
             </Field>
           </div>
