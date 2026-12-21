@@ -291,7 +291,7 @@ export function RosterPage({
         <PageHeader
           eyebrow="Character Roster"
           title="角色名冊"
-          description="點擊任一角色卡片，即可在單一頁面檢視完整立繪圖庫、人物設定、基礎數值、武器、技能、天賦與草稿。"
+          description="點擊任一角色卡片，即可查看立繪、人物設定、角色故事、局外天賦、局內強化與草稿。"
         />
 
         {isEditorMode && (
@@ -450,7 +450,7 @@ export function RosterPage({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋角色、ID、武器..."
+                placeholder="搜尋角色、ID、稱號..."
                 className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
               />
             </div>
@@ -620,19 +620,6 @@ export function RosterPage({
                       <span className={cn('font-semibold tracking-wide', char.classTitle ? 'text-zinc-50' : 'text-zinc-500')}>
                         {char.classTitle || '未定稱號'}
                       </span>
-                      {char.defaultWeapon && (
-                        <>
-                          <svg
-                            viewBox="0 0 10 10"
-                            aria-hidden
-                            className="mx-1.5 inline-block size-2.5 -translate-y-px align-middle opacity-80"
-                            style={{ color: accent }}
-                          >
-                            <path d="M5 0 Q5.6 4.4 10 5 Q5.6 5.6 5 10 Q4.4 5.6 0 5 Q4.4 4.4 5 0Z" fill="currentColor" />
-                          </svg>
-                          <span className="text-zinc-300">{char.defaultWeapon}</span>
-                        </>
-                      )}
                     </p>
                     <div className="flex shrink-0 flex-wrap justify-end gap-1">
                       <ClassBadge cls={char.classType} />
@@ -640,29 +627,12 @@ export function RosterPage({
                   </div>
 
                   <p className="mt-2.5 line-clamp-2 hidden flex-1 sm:block text-pretty text-xs leading-relaxed text-zinc-400">
-                    {char.gameplaySummary || '尚無玩法簡介，點進角色頁查看或補充詳細設定。'}
+                    {char.profile.quote || '尚無代表台詞。'}
                   </p>
 
                   {/* Footer metrics + Editor quick actions */}
                   <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-3 sm:mt-3">
                     <div className="flex items-center gap-3 font-mono text-[0.6875rem] text-zinc-500 tabular-nums">
-                      <span title="武器數量" className="inline-flex items-center gap-1">
-                        <Swords className="size-3" />
-                        {char.weapons.length}
-                      </span>
-                      <span title="技能數量" className="inline-flex items-center gap-1">
-                        <Sparkles className="size-3" />
-                        {char.skills.length}
-                      </span>
-                      <span title="圖庫張數" className="inline-flex items-center gap-1">
-                        <ImageIcon className="size-3" />
-                        {(() => {
-                          const slots = getEffectiveVisualSlots(char);
-                          const slotPaths = new Set(Object.values(slots).filter(Boolean));
-                          const extras = char.gallery.filter((g) => !slotPaths.has(g.path)).length;
-                          return slotPaths.size + extras;
-                        })()}
-                      </span>
                     </div>
 
                     {isEditorMode && !reorderMode ? (
@@ -839,27 +809,6 @@ export function RosterPage({
                   onChange={(next: ClassType) => setEditingChar({ ...editingChar, classType: next })}
                 />
               </div>
-            </Field>
-
-            <Field label="預設武器">
-              <input
-                className={inputClass}
-                value={editingChar.defaultWeapon}
-                onChange={(e) => setEditingChar({ ...editingChar, defaultWeapon: e.target.value })}
-                placeholder="例如：劍盾"
-              />
-            </Field>
-
-            <Field label="玩法簡介">
-              <textarea
-                rows={3}
-                className={inputClass}
-                value={editingChar.gameplaySummary}
-                onChange={(e) =>
-                  setEditingChar({ ...editingChar, gameplaySummary: e.target.value })
-                }
-                placeholder="一句話概括角色核心定位與戰鬥體驗..."
-              />
             </Field>
 
             <div className="space-y-2">
