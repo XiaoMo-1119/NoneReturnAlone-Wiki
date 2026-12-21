@@ -10,6 +10,7 @@ import {
   Search,
   RotateCcw,
   Shield,
+  Swords,
   Save,
   Unlock,
   Users,
@@ -36,6 +37,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { BrandMark } from './components/ui';
 import { ConflictModal } from './components/ConflictModal';
 import { ClassesPage } from './components/ClassesPage';
+import { WeaponsPage } from './components/WeaponsPage';
 import { mergeDatabases, type ConflictChoice, type MergeConflict } from './lib/merge';
 
 type RouteState =
@@ -45,6 +47,7 @@ type RouteState =
   | { view: 'factions' }
   | { view: 'faction'; id: string }
   | { view: 'classes'; cls?: string }
+  | { view: 'weapons' }
   | { view: 'ai' };
 
 function parseHash(): RouteState {
@@ -56,6 +59,7 @@ function parseHash(): RouteState {
   }
   if (parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: decodeURIComponent(parts[1]) } : { view: 'roster' };
   if (parts[0] === 'factions') return { view: 'factions' };
+  if (parts[0] === 'weapons') return { view: 'weapons' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
   if (parts[0] === 'ai') return { view: 'ai' };
   if (parts[0] === 'faction' && parts[1]) {
@@ -342,7 +346,7 @@ export default function App() {
               aria-label="回到首頁"
             >
               <BrandMark className="size-11 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
-              <span className="font-display text-xl leading-none font-bold tracking-[0.08em] text-zinc-50 sm:text-2xl">
+              <span className="font-display text-xl leading-none font-bold tracking-[0.08em] text-zinc-50 sm:text-2xl md:hidden xl:inline">
                 {db?.meta.projectName || 'NoneReturnAlone'}
               </span>
             </button>
@@ -359,6 +363,12 @@ export default function App() {
                 icon={<Shield className="size-5" />}
                 label="職業"
                 onClick={() => navigate('#/classes')}
+              />
+              <NavTab
+                active={route.view === 'weapons'}
+                icon={<Swords className="size-5" />}
+                label="武器"
+                onClick={() => navigate('#/weapons')}
               />
               <NavTab
                 active={route.view === 'factions' || route.view === 'faction'}
@@ -392,8 +402,8 @@ export default function App() {
               aria-label="快速搜尋"
             >
               <Search className="size-[1.05rem]" />
-              <span className={cn('hidden whitespace-nowrap', !canEdit && '2xl:inline')}>搜尋角色、勢力…</span>
-              <kbd className={cn('hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500', !canEdit && '2xl:inline')}>
+              <span className={cn('hidden whitespace-nowrap', !canEdit && 'min-[2200px]:inline')}>搜尋角色、勢力…</span>
+              <kbd className={cn('hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500', !canEdit && 'min-[2200px]:inline')}>
                 Ctrl K
               </kbd>
             </button>
@@ -579,6 +589,9 @@ export default function App() {
         ) : route.view === 'classes' ? (
           <ClassesPage
             classes={db.classes || []}
+            weapons={db.weapons || []}
+            pendingUploads={pendingUploads}
+            onOpenWeapons={() => navigate('#/weapons')}
             isEditorMode={isEditorMode}
             onUpdateClass={(rec) =>
               setDb((prev) => {
@@ -593,6 +606,14 @@ export default function App() {
               window.history.replaceState(null, '', `#/classes/${c}`);
               setRoute({ view: 'classes', cls: c });
             }}
+          />
+        ) : route.view === 'weapons' ? (
+          <WeaponsPage
+            weapons={db.weapons || []}
+            isEditorMode={isEditorMode}
+            pendingUploads={pendingUploads}
+            onQueueUpload={queueUpload}
+            onUpdateWeapons={(next) => setDb((prev) => (prev ? { ...prev, weapons: next } : prev))}
           />
         ) : route.view === 'factions' ? (
           <FactionsPage
@@ -711,11 +732,12 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-5' : 'grid-cols-4')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-6' : 'grid-cols-5')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
               { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: route.view === 'classes' },
+              { key: 'weapons', hash: '#/weapons', label: '武器', icon: Swords, active: route.view === 'weapons' },
               { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' },
               {
                 key: 'roster',
@@ -793,11 +815,11 @@ function NavTab({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative inline-flex h-16 items-center gap-2.5 px-4 whitespace-nowrap text-lg font-medium transition-colors',
+        'relative inline-flex h-16 items-center gap-2 px-2.5 whitespace-nowrap text-base font-medium transition-colors 2xl:text-lg',
         active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
-      {icon}
+      <span className="hidden lg:inline-flex">{icon}</span>
       <span>{label}</span>
       <span
         aria-hidden="true"

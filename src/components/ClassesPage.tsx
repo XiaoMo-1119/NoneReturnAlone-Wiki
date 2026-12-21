@@ -5,10 +5,14 @@ import {
   CLASS_META,
   CLASS_OPTIONS,
   emptyClassRecord,
-  type CharacterStats,
+  emptyClassStats,
+  type ClassStats,
   type ClassRecord,
   type ClassType,
+  type WeaponDef,
 } from '../types/schema';
+import type { PendingBinaryUpload } from '../lib/storage';
+import { WeaponCard } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
 import { Field, inputClass, Modal } from './ui';
 
@@ -21,17 +25,28 @@ export function ClassesPage({
   classes,
   isEditorMode,
   onUpdateClass,
+  weapons,
+  pendingUploads,
+  onOpenWeapons,
 }: {
   selected?: string;
   onSelect: (cls: ClassKey) => void;
   classes: ClassRecord[];
   isEditorMode: boolean;
   onUpdateClass: (rec: ClassRecord) => void;
+  weapons: WeaponDef[];
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onOpenWeapons: () => void;
 }) {
   const current: ClassKey = CLASS_OPTIONS.includes(selected as ClassKey) ? (selected as ClassKey) : CLASS_OPTIONS[0];
   const meta = CLASS_META[current];
-  const rec = classes.find((c) => c.id === current) || emptyClassRecord(current);
+  const found = classes.find((c) => c.id === current);
+  // 舊資料可能缺欄位，補上預設值
+  const rec: ClassRecord = found
+    ? { ...found, stats: { ...emptyClassStats(), ...(found.stats as Partial<ClassStats>) } }
+    : emptyClassRecord(current);
   const st = rec.stats;
+  const classWeapons = weapons.filter((w) => w.classes.includes(current));
   const [draft, setDraft] = useState<ClassRecord | null>(null);
 
   return (
@@ -130,25 +145,43 @@ export function ClassesPage({
           <h2 className="mb-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
             基礎數值
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             <StatTile label="基礎生命值" value={st.hp} unit="HP" />
-            <StatTile label="耐力上限" value={st.stamina} unit="STA" />
-            <StatTile label="閃避消耗" value={st.dodgeCost} unit="STA" />
-            <StatTile label="專屬資源" value={st.uniqueResource} unit={st.resourceMax ? `上限 ${st.resourceMax}` : ''} text />
+            <StatTile label="基礎耐力" value={st.stamina} unit="STA" />
+            <StatTile label="耐力恢復" value={st.staminaRegen} unit="/s" />
+            <StatTile label="基礎移速" value={st.moveSpeed} unit="m/s" />
+            <StatTile label="衝刺移速" value={st.sprintSpeed} unit="m/s" />
+            <StatTile label="爆擊機率" value={st.critChance} unit="%" />
           </div>
-          {(st.resourceRule || st.notes) && (
-            <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 text-sm">
-              {st.resourceRule && <p className="text-pretty text-zinc-200">{st.resourceRule}</p>}
-              {st.notes && <p className="mt-1.5 text-xs text-zinc-400">備註：{st.notes}</p>}
-            </div>
-          )}
+          {st.notes && <p className="mt-3 text-xs text-zinc-400">備註：{st.notes}</p>}
         </div>
 
-        <div className="relative grid gap-4 border-t border-white/5 px-6 py-6 sm:px-10 md:grid-cols-3">
+        {/* 專屬資源 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <h2 className="mb-3 flex items-baseline gap-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+            專屬資源
+            <span
+              className={cn('font-sans text-base font-bold tracking-normal normal-case', st.uniqueResource ? '' : 'text-zinc-600')}
+              style={st.uniqueResource ? { color: meta.color } : undefined}
+            >
+              {st.uniqueResource || '尚未命名'}
+            </span>
+          </h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[12rem_1fr]">
+            <StatTile label="基礎上限" value={st.resourceMax} unit="" />
+            <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
+              <div className="text-[0.6875rem] text-zinc-500">回復方式或速度</div>
+              <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', st.resourceRule ? 'text-zinc-100' : 'text-zinc-600')}>
+                {st.resourceRule || '—'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative grid gap-4 border-t border-white/5 px-6 py-6 sm:px-10 md:grid-cols-2">
           {[
             { icon: BookOpen, title: '被動', hint: '職業被動能力' },
             { icon: Sparkles, title: '技能庫', hint: '6～12 招，開局選 3 招' },
-            { icon: Swords, title: '可用武器', hint: '此職業可裝備的武器' },
           ].map((s) => (
             <div key={s.title} className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-zinc-200">
@@ -159,6 +192,35 @@ export function ClassesPage({
               <p className="mt-3 text-xs text-zinc-600">尚未填寫</p>
             </div>
           ))}
+        </div>
+
+        {/* 可用武器：武器頁標記了此職業的武器 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-200">
+              <Swords className="size-4" style={{ color: meta.color }} />
+              可用武器
+              <span className="font-mono text-xs text-zinc-500 tabular-nums">{classWeapons.length}</span>
+            </h2>
+            <button
+              type="button"
+              onClick={onOpenWeapons}
+              className="text-xs text-zinc-400 underline-offset-4 hover:text-sky-300 hover:underline"
+            >
+              前往武器頁
+            </button>
+          </div>
+          {classWeapons.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4 text-xs text-zinc-500">
+              還沒有武器標記這個職業。到武器頁編輯武器，勾選「{meta.zh}」就會出現在這裡。
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {classWeapons.map((w) => (
+                <WeaponCard key={w.id} weapon={w} pendingUploads={pendingUploads} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -203,9 +265,12 @@ export function ClassesPage({
               {(
                 [
                   ['hp', '基礎生命值'],
-                  ['stamina', '耐力上限'],
-                  ['dodgeCost', '閃避消耗'],
-                ] as [keyof CharacterStats, string][]
+                  ['stamina', '基礎耐力'],
+                  ['staminaRegen', '耐力恢復（每秒）'],
+                  ['moveSpeed', '基礎移速（m/s）'],
+                  ['sprintSpeed', '衝刺移速（m/s）'],
+                  ['critChance', '爆擊機率（%）'],
+                ] as [keyof ClassStats, string][]
               ).map(([k, label]) => (
                 <Field key={k} label={label}>
                   <input
@@ -225,7 +290,7 @@ export function ClassesPage({
                   placeholder="例如：聖能、戰意"
                 />
               </Field>
-              <Field label="資源上限">
+              <Field label="基礎上限">
                 <input
                   className={cn(inputClass, 'font-mono')}
                   value={draft.stats.resourceMax}
@@ -233,7 +298,7 @@ export function ClassesPage({
                 />
               </Field>
             </div>
-            <Field label="資源規則">
+            <Field label="回復方式或速度">
               <textarea
                 rows={2}
                 className={inputClass}
