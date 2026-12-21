@@ -11,7 +11,7 @@ export interface GitHubConfig {
 }
 
 export interface PendingBinaryUpload {
-  path: string; // relative to public/, e.g. "images/heroes/M001-1234.webp"
+  path: string; // relative to public/, e.g. "images/heroes/MO01-1234.webp"
   base64: string; // raw base64 without data: prefix
   previewUrl: string; // object/data URL for immediate UI display
 }

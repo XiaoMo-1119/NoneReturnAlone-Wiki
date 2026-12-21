@@ -3,14 +3,14 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-21T14:15:00.654Z",
+    "updatedAt": "2026-12-21T17:35:41.849Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
     {
-      "id": "M",
+      "id": "MO",
       "name": "密涅瓦修會",
-      "englishName": "Order of Minerva",
+      "englishName": "Minerva Order",
       "symbol": "貓頭鷹",
       "mainRace": "精靈",
       "region": "大陸北方寒冷地區",
@@ -20,14 +20,14 @@
       "namingRule": "借用神話名號，歷代傳承。名號不代表本人具有神性。",
       "notes": "",
       "accentColor": "#38bdf8",
-      "flagImage": "images/factions/M-flag-v2.png",
+      "flagImage": "images/factions/MO-flag-v2.png",
       "iconLightImage": "",
       "iconDarkImage": "",
       "sortOrder": 0,
       "motto": "「只要還有人尚未歸來，守望便不會結束。」"
     },
     {
-      "id": "E",
+      "id": "OE",
       "name": "黑曜帝國",
       "englishName": "Obsidian Empire",
       "symbol": "黑狼",
@@ -39,33 +39,33 @@
       "namingRule": "",
       "notes": "",
       "accentColor": "#ef4444",
-      "flagImage": "images/factions/E-flag-mxuqu9kb.png",
+      "flagImage": "images/factions/OE-flag-mxuqu9kb.png",
       "iconLightImage": "",
       "iconDarkImage": "",
       "sortOrder": 1,
       "motto": "「凡帝國疆土，皆在人類意志之下。」"
     },
     {
-      "id": "D",
-      "name": "蒼龍島",
-      "englishName": "Azure Dragon Isle",
+      "id": "DI",
+      "name": "潛龍群島",
+      "englishName": "Dragon Isles",
       "symbol": "蒼龍",
       "mainRace": "人類",
-      "region": "大陸東側外的大離島",
+      "region": "大陸東側外海的群島",
       "style": "江湖俠氣、內功身法、機關道術",
       "elements": "",
       "colors": "無",
       "namingRule": "",
       "notes": "",
       "accentColor": "#5b6cf0",
-      "flagImage": "images/factions/D-flag-v2.png",
+      "flagImage": "images/factions/DI-flag-v2.png",
       "iconLightImage": "",
       "iconDarkImage": "",
       "sortOrder": 2,
       "motto": "「山河有脈，天地有序。逆其道者，必受其殃。」"
     },
     {
-      "id": "G",
+      "id": "AG",
       "name": "灰隼公會",
       "englishName": "Ashfalcon Guild",
       "symbol": "獵鷹",
@@ -77,27 +77,48 @@
       "namingRule": "",
       "notes": "",
       "accentColor": "#f59e0b",
-      "flagImage": "images/factions/G-flag-mxuqum1g.png",
+      "flagImage": "images/factions/AG-flag-mxuqum1g.png",
       "iconLightImage": "",
       "iconDarkImage": "",
       "sortOrder": 3,
       "motto": "「死人領不了錢，所以記得活著回來。」"
+    },
+    {
+      "id": "TA",
+      "name": "荊冠同盟",
+      "englishName": "Thorncrown Alliance",
+      "symbol": "白鹿",
+      "mainRace": "人類、亞人",
+      "region": "大陸西南部古林與淪陷王國邊境",
+      "style": "凱爾特風格、古王國流亡者、荒野氏族、獸靈信仰",
+      "elements": "荊棘、獸骨、血誓、古樹、月蝕",
+      "colors": "翡翠綠、墨綠、古銅金、象牙白",
+      "namingRule": "取名自凱爾特神話與亞瑟王傳說。",
+      "notes": "【外觀提案】亞人保有人形，獸耳、角或尾巴可能與生俱來，也可能來自後天締約。",
+      "accentColor": "#22c55e",
+      "flagImage": "images/factions/TA-flag.png",
+      "iconLightImage": "",
+      "iconDarkImage": "",
+      "sortOrder": 4,
+      "motto": "「王冠早已蒙塵，而我們仍守著故土。」",
+      "lore": "【提案】荊冠同盟由流亡的王國遺民與古林氏族共同建立。每逢議事，氏族代表都坐在那頂懸空的王冠下，連推選出的領袖也沒有專席。",
+      "story": "【背景提案】災厄來襲時，國王下令封城。被留在城外的士兵與難民退入古林，靠荒野氏族相助，與昔日遭王國禁止祭祀的獸靈立下血誓。多年後，他們推開城門，城內已無一人生還。\n\n倖存者把纏滿荊棘的王冠帶回議事廳，懸在眾人頭頂。各氏族共推領袖，至今無人戴冠。"
     }
   ],
   "heroes": [
     {
-      "id": "M001",
+      "id": "MO01",
       "name": "雅典娜",
       "englishName": "Athena",
       "title": "",
-      "factionId": "M",
+      "factionId": "MO",
       "classTitle": "守護聖騎",
       "status": "討論中",
       "defaultWeapon": "劍盾",
       "gameplaySummary": "舉盾展開屏障，掩護身後隊友。",
       "gender": "Female",
       "sortOrder": 0,
-      "coverImage": "images/heroes/M001-portrait-mxxcwr82.png",
+      "coverImage": "images/heroes/MO01-portrait-mxxcwr82.png",
       "gallery": [],
       "profile": {
         "race": "精靈",
@@ -124,7 +145,7 @@
       },
       "weapons": [
         {
-          "id": "M001-W01",
+          "id": "MO01-W01",
           "name": "長劍＋騎士盾",
           "status": "靈感提案",
           "combatStyle": "均衡清群",
@@ -140,7 +161,7 @@
       ],
       "skills": [
         {
-          "id": "M001-P01",
+          "id": "MO01-P01",
           "name": "不滅誓約",
           "type": "被動",
           "keybind": "",
@@ -155,7 +176,7 @@
           "sourceVersion": "V1.1"
         },
         {
-          "id": "M001-P02",
+          "id": "MO01-P02",
           "name": "神聖裁決",
           "type": "被動",
           "keybind": "",
@@ -170,7 +191,7 @@
           "sourceVersion": "V1.1"
         },
         {
-          "id": "M001-B01",
+          "id": "MO01-B01",
           "name": "舉盾防禦",
           "type": "基礎操作",
           "keybind": "RMB",
@@ -185,7 +206,7 @@
           "sourceVersion": "V1.1"
         },
         {
-          "id": "M001-B02",
+          "id": "MO01-B02",
           "name": "聖盾展開",
           "type": "武器操作",
           "keybind": "R",
@@ -200,7 +221,7 @@
           "sourceVersion": "V1.1"
         },
         {
-          "id": "M001-S01",
+          "id": "MO01-S01",
           "name": "盾鋒突進",
           "type": "主動",
           "keybind": "Q",
@@ -215,7 +236,7 @@
           "sourceVersion": "V1.1"
         },
         {
-          "id": "M001-S02",
+          "id": "MO01-S02",
           "name": "神聖威壓",
           "type": "主動",
           "keybind": "E",
@@ -230,7 +251,7 @@
           "sourceVersion": "V1.1"
         },
         {
-          "id": "M001-S03",
+          "id": "MO01-S03",
           "name": "守護誓言",
           "type": "主動",
           "keybind": "M4",
@@ -245,7 +266,7 @@
           "sourceVersion": "V1.1"
         },
         {
-          "id": "M001-U01",
+          "id": "MO01-U01",
           "name": "密涅瓦聖域",
           "type": "終極",
           "keybind": "M5",
@@ -262,7 +283,7 @@
       ],
       "talents": [
         {
-          "id": "M001-T01",
+          "id": "MO01-T01",
           "branch": "壁壘",
           "name": "",
           "effectAndCondition": "防禦分支方向。可考慮解鎖完美格擋，成功時直接獲得 3 層聖能。",
@@ -272,7 +293,7 @@
           "source": "討論提案，分支歸屬待確認"
         },
         {
-          "id": "M001-T02",
+          "id": "MO01-T02",
           "branch": "裁決",
           "name": "",
           "effectAndCondition": "透過防禦累積聖能，再強化蓄力反擊。具體節點待設計。",
@@ -282,7 +303,7 @@
           "source": "討論提案"
         },
         {
-          "id": "M001-T03",
+          "id": "MO01-T03",
           "branch": "聖佑",
           "name": "",
           "effectAndCondition": "偏重保護隊友，具體節點待設計。",
@@ -294,7 +315,7 @@
       ],
       "upgrades": [
         {
-          "id": "M001-Ug01",
+          "id": "MO01-Ug01",
           "linkedId": "",
           "name": "",
           "triggerCondition": "",
@@ -308,7 +329,7 @@
       ],
       "drafts": [
         {
-          "id": "M001-DR01",
+          "id": "MO01-DR01",
           "source": "原始草稿",
           "category": "玩法",
           "content": "能展開屏障保護身後隊友(類似OW2萊茵哈特)",
@@ -316,7 +337,7 @@
           "pendingQuestions": ""
         },
         {
-          "id": "M001-DR10",
+          "id": "MO01-DR10",
           "source": "討論提案",
           "category": "稱號",
           "content": "永冬之盾。",
@@ -324,7 +345,7 @@
           "pendingQuestions": ""
         },
         {
-          "id": "M001-DR11",
+          "id": "MO01-DR11",
           "source": "討論提案",
           "category": "定位",
           "content": "在 Tank 主定位之外增加 Sup 副定位。",
@@ -332,7 +353,7 @@
           "pendingQuestions": ""
         },
         {
-          "id": "M001-DR12",
+          "id": "MO01-DR12",
           "source": "討論提案",
           "category": "故事",
           "content": "現任雅典娜在遠征時，遇見失蹤後遭腐化的前任繼承者。",
@@ -340,7 +361,7 @@
           "pendingQuestions": ""
         },
         {
-          "id": "M001-DR19",
+          "id": "MO01-DR19",
           "source": "討論提案",
           "category": "天賦",
           "content": "完美閃避恢復部分神聖護盾。",
@@ -349,7 +370,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "images/heroes/M001-portrait-mxxcwr82.png",
+        "portrait": "images/heroes/MO01-portrait-mxxcwr82.png",
         "front": "",
         "left": "",
         "right": "",
@@ -358,297 +379,18 @@
       "classType": "Guardian"
     },
     {
-      "id": "M002",
-      "name": "赫斯提亞",
-      "englishName": "Hestia",
-      "title": "",
-      "factionId": "M",
-      "classTitle": "修女",
-      "status": "討論中",
-      "defaultWeapon": "神聖權杖",
-      "gameplaySummary": "範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制",
-      "gender": "Female",
-      "sortOrder": 1,
-      "coverImage": "images/heroes/M002-portrait-mxx6l2hi.png",
-      "gallery": [],
-      "profile": {
-        "race": "精靈",
-        "age": "143 (24)",
-        "height": "160",
-        "hairAndEyes": "蜜桃粉短髮，髮尾內彎至下巴，蜂蜜色眼睛。",
-        "outfitAndColors": "象牙白修女頭紗配天藍內裡，寬袖長袍繡淡金花紋。神聖權杖裡燃著一簇暖橙色火焰。",
-        "personality": "溫柔細心，平時很好說話，唯獨不准傷員硬撐。",
-        "backgroundAndRelations": "撤離時總在最後一盞燈旁等雅典娜，留一雙烘暖的手套給她。",
-        "quote": "「手給我。嗯，另一隻也要。」",
-        "sourceAndTodo": "修會合照左起第 4 位。外觀依圖，其餘設定暫定。"
-      },
-      "stats": {
-        "hp": "",
-        "initialShield": "",
-        "stamina": "",
-        "moveSpeedMult": "",
-        "dodgeCost": "",
-        "threatMult": "",
-        "uniqueResource": "",
-        "resourceMax": "",
-        "resourceRule": "",
-        "notes": ""
-      },
-      "weapons": [
-        {
-          "id": "M002-W01",
-          "name": "神聖權杖",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
-        }
-      ],
-      "skills": [],
-      "talents": [],
-      "upgrades": [],
-      "drafts": [
-        {
-          "id": "M002-DR02",
-          "source": "原始草稿",
-          "category": "玩法",
-          "content": "範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制",
-          "status": "討論中",
-          "pendingQuestions": ""
-        },
-        {
-          "id": "M002-DR13",
-          "source": "討論提案",
-          "category": "武器",
-          "content": "聖典、香爐。",
-          "status": "靈感提案",
-          "pendingQuestions": "原稿只列神聖權杖。"
-        },
-        {
-          "id": "M002-DR16",
-          "source": "討論提案",
-          "category": "稱號",
-          "content": "不熄聖火。",
-          "status": "靈感提案",
-          "pendingQuestions": ""
-        },
-        {
-          "id": "M002-DR20",
-          "source": "討論提案",
-          "category": "天賦",
-          "content": "完美閃避後強化下一次治療。",
-          "status": "靈感提案",
-          "pendingQuestions": ""
-        }
-      ],
-      "visualSlots": {
-        "portrait": "images/heroes/M002-portrait-mxx6l2hi.png",
-        "front": "",
-        "left": "",
-        "right": "",
-        "back": ""
-      },
-      "classType": "Redeemer"
-    },
-    {
-      "id": "M003",
-      "name": "阿爾忒彌斯",
-      "englishName": "Artemis",
-      "title": "",
-      "factionId": "M",
-      "classTitle": "雪原遊俠",
-      "status": "討論中",
-      "defaultWeapon": "長弓",
-      "gameplaySummary": "",
-      "gender": "Female",
-      "sortOrder": 2,
-      "coverImage": "images/heroes/M003-portrait-mxx6l6fl.png",
-      "gallery": [],
-      "profile": {
-        "race": "精靈",
-        "age": "128 (23)",
-        "height": "169",
-        "hairAndEyes": "青綠長髮束成高馬尾，髮側編辮、插白羽。翠綠眼睛，鼻樑和臉頰有雀斑。",
-        "outfitAndColors": "白毛領天藍短斗篷，深藍輕甲以棕色皮帶束緊。背負白羽箭，手持銀色長弓。",
-        "personality": "愛打賭，笑聲爽朗。追蹤獵物時能一聲不響地伏上幾個鐘頭。",
-        "backgroundAndRelations": "常和赫卡忒比誰先找到落腳處。她循著雪地足跡探路，赫卡忒則靠星星辨位。",
-        "quote": "「賭一杯熱酒？我猜牠還會回頭。」",
-        "sourceAndTodo": "修會合照左起第 1 位。外觀依圖，其餘設定暫定。"
-      },
-      "stats": {
-        "hp": "",
-        "initialShield": "",
-        "stamina": "",
-        "moveSpeedMult": "",
-        "dodgeCost": "",
-        "threatMult": "",
-        "uniqueResource": "",
-        "resourceMax": "",
-        "resourceRule": "",
-        "notes": ""
-      },
-      "weapons": [
-        {
-          "id": "M003-W01",
-          "name": "長弓",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
-        },
-        {
-          "id": "M003-W02",
-          "name": "短弓",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
-        }
-      ],
-      "skills": [],
-      "talents": [],
-      "upgrades": [],
-      "drafts": [
-        {
-          "id": "M003-DR14",
-          "source": "討論提案",
-          "category": "武器",
-          "content": "重弩。",
-          "status": "靈感提案",
-          "pendingQuestions": "原稿列長弓及短弓。"
-        },
-        {
-          "id": "M003-DR17",
-          "source": "討論提案",
-          "category": "稱號",
-          "content": "霜月之影。",
-          "status": "靈感提案",
-          "pendingQuestions": ""
-        },
-        {
-          "id": "M003-DR21",
-          "source": "討論提案",
-          "category": "天賦",
-          "content": "完美閃避後下一箭立即完成蓄力。",
-          "status": "靈感提案",
-          "pendingQuestions": ""
-        }
-      ],
-      "visualSlots": {
-        "portrait": "images/heroes/M003-portrait-mxx6l6fl.png",
-        "front": "",
-        "left": "",
-        "right": "",
-        "back": ""
-      },
-      "classType": "Deadeye"
-    },
-    {
-      "id": "M004",
-      "name": "赫卡忒",
-      "englishName": "Hecate",
-      "title": "",
-      "factionId": "M",
-      "classTitle": "幽夜觀星者",
-      "status": "討論中",
-      "defaultWeapon": "法杖",
-      "gameplaySummary": "",
-      "gender": "Female",
-      "sortOrder": 3,
-      "coverImage": "images/heroes/M004-portrait-mxx6lc0c.png",
-      "gallery": [],
-      "profile": {
-        "race": "精靈",
-        "age": "164 (26)",
-        "height": "174",
-        "hairAndEyes": "墨紫長直髮，齊瀏海，淡紫色眼睛。鬢邊別著金色星軌髮飾。",
-        "outfitAndColors": "靛紫披肩繡金色星圖，寬袖襯象牙白。腰掛魔導書，杖頂的金色星盤環繞冰藍星晶。",
-        "personality": "說話輕聲慢調，擅長察言觀色，偶爾一本正經地捉弄人。",
-        "backgroundAndRelations": "會在星圖邊緣記下阿爾忒彌斯發現的近路，連兩人打賭的輸贏也一併記下。",
-        "quote": "「再往左一步。很好，現在他們逃不掉了。」",
-        "sourceAndTodo": "修會合照左起第 6 位。外觀依圖，其餘設定暫定。"
-      },
-      "stats": {
-        "hp": "",
-        "initialShield": "",
-        "stamina": "",
-        "moveSpeedMult": "",
-        "dodgeCost": "",
-        "threatMult": "",
-        "uniqueResource": "",
-        "resourceMax": "",
-        "resourceRule": "",
-        "notes": ""
-      },
-      "weapons": [
-        {
-          "id": "M004-W01",
-          "name": "法杖",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
-        }
-      ],
-      "skills": [],
-      "talents": [],
-      "upgrades": [],
-      "drafts": [
-        {
-          "id": "M004-DR22",
-          "source": "討論提案",
-          "category": "天賦",
-          "content": "完美閃避後恢復魔力。",
-          "status": "靈感提案",
-          "pendingQuestions": "是否採用魔力值待定。"
-        }
-      ],
-      "visualSlots": {
-        "portrait": "images/heroes/M004-portrait-mxx6lc0c.png",
-        "front": "",
-        "left": "",
-        "right": "",
-        "back": ""
-      },
-      "classType": "Arcanist"
-    },
-    {
-      "id": "M005",
+      "id": "MO02",
       "name": "阿瑞斯",
       "englishName": "Ares",
       "title": "",
-      "factionId": "M",
+      "factionId": "MO",
       "classTitle": "先鋒",
       "status": "討論中",
       "defaultWeapon": "矛盾",
       "gameplaySummary": "",
       "gender": "Male",
-      "sortOrder": 4,
-      "coverImage": "images/heroes/M005-portrait-mxx6lnnk.png",
+      "sortOrder": 1,
+      "coverImage": "images/heroes/MO02-portrait-mxx6lnnk.png",
       "gallery": [],
       "profile": {
         "race": "精靈",
@@ -675,7 +417,7 @@
       },
       "weapons": [
         {
-          "id": "M005-W01",
+          "id": "MO02-W01",
           "name": "矛盾",
           "status": "討論中",
           "combatStyle": "",
@@ -694,7 +436,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "images/heroes/M005-portrait-mxx6lnnk.png",
+        "portrait": "images/heroes/MO02-portrait-mxx6lnnk.png",
         "front": "",
         "left": "",
         "right": "",
@@ -703,18 +445,18 @@
       "classType": "Conqueror"
     },
     {
-      "id": "M006",
+      "id": "MO03",
       "name": "珀爾修斯",
       "englishName": "Perseus",
       "title": "",
-      "factionId": "M",
+      "factionId": "MO",
       "classTitle": "魔法劍士",
       "status": "討論中",
       "defaultWeapon": "騎士劍",
       "gameplaySummary": "「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。",
       "gender": "Male",
-      "sortOrder": 5,
-      "coverImage": "images/heroes/M006-portrait-mxx6ljkt.png",
+      "sortOrder": 2,
+      "coverImage": "images/heroes/MO03-portrait-mxx6ljkt.png",
       "gallery": [],
       "profile": {
         "race": "精靈",
@@ -739,13 +481,28 @@
         "resourceRule": "",
         "notes": ""
       },
-      "weapons": [],
+      "weapons": [
+        {
+          "id": "MO03-W01",
+          "name": "騎士劍",
+          "status": "尚未設計",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
       "skills": [],
       "talents": [],
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "images/heroes/M006-portrait-mxx6ljkt.png",
+        "portrait": "images/heroes/MO03-portrait-mxx6ljkt.png",
         "front": "",
         "left": "",
         "right": "",
@@ -754,18 +511,495 @@
       "classType": "Duelist"
     },
     {
-      "id": "E001",
+      "id": "MO04",
+      "name": "倪克斯",
+      "englishName": "Nyx",
+      "title": "",
+      "factionId": "MO",
+      "classTitle": "守夜裁決官",
+      "status": "靈感提案",
+      "defaultWeapon": "雙月刃",
+      "gameplaySummary": "循跡鎖定離群的敵人，以雙刃交錯突進，斬擊後撤回暗處。",
+      "gender": "Female",
+      "sortOrder": 3,
+      "coverImage": "images/heroes/MO04-portrait.png",
+      "gallery": [],
+      "profile": {
+        "race": "精靈",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "銀灰長髮、深藍眼",
+        "outfitAndColors": "白兜帽、靛藍輕甲，銀半面具可卸下。",
+        "personality": "寡言，記得每個受審者的名字。",
+        "backgroundAndRelations": "循著雪地上的足跡追索逃兵與遭侵蝕的騎士。她和雅典娜總在同一件事上爭執，眼前的人還救得回來嗎？",
+        "quote": "你還認得我的聲音嗎？",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "MO04-W01",
+          "name": "雙月刃",
+          "status": "靈感提案",
+          "combatStyle": "循跡鎖定離群的敵人，以雙刃交錯突進，斬擊後撤回暗處。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/MO04-portrait.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Predator"
+    },
+    {
+      "id": "MO05",
+      "name": "阿爾忒彌斯",
+      "englishName": "Artemis",
+      "title": "",
+      "factionId": "MO",
+      "classTitle": "雪原遊俠",
+      "status": "討論中",
+      "defaultWeapon": "長弓",
+      "gameplaySummary": "",
+      "gender": "Female",
+      "sortOrder": 4,
+      "coverImage": "images/heroes/MO05-portrait-mxx6l6fl.png",
+      "gallery": [],
+      "profile": {
+        "race": "精靈",
+        "age": "128 (23)",
+        "height": "169",
+        "hairAndEyes": "青綠長髮束成高馬尾，髮側編辮、插白羽。翠綠眼睛，鼻樑和臉頰有雀斑。",
+        "outfitAndColors": "白毛領天藍短斗篷，深藍輕甲以棕色皮帶束緊。背負白羽箭，手持銀色長弓。",
+        "personality": "愛打賭，笑聲爽朗。追蹤獵物時能一聲不響地伏上幾個鐘頭。",
+        "backgroundAndRelations": "常和赫卡忒比誰先找到落腳處。她循著雪地足跡探路，赫卡忒則靠星星辨位。",
+        "quote": "「賭一杯熱酒？我猜牠還會回頭。」",
+        "sourceAndTodo": "修會合照左起第 1 位。外觀依圖，其餘設定暫定。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "MO05-W01",
+          "name": "長弓",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        },
+        {
+          "id": "MO05-W02",
+          "name": "短弓",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [
+        {
+          "id": "MO05-DR14",
+          "source": "討論提案",
+          "category": "武器",
+          "content": "重弩。",
+          "status": "靈感提案",
+          "pendingQuestions": "原稿列長弓及短弓。"
+        },
+        {
+          "id": "MO05-DR17",
+          "source": "討論提案",
+          "category": "稱號",
+          "content": "霜月之影。",
+          "status": "靈感提案",
+          "pendingQuestions": ""
+        },
+        {
+          "id": "MO05-DR21",
+          "source": "討論提案",
+          "category": "天賦",
+          "content": "完美閃避後下一箭立即完成蓄力。",
+          "status": "靈感提案",
+          "pendingQuestions": ""
+        }
+      ],
+      "visualSlots": {
+        "portrait": "images/heroes/MO05-portrait-mxx6l6fl.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Deadeye"
+    },
+    {
+      "id": "MO06",
+      "name": "赫卡忒",
+      "englishName": "Hecate",
+      "title": "",
+      "factionId": "MO",
+      "classTitle": "幽夜觀星者",
+      "status": "討論中",
+      "defaultWeapon": "法杖",
+      "gameplaySummary": "",
+      "gender": "Female",
+      "sortOrder": 5,
+      "coverImage": "images/heroes/MO06-portrait-mxx6lc0c.png",
+      "gallery": [],
+      "profile": {
+        "race": "精靈",
+        "age": "164 (26)",
+        "height": "174",
+        "hairAndEyes": "墨紫長直髮，齊瀏海，淡紫色眼睛。鬢邊別著金色星軌髮飾。",
+        "outfitAndColors": "靛紫披肩繡金色星圖，寬袖襯象牙白。腰掛魔導書，杖頂的金色星盤環繞冰藍星晶。",
+        "personality": "說話輕聲慢調，擅長察言觀色，偶爾一本正經地捉弄人。",
+        "backgroundAndRelations": "會在星圖邊緣記下阿爾忒彌斯發現的近路，連兩人打賭的輸贏也一併記下。",
+        "quote": "「再往左一步。很好，現在他們逃不掉了。」",
+        "sourceAndTodo": "修會合照左起第 6 位。外觀依圖，其餘設定暫定。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "MO06-W01",
+          "name": "法杖",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [
+        {
+          "id": "MO06-DR22",
+          "source": "討論提案",
+          "category": "天賦",
+          "content": "完美閃避後恢復魔力。",
+          "status": "靈感提案",
+          "pendingQuestions": "是否採用魔力值待定。"
+        }
+      ],
+      "visualSlots": {
+        "portrait": "images/heroes/MO06-portrait-mxx6lc0c.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Arcanist"
+    },
+    {
+      "id": "MO07",
+      "name": "赫斯提亞",
+      "englishName": "Hestia",
+      "title": "",
+      "factionId": "MO",
+      "classTitle": "修女",
+      "status": "討論中",
+      "defaultWeapon": "神聖權杖",
+      "gameplaySummary": "範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制",
+      "gender": "Female",
+      "sortOrder": 6,
+      "coverImage": "images/heroes/MO07-portrait-mxx6l2hi.png",
+      "gallery": [],
+      "profile": {
+        "race": "精靈",
+        "age": "143 (24)",
+        "height": "160",
+        "hairAndEyes": "蜜桃粉短髮，髮尾內彎至下巴，蜂蜜色眼睛。",
+        "outfitAndColors": "象牙白修女頭紗配天藍內裡，寬袖長袍繡淡金花紋。神聖權杖裡燃著一簇暖橙色火焰。",
+        "personality": "溫柔細心，平時很好說話，唯獨不准傷員硬撐。",
+        "backgroundAndRelations": "撤離時總在最後一盞燈旁等雅典娜，留一雙烘暖的手套給她。",
+        "quote": "「手給我。嗯，另一隻也要。」",
+        "sourceAndTodo": "修會合照左起第 4 位。外觀依圖，其餘設定暫定。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "MO07-W01",
+          "name": "神聖權杖",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [
+        {
+          "id": "MO07-DR02",
+          "source": "原始草稿",
+          "category": "玩法",
+          "content": "範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制",
+          "status": "討論中",
+          "pendingQuestions": ""
+        },
+        {
+          "id": "MO07-DR13",
+          "source": "討論提案",
+          "category": "武器",
+          "content": "聖典、香爐。",
+          "status": "靈感提案",
+          "pendingQuestions": "原稿只列神聖權杖。"
+        },
+        {
+          "id": "MO07-DR16",
+          "source": "討論提案",
+          "category": "稱號",
+          "content": "不熄聖火。",
+          "status": "靈感提案",
+          "pendingQuestions": ""
+        },
+        {
+          "id": "MO07-DR20",
+          "source": "討論提案",
+          "category": "天賦",
+          "content": "完美閃避後強化下一次治療。",
+          "status": "靈感提案",
+          "pendingQuestions": ""
+        }
+      ],
+      "visualSlots": {
+        "portrait": "images/heroes/MO07-portrait-mxx6l2hi.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Redeemer"
+    },
+    {
+      "id": "MO08",
+      "name": "赫爾墨斯",
+      "englishName": "Hermes",
+      "title": "",
+      "factionId": "MO",
+      "classTitle": "巡星信使",
+      "status": "靈感提案",
+      "defaultWeapon": "星軌輪盤",
+      "gameplaySummary": "旋轉輪盤標記行軍路線與會合點，引導分散的隊友快速重新集結。",
+      "gender": "Male",
+      "sortOrder": 7,
+      "coverImage": "images/heroes/MO08-portrait.png",
+      "gallery": [],
+      "profile": {
+        "race": "精靈",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "淺金棕短髮、藍綠眼",
+        "outfitAndColors": "白色斜裁短披風，腰繫星圖與信筒。",
+        "personality": "愛開玩笑，從不拿誤期的信取笑人。",
+        "backgroundAndRelations": "在斷聯的哨塔之間往返。他記得所有沒能親手交信的收件人。",
+        "quote": "要是我來晚了，這封信就請你替我送。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "MO08-W01",
+          "name": "星軌輪盤",
+          "status": "靈感提案",
+          "combatStyle": "旋轉輪盤標記行軍路線與會合點，引導分散的隊友快速重新集結。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/MO08-portrait.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Tactician"
+    },
+    {
+      "id": "OE01",
+      "name": "維克托",
+      "englishName": "Viktor",
+      "title": "",
+      "factionId": "OE",
+      "classTitle": "鐵壁軍士長",
+      "status": "靈感提案",
+      "defaultWeapon": "機械塔盾、戰錘",
+      "gameplaySummary": "展開塔盾兩翼封住隘口，以戰錘擊退越過盾線的敵人。",
+      "gender": "Male",
+      "sortOrder": 8,
+      "coverImage": "images/heroes/OE01-portrait.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "黑寸頭、濃鬍鬚",
+        "outfitAndColors": "黑金重甲，義臂與塔盾的機械鎖扣相接。",
+        "personality": "護短，見了貴族照樣直言。",
+        "backgroundAndRelations": "年近五十的平民老兵。斷臂後留在前線，習慣讓新兵站在自己看得見的地方。",
+        "quote": "想下令衝鋒？行，先站到我旁邊。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "OE01-W01",
+          "name": "機械塔盾、戰錘",
+          "status": "靈感提案",
+          "combatStyle": "展開塔盾兩翼封住隘口，以戰錘擊退越過盾線的敵人。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/OE01-portrait.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Guardian"
+    },
+    {
+      "id": "OE02",
       "name": "盧修斯",
       "englishName": "Lucius",
       "title": "",
-      "factionId": "E",
+      "factionId": "OE",
       "classTitle": "禁衛軍團長",
       "status": "討論中",
       "defaultWeapon": "巨劍",
       "gameplaySummary": "",
       "gender": "Male",
-      "sortOrder": 6,
-      "coverImage": "images/heroes/E001-portrait-mxx6luft.png",
+      "sortOrder": 9,
+      "coverImage": "images/heroes/OE02-portrait-mxx6luft.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -792,7 +1026,7 @@
       },
       "weapons": [
         {
-          "id": "E001-W01",
+          "id": "OE02-W01",
           "name": "巨劍",
           "status": "討論中",
           "combatStyle": "",
@@ -811,7 +1045,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "images/heroes/E001-portrait-mxx6luft.png",
+        "portrait": "images/heroes/OE02-portrait-mxx6luft.png",
         "front": "",
         "left": "",
         "right": "",
@@ -820,29 +1054,29 @@
       "classType": "Conqueror"
     },
     {
-      "id": "E002",
-      "name": "伊蓮娜",
-      "englishName": "Elena",
+      "id": "OE03",
+      "name": "奧菲莉亞",
+      "englishName": "Ophelia",
       "title": "",
-      "factionId": "E",
-      "classTitle": "戰地軍醫官",
-      "status": "討論中",
-      "defaultWeapon": "藥劑步槍",
-      "gameplaySummary": "",
+      "factionId": "OE",
+      "classTitle": "皇家決鬥代理人",
+      "status": "靈感提案",
+      "defaultWeapon": "熱能刺劍",
+      "gameplaySummary": "側步避開正面攻勢，連續刺中同一處積熱，再用精準一刺貫穿防禦。",
       "gender": "Female",
-      "sortOrder": 7,
-      "coverImage": "images/heroes/E002-portrait-mxx6lxss.png",
+      "sortOrder": 10,
+      "coverImage": "images/heroes/OE03-portrait.png",
       "gallery": [],
       "profile": {
         "race": "人類",
         "age": "",
         "height": "",
-        "hairAndEyes": "",
-        "outfitAndColors": "",
-        "personality": "",
-        "backgroundAndRelations": "",
-        "quote": "",
-        "sourceAndTodo": ""
+        "hairAndEyes": "白金短髮、酒紅眼",
+        "outfitAndColors": "黑紅合身軍服、單肩披風、白手套。",
+        "personality": "禮數周全，即使最後一擊前也會屈膝行禮。",
+        "backgroundAndRelations": "受雇代替貴族出席御前決鬥。她打贏的每場官司，判決書上都只有委託人的名字。",
+        "quote": "容我代為領教。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
       },
       "stats": {
         "hp": "",
@@ -858,10 +1092,10 @@
       },
       "weapons": [
         {
-          "id": "E002-W01",
-          "name": "藥劑步槍",
-          "status": "討論中",
-          "combatStyle": "",
+          "id": "OE03-W01",
+          "name": "熱能刺劍",
+          "status": "靈感提案",
+          "combatStyle": "側步避開正面攻勢，連續刺中同一處積熱，再用精準一刺貫穿防禦。",
           "lmbCombo": "",
           "chargeAttack": "",
           "rmbAction": "",
@@ -869,114 +1103,7 @@
           "guardAttack": "",
           "enhancedMove": "",
           "enhancedEffect": "",
-          "notes": "原始草稿"
-        }
-      ],
-      "skills": [],
-      "talents": [
-        {
-          "id": "E002-T01",
-          "branch": "",
-          "name": "戰地急救",
-          "effectAndCondition": "將倒地救援時間從 5 秒縮短至 3 秒。",
-          "prerequisiteId": "",
-          "maxLevel": "",
-          "status": "靈感提案",
-          "source": "討論舉例，尚未採用"
-        },
-        {
-          "id": "E002-T02",
-          "branch": "",
-          "name": "緊急處置",
-          "effectAndCondition": "提高救起隊友時恢復的生命值。",
-          "prerequisiteId": "",
-          "maxLevel": "",
-          "status": "靈感提案",
-          "source": "討論舉例，尚未採用"
-        },
-        {
-          "id": "E002-T03",
-          "branch": "",
-          "name": "掩護救援",
-          "effectAndCondition": "在救援期間獲得減傷。",
-          "prerequisiteId": "",
-          "maxLevel": "",
-          "status": "靈感提案",
-          "source": "討論舉例，尚未採用"
-        },
-        {
-          "id": "E002-T04",
-          "branch": "",
-          "name": "強心針",
-          "effectAndCondition": "救起隊友後，短暫提高該隊友的移動和攻擊速度。",
-          "prerequisiteId": "",
-          "maxLevel": "",
-          "status": "靈感提案",
-          "source": "討論舉例，尚未採用"
-        }
-      ],
-      "upgrades": [],
-      "drafts": [],
-      "visualSlots": {
-        "portrait": "images/heroes/E002-portrait-mxx6lxss.png",
-        "front": "",
-        "left": "",
-        "right": "",
-        "back": ""
-      },
-      "classType": "Redeemer"
-    },
-    {
-      "id": "E003",
-      "name": "艾薇亞娜",
-      "englishName": "Aviana",
-      "title": "",
-      "factionId": "E",
-      "classTitle": "帝國指揮官",
-      "status": "討論中",
-      "defaultWeapon": "火銃軍刀",
-      "gameplaySummary": "",
-      "gender": "Female",
-      "sortOrder": 8,
-      "coverImage": "images/heroes/E003-portrait-mxx6m17t.png",
-      "gallery": [],
-      "profile": {
-        "race": "人類",
-        "age": "",
-        "height": "",
-        "hairAndEyes": "",
-        "outfitAndColors": "",
-        "personality": "",
-        "backgroundAndRelations": "",
-        "quote": "",
-        "sourceAndTodo": ""
-      },
-      "stats": {
-        "hp": "",
-        "initialShield": "",
-        "stamina": "",
-        "moveSpeedMult": "",
-        "dodgeCost": "",
-        "threatMult": "",
-        "uniqueResource": "",
-        "resourceMax": "",
-        "resourceRule": "",
-        "notes": ""
-      },
-      "weapons": [
-        {
-          "id": "E003-W01",
-          "name": "火銃軍刀",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
+          "notes": ""
         }
       ],
       "skills": [],
@@ -984,107 +1111,27 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "images/heroes/E003-portrait-mxx6m17t.png",
+        "portrait": "images/heroes/OE03-portrait.png",
         "front": "",
         "left": "",
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Duelist"
     },
     {
-      "id": "E004",
-      "name": "雷蒙德",
-      "englishName": "Raymond",
-      "title": "",
-      "factionId": "E",
-      "classTitle": "重火力軍官",
-      "status": "討論中",
-      "defaultWeapon": "狙擊步槍",
-      "gameplaySummary": "",
-      "gender": "Male",
-      "sortOrder": 9,
-      "coverImage": "images/heroes/E004-portrait-mxx6m44z.png",
-      "gallery": [],
-      "profile": {
-        "race": "人類",
-        "age": "",
-        "height": "",
-        "hairAndEyes": "",
-        "outfitAndColors": "",
-        "personality": "",
-        "backgroundAndRelations": "",
-        "quote": "",
-        "sourceAndTodo": ""
-      },
-      "stats": {
-        "hp": "",
-        "initialShield": "",
-        "stamina": "",
-        "moveSpeedMult": "",
-        "dodgeCost": "",
-        "threatMult": "",
-        "uniqueResource": "",
-        "resourceMax": "",
-        "resourceRule": "",
-        "notes": ""
-      },
-      "weapons": [
-        {
-          "id": "E004-W01",
-          "name": "狙擊步槍",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
-        },
-        {
-          "id": "E004-W02",
-          "name": "魔導巨砲",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
-        }
-      ],
-      "skills": [],
-      "talents": [],
-      "upgrades": [],
-      "drafts": [],
-      "visualSlots": {
-        "portrait": "images/heroes/E004-portrait-mxx6m44z.png",
-        "front": "",
-        "left": "",
-        "right": "",
-        "back": ""
-      },
-      "classType": "Deadeye"
-    },
-    {
-      "id": "E005",
+      "id": "OE04",
       "name": "薇絲帕",
       "englishName": "Vespera",
       "title": "",
-      "factionId": "E",
+      "factionId": "OE",
       "classTitle": "暗殺者",
       "status": "討論中",
       "defaultWeapon": "袖刃",
       "gameplaySummary": "",
       "gender": "Female",
-      "sortOrder": 10,
-      "coverImage": "images/heroes/E005-portrait-mxx6m7tb.png",
+      "sortOrder": 11,
+      "coverImage": "images/heroes/OE04-portrait-mxx6m7tb.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1111,7 +1158,7 @@
       },
       "weapons": [
         {
-          "id": "E005-W01",
+          "id": "OE04-W01",
           "name": "袖刃",
           "status": "討論中",
           "combatStyle": "",
@@ -1130,7 +1177,7 @@
       "upgrades": [],
       "drafts": [],
       "visualSlots": {
-        "portrait": "images/heroes/E005-portrait-mxx6m7tb.png",
+        "portrait": "images/heroes/OE04-portrait-mxx6m7tb.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1139,18 +1186,403 @@
       "classType": "Predator"
     },
     {
-      "id": "D001",
+      "id": "OE05",
+      "name": "雷蒙德",
+      "englishName": "Raymond",
+      "title": "",
+      "factionId": "OE",
+      "classTitle": "重火力軍官",
+      "status": "討論中",
+      "defaultWeapon": "狙擊步槍",
+      "gameplaySummary": "",
+      "gender": "Male",
+      "sortOrder": 12,
+      "coverImage": "images/heroes/OE05-portrait-mxx6m44z.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "",
+        "outfitAndColors": "",
+        "personality": "",
+        "backgroundAndRelations": "",
+        "quote": "",
+        "sourceAndTodo": ""
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "OE05-W01",
+          "name": "狙擊步槍",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        },
+        {
+          "id": "OE05-W02",
+          "name": "魔導巨砲",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/OE05-portrait-mxx6m44z.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Deadeye"
+    },
+    {
+      "id": "OE06",
+      "name": "維羅妮卡",
+      "englishName": "Veronica",
+      "title": "",
+      "factionId": "OE",
+      "classTitle": "首席魔導技師",
+      "status": "靈感提案",
+      "defaultWeapon": "魔導浮游砲",
+      "gameplaySummary": "遙控浮游砲重排陣列，在交叉掃射與集中轟擊間切換。",
+      "gender": "Female",
+      "sortOrder": 13,
+      "coverImage": "images/heroes/OE06-portrait.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "灰紫長髮、金眼",
+        "outfitAndColors": "黑軍服外罩白研究袍，配單眼測距鏡。",
+        "personality": "講究重現實驗，容不下「天賦如此」的回答。",
+        "backgroundAndRelations": "一心讓普通士兵也能使用魔法，總想用量產砲組重現赫卡忒筆下的星術。",
+        "quote": "再來一次。這次我要讓整個連隊都學會。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "OE06-W01",
+          "name": "魔導浮游砲",
+          "status": "靈感提案",
+          "combatStyle": "遙控浮游砲重排陣列，在交叉掃射與集中轟擊間切換。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/OE06-portrait.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Arcanist"
+    },
+    {
+      "id": "OE07",
+      "name": "伊蓮娜",
+      "englishName": "Elena",
+      "title": "",
+      "factionId": "OE",
+      "classTitle": "戰地軍醫官",
+      "status": "討論中",
+      "defaultWeapon": "藥劑步槍",
+      "gameplaySummary": "",
+      "gender": "Female",
+      "sortOrder": 14,
+      "coverImage": "images/heroes/OE07-portrait-mxx6lxss.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "",
+        "outfitAndColors": "",
+        "personality": "",
+        "backgroundAndRelations": "",
+        "quote": "",
+        "sourceAndTodo": ""
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "OE07-W01",
+          "name": "藥劑步槍",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        }
+      ],
+      "skills": [],
+      "talents": [
+        {
+          "id": "OE07-T01",
+          "branch": "",
+          "name": "戰地急救",
+          "effectAndCondition": "將倒地救援時間從 5 秒縮短至 3 秒。",
+          "prerequisiteId": "",
+          "maxLevel": "",
+          "status": "靈感提案",
+          "source": "討論舉例，尚未採用"
+        },
+        {
+          "id": "OE07-T02",
+          "branch": "",
+          "name": "緊急處置",
+          "effectAndCondition": "提高救起隊友時恢復的生命值。",
+          "prerequisiteId": "",
+          "maxLevel": "",
+          "status": "靈感提案",
+          "source": "討論舉例，尚未採用"
+        },
+        {
+          "id": "OE07-T03",
+          "branch": "",
+          "name": "掩護救援",
+          "effectAndCondition": "在救援期間獲得減傷。",
+          "prerequisiteId": "",
+          "maxLevel": "",
+          "status": "靈感提案",
+          "source": "討論舉例，尚未採用"
+        },
+        {
+          "id": "OE07-T04",
+          "branch": "",
+          "name": "強心針",
+          "effectAndCondition": "救起隊友後，短暫提高該隊友的移動和攻擊速度。",
+          "prerequisiteId": "",
+          "maxLevel": "",
+          "status": "靈感提案",
+          "source": "討論舉例，尚未採用"
+        }
+      ],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/OE07-portrait-mxx6lxss.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Redeemer"
+    },
+    {
+      "id": "OE08",
+      "name": "艾薇亞娜",
+      "englishName": "Aviana",
+      "title": "",
+      "factionId": "OE",
+      "classTitle": "帝國指揮官",
+      "status": "討論中",
+      "defaultWeapon": "火銃軍刀",
+      "gameplaySummary": "",
+      "gender": "Female",
+      "sortOrder": 15,
+      "coverImage": "images/heroes/OE08-portrait-mxx6m17t.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "",
+        "outfitAndColors": "",
+        "personality": "",
+        "backgroundAndRelations": "",
+        "quote": "",
+        "sourceAndTodo": ""
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "OE08-W01",
+          "name": "火銃軍刀",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/OE08-portrait-mxx6m17t.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Tactician"
+    },
+    {
+      "id": "DI01",
+      "name": "石鎮嶽",
+      "englishName": "",
+      "title": "",
+      "factionId": "DI",
+      "classTitle": "金剛武僧",
+      "status": "靈感提案",
+      "defaultWeapon": "玄鐵棍",
+      "gameplaySummary": "橫棍架招，以金鐘罩硬接重擊，再掃開逼近隊友的群敵。",
+      "gender": "Male",
+      "sortOrder": 16,
+      "coverImage": "images/heroes/DI01-portrait.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "剃髮、濃眉",
+        "outfitAndColors": "身形魁梧，舊僧袍多處縫補，頸掛大串黑念珠。",
+        "personality": "平日和氣，攔路時一步也不退。",
+        "backgroundAndRelations": "這名中年僧人把山門的鐘熔成鐵棍，一路護送山下的村民逃到渡口。",
+        "quote": "施主，橋還沒走空。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "DI01-W01",
+          "name": "玄鐵棍",
+          "status": "靈感提案",
+          "combatStyle": "橫棍架招，以金鐘罩硬接重擊，再掃開逼近隊友的群敵。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/DI01-portrait.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Guardian"
+    },
+    {
+      "id": "DI02",
       "name": "墨鳶",
       "englishName": "",
       "title": "",
-      "factionId": "D",
+      "factionId": "DI",
       "classTitle": "巾幗女將",
       "status": "討論中",
       "defaultWeapon": "方天畫戟",
       "gameplaySummary": "有戰意值",
       "gender": "Female",
-      "sortOrder": 11,
-      "coverImage": "images/heroes/D001-portrait-mxx6maaf.png",
+      "sortOrder": 17,
+      "coverImage": "images/heroes/DI02-portrait-mxx6maaf.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1177,7 +1609,7 @@
       },
       "weapons": [
         {
-          "id": "D001-W01",
+          "id": "DI02-W01",
           "name": "戟",
           "status": "討論中",
           "combatStyle": "",
@@ -1191,7 +1623,7 @@
           "notes": "原始草稿"
         },
         {
-          "id": "D001-W02",
+          "id": "DI02-W02",
           "name": "陌刀",
           "status": "討論中",
           "combatStyle": "",
@@ -1210,7 +1642,7 @@
       "upgrades": [],
       "drafts": [
         {
-          "id": "D001-DR03",
+          "id": "DI02-DR03",
           "source": "原始草稿",
           "category": "玩法",
           "content": "有戰意值",
@@ -1218,7 +1650,7 @@
           "pendingQuestions": ""
         },
         {
-          "id": "D001-DR23",
+          "id": "DI02-DR23",
           "source": "討論提案",
           "category": "天賦",
           "content": "完美閃避後累積戰意。",
@@ -1227,7 +1659,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "images/heroes/D001-portrait-mxx6maaf.png",
+        "portrait": "images/heroes/DI02-portrait-mxx6maaf.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1236,168 +1668,18 @@
       "classType": "Conqueror"
     },
     {
-      "id": "D002",
-      "name": "慕容雨",
-      "englishName": "",
-      "title": "",
-      "factionId": "D",
-      "classTitle": "藥王谷聖女",
-      "status": "討論中",
-      "defaultWeapon": "飛針飛傘",
-      "gameplaySummary": "優雅靈動",
-      "gender": "Female",
-      "sortOrder": 12,
-      "coverImage": "images/heroes/D002-portrait-mxx6me8w.png",
-      "gallery": [],
-      "profile": {
-        "race": "人類",
-        "age": "",
-        "height": "",
-        "hairAndEyes": "",
-        "outfitAndColors": "",
-        "personality": "",
-        "backgroundAndRelations": "",
-        "quote": "",
-        "sourceAndTodo": ""
-      },
-      "stats": {
-        "hp": "",
-        "initialShield": "",
-        "stamina": "",
-        "moveSpeedMult": "",
-        "dodgeCost": "",
-        "threatMult": "",
-        "uniqueResource": "",
-        "resourceMax": "",
-        "resourceRule": "",
-        "notes": ""
-      },
-      "weapons": [
-        {
-          "id": "D002-W01",
-          "name": "飛針飛傘",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
-        }
-      ],
-      "skills": [],
-      "talents": [],
-      "upgrades": [],
-      "drafts": [
-        {
-          "id": "D002-DR04",
-          "source": "原始草稿",
-          "category": "玩法",
-          "content": "優雅靈動",
-          "status": "討論中",
-          "pendingQuestions": ""
-        }
-      ],
-      "visualSlots": {
-        "portrait": "images/heroes/D002-portrait-mxx6me8w.png",
-        "front": "",
-        "left": "",
-        "right": "",
-        "back": ""
-      },
-      "classType": "Redeemer"
-    },
-    {
-      "id": "D003",
-      "name": "玄微",
-      "englishName": "",
-      "title": "",
-      "factionId": "D",
-      "classTitle": "符陣師",
-      "status": "討論中",
-      "defaultWeapon": "靈符",
-      "gameplaySummary": "以符陣提供團隊加速與護盾、用定身符控場",
-      "gender": "Male",
-      "sortOrder": 13,
-      "coverImage": "images/heroes/D003-portrait-mxx6mg4h.png",
-      "gallery": [],
-      "profile": {
-        "race": "人類",
-        "age": "",
-        "height": "",
-        "hairAndEyes": "",
-        "outfitAndColors": "",
-        "personality": "",
-        "backgroundAndRelations": "",
-        "quote": "",
-        "sourceAndTodo": ""
-      },
-      "stats": {
-        "hp": "",
-        "initialShield": "",
-        "stamina": "",
-        "moveSpeedMult": "",
-        "dodgeCost": "",
-        "threatMult": "",
-        "uniqueResource": "",
-        "resourceMax": "",
-        "resourceRule": "",
-        "notes": ""
-      },
-      "weapons": [
-        {
-          "id": "D003-W01",
-          "name": "靈符",
-          "status": "討論中",
-          "combatStyle": "",
-          "lmbCombo": "",
-          "chargeAttack": "",
-          "rmbAction": "",
-          "rAction": "",
-          "guardAttack": "",
-          "enhancedMove": "",
-          "enhancedEffect": "",
-          "notes": "原始草稿"
-        }
-      ],
-      "skills": [],
-      "talents": [],
-      "upgrades": [],
-      "drafts": [
-        {
-          "id": "D003-DR05",
-          "source": "原始草稿",
-          "category": "玩法",
-          "content": "以符陣提供團隊加速與護盾、用定身符控場",
-          "status": "討論中",
-          "pendingQuestions": ""
-        }
-      ],
-      "visualSlots": {
-        "portrait": "images/heroes/D003-portrait-mxx6mg4h.png",
-        "front": "",
-        "left": "",
-        "right": "",
-        "back": ""
-      },
-      "classType": "Tactician"
-    },
-    {
-      "id": "D004",
+      "id": "DI03",
       "name": "白無痕",
       "englishName": "",
       "title": "",
-      "factionId": "D",
+      "factionId": "DI",
       "classTitle": "劍客",
       "status": "討論中",
       "defaultWeapon": "劍",
       "gameplaySummary": "講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流",
       "gender": "Male",
-      "sortOrder": 14,
-      "coverImage": "images/heroes/D004-portrait-mxx6mic8.png",
+      "sortOrder": 18,
+      "coverImage": "images/heroes/DI03-portrait-mxx6mic8.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1424,7 +1706,7 @@
       },
       "weapons": [
         {
-          "id": "D004-W01",
+          "id": "DI03-W01",
           "name": "劍",
           "status": "討論中",
           "combatStyle": "",
@@ -1441,7 +1723,7 @@
       "skills": [],
       "talents": [
         {
-          "id": "D004-T01",
+          "id": "DI03-T01",
           "branch": "劍氣流",
           "name": "",
           "effectAndCondition": "透過天賦轉為劍氣流，細節待設計。",
@@ -1454,7 +1736,7 @@
       "upgrades": [],
       "drafts": [
         {
-          "id": "D004-DR06",
+          "id": "DI03-DR06",
           "source": "原始草稿",
           "category": "玩法",
           "content": "講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流",
@@ -1463,7 +1745,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "images/heroes/D004-portrait-mxx6mic8.png",
+        "portrait": "images/heroes/DI03-portrait-mxx6mic8.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1472,18 +1754,84 @@
       "classType": "Duelist"
     },
     {
-      "id": "D005",
+      "id": "DI04",
+      "name": "夜無聲",
+      "englishName": "",
+      "title": "",
+      "factionId": "DI",
+      "classTitle": "影樓刺客",
+      "status": "靈感提案",
+      "defaultWeapon": "鏈刃",
+      "gameplaySummary": "甩出鏈刃勾住目標，借力將自己拉過敵陣，繞背收刃。",
+      "gender": "Male",
+      "sortOrder": 19,
+      "coverImage": "images/heroes/DI04-portrait.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "黑髮高馬尾、暗紅眼",
+        "outfitAndColors": "深色夜行衣配暗紅內襯，肩披黑色鱗甲，立繪採無面具造型。",
+        "personality": "只問結果，從不向旁人辯解。",
+        "backgroundAndRelations": "曾與白無痕同門。兩人為了能否在仇家拔劍前先下手而分道揚鑣。",
+        "quote": "你等他拔劍，我去救人。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "DI04-W01",
+          "name": "鏈刃",
+          "status": "靈感提案",
+          "combatStyle": "甩出鏈刃勾住目標，借力將自己拉過敵陣，繞背收刃。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/DI04-portrait.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Predator"
+    },
+    {
+      "id": "DI05",
       "name": "唐嵐",
       "englishName": "",
       "title": "",
-      "factionId": "D",
+      "factionId": "DI",
       "classTitle": "墨家唐門機關",
       "status": "討論中",
       "defaultWeapon": "連弩",
       "gameplaySummary": "墨家 / 唐門風格",
       "gender": "Female",
-      "sortOrder": 15,
-      "coverImage": "images/heroes/D005-portrait-mxx6mms0.png",
+      "sortOrder": 20,
+      "coverImage": "images/heroes/DI05-portrait-mxx6mms0.png",
       "gallery": [],
       "profile": {
         "race": "人類",
@@ -1510,7 +1858,7 @@
       },
       "weapons": [
         {
-          "id": "D005-W01",
+          "id": "DI05-W01",
           "name": "連弩",
           "status": "討論中",
           "combatStyle": "",
@@ -1524,7 +1872,7 @@
           "notes": "原始草稿"
         },
         {
-          "id": "D005-W02",
+          "id": "DI05-W02",
           "name": "千機匣",
           "status": "討論中",
           "combatStyle": "",
@@ -1543,7 +1891,7 @@
       "upgrades": [],
       "drafts": [
         {
-          "id": "D005-DR07",
+          "id": "DI05-DR07",
           "source": "原始草稿",
           "category": "玩法",
           "content": "墨家 / 唐門風格",
@@ -1552,7 +1900,7 @@
         }
       ],
       "visualSlots": {
-        "portrait": "images/heroes/D005-portrait-mxx6mms0.png",
+        "portrait": "images/heroes/DI05-portrait-mxx6mms0.png",
         "front": "",
         "left": "",
         "right": "",
@@ -1561,17 +1909,299 @@
       "classType": "Deadeye"
     },
     {
-      "id": "G001",
+      "id": "DI06",
+      "name": "洛清霜",
+      "englishName": "",
+      "title": "",
+      "factionId": "DI",
+      "classTitle": "御劍宗主",
+      "status": "靈感提案",
+      "defaultWeapon": "劍匣、飛劍",
+      "gameplaySummary": "以指訣引飛劍離匣，令劍群懸停，再斜落成劍雨封鎖一片區域。",
+      "gender": "Female",
+      "sortOrder": 21,
+      "coverImage": "images/heroes/DI06-portrait.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "深藍長髮，髮尾銀白",
+        "outfitAndColors": "藍白道袍，背負近一人高的古劍匣。",
+        "personality": "沉靜嚴謹，愛聽弟子說山下的事。",
+        "backgroundAndRelations": "宗門弟子下山抗災後，陸續只有佩劍飛回。她收劍入匣，親自循原路尋人。",
+        "quote": "認得回家的路，就帶我去找他。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "DI06-W01",
+          "name": "劍匣、飛劍",
+          "status": "靈感提案",
+          "combatStyle": "以指訣引飛劍離匣，令劍群懸停，再斜落成劍雨封鎖一片區域。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "images/heroes/DI06-portrait.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Arcanist"
+    },
+    {
+      "id": "DI07",
+      "name": "慕容雨",
+      "englishName": "",
+      "title": "",
+      "factionId": "DI",
+      "classTitle": "藥王谷聖女",
+      "status": "討論中",
+      "defaultWeapon": "飛針飛傘",
+      "gameplaySummary": "優雅靈動",
+      "gender": "Female",
+      "sortOrder": 22,
+      "coverImage": "images/heroes/DI07-portrait-mxx6me8w.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "",
+        "outfitAndColors": "",
+        "personality": "",
+        "backgroundAndRelations": "",
+        "quote": "",
+        "sourceAndTodo": ""
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "DI07-W01",
+          "name": "飛針飛傘",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [
+        {
+          "id": "DI07-DR04",
+          "source": "原始草稿",
+          "category": "玩法",
+          "content": "優雅靈動",
+          "status": "討論中",
+          "pendingQuestions": ""
+        }
+      ],
+      "visualSlots": {
+        "portrait": "images/heroes/DI07-portrait-mxx6me8w.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Redeemer"
+    },
+    {
+      "id": "DI08",
+      "name": "玄微",
+      "englishName": "",
+      "title": "",
+      "factionId": "DI",
+      "classTitle": "符陣師",
+      "status": "討論中",
+      "defaultWeapon": "靈符",
+      "gameplaySummary": "以符陣提供團隊加速與護盾、用定身符控場",
+      "gender": "Male",
+      "sortOrder": 23,
+      "coverImage": "images/heroes/DI08-portrait-mxx6mg4h.png",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "",
+        "outfitAndColors": "",
+        "personality": "",
+        "backgroundAndRelations": "",
+        "quote": "",
+        "sourceAndTodo": ""
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "DI08-W01",
+          "name": "靈符",
+          "status": "討論中",
+          "combatStyle": "",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": "原始草稿"
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [
+        {
+          "id": "DI08-DR05",
+          "source": "原始草稿",
+          "category": "玩法",
+          "content": "以符陣提供團隊加速與護盾、用定身符控場",
+          "status": "討論中",
+          "pendingQuestions": ""
+        }
+      ],
+      "visualSlots": {
+        "portrait": "images/heroes/DI08-portrait-mxx6mg4h.png",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Tactician"
+    },
+    {
+      "id": "AG01",
+      "name": "葛蕾塔",
+      "englishName": "Greta",
+      "title": "",
+      "factionId": "AG",
+      "classTitle": "遺物搬運人",
+      "status": "靈感提案",
+      "defaultWeapon": "巨型棺盾",
+      "gameplaySummary": "把棺盾豎成掩體，護住救援位置，再以盾身推開包圍。",
+      "gender": "Female",
+      "sortOrder": 24,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "灰白長髮、膚色蒼白",
+        "outfitAndColors": "身材高挑，穿黑色喪服式重甲，肩帶繫著棺盾。",
+        "personality": "惜字如金，答應帶回來的東西從不落下。",
+        "backgroundAndRelations": "常和米菈結伴下遺跡。米菈挑選禁物，她核對失蹤者的名牌，把遺體一併帶回。",
+        "quote": "活人跟我走，死人我揹著。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "AG01-W01",
+          "name": "巨型棺盾",
+          "status": "靈感提案",
+          "combatStyle": "把棺盾豎成掩體，護住救援位置，再以盾身推開包圍。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Guardian"
+    },
+    {
+      "id": "AG02",
       "name": "布蘭登",
       "englishName": "Bram",
       "title": "",
-      "factionId": "G",
+      "factionId": "AG",
       "classTitle": "鎖鏈格鬥家",
       "status": "討論中",
       "defaultWeapon": "重型拳套",
       "gameplaySummary": "靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。",
       "gender": "Male",
-      "sortOrder": 16,
+      "sortOrder": 25,
       "coverImage": "",
       "gallery": [],
       "profile": {
@@ -1599,7 +2229,7 @@
       },
       "weapons": [
         {
-          "id": "G001-W01",
+          "id": "AG02-W01",
           "name": "重型拳套",
           "status": "討論中",
           "combatStyle": "",
@@ -1618,7 +2248,7 @@
       "upgrades": [],
       "drafts": [
         {
-          "id": "G001-DR08",
+          "id": "AG02-DR08",
           "source": "原始草稿",
           "category": "玩法",
           "content": "靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。",
@@ -1632,82 +2262,33 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Conqueror"
     },
     {
-      "id": "G002",
-      "name": "",
-      "englishName": "",
+      "id": "AG03",
+      "name": "朔夜",
+      "englishName": "Sakuya",
       "title": "",
-      "factionId": "G",
-      "classTitle": "鍊金術師",
+      "factionId": "AG",
+      "classTitle": "流浪武士",
       "status": "討論中",
-      "defaultWeapon": "",
-      "gameplaySummary": "",
+      "defaultWeapon": "太刀",
+      "gameplaySummary": "收刀觀察對方起手，在攻擊將至時拔刀反斬，轉身納刀。",
       "gender": "Male",
-      "sortOrder": 17,
+      "sortOrder": 26,
       "coverImage": "",
       "gallery": [],
       "profile": {
         "race": "",
         "age": "",
         "height": "",
-        "hairAndEyes": "",
-        "outfitAndColors": "",
-        "personality": "",
-        "backgroundAndRelations": "",
-        "quote": "",
-        "sourceAndTodo": ""
-      },
-      "stats": {
-        "hp": "",
-        "initialShield": "",
-        "stamina": "",
-        "moveSpeedMult": "",
-        "dodgeCost": "",
-        "threatMult": "",
-        "uniqueResource": "",
-        "resourceMax": "",
-        "resourceRule": "",
-        "notes": ""
-      },
-      "weapons": [],
-      "skills": [],
-      "talents": [],
-      "upgrades": [],
-      "drafts": [],
-      "visualSlots": {
-        "portrait": "",
-        "front": "",
-        "left": "",
-        "right": "",
-        "back": ""
-      }
-    },
-    {
-      "id": "G003",
-      "name": "",
-      "englishName": "",
-      "title": "",
-      "factionId": "G",
-      "classTitle": "",
-      "status": "討論中",
-      "defaultWeapon": "",
-      "gameplaySummary": "",
-      "gender": "Male",
-      "sortOrder": 18,
-      "coverImage": "",
-      "gallery": [],
-      "profile": {
-        "race": "",
-        "age": "",
-        "height": "",
-        "hairAndEyes": "",
-        "outfitAndColors": "",
-        "personality": "",
-        "backgroundAndRelations": "",
-        "quote": "",
-        "sourceAndTodo": ""
+        "hairAndEyes": "黑色長髮束成低馬尾",
+        "outfitAndColors": "暗色破舊羽織，腰間只留刀與旅費。",
+        "personality": "少言，從不多收報酬。",
+        "backgroundAndRelations": "故國覆亡後四處漂泊，只接順路的委託，酬金夠走到下一座城就好。",
+        "quote": "付我到下一站的船錢就好。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
       },
       "stats": {
         "hp": "",
@@ -1723,7 +2304,7 @@
       },
       "weapons": [
         {
-          "id": "G003-W01",
+          "id": "AG03-W01",
           "name": "太刀",
           "status": "討論中",
           "combatStyle": "",
@@ -1747,32 +2328,33 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Duelist"
     },
     {
-      "id": "G004",
-      "name": "",
-      "englishName": "",
+      "id": "AG04",
+      "name": "蕾妲",
+      "englishName": "Leta",
       "title": "",
-      "factionId": "G",
-      "classTitle": "",
+      "factionId": "AG",
+      "classTitle": "遺跡盜賊",
       "status": "討論中",
       "defaultWeapon": "雙匕首",
-      "gameplaySummary": "",
+      "gameplaySummary": "借地形攀躍切入，以雙匕首刺擊後排，再迅速脫離。",
       "gender": "Female",
-      "sortOrder": 19,
+      "sortOrder": 27,
       "coverImage": "",
       "gallery": [],
       "profile": {
-        "race": "",
+        "race": "貓亞人",
         "age": "",
         "height": "",
-        "hairAndEyes": "",
-        "outfitAndColors": "",
-        "personality": "",
-        "backgroundAndRelations": "",
-        "quote": "",
-        "sourceAndTodo": ""
+        "hairAndEyes": "沙金髮、異色眼、曬成小麥色的皮膚",
+        "outfitAndColors": "貓耳與長尾，短皮衣配攀索，雙匕首分掛腿側。",
+        "personality": "手快好奇，對古物的興趣遠勝金幣。",
+        "backgroundAndRelations": "擅長沿坍塌的石壁鑽進密室。每次分贓都想用整袋金子換一件沒人認得的古物。",
+        "quote": "袋子歸你，裡頭那枚生鏽的鑰匙給我。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
       },
       "stats": {
         "hp": "",
@@ -1788,7 +2370,7 @@
       },
       "weapons": [
         {
-          "id": "G004-W01",
+          "id": "AG04-W01",
           "name": "雙匕首",
           "status": "討論中",
           "combatStyle": "",
@@ -1812,20 +2394,21 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Predator"
     },
     {
-      "id": "G005",
+      "id": "AG05",
       "name": "卡爾",
       "englishName": "Kael",
       "title": "",
-      "factionId": "G",
+      "factionId": "AG",
       "classTitle": "賞金獵手",
       "status": "討論中",
       "defaultWeapon": "雙槍",
       "gameplaySummary": "可設置陷阱",
       "gender": "Male",
-      "sortOrder": 20,
+      "sortOrder": 28,
       "coverImage": "",
       "gallery": [],
       "profile": {
@@ -1853,7 +2436,7 @@
       },
       "weapons": [
         {
-          "id": "G005-W01",
+          "id": "AG05-W01",
           "name": "雙槍",
           "status": "討論中",
           "combatStyle": "",
@@ -1872,7 +2455,7 @@
       "upgrades": [],
       "drafts": [
         {
-          "id": "G005-DR09",
+          "id": "AG05-DR09",
           "source": "原始草稿",
           "category": "玩法",
           "content": "可設置陷阱",
@@ -1886,14 +2469,741 @@
         "left": "",
         "right": "",
         "back": ""
-      }
+      },
+      "classType": "Deadeye"
+    },
+    {
+      "id": "AG06",
+      "name": "米菈",
+      "englishName": "Mira",
+      "title": "",
+      "factionId": "AG",
+      "classTitle": "禁物收藏家",
+      "status": "靈感提案",
+      "defaultWeapon": "詛咒魔典、古代遺物",
+      "gameplaySummary": "解除魔典的鎖鏈，借古代遺物改變詛咒的範圍與爆發方式。",
+      "gender": "Female",
+      "sortOrder": 29,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "銀灰長髮，一眼深紫、一眼金黃",
+        "outfitAndColors": "黑色哥德長裙搭皮外套與古飾，魔典纏著鎖鏈。",
+        "personality": "談起詛咒時格外愉快。",
+        "backgroundAndRelations": "雇葛蕾塔搬運危險藏品。她的魔典會自行翻頁，偶爾還會傳出敲門聲。",
+        "quote": "上次打開它的人？嗯……應該還在裡面吧。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "AG06-W01",
+          "name": "詛咒魔典、古代遺物",
+          "status": "靈感提案",
+          "combatStyle": "解除魔典的鎖鏈，借古代遺物改變詛咒的範圍與爆發方式。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Arcanist"
+    },
+    {
+      "id": "AG07",
+      "name": "席恩",
+      "englishName": "Cian",
+      "title": "",
+      "factionId": "AG",
+      "classTitle": "鍊金術師",
+      "status": "討論中",
+      "defaultWeapon": "鍊金藥瓶、鍊金背包",
+      "gameplaySummary": "臨場混合藥劑並投瓶，依傷勢選擇急救或淨化，留意混藥的副作用。",
+      "gender": "Male",
+      "sortOrder": 30,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "灰綠色凌亂短髮、金眼",
+        "outfitAndColors": "額上架護目鏡，背包引出多條配藥管。",
+        "personality": "樂於試藥，堅持自己先喝第一口。",
+        "backgroundAndRelations": "公會傷員熟悉他背包碰撞的瓶聲。每份藥方旁邊都寫著他親自試出的副作用。",
+        "quote": "放心，這次我有先喝過了。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "AG07-W01",
+          "name": "鍊金藥瓶、鍊金背包",
+          "status": "靈感提案",
+          "combatStyle": "臨場混合藥劑並投瓶，依傷勢選擇急救或淨化，留意混藥的副作用。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Redeemer"
+    },
+    {
+      "id": "AG08",
+      "name": "賽勒斯",
+      "englishName": "Silas",
+      "title": "",
+      "factionId": "AG",
+      "classTitle": "情報販子",
+      "status": "靈感提案",
+      "defaultWeapon": "機械隼、陷阱箱",
+      "gameplaySummary": "遣機械隼偵察動向，沿撤退路線設伏，引追兵踏入陷阱。",
+      "gender": "Male",
+      "sortOrder": 31,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "蓄金色短鬍",
+        "outfitAndColors": "寬簷帽下露出熟齡面容，臂上有機械隼棲架。",
+        "personality": "精於算帳，凡事都留一條退路。",
+        "backgroundAndRelations": "經手公會最見不得光的情報。他會分開販售進入遺跡的地圖與活著離開的路線。",
+        "quote": "入口免費。出口嘛，咱們談談。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "AG08-W01",
+          "name": "機械隼、陷阱箱",
+          "status": "靈感提案",
+          "combatStyle": "遣機械隼偵察動向，沿撤退路線設伏，引追兵踏入陷阱。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Tactician"
+    },
+    {
+      "id": "TA01",
+      "name": "加拉哈德",
+      "englishName": "Galahad",
+      "title": "",
+      "factionId": "TA",
+      "classTitle": "末代王盾",
+      "status": "靈感提案",
+      "defaultWeapon": "大盾、戰錘",
+      "gameplaySummary": "架起大盾掩護同伴後撤，以戰錘擊退突破防線的敵人。",
+      "gender": "Male",
+      "sortOrder": 32,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "白髮、深綠眼",
+        "outfitAndColors": "銀甲覆著苔痕，舊王盾留有城門撞痕。",
+        "personality": "守信寡言，習慣最後一個跨過門檻。",
+        "backgroundAndRelations": "他奉命關閉王城大門，隨即翻下城牆，與被拒於門外的百姓並肩作戰。至今仍記得門閂落下的聲音。",
+        "quote": "這回，等最後一個人過去再關門。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "TA01-W01",
+          "name": "大盾、戰錘",
+          "status": "靈感提案",
+          "combatStyle": "架起大盾掩護同伴後撤，以戰錘擊退突破防線的敵人。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Guardian"
+    },
+    {
+      "id": "TA02",
+      "name": "庫丘林",
+      "englishName": "Cú Chulainn",
+      "title": "",
+      "factionId": "TA",
+      "classTitle": "血誓狂戰士",
+      "status": "靈感提案",
+      "defaultWeapon": "雙手戰斧",
+      "gameplaySummary": "以大斧橫掃近身群敵，負傷後喚醒狼靈，接續猛烈劈擊。",
+      "gender": "Male",
+      "sortOrder": 33,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "狼亞人",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "赤褐長髮、狼耳、獠牙",
+        "outfitAndColors": "獸皮披肩下藏著綠色契痕，身後有狼尾。",
+        "personality": "豪爽好戰，私下害怕忘記人語。",
+        "backgroundAndRelations": "原是人類，在古林與狼靈締結血誓。每次喚醒獸性，他都會請同伴再叫一次自己的名字。",
+        "quote": "再叫我一聲，我要記住。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "TA02-W01",
+          "name": "雙手戰斧",
+          "status": "靈感提案",
+          "combatStyle": "以大斧橫掃近身群敵，負傷後喚醒狼靈，接續猛烈劈擊。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Conqueror"
+    },
+    {
+      "id": "TA03",
+      "name": "崔斯坦",
+      "englishName": "Tristan",
+      "title": "",
+      "factionId": "TA",
+      "classTitle": "荊棘騎士",
+      "status": "靈感提案",
+      "defaultWeapon": "雙手長劍",
+      "gameplaySummary": "以長劍接招轉守為攻，讓染血荊棘沿劍鋒延伸，追刺露出的破綻。",
+      "gender": "Male",
+      "sortOrder": 34,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "深棕長髮、灰綠眼",
+        "outfitAndColors": "輕甲上纏著活荊棘，掌心常有新傷。",
+        "personality": "固執守禮，對王室舊誓近乎偏執。",
+        "backgroundAndRelations": "昔日的王女近衛，至今仍在流亡者中找尋失蹤的公主。每次握劍，荊棘都刺進他的掌心。",
+        "quote": "她若還活著，總得有人記得那句誓言。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "TA03-W01",
+          "name": "雙手長劍",
+          "status": "靈感提案",
+          "combatStyle": "以長劍接招轉守為攻，讓染血荊棘沿劍鋒延伸，追刺露出的破綻。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Duelist"
+    },
+    {
+      "id": "TA04",
+      "name": "莫莉甘",
+      "englishName": "Morrigan",
+      "title": "",
+      "factionId": "TA",
+      "classTitle": "渡鴉女巫",
+      "status": "靈感提案",
+      "defaultWeapon": "雙鐮",
+      "gameplaySummary": "追索重傷獵物，化作鴉影穿過敵群，以雙鐮交剪收割。",
+      "gender": "Female",
+      "sortOrder": 35,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "渡鴉亞人",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "黑髮泛翠光、金眼、耳側生羽",
+        "outfitAndColors": "鴉羽披風包住雙肩，雙鐮藏在羽下。",
+        "personality": "寡言敏銳，能從呼吸分辨恐懼與瀕死。",
+        "backgroundAndRelations": "追隨渡鴉清理戰場，會把亡者最後一句話帶給家人。",
+        "quote": "我聽著。你想把話帶給誰？",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "TA04-W01",
+          "name": "雙鐮",
+          "status": "靈感提案",
+          "combatStyle": "追索重傷獵物，化作鴉影穿過敵群，以雙鐮交剪收割。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Predator"
+    },
+    {
+      "id": "TA05",
+      "name": "芬恩",
+      "englishName": "Fionn",
+      "title": "",
+      "factionId": "TA",
+      "classTitle": "荒野獵人",
+      "status": "靈感提案",
+      "defaultWeapon": "投矛",
+      "gameplaySummary": "瞄準敵群間的直線投出貫穿矛，移動到落點撿回投矛再戰。",
+      "gender": "Male",
+      "sortOrder": 36,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "鹿亞人",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "亞麻短髮、鹿耳、鹿角，褐膚帶白斑",
+        "outfitAndColors": "輕皮護肩、草綠斗篷，背負成束短矛。",
+        "personality": "機靈健談，在獵場上卻極有耐心。",
+        "backgroundAndRelations": "生來就有鹿角，熟悉古林的季節與獸徑。當年是他帶著最早一批難民找到水源。",
+        "quote": "跟著我的腳印走，別踩斷新芽。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "TA05-W01",
+          "name": "投矛",
+          "status": "靈感提案",
+          "combatStyle": "瞄準敵群間的直線投出貫穿矛，移動到落點撿回投矛再戰。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Deadeye"
+    },
+    {
+      "id": "TA06",
+      "name": "梅林",
+      "englishName": "Merlin",
+      "title": "",
+      "factionId": "TA",
+      "classTitle": "古樹先知",
+      "status": "靈感提案",
+      "defaultWeapon": "根鬚法杖",
+      "gameplaySummary": "讓根鬚沿地面蔓延纏住敵群，再引發根腐，讓腐朽向周圍擴散。",
+      "gender": "Male",
+      "sortOrder": 37,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "長鬚斑白、眉間生出細枝",
+        "outfitAndColors": "年邁，木製義肢的根鬚已沿手臂長入皮肉。",
+        "personality": "說話極慢，從不輕言許諾。",
+        "backgroundAndRelations": "曾引古樹之根為難民擋住災厄。如今根腐與木化沿著身體蔓延，他清楚每一份契約的代價。",
+        "quote": "等我扎下根，孩子們就有樹蔭了。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "TA06-W01",
+          "name": "根鬚法杖",
+          "status": "靈感提案",
+          "combatStyle": "讓根鬚沿地面蔓延纏住敵群，再引發根腐，讓腐朽向周圍擴散。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Arcanist"
+    },
+    {
+      "id": "TA07",
+      "name": "布莉姬",
+      "englishName": "Brigid",
+      "title": "",
+      "factionId": "TA",
+      "classTitle": "生命祭司",
+      "status": "靈感提案",
+      "defaultWeapon": "聖杯、祭刀",
+      "gameplaySummary": "以祭刀獻出自身生命，將聖杯積蓄的生機分給重傷同伴。",
+      "gender": "Female",
+      "sortOrder": 38,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "橘紅捲髮、翡翠綠眼、雀斑",
+        "outfitAndColors": "象牙白祭服，白鹿角是可取下的祭儀頭飾。",
+        "personality": "親切直率，對施術代價從不隱瞞。",
+        "backgroundAndRelations": "掌管林地的生命祭儀。她會先摘下鹿角，讓受傷的孩子看清為他們捧杯的人。",
+        "quote": "握住杯子，剩下的我來。",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "TA07-W01",
+          "name": "聖杯、祭刀",
+          "status": "靈感提案",
+          "combatStyle": "以祭刀獻出自身生命，將聖杯積蓄的生機分給重傷同伴。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Redeemer"
+    },
+    {
+      "id": "TA08",
+      "name": "梅芙",
+      "englishName": "Maeve",
+      "title": "",
+      "factionId": "TA",
+      "classTitle": "無冠女王",
+      "status": "靈感提案",
+      "defaultWeapon": "戰爭號角",
+      "gameplaySummary": "用長短不同的號聲指揮氏族，標記集結位置與全隊進攻時機。",
+      "gender": "Female",
+      "sortOrder": 39,
+      "coverImage": "",
+      "gallery": [],
+      "profile": {
+        "race": "人類",
+        "age": "",
+        "height": "",
+        "hairAndEyes": "深紅長髮、翠綠眼",
+        "outfitAndColors": "翡翠綠披風與青銅鹿角肩甲，從不佩冠。",
+        "personality": "果斷，議事前必先聽完最小氏族的意見。",
+        "backgroundAndRelations": "由氏族推選的同盟領袖。她隱瞞著自己的身世，當年下令封城的國王正是她的父親。她也是崔斯坦尋找的王女。",
+        "quote": "冠冕留在廳裡。今天誰帶路？",
+        "sourceAndTodo": "提案｜外觀、身世與戰鬥構想待確認。"
+      },
+      "stats": {
+        "hp": "",
+        "initialShield": "",
+        "stamina": "",
+        "moveSpeedMult": "",
+        "dodgeCost": "",
+        "threatMult": "",
+        "uniqueResource": "",
+        "resourceMax": "",
+        "resourceRule": "",
+        "notes": ""
+      },
+      "weapons": [
+        {
+          "id": "TA08-W01",
+          "name": "戰爭號角",
+          "status": "靈感提案",
+          "combatStyle": "用長短不同的號聲指揮氏族，標記集結位置與全隊進攻時機。",
+          "lmbCombo": "",
+          "chargeAttack": "",
+          "rmbAction": "",
+          "rAction": "",
+          "guardAttack": "",
+          "enhancedMove": "",
+          "enhancedEffect": "",
+          "notes": ""
+        }
+      ],
+      "skills": [],
+      "talents": [],
+      "upgrades": [],
+      "drafts": [],
+      "visualSlots": {
+        "portrait": "",
+        "front": "",
+        "left": "",
+        "right": "",
+        "back": ""
+      },
+      "classType": "Tactician"
     }
   ],
   "changelogs": [
     {
       "id": "log-001",
       "version": "V1.0",
-      "target": "M001",
+      "target": "MO01",
       "item": "角色初版",
       "before": "",
       "after": "以劍盾與屏障守護隊友。",
@@ -1904,7 +3214,7 @@
     {
       "id": "log-002",
       "version": "V1.1",
-      "target": "M001",
+      "target": "MO01",
       "item": "攻防轉化",
       "before": "以防禦與保護為主",
       "after": "保護隊友可累積聖能，再用蓄力攻擊反擊。",
@@ -1986,7 +3296,7 @@
       "id": "guide-05",
       "operation": "新增武器或技能",
       "location": "武器設計、技能設計",
-      "instruction": "每列只填一件武器或一項技能。角色 ID 可重複，武器與技能 ID 必須各自唯一。編號可沿用 M001-W01、M001-S01 等格式。"
+      "instruction": "每列只填一件武器或一項技能。角色 ID 可重複，武器與技能 ID 必須各自唯一。編號可沿用 MO01-W01、MO01-S01 等格式。"
     },
     {
       "id": "guide-06",

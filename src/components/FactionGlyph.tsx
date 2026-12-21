@@ -2,12 +2,12 @@ import { cn } from '../lib/cn';
 
 /**
  * 各勢力的極簡線條小圖示（以勢力 ID 對應）。
- * M 密涅瓦修會：貓頭鷹臉｜E 黑曜帝國：狼頭｜D 蒼龍島：龍首｜G 灰隼公會：展翅隼
+ * MO 密涅瓦修會：貓頭鷹｜OE 黑曜帝國：黑狼｜DI 潛龍群島：蒼龍｜AG 灰隼公會：獵鷹｜TA 荊冠同盟：白鹿
  * 沒有對應圖示的勢力會顯示一個圓點。
  */
 const GLYPHS: Record<string, React.ReactNode> = {
   // Owl face: angled ear tufts, brow V, big ringed eyes, small beak
-  M: (
+  MO: (
     <>
       <path d="M4 5.5c2 .6 3.4 1.6 4.4 2.6h7.2c1-1 2.4-2 4.4-2.6-.4 1.8-.5 3-.5 4.6 0 5-3.3 8.9-7.5 8.9s-7.5-3.9-7.5-8.9c0-1.6-.1-2.8-.5-4.6z" />
       <path d="M7.6 9.2 12 11.4l4.4-2.2" />
@@ -19,7 +19,7 @@ const GLYPHS: Record<string, React.ReactNode> = {
     </>
   ),
   // Wolf head: tall ears, ruffed cheeks, long muzzle
-  E: (
+  OE: (
     <>
       <path d="M4.2 3 8.6 8h6.8l4.4-5-.5 6.8L21 12.6l-3.1 1.3-2.3 3.5L12 21l-3.6-3.6-2.3-3.5L3 12.6l1.7-2.8z" />
       <path d="m8 11.2 2.2 1M16 11.2l-2.2 1" />
@@ -27,7 +27,7 @@ const GLYPHS: Record<string, React.ReactNode> = {
     </>
   ),
   // Dragon head in profile: swept-back horns, brow, open jaw, whisker
-  D: (
+  DI: (
     <>
       <path d="M3 10.2 8 8.7c1.9-2 4.3-3 7-2.8 2.6.2 4.6 2.4 5 5.2V20.5" />
       <path d="M3 10.2 9 11.5l-4.4 1.6 3.9 1.6h4.6l1 1V20.5" />
@@ -38,7 +38,7 @@ const GLYPHS: Record<string, React.ReactNode> = {
     </>
   ),
   // Falcon, heraldic spread wings with feathered tips, head turned aside
-  G: (
+  AG: (
     <>
       <path d="M11 9.4C8.5 6.9 5.6 5.3 2.4 4.8l1.5 2.2-1 .4 2 1.8-1 .5 2.6 1.6c1.5.8 3.3 1.1 4.5 1" />
       <path d="M13 9.4c2.5-2.5 5.4-4.1 8.6-4.6l-1.5 2.2 1 .4-2 1.8 1 .5-2.6 1.6c-1.5.8-3.3 1.1-4.5 1" />
@@ -50,7 +50,7 @@ const GLYPHS: Record<string, React.ReactNode> = {
 };
 
 /** 有圖檔的勢力 ID */
-const FACTION_ICON_IDS = new Set(['M', 'E', 'D', 'G']);
+const FACTION_ICON_IDS = new Set(['MO', 'OE', 'DI', 'AG', 'TA']);
 
 export function FactionGlyph({
   factionId,

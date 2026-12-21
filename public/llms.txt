@@ -7,30 +7,50 @@
 - [完整結構化 JSON 資料庫](./data/database.json)
 
 ## Factions
-- [M 密涅瓦修會 (Order of Minerva)](./factions/M.md): 「只要還有人尚未歸來，守望便不會結束。」
-- [E 黑曜帝國 (Obsidian Empire)](./factions/E.md): 「凡帝國疆土，皆在人類意志之下。」
-- [D 蒼龍島 (Azure Dragon Isle)](./factions/D.md): 「山河有脈，天地有序。逆其道者，必受其殃。」
-- [G 灰隼公會 (Ashfalcon Guild)](./factions/G.md): 「死人領不了錢，所以記得活著回來。」
+- [MO 密涅瓦修會 (Minerva Order)](./factions/MO.md): 「只要還有人尚未歸來，守望便不會結束。」
+- [OE 黑曜帝國 (Obsidian Empire)](./factions/OE.md): 「凡帝國疆土，皆在人類意志之下。」
+- [DI 潛龍群島 (Dragon Isles)](./factions/DI.md): 「山河有脈，天地有序。逆其道者，必受其殃。」
+- [AG 灰隼公會 (Ashfalcon Guild)](./factions/AG.md): 「死人領不了錢，所以記得活著回來。」
+- [TA 荊冠同盟 (Thorncrown Alliance)](./factions/TA.md): 「王冠早已蒙塵，而我們仍守著故土。」
 
 ## Characters
-- [M001 雅典娜 (Athena)](./heroes/M001.md): 密涅瓦修會 · 守護聖騎 · 守護者 (Guardian) · 討論中 — 舉盾展開屏障，掩護身後隊友。
-- [M002 赫斯提亞 (Hestia)](./heroes/M002.md): 密涅瓦修會 · 修女 · 救贖使 (Redeemer) · 討論中 — 範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制
-- [M003 阿爾忒彌斯 (Artemis)](./heroes/M003.md): 密涅瓦修會 · 雪原遊俠 · 神射手 (Deadeye) · 討論中
-- [M004 赫卡忒 (Hecate)](./heroes/M004.md): 密涅瓦修會 · 幽夜觀星者 · 秘法師 (Arcanist) · 討論中
-- [M005 阿瑞斯 (Ares)](./heroes/M005.md): 密涅瓦修會 · 先鋒 · 征服者 (Conqueror) · 討論中
-- [M006 珀爾修斯 (Perseus)](./heroes/M006.md): 密涅瓦修會 · 魔法劍士 · 決鬥家 (Duelist) · 討論中 — 「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。
-- [E001 盧修斯 (Lucius)](./heroes/E001.md): 黑曜帝國 · 禁衛軍團長 · 征服者 (Conqueror) · 討論中
-- [E002 伊蓮娜 (Elena)](./heroes/E002.md): 黑曜帝國 · 戰地軍醫官 · 救贖使 (Redeemer) · 討論中
-- [E003 艾薇亞娜 (Aviana)](./heroes/E003.md): 黑曜帝國 · 帝國指揮官 · 戰術家 (Tactician) · 討論中
-- [E004 雷蒙德 (Raymond)](./heroes/E004.md): 黑曜帝國 · 重火力軍官 · 神射手 (Deadeye) · 討論中
-- [E005 薇絲帕 (Vespera)](./heroes/E005.md): 黑曜帝國 · 暗殺者 · 追獵者 (Predator) · 討論中
-- [D001 墨鳶](./heroes/D001.md): 蒼龍島 · 巾幗女將 · 征服者 (Conqueror) · 討論中 — 有戰意值
-- [D002 慕容雨](./heroes/D002.md): 蒼龍島 · 藥王谷聖女 · 救贖使 (Redeemer) · 討論中 — 優雅靈動
-- [D003 玄微](./heroes/D003.md): 蒼龍島 · 符陣師 · 戰術家 (Tactician) · 討論中 — 以符陣提供團隊加速與護盾、用定身符控場
-- [D004 白無痕](./heroes/D004.md): 蒼龍島 · 劍客 · 決鬥家 (Duelist) · 討論中 — 講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
-- [D005 唐嵐](./heroes/D005.md): 蒼龍島 · 墨家唐門機關 · 神射手 (Deadeye) · 討論中 — 墨家 / 唐門風格
-- [G001 布蘭登 (Bram)](./heroes/G001.md): 灰隼公會 · 鎖鏈格鬥家 · 討論中 — 靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。
-- [G002 未命名](./heroes/G002.md): 灰隼公會 · 鍊金術師 · 討論中
-- [G003 未命名](./heroes/G003.md): 灰隼公會 · 討論中
-- [G004 未命名](./heroes/G004.md): 灰隼公會 · 討論中
-- [G005 卡爾 (Kael)](./heroes/G005.md): 灰隼公會 · 賞金獵手 · 討論中 — 可設置陷阱
+- [MO01 雅典娜 (Athena)](./heroes/MO01.md): 密涅瓦修會 · 守護聖騎 · 守護者 (Guardian) · 討論中 — 舉盾展開屏障，掩護身後隊友。
+- [MO02 阿瑞斯 (Ares)](./heroes/MO02.md): 密涅瓦修會 · 先鋒 · 征服者 (Conqueror) · 討論中
+- [MO03 珀爾修斯 (Perseus)](./heroes/MO03.md): 密涅瓦修會 · 魔法劍士 · 決鬥家 (Duelist) · 討論中 — 「普通的劍士／單手騎士劍」那種沒有花俏魔法、靠紮實劍技與勇氣作戰的感覺。
+- [MO04 倪克斯 (Nyx)](./heroes/MO04.md): 密涅瓦修會 · 守夜裁決官 · 追獵者 (Predator) · 靈感提案 — 循跡鎖定離群的敵人，以雙刃交錯突進，斬擊後撤回暗處。
+- [MO05 阿爾忒彌斯 (Artemis)](./heroes/MO05.md): 密涅瓦修會 · 雪原遊俠 · 神射手 (Deadeye) · 討論中
+- [MO06 赫卡忒 (Hecate)](./heroes/MO06.md): 密涅瓦修會 · 幽夜觀星者 · 秘法師 (Arcanist) · 討論中
+- [MO07 赫斯提亞 (Hestia)](./heroes/MO07.md): 密涅瓦修會 · 修女 · 救贖使 (Redeemer) · 討論中 — 範圍持續回血與驅散減益，提供溫暖光環與復活/免死機制
+- [MO08 赫爾墨斯 (Hermes)](./heroes/MO08.md): 密涅瓦修會 · 巡星信使 · 戰術家 (Tactician) · 靈感提案 — 旋轉輪盤標記行軍路線與會合點，引導分散的隊友快速重新集結。
+- [OE01 維克托 (Viktor)](./heroes/OE01.md): 黑曜帝國 · 鐵壁軍士長 · 守護者 (Guardian) · 靈感提案 — 展開塔盾兩翼封住隘口，以戰錘擊退越過盾線的敵人。
+- [OE02 盧修斯 (Lucius)](./heroes/OE02.md): 黑曜帝國 · 禁衛軍團長 · 征服者 (Conqueror) · 討論中
+- [OE03 奧菲莉亞 (Ophelia)](./heroes/OE03.md): 黑曜帝國 · 皇家決鬥代理人 · 決鬥家 (Duelist) · 靈感提案 — 側步避開正面攻勢，連續刺中同一處積熱，再用精準一刺貫穿防禦。
+- [OE04 薇絲帕 (Vespera)](./heroes/OE04.md): 黑曜帝國 · 暗殺者 · 追獵者 (Predator) · 討論中
+- [OE05 雷蒙德 (Raymond)](./heroes/OE05.md): 黑曜帝國 · 重火力軍官 · 神射手 (Deadeye) · 討論中
+- [OE06 維羅妮卡 (Veronica)](./heroes/OE06.md): 黑曜帝國 · 首席魔導技師 · 秘法師 (Arcanist) · 靈感提案 — 遙控浮游砲重排陣列，在交叉掃射與集中轟擊間切換。
+- [OE07 伊蓮娜 (Elena)](./heroes/OE07.md): 黑曜帝國 · 戰地軍醫官 · 救贖使 (Redeemer) · 討論中
+- [OE08 艾薇亞娜 (Aviana)](./heroes/OE08.md): 黑曜帝國 · 帝國指揮官 · 戰術家 (Tactician) · 討論中
+- [DI01 石鎮嶽](./heroes/DI01.md): 潛龍群島 · 金剛武僧 · 守護者 (Guardian) · 靈感提案 — 橫棍架招，以金鐘罩硬接重擊，再掃開逼近隊友的群敵。
+- [DI02 墨鳶](./heroes/DI02.md): 潛龍群島 · 巾幗女將 · 征服者 (Conqueror) · 討論中 — 有戰意值
+- [DI03 白無痕](./heroes/DI03.md): 潛龍群島 · 劍客 · 決鬥家 (Duelist) · 討論中 — 講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
+- [DI04 夜無聲](./heroes/DI04.md): 潛龍群島 · 影樓刺客 · 追獵者 (Predator) · 靈感提案 — 甩出鏈刃勾住目標，借力將自己拉過敵陣，繞背收刃。
+- [DI05 唐嵐](./heroes/DI05.md): 潛龍群島 · 墨家唐門機關 · 神射手 (Deadeye) · 討論中 — 墨家 / 唐門風格
+- [DI06 洛清霜](./heroes/DI06.md): 潛龍群島 · 御劍宗主 · 秘法師 (Arcanist) · 靈感提案 — 以指訣引飛劍離匣，令劍群懸停，再斜落成劍雨封鎖一片區域。
+- [DI07 慕容雨](./heroes/DI07.md): 潛龍群島 · 藥王谷聖女 · 救贖使 (Redeemer) · 討論中 — 優雅靈動
+- [DI08 玄微](./heroes/DI08.md): 潛龍群島 · 符陣師 · 戰術家 (Tactician) · 討論中 — 以符陣提供團隊加速與護盾、用定身符控場
+- [AG01 葛蕾塔 (Greta)](./heroes/AG01.md): 灰隼公會 · 遺物搬運人 · 守護者 (Guardian) · 靈感提案 — 把棺盾豎成掩體，護住救援位置，再以盾身推開包圍。
+- [AG02 布蘭登 (Bram)](./heroes/AG02.md): 灰隼公會 · 鎖鏈格鬥家 · 征服者 (Conqueror) · 討論中 — 靠霸體硬扛並把遠處威脅強行扯到面前痛毆，屬於打法很兇的肉搏坦。
+- [AG03 朔夜 (Sakuya)](./heroes/AG03.md): 灰隼公會 · 流浪武士 · 決鬥家 (Duelist) · 討論中 — 收刀觀察對方起手，在攻擊將至時拔刀反斬，轉身納刀。
+- [AG04 蕾妲 (Leta)](./heroes/AG04.md): 灰隼公會 · 遺跡盜賊 · 追獵者 (Predator) · 討論中 — 借地形攀躍切入，以雙匕首刺擊後排，再迅速脫離。
+- [AG05 卡爾 (Kael)](./heroes/AG05.md): 灰隼公會 · 賞金獵手 · 神射手 (Deadeye) · 討論中 — 可設置陷阱
+- [AG06 米菈 (Mira)](./heroes/AG06.md): 灰隼公會 · 禁物收藏家 · 秘法師 (Arcanist) · 靈感提案 — 解除魔典的鎖鏈，借古代遺物改變詛咒的範圍與爆發方式。
+- [AG07 席恩 (Cian)](./heroes/AG07.md): 灰隼公會 · 鍊金術師 · 救贖使 (Redeemer) · 討論中 — 臨場混合藥劑並投瓶，依傷勢選擇急救或淨化，留意混藥的副作用。
+- [AG08 賽勒斯 (Silas)](./heroes/AG08.md): 灰隼公會 · 情報販子 · 戰術家 (Tactician) · 靈感提案 — 遣機械隼偵察動向，沿撤退路線設伏，引追兵踏入陷阱。
+- [TA01 加拉哈德 (Galahad)](./heroes/TA01.md): 荊冠同盟 · 末代王盾 · 守護者 (Guardian) · 靈感提案 — 架起大盾掩護同伴後撤，以戰錘擊退突破防線的敵人。
+- [TA02 庫丘林 (Cú Chulainn)](./heroes/TA02.md): 荊冠同盟 · 血誓狂戰士 · 征服者 (Conqueror) · 靈感提案 — 以大斧橫掃近身群敵，負傷後喚醒狼靈，接續猛烈劈擊。
+- [TA03 崔斯坦 (Tristan)](./heroes/TA03.md): 荊冠同盟 · 荊棘騎士 · 決鬥家 (Duelist) · 靈感提案 — 以長劍接招轉守為攻，讓染血荊棘沿劍鋒延伸，追刺露出的破綻。
+- [TA04 莫莉甘 (Morrigan)](./heroes/TA04.md): 荊冠同盟 · 渡鴉女巫 · 追獵者 (Predator) · 靈感提案 — 追索重傷獵物，化作鴉影穿過敵群，以雙鐮交剪收割。
+- [TA05 芬恩 (Fionn)](./heroes/TA05.md): 荊冠同盟 · 荒野獵人 · 神射手 (Deadeye) · 靈感提案 — 瞄準敵群間的直線投出貫穿矛，移動到落點撿回投矛再戰。
+- [TA06 梅林 (Merlin)](./heroes/TA06.md): 荊冠同盟 · 古樹先知 · 秘法師 (Arcanist) · 靈感提案 — 讓根鬚沿地面蔓延纏住敵群，再引發根腐，讓腐朽向周圍擴散。
+- [TA07 布莉姬 (Brigid)](./heroes/TA07.md): 荊冠同盟 · 生命祭司 · 救贖使 (Redeemer) · 靈感提案 — 以祭刀獻出自身生命，將聖杯積蓄的生機分給重傷同伴。
+- [TA08 梅芙 (Maeve)](./heroes/TA08.md): 荊冠同盟 · 無冠女王 · 戰術家 (Tactician) · 靈感提案 — 用長短不同的號聲指揮氏族，標記集結位置與全隊進攻時機。

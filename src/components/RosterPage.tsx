@@ -42,29 +42,18 @@ import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
 import { ClassBadge, ClassIcon, ClassPicker } from './ClassIcon';
 import { StatusFilter } from './StatusFilter';
-
-function suggestNextId(factionId: string, characters: CharacterRecord[]): string {
-  const prefix = (factionId || 'M').toUpperCase();
-  let maxNum = 0;
-  for (const c of characters) {
-    const m = c.id.match(new RegExp(`^${prefix}(\\d+)$`, 'i'));
-    if (m) {
-      const n = parseInt(m[1], 10);
-      if (n > maxNum) maxNum = n;
-    }
-  }
-  return `${prefix}${String(maxNum + 1).padStart(3, '0')}`;
-}
+import { firstVacancy, heroId } from '../lib/heroIds';
 
 function createEmptyCharacter(factionId: string, characters: CharacterRecord[]): CharacterRecord {
+  const classType = firstVacancy(factionId, characters);
   return {
-    id: suggestNextId(factionId, characters),
+    id: heroId(factionId, classType),
     name: '',
     englishName: '',
     title: '',
     factionId,
     classTitle: '',
-    classType: '',
+    classType,
     status: '靈感提案',
     defaultWeapon: '',
     gameplaySummary: '',
@@ -124,7 +113,7 @@ export function RosterPage({
   pendingUploads: Map<string, PendingBinaryUpload>;
   onSelectCharacter: (id: string) => void;
   onAddCharacter: (char: CharacterRecord) => void;
-  onUpdateCharacter: (char: CharacterRecord) => void;
+  onUpdateCharacter: (char: CharacterRecord) => boolean;
   onDeleteCharacter: (id: string) => void;
   onReorderCharacters: (orderedIds: string[]) => void;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
@@ -145,7 +134,11 @@ export function RosterPage({
 
   const [editingChar, setEditingChar] = useState<CharacterRecord | null>(null);
   const [isCreating, setIsCreating] = useState(false);
-  const [idError, setIdError] = useState('');
+  const targetId = editingChar ? heroId(editingChar.factionId, editingChar.classType) : '';
+  const idError = !editingChar ? ''
+    : !targetId ? (firstVacancy(editingChar.factionId, characters) ? '請選擇職業。' : '這個勢力的八個職業都已有人選。')
+    : characters.some(c => c.id === targetId && (isCreating || c.id !== editingChar.id))
+      ? targetId + ' 已有英雄，每個勢力的同一職業限一人。' : '';
   const [deletingChar, setDeletingChar] = useState<CharacterRecord | null>(null);
 
   React.useEffect(() => {
@@ -241,44 +234,33 @@ export function RosterPage({
   };
 
   const openCreateModal = () => {
-    const defaultFaction = factionFilter !== 'ALL' ? factionFilter : sortedFactions[0]?.id || 'M';
+    const defaultFaction = factionFilter !== 'ALL' ? factionFilter : sortedFactions[0]?.id || 'MO';
     setEditingChar(createEmptyCharacter(defaultFaction, characters));
     setIsCreating(true);
-    setIdError('');
   };
 
   const openQuickEditModal = (c: CharacterRecord, e: React.MouseEvent) => {
     e.stopPropagation();
     setEditingChar({ ...c });
     setIsCreating(false);
-    setIdError('');
   };
 
   const handleModalSave = () => {
-    if (!editingChar) return;
-    const trimmedId = editingChar.id.trim();
-    if (!trimmedId) {
-      setIdError('請填寫永久英雄 ID（例如 M007）');
-      return;
-    }
-    if (isCreating && characters.some((c) => c.id.toLowerCase() === trimmedId.toLowerCase())) {
-      setIdError(`英雄 ID「${trimmedId}」已存在，請使用唯一編號。`);
-      return;
-    }
-    const payload = { ...editingChar, id: trimmedId };
+    if (!editingChar || idError) return;
     if (isCreating) {
+      const payload = { ...editingChar, id: targetId };
       onAddCharacter(payload);
       setEditingChar(null);
       onSelectCharacter(payload.id);
     } else {
-      onUpdateCharacter(payload);
+      if (!onUpdateCharacter(editingChar)) return;
       setEditingChar(null);
     }
   };
 
   const handleCoverUploadInModal = async (file: File) => {
     if (!editingChar) return;
-    const up = await prepareImageUpload(file, 'heroes', `${editingChar.id || 'char'}-portrait`);
+    const up = await prepareImageUpload(file, 'heroes', `${targetId || 'char'}-portrait`);
     onQueueUpload(up);
     const nextSlots = { ...getEffectiveVisualSlots(editingChar), portrait: up.path };
     setEditingChar({ ...editingChar, coverImage: up.path, visualSlots: nextSlots });
@@ -672,8 +654,9 @@ export function RosterPage({
             </button>
             <button
               type="button"
+              disabled={Boolean(idError)}
               onClick={handleModalSave}
-              className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
+              className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isCreating ? '建立並開啟英雄頁' : '套用修改'}
             </button>
@@ -683,16 +666,8 @@ export function RosterPage({
         {editingChar && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Field label="永久英雄 ID *" hint="例如 M007">
-                <input
-                  className={cn(inputClass, 'font-mono')}
-                  value={editingChar.id}
-                  disabled={!isCreating}
-                  onChange={(e) => {
-                    setIdError('');
-                    setEditingChar({ ...editingChar, id: e.target.value.toUpperCase() });
-                  }}
-                />
+              <Field label="英雄 ID" hint="依勢力與職業自動編號">
+                <input className={cn(inputClass, 'font-mono')} value={targetId} readOnly />
                 {idError && <p className="mt-1 text-xs text-rose-400">{idError}</p>}
               </Field>
 
@@ -705,7 +680,7 @@ export function RosterPage({
                     setEditingChar({
                       ...editingChar,
                       factionId: nextFaction,
-                      id: isCreating ? suggestNextId(nextFaction, characters) : editingChar.id,
+                      classType: isCreating ? firstVacancy(nextFaction, characters) : editingChar.classType,
                     });
                   }}
                 >
