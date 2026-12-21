@@ -67,14 +67,14 @@ export function HomePage({
   const heroSrc = hero ? resolveAssetUrl(hero.coverImage, pendingUploads) : '';
 
   const stats = useMemo(() => {
-    const weapons = db.characters.reduce((n, c) => n + c.weapons.length, 0);
-    const skills = db.characters.reduce((n, c) => n + c.skills.length, 0);
-    const talents = db.characters.reduce((n, c) => n + c.talents.length, 0);
+    const weapons = db.weapons ?? [];
+    const filledClasses = (db.classes ?? []).filter(
+      (c) => c.summary.trim() || Object.values(c.stats ?? {}).some((v) => String(v ?? '').trim())
+    ).length;
     return [
-      { label: '登錄角色', value: db.characters.length, sub: `來自 ${db.factions.length} 個勢力`, icon: Users },
-      { label: '勢力陣營', value: db.factions.length, sub: '各自的旗幟與文化', icon: Flag },
-      { label: '專屬武器', value: weapons, sub: '每位角色持有 1～3 把專屬武器', icon: Swords },
-      { label: '技能與天賦', value: skills + talents, sub: `${skills} 技能 · ${talents} 天賦`, icon: Sparkles },
+      { label: '職業數量', value: CLASS_OPTIONS.length, sub: `已填寫 ${filledClasses} / ${CLASS_OPTIONS.length} 個職業`, icon: Shield, hash: '#/classes' },
+      { label: '武器數量', value: weapons.length, sub: '可標記多個職業共用', icon: Swords, hash: '#/weapons' },
+      { label: '勢力陣營', value: db.factions.length, sub: '各自的旗幟與文化', icon: Flag, hash: '#/factions' },
     ];
   }, [db]);
 
@@ -246,11 +246,13 @@ export function HomePage({
         </div>
 
         {/* Stats strip */}
-        <div className="relative mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="relative mt-14 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {stats.map((s, i) => (
-            <div
+            <button
+              type="button"
               key={s.label}
-              className="panel animate-fade-up rounded-xl px-4 py-4"
+              onClick={() => onNavigate(s.hash)}
+              className="panel animate-fade-up rounded-xl px-4 py-4 text-left transition-colors hover:border-cyan-400/40"
               style={{ animationDelay: `${200 + i * 70}ms` }}
             >
               <div className="flex items-center justify-between">
@@ -261,7 +263,7 @@ export function HomePage({
                 {s.value}
               </div>
               <div className="text-[0.6875rem] text-zinc-500">{s.sub}</div>
-            </div>
+            </button>
           ))}
         </div>
       </section>
