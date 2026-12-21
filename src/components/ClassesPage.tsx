@@ -287,7 +287,12 @@ export function ClassesPage({
                   <AbilityRow
                     iconSrc={resolveAssetUrl(k.icon, pendingUploads)}
                     iconAlt={k.name || '技能圖示'}
-                    middle={<StatTile label="技能消耗" value={k.cost} unit="" color={meta.color} text />}
+                    middle={
+                      <>
+                        <StatTile label="技能消耗" value={k.cost} unit="" color={meta.color} />
+                        <StatTile label="冷卻時間" value={k.cooldown} unit="秒" color={meta.color} />
+                      </>
+                    }
                     description={k.description}
                     descriptionLabel="效果"
                   />
@@ -543,14 +548,24 @@ export function ClassesPage({
                   onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, name: e.target.value } })}
                 />
               </Field>
-              <Field label="技能消耗">
-                <input
-                  className={inputClass}
-                  value={skillDraft.skill.cost}
-                  onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, cost: e.target.value } })}
-                  placeholder="例如：30 聖能、冷卻 12 秒"
-                />
-              </Field>
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="技能消耗">
+                  <input
+                    className={cn(inputClass, 'font-mono')}
+                    value={skillDraft.skill.cost}
+                    onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, cost: e.target.value } })}
+                    placeholder="例如：30"
+                  />
+                </Field>
+                <Field label="冷卻時間（秒）">
+                  <input
+                    className={cn(inputClass, 'font-mono')}
+                    value={skillDraft.skill.cooldown || ''}
+                    onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, cooldown: e.target.value } })}
+                    placeholder="例如：12"
+                  />
+                </Field>
+              </div>
             </div>
             <Field label="效果">
               <textarea
@@ -600,7 +615,7 @@ function AbilityRow({
     <div
       className={cn(
         'grid gap-3',
-        middle ? 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_12rem_1fr]' : 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
+        middle ? 'grid-cols-[5.5rem_1fr_1fr] sm:grid-cols-[6.5rem_7rem_7rem_1fr]' : 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
       )}
     >
       <div
@@ -616,7 +631,7 @@ function AbilityRow({
         )}
       </div>
       {middle}
-      <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
+      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'col-span-2 sm:col-span-1')}>
         <div className="text-[0.6875rem] text-zinc-500">{descriptionLabel}</div>
         <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
           {description || '—'}
