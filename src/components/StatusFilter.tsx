@@ -1,8 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import {
+  BadgeCheck,
+  Ban,
+  Check,
+  ChevronDown,
+  CircleDashed,
+  FlaskConical,
+  Layers,
+  Lightbulb,
+  MessagesSquare,
+  PencilLine,
+  type LucideIcon,
+} from 'lucide-react';
 import { cn } from '../lib/cn';
 import { DESIGN_STATUS_OPTIONS } from '../types/schema';
-import { STATUS_BAR } from './HomePage';
+
+const STATUS_ICON: Record<string, { icon: LucideIcon; color: string }> = {
+  ALL: { icon: Layers, color: 'text-sky-400' },
+  尚未設計: { icon: CircleDashed, color: 'text-zinc-400' },
+  靈感提案: { icon: Lightbulb, color: 'text-indigo-400' },
+  討論中: { icon: MessagesSquare, color: 'text-amber-400' },
+  初稿完成: { icon: PencilLine, color: 'text-teal-400' },
+  等待測試: { icon: FlaskConical, color: 'text-blue-400' },
+  已定案: { icon: BadgeCheck, color: 'text-emerald-400' },
+  已廢棄: { icon: Ban, color: 'text-rose-500' },
+};
+
+function StatusIcon({ status }: { status: string }) {
+  const meta = STATUS_ICON[status] || STATUS_ICON.ALL;
+  const Icon = meta.icon;
+  return <Icon className={cn('size-4 shrink-0', meta.color)} />;
+}
 
 /** 設計進度篩選：跟勢力按鈕同風格的下拉選單 */
 export function StatusFilter({
@@ -38,9 +66,9 @@ export function StatusFilter({
   }, [open]);
 
   const active = value !== 'ALL';
-  const items: { key: string; label: string; count: number; dot?: string }[] = [
+  const items: { key: string; label: string; count: number }[] = [
     { key: 'ALL', label: '全部進度', count: total },
-    ...DESIGN_STATUS_OPTIONS.map((st) => ({ key: st, label: st, count: counts.get(st) || 0, dot: STATUS_BAR[st] })),
+    ...DESIGN_STATUS_OPTIONS.map((st) => ({ key: st, label: st, count: counts.get(st) || 0 })),
   ];
 
   return (
@@ -58,12 +86,7 @@ export function StatusFilter({
             : 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700 hover:text-zinc-100'
         )}
       >
-        <span
-          className={cn(
-            'size-2.5 shrink-0 rounded-full',
-            active ? STATUS_BAR[value] || 'bg-zinc-500' : 'bg-gradient-to-br from-amber-400 via-teal-400 to-indigo-400'
-          )}
-        />
+        <StatusIcon status={value} />
         <span>{active ? value : '全部進度'}</span>
         <ChevronDown className={cn('size-4 text-zinc-500 transition-transform', open && 'rotate-180')} />
       </button>
@@ -91,12 +114,7 @@ export function StatusFilter({
                     it.count === 0 && !selected && 'text-zinc-500'
                   )}
                 >
-                  <span
-                    className={cn(
-                      'size-2.5 shrink-0 rounded-full',
-                      it.dot || 'bg-gradient-to-br from-amber-400 via-teal-400 to-indigo-400'
-                    )}
-                  />
+                  <StatusIcon status={it.key} />
                   <span className="flex-1">{it.label}</span>
                   <span className="font-mono text-xs tabular-nums opacity-60">{it.count}</span>
                   <Check className={cn('size-3.5 text-sky-400', !selected && 'invisible')} />
