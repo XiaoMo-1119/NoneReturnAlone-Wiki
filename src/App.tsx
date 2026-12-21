@@ -592,6 +592,7 @@ export default function App() {
             weapons={db.weapons || []}
             pendingUploads={pendingUploads}
             onOpenWeapons={() => navigate('#/weapons')}
+            onQueueUpload={queueUpload}
             isEditorMode={isEditorMode}
             onUpdateClass={(rec) =>
               setDb((prev) => {
