@@ -17,7 +17,7 @@ type Item = {
   haystack: string;
 };
 
-/** Ctrl/Cmd+K 快速搜尋：角色、勢力與頁面 */
+/** Ctrl/Cmd+K 快速搜尋：英雄、勢力與頁面 */
 export function CommandPalette({
   open,
   onClose,
@@ -50,20 +50,20 @@ export function CommandPalette({
     const factionMap = new Map(db.factions.map((f) => [f.id, f]));
     const pages: Item[] = [
       { key: 'p-home', group: '頁面', title: '首頁', subtitle: '手冊總覽', hash: '#/', icon: <Home className="size-4" />, haystack: '首頁 home' },
-      { key: 'p-roster', group: '頁面', title: '角色名冊', subtitle: `${db.characters.length} 位角色`, hash: '#/roster', icon: <Users className="size-4" />, haystack: '角色 名冊 roster' },
+      { key: 'p-roster', group: '頁面', title: '英雄名冊', subtitle: `${db.heroes.length} 位英雄`, hash: '#/heroes', icon: <Users className="size-4" />, haystack: '英雄 名冊 roster' },
       { key: 'p-factions', group: '頁面', title: '勢力背景', subtitle: `${db.factions.length} 個勢力`, hash: '#/factions', icon: <Flag className="size-4" />, haystack: '勢力 factions' },
       { key: 'p-ai', group: '頁面', title: 'AI 讀取與規範', subtitle: 'llms.txt、Markdown 與 JSON', hash: '#/ai', icon: <Bot className="size-4" />, haystack: 'ai llms 規範 json markdown' },
     ];
-    const chars: Item[] = [...db.characters]
+    const chars: Item[] = [...db.heroes]
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((c) => {
         const f = factionMap.get(c.factionId);
         return {
           key: `c-${c.id}`,
-          group: '角色',
-          title: c.name || '（未命名角色）',
+          group: '英雄',
+          title: c.name || '（未命名英雄）',
           subtitle: [c.id, f?.name, c.classTitle, c.classType ? CLASS_META[c.classType].zh : ''].filter(Boolean).join(' · '),
-          hash: `#/character/${encodeURIComponent(c.id)}`,
+          hash: `#/hero/${encodeURIComponent(c.id)}`,
           accent: f?.accentColor,
           image: c.coverImage ? resolveAssetUrl(c.coverImage, pendingUploads) : undefined,
           haystack: [c.id, c.name, c.englishName, c.title, c.classTitle, c.defaultWeapon, f?.name, ...(c.classType ? [CLASS_META[c.classType].zh, CLASS_META[c.classType].en] : [])]
@@ -88,7 +88,7 @@ export function CommandPalette({
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return allItems.filter((i) => i.group !== '角色' || !i.title.startsWith('（')).slice(0, 40);
+    if (!q) return allItems.filter((i) => i.group !== '英雄' || !i.title.startsWith('（')).slice(0, 40);
     return allItems.filter((i) => i.haystack.includes(q) || i.title.toLowerCase().includes(q)).slice(0, 40);
   }, [allItems, query]);
 
@@ -140,7 +140,7 @@ export function CommandPalette({
                 onClose();
               }
             }}
-            placeholder="搜尋角色名、英文名、ID、稱號、勢力…"
+            placeholder="搜尋英雄名、英文名、ID、稱號、勢力…"
             className="h-14 flex-1 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
           />
           <kbd className="rounded border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 font-mono text-[0.625rem] text-zinc-500">

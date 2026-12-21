@@ -42,8 +42,8 @@ export function HomePage({
   showAi?: boolean;
 }) {
   const sortedChars = useMemo(
-    () => [...db.characters].sort((a, b) => a.sortOrder - b.sortOrder),
-    [db.characters]
+    () => [...db.heroes].sort((a, b) => a.sortOrder - b.sortOrder),
+    [db.heroes]
   );
   const sortedFactions = useMemo(
     () => [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder),
@@ -51,7 +51,7 @@ export function HomePage({
   );
   const factionMap = useMemo(() => new Map(db.factions.map((f) => [f.id, f])), [db.factions]);
 
-  // 有立繪的角色輪播；沒有任何立繪時退回第一位有名字的角色
+  // 有立繪的英雄輪播；沒有任何立繪時退回第一位有名字的英雄
   const featured = useMemo(() => {
     const withArt = sortedChars.filter((c) => c.coverImage);
     return withArt.length > 0 ? withArt : sortedChars.filter((c) => c.name).slice(0, 1);
@@ -80,21 +80,21 @@ export function HomePage({
 
   const classCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const c of db.characters) counts.set(c.classType || '', (counts.get(c.classType || '') || 0) + 1);
+    for (const c of db.heroes) counts.set(c.classType || '', (counts.get(c.classType || '') || 0) + 1);
     return {
       rows: CLASS_OPTIONS.map((cls) => ({ cls, count: counts.get(cls) || 0 })),
       unassigned: counts.get('') || 0,
     };
-  }, [db.characters]);
+  }, [db.heroes]);
   const maxClass = Math.max(1, ...classCounts.rows.map((r) => r.count));
 
   const statusCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const c of db.characters) counts.set(c.status, (counts.get(c.status) || 0) + 1);
+    for (const c of db.heroes) counts.set(c.status, (counts.get(c.status) || 0) + 1);
     return DESIGN_STATUS_OPTIONS.map((s) => ({ status: s, count: counts.get(s) || 0 })).filter(
       (s) => s.count > 0
     );
-  }, [db.characters]);
+  }, [db.heroes]);
 
 
   return (
@@ -135,8 +135,8 @@ export function HomePage({
 
             <p className="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-zinc-400 sm:text-base">
               {db.meta.subtitle ||
-                '角色設計手冊｜勢力、角色、武器與技能資料庫'}
-              。在這裡翻閱每一位角色的立繪、背景、數值與戰鬥設計。
+                '英雄設計手冊｜勢力、英雄、武器與技能資料庫'}
+              。在這裡翻閱每一位英雄的立繪、背景、數值與戰鬥設計。
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -174,9 +174,9 @@ export function HomePage({
           {hero && (
             <button
               type="button"
-              onClick={() => onNavigate(`#/character/${encodeURIComponent(hero.id)}`)}
+              onClick={() => onNavigate(`#/hero/${encodeURIComponent(hero.id)}`)}
               className="group relative mx-auto w-full max-w-sm animate-fade-up text-left [animation-delay:120ms]"
-              aria-label={`查看角色 ${hero.name}`}
+              aria-label={`查看英雄 ${hero.name}`}
             >
               <div
                 className="absolute -inset-6 rounded-[2.5rem] opacity-60 blur-2xl transition-opacity group-hover:opacity-90"
@@ -371,14 +371,14 @@ export function HomePage({
       <section>
         <SectionTitle
           eyebrow="Roster"
-          title="角色名冊"
+          title="英雄名冊"
           action={
             <button
               type="button"
-              onClick={() => onNavigate('#/roster')}
+              onClick={() => onNavigate('#/heroes')}
               className="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200"
             >
-              查看全部 {db.characters.length} 位 <ArrowRight className="size-3.5" />
+              查看全部 {db.heroes.length} 位 <ArrowRight className="size-3.5" />
             </button>
           }
         />
@@ -393,7 +393,7 @@ export function HomePage({
                 <button
                   key={c.id}
                   type="button"
-                  onClick={() => onNavigate(`#/character/${encodeURIComponent(c.id)}`)}
+                  onClick={() => onNavigate(`#/hero/${encodeURIComponent(c.id)}`)}
                   className="group relative w-36 shrink-0 snap-start overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left transition-all hover:-translate-y-0.5 hover:border-zinc-600"
                 >
                   <div className="relative aspect-[3/4] overflow-hidden">
@@ -427,7 +427,7 @@ export function HomePage({
             <Swords className="size-4 text-sky-400" />
             職業分布
           </h3>
-          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">每個角色一個職業</p>
+          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">每個英雄一個職業</p>
           <div className="mt-5 space-y-4">
             {classCounts.rows.map(({ cls, count }) => {
               const meta = CLASS_META[cls];
@@ -468,14 +468,14 @@ export function HomePage({
             <ScrollText className="size-4 text-sky-400" />
             設計進度
           </h3>
-          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">依角色狀態標記統計</p>
+          <p className="mt-0.5 text-[0.6875rem] text-zinc-500">依英雄狀態標記統計</p>
           <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-zinc-800">
             {statusCounts.map(({ status, count }) => (
               <div
                 key={status}
                 title={`${status} ${count}`}
                 className={cn('h-full first:rounded-l-full last:rounded-r-full', STATUS_BAR[status] || 'bg-zinc-500')}
-                style={{ width: `${(count / db.characters.length) * 100}%` }}
+                style={{ width: `${(count / db.heroes.length) * 100}%` }}
               />
             ))}
           </div>
@@ -489,7 +489,7 @@ export function HomePage({
                 <span className="font-mono text-zinc-400 tabular-nums">
                   {count}
                   <span className="ml-1 text-zinc-600">
-                    ({Math.round((count / db.characters.length) * 100)}%)
+                    ({Math.round((count / db.heroes.length) * 100)}%)
                   </span>
                 </span>
               </li>

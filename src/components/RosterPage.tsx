@@ -258,11 +258,11 @@ export function RosterPage({
     if (!editingChar) return;
     const trimmedId = editingChar.id.trim();
     if (!trimmedId) {
-      setIdError('請填寫永久角色 ID（例如 M007）');
+      setIdError('請填寫永久英雄 ID（例如 M007）');
       return;
     }
     if (isCreating && characters.some((c) => c.id.toLowerCase() === trimmedId.toLowerCase())) {
-      setIdError(`角色 ID「${trimmedId}」已存在，請使用唯一編號。`);
+      setIdError(`英雄 ID「${trimmedId}」已存在，請使用唯一編號。`);
       return;
     }
     const payload = { ...editingChar, id: trimmedId };
@@ -278,7 +278,7 @@ export function RosterPage({
 
   const handleCoverUploadInModal = async (file: File) => {
     if (!editingChar) return;
-    const up = await prepareImageUpload(file, 'characters', `${editingChar.id || 'char'}-portrait`);
+    const up = await prepareImageUpload(file, 'heroes', `${editingChar.id || 'char'}-portrait`);
     onQueueUpload(up);
     const nextSlots = { ...getEffectiveVisualSlots(editingChar), portrait: up.path };
     setEditingChar({ ...editingChar, coverImage: up.path, visualSlots: nextSlots });
@@ -289,9 +289,9 @@ export function RosterPage({
       {/* Header + Editor Toolbar */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <PageHeader
-          eyebrow="Character Roster"
-          title="角色名冊"
-          description="點擊任一角色卡片，即可查看立繪、人物設定、角色故事、局外天賦、局內強化與草稿。"
+          eyebrow="Hero Roster"
+          title="英雄名冊"
+          description="點擊任一英雄卡片，即可查看立繪、人物設定、英雄故事、局外天賦、局內強化與草稿。"
         />
 
         {isEditorMode && (
@@ -334,7 +334,7 @@ export function RosterPage({
               className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-sky-400"
             >
               <Plus className="size-4" />
-              新增角色
+              新增英雄
             </button>
           </div>
         )}
@@ -450,7 +450,7 @@ export function RosterPage({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋角色、ID、稱號..."
+                placeholder="搜尋英雄、ID、稱號..."
                 className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
               />
             </div>
@@ -479,8 +479,8 @@ export function RosterPage({
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/30 px-6 py-16 text-center">
           <User className="mb-3 size-8 text-zinc-600" />
-          <p className="text-sm font-medium text-zinc-300">找不到符合條件的角色</p>
-          <p className="mt-1 text-xs text-zinc-500">試試清除篩選條件，或在編輯模式下新增角色。</p>
+          <p className="text-sm font-medium text-zinc-300">找不到符合條件的英雄</p>
+          <p className="mt-1 text-xs text-zinc-500">試試清除篩選條件，或在編輯模式下新增英雄。</p>
           <button
             type="button"
             onClick={() => {
@@ -555,7 +555,7 @@ export function RosterPage({
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-1.5 p-2.5">
                     <div className="min-w-0">
                       <h3 className="truncate font-serif text-base font-bold text-zinc-50 drop-shadow">
-                        {char.name || '（未命名角色）'}
+                        {char.name || '（未命名英雄）'}
                       </h3>
                       {char.englishName && (
                         <span className="block truncate font-display text-[0.5625rem] tracking-[0.14em] text-zinc-400 uppercase">
@@ -655,11 +655,11 @@ export function RosterPage({
       <Modal
         open={Boolean(editingChar)}
         onClose={() => setEditingChar(null)}
-        title={isCreating ? '新增角色' : `快速編輯｜${editingChar?.id} ${editingChar?.name || ''}`}
+        title={isCreating ? '新增英雄' : `快速編輯｜${editingChar?.id} ${editingChar?.name || ''}`}
         subtitle={
           isCreating
-            ? '建立角色基本資訊後，將自動進入該角色的完整單頁設計中心。'
-            : '這裡可快速修改總覽卡片與封面圖；武器、技能、天賦請點進角色詳情頁編輯。'
+            ? '建立英雄基本資訊後，將自動進入該英雄的完整單頁設計中心。'
+            : '這裡可快速修改總覽卡片與封面圖；武器、技能、天賦請點進英雄詳情頁編輯。'
         }
         footer={
           <>
@@ -675,7 +675,7 @@ export function RosterPage({
               onClick={handleModalSave}
               className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
             >
-              {isCreating ? '建立並開啟角色頁' : '套用修改'}
+              {isCreating ? '建立並開啟英雄頁' : '套用修改'}
             </button>
           </>
         }
@@ -683,7 +683,7 @@ export function RosterPage({
         {editingChar && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Field label="永久角色 ID *" hint="例如 M007">
+              <Field label="永久英雄 ID *" hint="例如 M007">
                 <input
                   className={cn(inputClass, 'font-mono')}
                   value={editingChar.id}
@@ -735,7 +735,7 @@ export function RosterPage({
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <Field label="角色名">
+              <Field label="英雄名">
                 <input
                   className={inputClass}
                   value={editingChar.name}
@@ -780,7 +780,7 @@ export function RosterPage({
               </Field>
             </div>
 
-            <Field label="職業" hint="每個角色只有一個職業">
+            <Field label="職業" hint="每個英雄只有一個職業">
               <div className="flex min-h-[2.375rem] items-center rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5">
                 <ClassPicker
                   size="md"
@@ -792,7 +792,7 @@ export function RosterPage({
             </Field>
 
             <div className="space-y-2">
-              <span className="block text-xs font-medium text-zinc-300">角色封面立繪</span>
+              <span className="block text-xs font-medium text-zinc-300">英雄封面立繪</span>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 {editingChar.coverImage && (
                   <img
@@ -804,7 +804,7 @@ export function RosterPage({
                 <div className="flex-1">
                   <ImageDropzone
                     compact
-                    label="拖曳或點擊上傳角色封面立繪"
+                    label="拖曳或點擊上傳英雄封面立繪"
                     onFile={handleCoverUploadInModal}
                   />
                 </div>
@@ -817,8 +817,8 @@ export function RosterPage({
       {/* Delete Confirmation */}
       <ConfirmDialog
         open={Boolean(deletingChar)}
-        title={`確定要刪除角色 ${deletingChar?.id} ${deletingChar?.name || ''}？`}
-        description="這會從目前編輯草稿中移除該角色及其武器、技能、天賦與草稿資料（按「儲存並發布」後才會正式寫入儲存庫）。"
+        title={`確定要刪除英雄 ${deletingChar?.id} ${deletingChar?.name || ''}？`}
+        description="這會從目前編輯草稿中移除該英雄及其武器、技能、天賦與草稿資料（按「儲存並發布」後才會正式寫入儲存庫）。"
         onCancel={() => setDeletingChar(null)}
         onConfirm={() => {
           if (deletingChar) onDeleteCharacter(deletingChar.id);

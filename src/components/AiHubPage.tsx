@@ -31,14 +31,14 @@ export function AiHubPage({
     {
       key: 'llms',
       title: 'llms.txt（AI 標準入口索引）',
-      desc: '貼給 ChatGPT / Gemini / Claude 時首推此網址，列出所有角色索引與 AI 閱讀守則。',
+      desc: '貼給 ChatGPT / Gemini / Claude 時首推此網址，列出所有英雄索引與 AI 閱讀守則。',
       rel: 'llms.txt',
       icon: <Bot className="size-4 text-sky-400" />,
     },
     {
       key: 'llms-full',
       title: 'llms-full.txt（全手冊一頁 Markdown）',
-      desc: '整本手冊（勢力＋全角色＋武器＋技能＋天賦＋修改紀錄）的乾淨單檔 Markdown。',
+      desc: '整本手冊（勢力＋全英雄＋武器＋技能＋天賦＋修改紀錄）的乾淨單檔 Markdown。',
       rel: 'llms-full.txt',
       icon: <FileText className="size-4 text-sky-400" />,
     },

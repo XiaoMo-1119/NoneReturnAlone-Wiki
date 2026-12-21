@@ -1,4 +1,4 @@
-import type { DesignDatabase } from '../types/schema';
+import { normalizeDatabase, type DesignDatabase } from '../types/schema';
 import { buildAllTextFiles } from './aiExport';
 import { deepEqual, mergeDatabases, type ConflictChoice, type MergeConflict } from './merge';
 
@@ -11,7 +11,7 @@ export interface GitHubConfig {
 }
 
 export interface PendingBinaryUpload {
-  path: string; // relative to public/, e.g. "images/characters/M001-1234.webp"
+  path: string; // relative to public/, e.g. "images/heroes/M001-1234.webp"
   base64: string; // raw base64 without data: prefix
   previewUrl: string; // object/data URL for immediate UI display
 }
@@ -98,7 +98,7 @@ export async function fetchDatabase(ghConfig?: GitHubConfig): Promise<DesignData
         cache: 'no-store',
       });
       if (res.ok) {
-        return (await res.json()) as DesignDatabase;
+        return normalizeDatabase((await res.json()) as DesignDatabase);
       }
     } catch {
       // Fallback to static file
@@ -109,7 +109,7 @@ export async function fetchDatabase(ghConfig?: GitHubConfig): Promise<DesignData
   if (!res.ok) {
     throw new Error(`無法載入資料庫（HTTP ${res.status}）`);
   }
-  return (await res.json()) as DesignDatabase;
+  return normalizeDatabase((await res.json()) as DesignDatabase);
 }
 
 export async function verifyGitHubConnection(
@@ -278,7 +278,7 @@ let saveQueue: Promise<unknown> = Promise.resolve();
 
 /**
  * Atomic multi-file commit via GitHub Git Data API (Blobs -> Tree -> Commit -> Update Ref).
- * Commits database.json, llms.txt, llms-full.txt, characters/*.md, factions/*.md, and all newly uploaded images in ONE commit!
+ * Commits database.json, llms.txt, llms-full.txt, heroes/*.md, factions/*.md, and all newly uploaded images in ONE commit!
  * 多次呼叫會依序排隊執行。
  */
 export interface SaveResult {
@@ -297,7 +297,7 @@ export type ConflictResolver = (
 
 /**
  * Atomic multi-file commit via GitHub Git Data API (Blobs -> Tree -> Commit -> Update Ref).
- * Commits database.json, llms.txt, llms-full.txt, characters/*.md, factions/*.md, and all newly uploaded images in ONE commit!
+ * Commits database.json, llms.txt, llms-full.txt, heroes/*.md, factions/*.md, and all newly uploaded images in ONE commit!
  * 多次呼叫會依序排隊執行。
  *
  * 多人同時編輯：存檔前會讀取 GitHub 上最新的 database.json，
@@ -324,7 +324,7 @@ async function fetchDatabaseAt(cfg: GitHubConfig, sha: string, prefix: string): 
     cache: 'no-store',
   });
   if (!r.ok) throw new Error(`讀取 GitHub 上最新的資料失敗（HTTP ${r.status}）`);
-  return (await r.json()) as DesignDatabase;
+  return normalizeDatabase((await r.json()) as DesignDatabase);
 }
 
 async function saveToGitHubNow(
@@ -464,7 +464,7 @@ async function saveToGitHubNow(
 
 export async function prepareImageUpload(
   file: File,
-  folder: 'characters' | 'factions' | 'items',
+  folder: 'heroes' | 'factions' | 'items',
   slugPrefix: string
 ): Promise<PendingBinaryUpload> {
   const safeSlug = slugPrefix.replace(/[^a-zA-Z0-9_-]/g, '_');

@@ -18,7 +18,7 @@ export const DESIGN_STATUS_OPTIONS: DesignStatus[] = [
   '已廢棄',
 ];
 
-/** 職業：每個角色只有一個 */
+/** 職業：每個英雄只有一個 */
 export type ClassType =
   | 'Guardian'
   | 'Conqueror'
@@ -301,7 +301,7 @@ export interface CharacterRecord {
   status: DesignStatus;
   defaultWeapon: string;
   gameplaySummary: string;
-  /** 角色故事長文（以空行分段） */
+  /** 英雄故事長文（以空行分段） */
   story?: string;
   gender: GenderType | 'F' | 'M';
   sortOrder: number;
@@ -357,7 +357,8 @@ export interface DesignDatabase {
     aiReadingPolicy: string;
   };
   factions: FactionRecord[];
-  characters: CharacterRecord[];
+  /** 英雄（舊資料的欄位名為 characters，讀取時會自動轉換） */
+  heroes: CharacterRecord[];
   changelogs: ChangelogEntry[];
   guidelines: GuidelineEntry[];
   /** 職業資料（職業制）；舊資料可能沒有 */
@@ -451,4 +452,22 @@ export function emptyClassStats(): ClassStats {
 
 export function emptyClassRecord(id: Exclude<ClassType, ''>): ClassRecord {
   return { id, summary: '', stats: emptyClassStats() };
+}
+
+/**
+ * 把舊格式（英雄存在 `characters` 欄位）轉成新格式 `heroes`。
+ * 讀檔、合併前都先經過這裡，舊頁面存回來的資料也能正確合併。
+ */
+export function normalizeDatabase<T extends DesignDatabase | null | undefined>(db: T): T {
+  if (!db) return db;
+  const legacy = db as unknown as { characters?: CharacterRecord[]; heroes?: CharacterRecord[] };
+  if (legacy.characters && !legacy.heroes) {
+    const { characters, ...rest } = legacy;
+    return { ...rest, heroes: characters } as unknown as T;
+  }
+  if (legacy.characters) {
+    const { characters: _drop, ...rest } = legacy;
+    return rest as unknown as T;
+  }
+  return db;
 }

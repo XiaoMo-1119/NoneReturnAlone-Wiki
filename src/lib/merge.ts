@@ -1,10 +1,10 @@
-import type { DesignDatabase } from '../types/schema';
+import { normalizeDatabase, type DesignDatabase } from '../types/schema';
 
 /**
  * 三方合併（base = 上次載入／存檔時的版本，mine = 我現在的版本，theirs = GitHub 上最新版本）。
  *
  * - 只有我改過的欄位會套用我的版本，別人改過的欄位保留別人的版本。
- * - 有 id 的陣列（角色、勢力、技能、武器…）逐筆合併，新增與刪除都會保留。
+ * - 有 id 的陣列（英雄、勢力、技能、武器…）逐筆合併，新增與刪除都會保留。
  * - 只有「兩邊都改了同一個欄位、而且改得不一樣」才算衝突，交給使用者選擇。
  */
 
@@ -13,7 +13,7 @@ export type ConflictChoice = 'mine' | 'theirs';
 export interface MergeConflict {
   /** 穩定的路徑字串，用來記住使用者的選擇 */
   key: string;
-  /** 給人看的位置，例如「角色 M001 雅典娜 › 角色故事」 */
+  /** 給人看的位置，例如「英雄 M001 雅典娜 › 英雄故事」 */
   label: string;
   mine: unknown;
   theirs: unknown;
@@ -26,7 +26,7 @@ export interface MergeResult {
 
 const TOP_LABELS: Record<string, string> = {
   meta: '網站設定',
-  characters: '角色',
+  heroes: '英雄',
   factions: '勢力',
   classes: '職業',
   weapons: '武器',
@@ -183,7 +183,9 @@ function merge3(
 }
 
 /** 存檔時間戳每次都會變，不參與合併 */
-function withoutTimestamp(db: DesignDatabase): DesignDatabase {
+function withoutTimestamp(raw: DesignDatabase): DesignDatabase {
+  // 舊格式（characters）先轉成 heroes 再合併
+  const db = normalizeDatabase(raw);
   return { ...db, meta: { ...db.meta, updatedAt: '' } };
 }
 

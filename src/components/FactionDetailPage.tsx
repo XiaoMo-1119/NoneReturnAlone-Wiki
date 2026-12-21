@@ -33,7 +33,7 @@ import { StorySection } from './StorySection';
 
 /**
  * 單一勢力的獨立頁面：
- * 概覽（旗幟、標語、基本資料）→ 勢力介紹 → 設定資料表 → 圖庫與截圖 → 所屬角色
+ * 概覽（旗幟、標語、基本資料）→ 勢力介紹 → 設定資料表 → 圖庫與截圖 → 所屬英雄
  * 介紹、設定表與圖庫都是可自由增減的欄位，方便之後慢慢補內容。
  */
 export function FactionDetailPage({
@@ -156,7 +156,7 @@ export function FactionDetailPage({
               ...(faction.story || isEditorMode ? [['fsec-story', '勢力故事']] : []),
               ['fsec-details', '設定資料'],
               ['fsec-gallery', '圖庫'],
-              ['fsec-members', '所屬角色'],
+              ['fsec-members', '所屬英雄'],
             ].map(([id, label]) => (
               <button
                 key={id}
@@ -222,11 +222,11 @@ export function FactionDetailPage({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => onNavigate(`#/roster/${encodeURIComponent(faction.id)}`)}
+                  onClick={() => onNavigate(`#/heroes/${encodeURIComponent(faction.id)}`)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950/70 px-3 py-1.5 text-xs font-medium text-zinc-200 tabular-nums hover:border-sky-500/60 hover:text-sky-200"
                 >
                   <Users className="size-3.5 text-sky-400" />
-                  {members.length} 名角色
+                  {members.length} 名英雄
                 </button>
                 {isEditorMode && (
                   <button
@@ -415,7 +415,7 @@ export function FactionDetailPage({
       <SectionBlock
         id="fsec-members"
         icon={<Users className="size-4 text-sky-400" />}
-        title="所屬角色"
+        title="所屬英雄"
         count={members.length}
       >
         {members.length > 0 ? (
@@ -426,7 +426,7 @@ export function FactionDetailPage({
                 <button
                   key={c.id}
                   type="button"
-                  onClick={() => onNavigate(`#/character/${encodeURIComponent(c.id)}`)}
+                  onClick={() => onNavigate(`#/hero/${encodeURIComponent(c.id)}`)}
                   className="group overflow-hidden rounded-xl border border-white/5 bg-zinc-950/60 text-left transition-colors hover:border-sky-500/50"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-zinc-900">
@@ -453,7 +453,7 @@ export function FactionDetailPage({
             })}
           </div>
         ) : (
-          <EmptyState text="這個勢力目前還沒有角色。" />
+          <EmptyState text="這個勢力目前還沒有英雄。" />
         )}
       </SectionBlock>
 

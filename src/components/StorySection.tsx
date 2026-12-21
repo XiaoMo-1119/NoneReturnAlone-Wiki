@@ -13,7 +13,7 @@ export function splitParagraphs(text: string | undefined): string[] {
 }
 
 /**
- * 長篇故事區塊（角色故事／勢力故事）。
+ * 長篇故事區塊（英雄故事／勢力故事）。
  * 以書頁般的排版顯示，第一段首字放大；空一行就是新段落。
  * 訪客模式下沒有內容時整個區塊隱藏。
  */

@@ -40,9 +40,9 @@ function factionBodyLines(f: FactionRecord, members: CharacterRecord[], h: strin
     for (const img of gallery) lines.push(`- \`${img.path}\`${img.caption ? `：${img.caption}` : ''}`);
   }
   if (members.length) {
-    lines.push('', `${h} 所屬角色`, '');
+    lines.push('', `${h} 所屬英雄`, '');
     for (const c of members) {
-      lines.push(`- [${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}](../characters/${c.id}.md)${c.classTitle ? `：${c.classTitle}` : ''}`);
+      lines.push(`- [${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}](../heroes/${c.id}.md)${c.classTitle ? `：${c.classTitle}` : ''}`);
     }
   }
   lines.push('');
@@ -120,7 +120,7 @@ export function renderCharacterMarkdown(
   lines.push('');
 
   if (c.story) {
-    lines.push('## 角色故事', '', c.story.trim(), '');
+    lines.push('## 英雄故事', '', c.story.trim(), '');
   }
 
   const s = c.stats;
@@ -217,7 +217,7 @@ export function renderCharacterMarkdown(
 
 export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; content: string }> {
   const factionMap = new Map(db.factions.map((f) => [f.id, f]));
-  const sortedChars = [...db.characters].sort((a, b) => a.sortOrder - b.sortOrder);
+  const sortedChars = [...db.heroes].sort((a, b) => a.sortOrder - b.sortOrder);
 
   const files: Array<{ path: string; content: string }> = [];
 
@@ -230,7 +230,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   // Per-character markdown
   for (const c of sortedChars) {
     files.push({
-      path: `characters/${c.id}.md`,
+      path: `heroes/${c.id}.md`,
       content: renderCharacterMarkdown(c, factionMap.get(c.factionId), db.changelogs),
     });
   }
@@ -238,9 +238,9 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   // Factions markdown
   const sortedFactions = [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder);
   for (const f of sortedFactions) {
-    files.push({ path: `factions/${f.id}.md`, content: renderSingleFactionMarkdown(f, db.characters) });
+    files.push({ path: `factions/${f.id}.md`, content: renderSingleFactionMarkdown(f, db.heroes) });
   }
-  const factionsMd = renderFactionMarkdown(db.factions, db.characters);
+  const factionsMd = renderFactionMarkdown(db.factions, db.heroes);
 
   // llms.txt
   const llmsLines = [
@@ -264,7 +264,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
       const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
     const meta = [f?.name, c.classTitle, getClassLabel(c), c.status].filter(Boolean).join(' · ');
     llmsLines.push(
-      `- [${label}](./characters/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`
+      `- [${label}](./heroes/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`
     );
   }
   llmsLines.push('');
@@ -272,7 +272,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
 
   // llms-full.txt
   const fullLines = [
-    `# ${db.meta.projectName}｜完整遊戲角色與系統設計手冊`,
+    `# ${db.meta.projectName}｜完整遊戲英雄與系統設計手冊`,
     '',
     `- **版本**：${db.meta.version}`,
     `- **最後更新**：${db.meta.updatedAt}`,
@@ -283,9 +283,9 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     factionsMd,
     '---',
     '',
-    '# 角色總覽表',
+    '# 英雄總覽表',
     '',
-    '| ID | 角色名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 英雄名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {

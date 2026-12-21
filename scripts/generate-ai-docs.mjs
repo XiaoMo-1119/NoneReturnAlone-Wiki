@@ -75,9 +75,9 @@ function factionBodyLines(f, members, h) {
     for (const img of gallery) lines.push(`- \`${img.path}\`${img.caption ? `：${img.caption}` : ''}`);
   }
   if (members.length) {
-    lines.push('', `${h} 所屬角色`, '');
+    lines.push('', `${h} 所屬英雄`, '');
     for (const c of members) {
-      lines.push(`- [${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}](../characters/${c.id}.md)${c.classTitle ? `：${c.classTitle}` : ''}`);
+      lines.push(`- [${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}](../heroes/${c.id}.md)${c.classTitle ? `：${c.classTitle}` : ''}`);
     }
   }
   lines.push('');
@@ -150,7 +150,7 @@ export function renderCharacterMarkdown(c, faction) {
   lines.push('');
 
   if (c.story) {
-    lines.push('## 角色故事', '', c.story.trim(), '');
+    lines.push('## 英雄故事', '', c.story.trim(), '');
   }
 
   const s = c.stats || {};
@@ -247,21 +247,21 @@ export function renderCharacterMarkdown(c, faction) {
 
 export function generateAllAiFiles(db) {
   const factionMap = new Map(db.factions.map((f) => [f.id, f]));
-  const sortedChars = [...db.characters].sort((a, b) => a.sortOrder - b.sortOrder);
+  const sortedChars = [...db.heroes].sort((a, b) => a.sortOrder - b.sortOrder);
 
   const files = new Map();
 
   // 1. Per-character markdown
   for (const c of sortedChars) {
-    files.set(`characters/${c.id}.md`, renderCharacterMarkdown(c, factionMap.get(c.factionId)));
+    files.set(`heroes/${c.id}.md`, renderCharacterMarkdown(c, factionMap.get(c.factionId)));
   }
 
   // 2. Factions markdown
   const sortedFactions = [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder);
   for (const f of sortedFactions) {
-    files.set(`factions/${f.id}.md`, renderSingleFactionMarkdown(f, db.characters));
+    files.set(`factions/${f.id}.md`, renderSingleFactionMarkdown(f, db.heroes));
   }
-  const factionsMd = renderFactionMarkdown(db.factions, db.characters);
+  const factionsMd = renderFactionMarkdown(db.factions, db.heroes);
 
   // 3. llms.txt (index)
   const llmsLines = [
@@ -284,14 +284,14 @@ export function generateAllAiFiles(db) {
     const f = factionMap.get(c.factionId);
       const label = `${c.id} ${c.name || '未命名'}${c.englishName ? ` (${c.englishName})` : ''}`;
     const meta = [f?.name, c.classTitle, getClassLabel(c), c.status].filter(Boolean).join(' · ');
-    llmsLines.push(`- [${label}](./characters/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`);
+    llmsLines.push(`- [${label}](./heroes/${c.id}.md): ${meta}${c.gameplaySummary ? ` — ${c.gameplaySummary}` : ''}`);
   }
   llmsLines.push('');
   files.set('llms.txt', llmsLines.join('\n'));
 
   // 4. llms-full.txt (complete single-file markdown)
   const fullLines = [
-    `# ${db.meta.projectName}｜完整遊戲角色與系統設計手冊`,
+    `# ${db.meta.projectName}｜完整遊戲英雄與系統設計手冊`,
     '',
     `- **版本**：${db.meta.version}`,
     `- **最後更新**：${db.meta.updatedAt}`,
@@ -302,9 +302,9 @@ export function generateAllAiFiles(db) {
     factionsMd,
     '---',
     '',
-    '# 角色總覽表',
+    '# 英雄總覽表',
     '',
-    '| ID | 角色名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 英雄名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {
@@ -335,7 +335,7 @@ if (isMain) {
   const db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
   const files = generateAllAiFiles(db);
   // Remove per-character / per-faction files that no longer exist in the database.
-  for (const dir of ['characters', 'factions']) {
+  for (const dir of ['heroes', 'characters', 'factions']) {
     const absDir = path.join(PUBLIC_DIR, dir);
     if (!fs.existsSync(absDir)) continue;
     for (const name of fs.readdirSync(absDir)) {
@@ -347,5 +347,5 @@ if (isMain) {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, content, 'utf8');
   }
-  console.log(`Generated ${files.size} AI documentation files (llms.txt, llms-full.txt, public/characters/*.md, public/factions/*.md).`);
+  console.log(`Generated ${files.size} AI documentation files (llms.txt, llms-full.txt, public/heroes/*.md, public/factions/*.md).`);
 }

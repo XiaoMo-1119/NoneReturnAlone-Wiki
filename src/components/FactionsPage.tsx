@@ -63,7 +63,7 @@ export function FactionsPage({
         <PageHeader
           eyebrow="Factions"
           title="勢力背景"
-          description="大陸上的四方勢力：旗幟、象徵、地理風格、命名制度與所屬角色。"
+          description="大陸上的四方勢力：旗幟、象徵、地理風格、命名制度與所屬英雄。"
         />
 
         {isEditorMode && (
@@ -166,7 +166,7 @@ export function FactionsPage({
                       className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-sky-500/60 hover:text-sky-200 tabular-nums"
                     >
                       <Users className="size-3.5 text-sky-400" />
-                      {memberCount} 名角色
+                      {memberCount} 名英雄
                     </button>
 
                     {isEditorMode && (
@@ -245,7 +245,7 @@ export function FactionsPage({
                   </div>
                 </div>
 
-                {/* 勢力標語（與角色台詞同樣式） */}
+                {/* 勢力標語（與英雄台詞同樣式） */}
                 {f.motto ? (
                   <figure
                     className="relative mt-3 rounded-xl border-l-2 px-5 py-3.5"
@@ -300,7 +300,7 @@ export function FactionsPage({
       <ConfirmDialog
         open={Boolean(confirmDelete)}
         title={`刪除勢力「${confirmDelete?.name}」？`}
-        description="刪除勢力不會刪除原本屬於該勢力的角色，但建議先確認角色歸屬。"
+        description="刪除勢力不會刪除原本屬於該勢力的英雄，但建議先確認英雄歸屬。"
         onCancel={() => setConfirmDelete(null)}
         onConfirm={() => {
           if (confirmDelete) {
