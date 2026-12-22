@@ -54,6 +54,7 @@ const FIELD_LABELS: Record<string, string> = {
   weaponMechanism: '武器機制',
   weaponSkill: '武器技能',
   impact: '衝擊等級',
+  variants: '勢力變體',
   staggerResist: '抗衝擊等級',
   staggerImmune: '踉蹌保護冷卻',
   status: '設計進度',

@@ -410,6 +410,42 @@ export function staggerResult(impact: ImpactLevel, resist: ImpactLevel): keyof t
 
 export type WeaponInputKey = 'primaryTap' | 'primaryHold' | 'secondaryAction' | 'weaponMechanism' | 'weaponSkill';
 
+/** 變體可以改的操作；普攻連段與蓄力固定沿用基本版 */
+export const VARIANT_INPUTS = ['secondaryAction', 'weaponMechanism', 'weaponSkill'] as const;
+export type VariantInputKey = (typeof VARIANT_INPUTS)[number];
+
+/** 武器的勢力變體：只記錄和基本版不同的部分，留空代表沿用基本版 */
+export interface WeaponVariant {
+  /** 勢力 ID，一個勢力最多一種變體 */
+  id: string;
+  name: string;
+  status: DesignStatus;
+  summary: string;
+  secondaryAction: string;
+  weaponMechanism: string;
+  weaponSkill: string;
+  /** 只填有改的操作 */
+  impact?: Partial<Record<VariantInputKey, ImpactLevel>>;
+  images: string[];
+}
+
+export function emptyWeaponVariant(factionId: string): WeaponVariant {
+  return { id: factionId, name: '', status: '靈感提案', summary: '', secondaryAction: '', weaponMechanism: '', weaponSkill: '', images: [] };
+}
+
+/** 完全沒有內容的變體不需要存 */
+export function isVariantEmpty(v: WeaponVariant): boolean {
+  return ![v.name, v.summary, ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0;
+}
+
+/** 一個操作實際生效的內容：變體有填就用變體的，否則沿用基本版 */
+export function resolveWeaponInput(w: WeaponDef, variant: WeaponVariant | undefined, key: WeaponInputKey) {
+  const k = (VARIANT_INPUTS as readonly string[]).includes(key) ? (key as VariantInputKey) : undefined;
+  const text = (k && variant?.[k]) || '';
+  const impact = k && variant?.impact?.[k];
+  return { text: text || w[key], impact: impact ?? w.impact?.[key], changed: Boolean(text) || impact !== undefined };
+}
+
 /** 職業制武器：武器層的四個操作 */
 export interface WeaponDef {
   id: string;
@@ -433,6 +469,8 @@ export interface WeaponDef {
   impact?: Partial<Record<WeaponInputKey, ImpactLevel>>;
   notes: string;
   images: string[];
+  /** 各勢力的變體；沒有的代表尚未設計 */
+  variants?: WeaponVariant[];
   /** 橫向專精樹（由左往右點，滿級 10 級） */
   masteryTree?: TalentTreeDef;
 }
