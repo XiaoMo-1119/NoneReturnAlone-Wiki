@@ -7,6 +7,13 @@ export interface StarSectorMeta {
   color: string;
 }
 
+/** 勢力徽記圖檔 */
+export const factionEmblem = (id: string) => `./images/factions/${id}_icon.png`;
+
+/** 勢力變體沒有自訂圖示時，用該勢力的徽記 */
+export const variantEmblem = (n: TalentNodeDef) =>
+  n.kind === 'variant' && !n.icon && n.group ? factionEmblem(n.group) : undefined;
+
 export interface Point {
   x: number;
   y: number;
@@ -116,6 +123,9 @@ export const RADIUS: Record<TalentNodeKind, number> = {
   keystone: 47,
   unlock: 33,
   starSlot: 30,
+  mastery: 33,
+  affix: 30,
+  variant: 40,
 };
 
 /** 沒有前置的小節點是一條路線的起點，比一般小節點大一號 */
@@ -124,6 +134,30 @@ const START_RADIUS = 31;
 export function getNodeRadius(node: Pick<TalentNodeDef, 'kind' | 'prereqIds'>): number {
   if (node.kind === 'minor' && node.prereqIds.length === 0) return START_RADIUS;
   return RADIUS[node.kind] ?? RADIUS.minor;
+}
+
+/** 兩排節點全部互相連通時，把線收束到中間一點，避免交叉成一團 */
+export interface EdgeBundle {
+  key: string;
+  sources: TalentNodeDef[];
+  targets: TalentNodeDef[];
+}
+
+export function bundleEdges(nodes: TalentNodeDef[]): EdgeBundle[] {
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const bySources = new Map<string, TalentNodeDef[]>();
+  for (const n of nodes) {
+    if (n.prereqIds.length < 2) continue;
+    const key = [...n.prereqIds].sort().join('|');
+    bySources.set(key, [...(bySources.get(key) ?? []), n]);
+  }
+  return [...bySources]
+    .filter(([, targets]) => targets.length > 1)
+    .map(([key, targets]) => ({
+      key,
+      targets,
+      sources: targets[0].prereqIds.flatMap((id) => byId.get(id) ?? []),
+    }));
 }
 
 /** 職業樹頂端徽記的半徑 */
@@ -157,11 +191,21 @@ export function mixHex(a: string, b: string, t: number): string {
   return `#${pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('')}`;
 }
 
-/** 連線路徑：職業樹走垂直曲線，星盤走直線；兩端都停在節點邊緣外 */
-export function edgePath(from: Point, to: Point, fromR: number, toR: number, curved: boolean): string {
+/** 連線走向：職業樹垂直曲線、武器樹水平曲線、星盤直線 */
+export type EdgeFlow = 'vertical' | 'horizontal' | 'straight';
+
+/** 連線路徑，兩端都停在節點邊緣外 */
+export function edgePath(from: Point, to: Point, fromR: number, toR: number, flow: EdgeFlow): string {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
-  if (curved && Math.abs(dy) > fromR + toR + 12) {
+  if (flow === 'horizontal' && Math.abs(dx) > fromR + toR + 12) {
+    const dir = Math.sign(dx);
+    const x1 = from.x + dir * fromR;
+    const x2 = to.x - dir * toR;
+    const bend = (x2 - x1) * 0.5;
+    return `M ${x1} ${from.y} C ${x1 + bend} ${from.y} ${x2 - bend} ${to.y} ${x2} ${to.y}`;
+  }
+  if (flow === 'vertical' && Math.abs(dy) > fromR + toR + 12) {
     const dir = Math.sign(dy);
     const y1 = from.y + dir * fromR;
     const y2 = to.y - dir * toR;

@@ -1,6 +1,7 @@
 import { memo, useMemo } from 'react';
+import { Swords } from 'lucide-react';
 import type { TalentNodeDef, TalentNodeKind } from '../../types/schema';
-import { arcPath, bandPath, CREST_RADIUS, LANE_META, mixHex, polarToXY, taperedArc, STAR_RINGS, type StarSectorMeta } from './graph';
+import { factionEmblem, arcPath, bandPath, CREST_RADIUS, LANE_META, mixHex, polarToXY, taperedArc, STAR_RINGS, type StarSectorMeta } from './graph';
 
 /** 固定種子亂數，避免重繪時閃爍 */
 const seeded = (i: number, k: number) => {
@@ -121,7 +122,7 @@ export const StarMapBackdrop = memo(function StarMapBackdrop({ uid, sectors }: {
             </text>
             <circle cx={icon.x} cy={icon.y} r={30} fill="#0a0d16" stroke={s.color} strokeWidth={1.6} />
             <circle cx={icon.x} cy={icon.y} r={25} fill={s.color} fillOpacity={0.1} stroke={s.color} strokeOpacity={0.3} />
-            <image href={`./images/factions/${s.id}_icon.png`} x={icon.x - 19} y={icon.y - 19} width={38} height={38} />
+            <image href={factionEmblem(s.id)} x={icon.x - 19} y={icon.y - 19} width={38} height={38} />
           </g>
         );
       })}
@@ -255,8 +256,135 @@ export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] 
   );
 }
 
+/** 左右超過這個距離就算另一排 */
+const COLUMN_GAP = 60;
+const COLUMN_KINDS: Array<{ kind: TalentNodeKind; label: string; color: string; note?: string }> = [
+  { kind: 'minor', label: '小節點', color: '#94a3b8' },
+  { kind: 'affix', label: '詞條', color: '#a78bfa' },
+  { kind: 'variant', label: '勢力變體', color: '#cbd5e1', note: '需星盤權限' },
+  { kind: 'keystone', label: '核心基石', color: '#f59e0b' },
+];
+const COLUMN_PAD = 62;
+
+/** 武器專精樹的直欄標示：位置跟著節點走，和別種節點混在一起時只留標題 */
+export function TierColumns({ nodes }: { nodes: TalentNodeDef[] }) {
+  const columns = useMemo(() => {
+    const cols = COLUMN_KINDS.flatMap((meta) =>
+      splitByGap(nodes.filter((n) => n.kind === meta.kind), 'x', COLUMN_GAP).map((run) => ({
+        ...meta,
+        key: `${meta.kind}-${run[0].id}`,
+        left: run[0].x - COLUMN_PAD,
+        right: run[run.length - 1].x + COLUMN_PAD,
+        rowTop: Math.min(...run.map((n) => n.y)),
+        pick: run.length > 1 && run[0].exclusiveGroup && run.every((n) => n.exclusiveGroup === run[0].exclusiveGroup) ? `${run.length} 選 1` : '',
+      }))
+    );
+    return cols.map((c) => ({
+      ...c,
+      mixed: cols.some((o) => o !== c && Math.min(o.right, c.right) - Math.max(o.left, c.left) > MAX_OVERLAP),
+    }));
+  }, [nodes]);
+  if (nodes.length === 0) return null;
+  const top = Math.min(...nodes.map((n) => n.y)) - 134;
+  const bottom = Math.max(...nodes.map((n) => n.y)) + 92;
+  return (
+    <g pointerEvents="none">
+      {columns.map((c) => {
+        const y = c.mixed ? c.rowTop - 62 : top + 24;
+        return (
+          <g key={c.key} data-tier={c.kind}>
+            {!c.mixed && (
+              <rect x={c.left} y={top} width={c.right - c.left} height={bottom - top} rx={18} fill={c.color} fillOpacity={0.04} stroke={c.color} strokeOpacity={0.16} />
+            )}
+            <text x={(c.left + c.right) / 2} y={y} textAnchor="middle" fontSize={17} fontWeight={600} letterSpacing="0.08em" fill={c.color} opacity={0.9}>
+              {c.label}
+            </text>
+            {!c.mixed &&
+              [c.pick, c.note].filter(Boolean).map((line, i) => (
+                <text key={line} x={(c.left + c.right) / 2} y={y + 20 + i * 18} textAnchor="middle" fontSize={13} letterSpacing="0.06em" fill={c.color} opacity={0.65}>
+                  {line}
+                </text>
+              ))}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 /** 一道頭尾收尖、半徑微微內旋的弧光；轉 180 度再畫一次就成對環繞 */
 const SWIRL = taperedArc(95, 215, CREST_RADIUS + 5, 6.5, 9);
+
+/** 徽記用的漸層與發光濾鏡 */
+function CrestDefs({ uid, color }: { uid: string; color: string }) {
+  return (
+    <>
+      <linearGradient id={`${uid}-swirl`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={mixHex(color, '#ffffff', 0.5)} />
+        <stop offset="1" stopColor={mixHex(color, '#0b0d15', 0.2)} />
+      </linearGradient>
+      <filter id={`${uid}-crest-glow`} x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="wide" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near" />
+        <feMerge>
+          <feMergeNode in="wide" />
+          <feMergeNode in="near" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <radialGradient id={`${uid}-crest`}>
+        <stop offset="0" stopColor={color} stopOpacity="0.32" />
+        <stop offset="1" stopColor={color} stopOpacity="0" />
+      </radialGradient>
+    </>
+  );
+}
+
+/** 樹的起點徽記：不加框，圖標發光，外圍兩道弧光環繞 */
+function Crest({ uid, at, icon }: { uid: string; at: { x: number; y: number }; icon?: string }) {
+  return (
+    <g transform={`translate(${at.x} ${at.y})`}>
+      <circle r={CREST_RADIUS * 1.7} fill={`url(#${uid}-crest)`} />
+      <path d={SWIRL} fill={`url(#${uid}-swirl)`} opacity={0.8} />
+      <path d={SWIRL} fill={`url(#${uid}-swirl)`} opacity={0.5} transform="rotate(180)" />
+      {icon && <image href={icon} x={-58} y={-58} width={116} height={116} filter={`url(#${uid}-crest-glow)`} />}
+    </g>
+  );
+}
+
+/** 武器專精樹底圖：橫向光帶與左端武器徽記 */
+export const WeaponTreeBackdrop = memo(function WeaponTreeBackdrop({
+  uid,
+  color,
+  crest,
+  crestIcon,
+  right,
+}: {
+  uid: string;
+  color: string;
+  crest: { x: number; y: number };
+  crestIcon?: string;
+  right: number;
+}) {
+  const width = right - crest.x;
+  return (
+    <g pointerEvents="none">
+      <defs>
+        <radialGradient id={`${uid}-flow`}>
+          <stop offset="0" stopColor={color} stopOpacity="0.13" />
+          <stop offset="1" stopColor={color} stopOpacity="0" />
+        </radialGradient>
+        <CrestDefs uid={uid} color={color} />
+      </defs>
+      <ellipse cx={crest.x} cy={crest.y} rx={width * 0.9} ry={420} fill={`url(#${uid}-flow)`} />
+      {STARS.map((s, i) => (
+        <circle key={i} cx={crest.x + width / 2 + s.x * (width / 960)} cy={crest.y + s.y * 0.7} r={s.r} fill="#dbeafe" opacity={s.o * 0.5} />
+      ))}
+      <Crest uid={uid} at={crest} icon={crestIcon} />
+      {!crestIcon && <Swords x={crest.x - 30} y={crest.y - 30} width={60} height={60} color={mixHex(color, '#ffffff', 0.3)} strokeWidth={1.4} />}
+    </g>
+  );
+});
 
 /** 職業樹底圖：三路光柱與頂端職業徽記 */
 export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
@@ -291,23 +419,7 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
         <mask id={`${uid}-beam-mask`} maskUnits="userSpaceOnUse" x={0} y={top} width={1000} height={bottom - top}>
           <rect x={0} y={top} width={1000} height={bottom - top} fill={`url(#${uid}-fade)`} />
         </mask>
-        <linearGradient id={`${uid}-swirl`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={mixHex(color, '#ffffff', 0.5)} />
-          <stop offset="1" stopColor={mixHex(color, '#0b0d15', 0.2)} />
-        </linearGradient>
-        <filter id={`${uid}-crest-glow`} x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="wide" />
-          <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near" />
-          <feMerge>
-            <feMergeNode in="wide" />
-            <feMergeNode in="near" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <radialGradient id={`${uid}-crest`}>
-          <stop offset="0" stopColor={color} stopOpacity="0.32" />
-          <stop offset="1" stopColor={color} stopOpacity="0" />
-        </radialGradient>
+        <CrestDefs uid={uid} color={color} />
       </defs>
 
       {crestIcon && <image href={crestIcon} x={180} y={(top + bottom) / 2 - 320} width={640} height={640} opacity={0.035} />}
@@ -326,13 +438,7 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
         </text>
       ))}
 
-      {/* 頂端職業徽記：不加框，圖標發光，外圍兩道弧光環繞 */}
-      <g transform={`translate(${crest.x} ${crest.y})`}>
-        <circle r={CREST_RADIUS * 1.7} fill={`url(#${uid}-crest)`} />
-        <path d={SWIRL} fill={`url(#${uid}-swirl)`} opacity={0.8} />
-        <path d={SWIRL} fill={`url(#${uid}-swirl)`} opacity={0.5} transform="rotate(180)" />
-        {crestIcon && <image href={crestIcon} x={-58} y={-58} width={116} height={116} filter={`url(#${uid}-crest-glow)`} />}
-      </g>
+      <Crest uid={uid} at={crest} icon={crestIcon} />
     </g>
   );
 });

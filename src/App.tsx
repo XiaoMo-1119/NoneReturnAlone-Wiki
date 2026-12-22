@@ -11,6 +11,7 @@ import {
   Search,
   RotateCcw,
   Shield,
+  Skull,
   Swords,
   Save,
   Unlock,
@@ -30,7 +31,7 @@ import type { CharacterRecord, DesignDatabase, FactionRecord, GuidelineEntry } f
 import { AuthSettingsModal } from './components/AuthSettingsModal';
 import { RosterPage } from './components/RosterPage';
 import { CharacterDetailPage } from './components/CharacterDetailPage';
-import { HeroModal } from './components/HeroModal';
+import { DetailModal } from './components/DetailModal';
 import { FactionsPage } from './components/FactionsPage';
 import { FactionDetailPage } from './components/FactionDetailPage';
 import { FactionTabs } from './components/FactionTabs';
@@ -40,6 +41,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { BrandMark } from './components/ui';
 import { ConflictModal } from './components/ConflictModal';
 import { ClassesPage } from './components/ClassesPage';
+import { EnemiesPage } from './components/EnemiesPage';
 import { WeaponsPage } from './components/WeaponsPage';
 import { heroId, moveHero, resolveFactionId, resolveHeroId } from './lib/heroIds';
 import { StarMapPage } from './components/StarMapPage';
@@ -54,6 +56,7 @@ type RouteState =
   | { view: 'faction'; id: string }
   | { view: 'classes'; cls?: string }
   | { view: 'weapons' }
+  | { view: 'enemies' }
   | { view: 'starmap' }
   | { view: 'ai' };
 
@@ -69,6 +72,7 @@ function parseHash(): RouteState {
   if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: resolveFactionId(decodeURIComponent(parts[1])) } : { view: 'roster' };
   if (parts[0] === 'factions') return parts[1] === 'manage' ? { view: 'factionsManage' } : { view: 'factions' };
   if (parts[0] === 'weapons') return { view: 'weapons' };
+  if (parts[0] === 'enemies') return { view: 'enemies' };
   if (parts[0] === 'starmap') return { view: 'starmap' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
   if (parts[0] === 'ai') return { view: 'ai' };
@@ -433,6 +437,9 @@ export default function App() {
       </div>
     </div>
   );
+  /** 詳細彈窗蓋住頁面時，把同一條提示放到彈窗底部 */
+  const modalBanner =
+    isEditorMode && hasUnsavedChanges ? <div className="border-t border-sky-500/30 bg-sky-950/90">{unsavedBar}</div> : undefined;
 
   return (
     <div className="flex min-h-dvh flex-col text-zinc-100">
@@ -448,17 +455,14 @@ export default function App() {
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-5 lg:gap-6">
             <button
               type="button"
               onClick={() => navigate('#/')}
-              className="group flex shrink-0 items-center gap-3 text-left"
+              className="group flex shrink-0 items-center"
               aria-label="回到首頁"
             >
               <BrandMark className="size-11 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
-              <span className="font-display text-xl leading-none font-bold tracking-[0.08em] text-zinc-50 sm:text-2xl md:hidden 2xl:inline">
-                {db?.meta.projectName || 'NoneReturnAlone'}
-              </span>
             </button>
 
             <nav aria-label="主導覽" className="hidden items-center gap-0.5 md:flex">
@@ -498,6 +502,12 @@ export default function App() {
                 label="英雄名冊"
                 onClick={() => navigate('#/heroes')}
               />
+              <NavTab
+                active={pageRoute.view === 'enemies'}
+                icon={<Skull className="size-5" />}
+                label="敵人"
+                onClick={() => navigate('#/enemies')}
+              />
               {canEdit && (
                 <NavTab
                   active={pageRoute.view === 'ai'}
@@ -518,7 +528,6 @@ export default function App() {
               aria-label="快速搜尋"
             >
               <Search className="size-[1.05rem]" />
-              <span className={cn('hidden whitespace-nowrap', !canEdit && 'min-[2200px]:inline')}>搜尋英雄、勢力…</span>
               <kbd className={cn('hidden rounded border border-zinc-700 bg-zinc-950 px-1.5 font-mono text-[0.625rem] whitespace-nowrap text-zinc-500', !canEdit && 'min-[2200px]:inline')}>
                 Ctrl K
               </kbd>
@@ -553,7 +562,7 @@ export default function App() {
               title={canEdit ? '儲存設定' : '編輯者登入'}
             >
               <Lock className="size-[1.05rem]" />
-              <span className={cn('hidden whitespace-nowrap', canEdit ? "" : "lg:inline")}>{canEdit ? '儲存設定' : '編輯者登入'}</span>
+              {!canEdit && <span className="whitespace-nowrap">編輯者登入</span>}
             </button>
           </div>
         </div>
@@ -646,6 +655,11 @@ export default function App() {
           <ClassesPage
             classes={db.classes || []}
             weapons={db.weapons || []}
+            factions={db.factions}
+            banner={modalBanner}
+            onUpdateWeapon={(w) =>
+              setDb((prev) => (prev ? { ...prev, weapons: (prev.weapons || []).map((x) => (x.id === w.id ? w : x)) } : prev))
+            }
             pendingUploads={pendingUploads}
             onOpenWeapons={() => navigate('#/weapons')}
             onQueueUpload={queueUpload}
@@ -667,10 +681,21 @@ export default function App() {
         ) : pageRoute.view === 'weapons' ? (
           <WeaponsPage
             weapons={db.weapons || []}
+            factions={db.factions}
+            banner={modalBanner}
             isEditorMode={isEditorMode}
             pendingUploads={pendingUploads}
             onQueueUpload={queueUpload}
             onUpdateWeapons={(next) => setDb((prev) => (prev ? { ...prev, weapons: next } : prev))}
+          />
+        ) : pageRoute.view === 'enemies' ? (
+          <EnemiesPage
+            enemies={db.enemies || []}
+            banner={modalBanner}
+            isEditorMode={isEditorMode}
+            pendingUploads={pendingUploads}
+            onQueueUpload={queueUpload}
+            onUpdateEnemies={(next) => setDb((prev) => (prev ? { ...prev, enemies: next } : prev))}
           />
         ) : pageRoute.view === 'starmap' ? (
           <StarMapPage
@@ -813,7 +838,7 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-7' : 'grid-cols-6')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-8' : 'grid-cols-7')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: pageRoute.view === 'home' },
@@ -828,6 +853,7 @@ export default function App() {
                 icon: Users,
                 active: pageRoute.view === 'roster',
               },
+              { key: 'enemies', hash: '#/enemies', label: '敵人', icon: Skull, active: pageRoute.view === 'enemies' },
               { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: pageRoute.view === 'ai' },
             ] as const
           )
@@ -853,17 +879,14 @@ export default function App() {
       </nav>
 
       {db && route.view === 'character' && (
-        <HeroModal
+        <DetailModal
+          noun="位英雄"
           label={activeCharacter ? `英雄：${activeCharacter.name || activeCharacter.id}` : '找不到英雄'}
           contentKey={route.id}
           onClose={closeHero}
           onPrev={prevHero ? () => openHero(prevHero.id) : undefined}
           onNext={nextHero ? () => openHero(nextHero.id) : undefined}
-          banner={
-            isEditorMode && hasUnsavedChanges ? (
-              <div className="border-t border-sky-500/30 bg-sky-950/90">{unsavedBar}</div>
-            ) : undefined
-          }
+          banner={modalBanner}
         >
           {activeCharacter ? (
             <CharacterDetailPage
@@ -893,7 +916,7 @@ export default function App() {
               </button>
             </div>
           )}
-        </HeroModal>
+        </DetailModal>
       )}
 
       {conflictPrompt && (
@@ -941,11 +964,11 @@ function NavTab({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative inline-flex h-16 items-center gap-1.5 px-2 whitespace-nowrap text-base font-medium transition-colors min-[1800px]:gap-2 min-[1800px]:px-2.5',
+        'relative inline-flex h-16 items-center gap-1.5 px-1.5 whitespace-nowrap text-base font-medium transition-colors lg:px-2',
         active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
-      <span className="hidden min-[1440px]:inline-flex">{icon}</span>
+      <span className="hidden lg:inline-flex">{icon}</span>
       <span>{label}</span>
       <span
         aria-hidden="true"

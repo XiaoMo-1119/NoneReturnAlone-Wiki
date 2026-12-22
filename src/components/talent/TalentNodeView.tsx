@@ -52,10 +52,11 @@ const points = (r: number, count: number, startDeg: number) =>
     return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`;
   }).join(' ');
 
-/** 依節點類型決定外形：圓＝基礎／光環／星槽、六角＝大招、切角方＝改造、菱形＝基石／解鎖 */
+/** 依節點類型決定外形：圓＝基礎／光環／星槽、六角＝大招／勢力變體、切角方＝改造／詞條、菱形＝基石／解鎖 */
 function Shape({ kind, r, ...rest }: { kind: TalentNodeDef['kind']; r: number } & React.SVGProps<SVGPolygonElement> & React.SVGProps<SVGCircleElement>) {
   if (kind === 'ultimate') return <polygon points={points(r, 6, -90)} strokeLinejoin="round" {...rest} />;
-  if (kind === 'abilityMod') return <polygon points={points(r * 1.04, 8, 22.5)} strokeLinejoin="round" {...rest} />;
+  if (kind === 'variant') return <polygon points={points(r, 6, 0)} strokeLinejoin="round" {...rest} />;
+  if (kind === 'abilityMod' || kind === 'affix') return <polygon points={points(r * 1.04, 8, 22.5)} strokeLinejoin="round" {...rest} />;
   if (kind === 'keystone' || kind === 'unlock')
     return <polygon points={points(r, 4, -90)} strokeLinejoin="round" {...rest} />;
   return <circle r={r} {...rest} />;
@@ -74,6 +75,17 @@ function Ornament({ kind, r, color, lit }: { kind: TalentNodeDef['kind']; r: num
         <polygon points={points(r + 7, 6, -90)} strokeLinejoin="round" {...stroke} />
         {[-90, 90].map((d) => (
           <polygon key={d} points="0,-6 4,0 0,6 -4,0" fill={color} opacity={lit ? 1 : 0.5} transform={`translate(0 ${d > 0 ? r + 7 : -r - 7})`} />
+        ))}
+      </>
+    );
+  }
+  if (kind === 'mastery') return <circle r={r + 7} {...stroke} />;
+  if (kind === 'variant') {
+    return (
+      <>
+        <polygon points={points(r + 7, 6, 0)} strokeLinejoin="round" {...stroke} />
+        {[-1, 1].map((d) => (
+          <polygon key={d} points="-6,0 0,4 6,0 0,-4" fill={color} opacity={lit ? 1 : 0.5} transform={`translate(${d * (r + 7)} 0)`} />
         ))}
       </>
     );
@@ -128,6 +140,8 @@ interface TalentNodeViewProps {
   label: string;
   /** 自訂圖示的實際網址 */
   iconUrl?: string;
+  /** 沒有自訂圖示時改放的徽記圖片（勢力變體用） */
+  emblem?: string;
   x: number;
   y: number;
   color: string;
@@ -151,6 +165,7 @@ export const TalentNodeView = memo(function TalentNodeView({
   node,
   label,
   iconUrl,
+  emblem,
   x,
   y,
   color,
@@ -232,7 +247,17 @@ export const TalentNodeView = memo(function TalentNodeView({
           strokeWidth={1.3}
         />
         {/* 圖示 */}
-        {Glyph ? (
+        {emblem ? (
+          <image
+            href={emblem}
+            x={-body * 0.68}
+            y={-body * 0.68}
+            width={body * 1.36}
+            height={body * 1.36}
+            opacity={locked ? 0.6 : 1}
+            pointerEvents="none"
+          />
+        ) : Glyph ? (
           <Glyph
             x={-glyphSize / 2}
             y={-glyphSize / 2}

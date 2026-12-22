@@ -17,8 +17,10 @@ import {
   type DesignStatus,
   type TalentNodeDef,
   type TalentNodeKind,
+  type TalentTreeLayout,
 } from '../../types/schema';
 import { Field, inputClass, resolveAssetUrl } from '../ui';
+import { variantEmblem } from './graph';
 import { GLYPH_PREFIX, glyphFor, NODE_GLYPHS } from './NodeGlyph';
 
 /** 會自動帶入互斥群組的類型 */
@@ -35,7 +37,7 @@ export function NodeEditor({
   nodeMap,
   kinds,
   groups,
-  isStarMap,
+  layout,
   color,
   pendingUploads,
   focusNameTick,
@@ -48,7 +50,7 @@ export function NodeEditor({
   nodeMap: Map<string, TalentNodeDef>;
   kinds: TalentNodeKind[];
   groups: Array<{ id: string; label: string }>;
-  isStarMap: boolean;
+  layout: TalentTreeLayout;
   color: string;
   pendingUploads: Map<string, PendingBinaryUpload>;
   /** 數字改變時把游標移到名稱欄（雙擊節點改名） */
@@ -68,7 +70,12 @@ export function NodeEditor({
     nameRef.current?.select();
   }, [focusNameTick]);
 
+  const isStarMap = layout === 'starMap';
+  /** 武器樹沒有左中右三線，只有勢力變體要選勢力 */
+  const showGroup = layout !== 'weaponTree' || node.kind === 'variant';
+  const exclusiveChoices = Object.entries(EXCLUSIVE_LABEL).filter(([key]) => kinds.includes(key as TalentNodeKind));
   const Glyph = glyphFor(node.kind, node.icon);
+  const emblem = variantEmblem(node);
   const customExclusive = Boolean(node.exclusiveGroup && !EXCLUSIVE_LABEL[node.exclusiveGroup]);
 
   return (
@@ -82,7 +89,9 @@ export function NodeEditor({
           className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-zinc-950 transition-colors hover:brightness-125"
           style={{ borderColor: `${color}88`, color }}
         >
-          {Glyph ? (
+          {emblem ? (
+            <img src={emblem} alt="" className="size-3/4 object-contain" />
+          ) : Glyph ? (
             <Glyph className="size-7" strokeWidth={1.7} />
           ) : (
             <img src={resolveAssetUrl(node.icon, pendingUploads)} alt="" className="size-full object-cover" />
@@ -205,8 +214,9 @@ export function NodeEditor({
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
-        <Field label={isStarMap ? '勢力' : '路線'}>
+      <div className={cn('grid gap-2', showGroup ? 'grid-cols-3' : 'grid-cols-2')}>
+        {showGroup && (
+        <Field label={layout === 'classTree' ? '路線' : '勢力'}>
           <select className={cn(inputClass, 'px-2')} value={node.group || ''} onChange={(e) => onPatch({ group: e.target.value })}>
             {groups.map((g) => (
               <option key={g.id} value={g.id}>
@@ -215,6 +225,7 @@ export function NodeEditor({
             ))}
           </select>
         </Field>
+        )}
         <Field label={isStarMap ? '星槽' : '點數'}>
           <input
             type="number"
@@ -242,7 +253,7 @@ export function NodeEditor({
         <div>
           <span className="mb-1.5 block text-xs font-medium text-zinc-300">互斥（同組只能點 1 個）</span>
           <div className="flex flex-wrap gap-1.5">
-            {[['', '不互斥'], ...Object.entries(EXCLUSIVE_LABEL)].map(([value, label]) => (
+            {[['', '不互斥'], ...exclusiveChoices].map(([value, label]) => (
               <button
                 key={label}
                 type="button"
@@ -359,11 +370,11 @@ export function MultiNodeEditor({
 }
 
 /** 沒有選取節點時的操作說明 */
-export function EditCheatSheet() {
+export function EditCheatSheet({ layout }: { layout: TalentTreeLayout }) {
   const rows: Array<[string, string]> = [
     ['拖曳節點', '移動，靠近別人會自動對齊'],
     ['拖曳綠色 ＋', '拉線；放在空白處會長出新節點'],
-    ['點連線', '出現 ✕，按下就移除'],
+    ['點連線', layout === 'weaponTree' ? '先選節點，再點它的線移除' : '出現 ✕，按下就移除'],
     ['雙擊空白處', '新增節點'],
     ['雙擊節點', '改名'],
     ['Shift＋拖曳', '框選多個'],

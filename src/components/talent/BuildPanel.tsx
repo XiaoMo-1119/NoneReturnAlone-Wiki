@@ -1,18 +1,26 @@
 import { Check } from 'lucide-react';
 import { TALENT_NODE_KIND_META, type TalentNodeDef } from '../../types/schema';
 import { StatusBadge } from '../ui';
+import { variantEmblem } from './graph';
 import { glyphFor } from './NodeGlyph';
 import { EXCLUSIVE_LABEL } from './NodeEditor';
 
 /** 節點圖示小方塊 */
 export function NodeBadge({ node, color, iconUrl, className = 'size-9' }: { node: TalentNodeDef; color: string; iconUrl?: string; className?: string }) {
   const Glyph = glyphFor(node.kind, node.icon);
+  const emblem = variantEmblem(node);
   return (
     <span
       className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg border ${className}`}
       style={{ color, borderColor: `${color}66`, backgroundColor: `${color}1a` }}
     >
-      {Glyph ? <Glyph className="size-1/2" strokeWidth={1.8} /> : <img src={iconUrl} alt="" className="size-full object-cover" />}
+      {emblem ? (
+        <img src={emblem} alt="" className="size-3/4 object-contain" />
+      ) : Glyph ? (
+        <Glyph className="size-1/2" strokeWidth={1.8} />
+      ) : (
+        <img src={iconUrl} alt="" className="size-full object-cover" />
+      )}
     </span>
   );
 }
