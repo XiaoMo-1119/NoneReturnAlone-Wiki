@@ -371,6 +371,45 @@ export interface DesignDatabase {
   factionStarMap?: TalentTreeDef;
 }
 
+/** 衝擊等級與抗衝擊等級共用的 0～3 級 */
+export type ImpactLevel = 0 | 1 | 2 | 3;
+export const IMPACT_LEVELS: ImpactLevel[] = [0, 1, 2, 3];
+export interface LevelMeta {
+  label: string;
+  color: string;
+  example: string;
+}
+
+/** 攻擊方：衝擊等級（ImpactLevel） */
+export const IMPACT_META: Record<ImpactLevel, LevelMeta> = {
+  0: { label: '無衝擊', color: '#94a3b8', example: '連射小口徑子彈、持續傷害' },
+  1: { label: '輕衝擊', color: '#4ade80', example: '武器輕擊、一般步槍／弓箭' },
+  2: { label: '重衝擊', color: '#fbbf24', example: '蓄力重擊、盾推、霰彈／狙擊、多數小技能' },
+  3: { label: '超重衝擊', color: '#f87171', example: '重武大砸、破陣技能、職業大招' },
+};
+
+/** 敵人方：抗衝擊等級（StaggerResist） */
+export const STAGGER_RESIST_META: Record<ImpactLevel, LevelMeta> = {
+  0: { label: '雜兵', color: '#94a3b8', example: '步兵、弓手、狼群' },
+  1: { label: '特殊／盾兵', color: '#4ade80', example: '刺客、狙擊手、法師、戰鼓兵、盾兵' },
+  2: { label: '重甲精英', color: '#fbbf24', example: '精英騎士、破盾巨人、指揮官' },
+  3: { label: '首領／霸體', color: '#f87171', example: '大型首領；施放霸體招式期間也暫時是 3' },
+};
+
+export const STAGGER_RESULT_META = {
+  none: { label: '未撼動', color: '#64748b', desc: '敵人維持動作' },
+  light: { label: '輕踉蹌', color: '#fbbf24', desc: '打斷動作，微幅後退' },
+  heavy: { label: '重踉蹌', color: '#f87171', desc: '強制打斷並震退' },
+} as const;
+
+/** 差值 = 衝擊等級 - 抗衝擊等級：0 以下未撼動，1 輕踉蹌，2 以上重踉蹌 */
+export function staggerResult(impact: ImpactLevel, resist: ImpactLevel): keyof typeof STAGGER_RESULT_META {
+  const diff = impact - resist;
+  return diff <= 0 ? 'none' : diff === 1 ? 'light' : 'heavy';
+}
+
+export type WeaponInputKey = 'primaryTap' | 'primaryHold' | 'secondaryAction' | 'weaponMechanism' | 'weaponSkill';
+
 /** 職業制武器：武器層的四個操作 */
 export interface WeaponDef {
   id: string;
@@ -390,6 +429,8 @@ export interface WeaponDef {
   weaponMechanism: string;
   /** 武器技能 Mouse4 / C */
   weaponSkill: string;
+  /** 每個操作各自的衝擊等級；沒有填代表尚未設定 */
+  impact?: Partial<Record<WeaponInputKey, ImpactLevel>>;
   notes: string;
   images: string[];
   /** 橫向專精樹（由左往右點，滿級 10 級） */
@@ -809,6 +850,8 @@ export const ENEMY_TIER_META: Record<EnemyTier, { label: string; color: string; 
   invader: { label: '入侵者', color: '#f472b6', desc: '中途闖入的敵方將領' },
   boss: { label: '首領', color: '#f87171', desc: '多階段的終點戰' },
 };
+/** 各層級預設的抗衝擊等級，新增敵人或換層級時帶入 */
+export const ENEMY_TIER_RESIST: Record<EnemyTier, ImpactLevel> = { minion: 0, special: 1, elite: 2, invader: 2, boss: 3 };
 export const ENEMY_TIERS = Object.keys(ENEMY_TIER_META) as EnemyTier[];
 
 export type EnemyRange = 'melee' | 'ranged';
@@ -849,6 +892,10 @@ export interface EnemyDef {
   weakPointMultiplier: string;
   /** 弱點部位與說明 */
   weakPoint: string;
+  /** 抗衝擊等級；沒有填代表尚未設定 */
+  staggerResist?: ImpactLevel;
+  /** 每次踉蹌結束後的免疫時間（秒） */
+  staggerImmune?: string;
   /** 最早出現的難度 1～5 */
   firstDifficulty: number;
   /** 對各職業的仇恨倍率；沒有填的職業為 1 */
@@ -871,6 +918,8 @@ export function emptyEnemyDef(id: string): EnemyDef {
     moveSpeed: '',
     weakPointMultiplier: '',
     weakPoint: '',
+    staggerResist: ENEMY_TIER_RESIST.minion,
+    staggerImmune: '',
     firstDifficulty: 1,
     threat: {},
     mechanics: [],
@@ -937,6 +986,8 @@ export interface ClassSkill {
   cost: string;
   /** 冷卻時間（秒） */
   cooldown?: string;
+  /** 衝擊等級；沒有填代表尚未設定 */
+  impact?: ImpactLevel;
   description: string;
 }
 

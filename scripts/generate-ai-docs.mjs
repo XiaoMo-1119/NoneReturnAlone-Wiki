@@ -79,6 +79,12 @@ function renderTalentTreeLines(title, tree, h = '##') {
   return lines;
 }
 
+/** 操作後面附上的衝擊等級，沒填就不寫 */
+const IMPACT_LABELS = ['無衝擊', '輕衝擊', '重衝擊', '超重衝擊'];
+function impactNote(v) {
+  return v === undefined ? '' : `（衝擊等級 ${v} ${IMPACT_LABELS[v]}）`;
+}
+
 /** 武器一覽（weapons.md，也收進 llms-full.txt） */
 function renderWeaponsMarkdown(weapons) {
   if (weapons.length === 0) return '';
@@ -87,11 +93,11 @@ function renderWeaponsMarkdown(weapons) {
     lines.push(`## ${w.id}｜${val(w.name)} [${val(w.status)}]`, '');
     lines.push(`- **可用職業**：${(w.classes || []).map((c) => CLASS_META[c] || c).join('、') || '—'}`);
     lines.push(`- **風格簡介**：${val(w.summary)}`);
-    lines.push(`- **主攻擊・連段（LMB）**：${val(w.primaryTap)}`);
-    lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}`);
-    lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}`);
-    lines.push(`- **武器機制（R）**：${val(w.weaponMechanism)}`);
-    lines.push(`- **武器技能（Mouse 4 / C）**：${val(w.weaponSkill)}`);
+    lines.push(`- **主攻擊・連段（LMB）**：${val(w.primaryTap)}${impactNote(w.impact?.primaryTap)}`);
+    lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${impactNote(w.impact?.primaryHold)}`);
+    lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}${impactNote(w.impact?.secondaryAction)}`);
+    lines.push(`- **武器機制（R）**：${val(w.weaponMechanism)}${impactNote(w.impact?.weaponMechanism)}`);
+    lines.push(`- **武器技能（Mouse 4 / C）**：${val(w.weaponSkill)}${impactNote(w.impact?.weaponSkill)}`);
     if (w.notes) lines.push(`- **備註**：${w.notes}`);
     lines.push('', ...renderTalentTreeLines(`${val(w.name)}・專精樹`, w.masteryTree, '###'));
   }
@@ -111,6 +117,7 @@ function renderEnemiesMarkdown(enemies) {
     lines.push(`- **職責**：${val(e.summary)}`);
     lines.push(`- **生命**：${val(e.hp)} ｜ **傷害**：${val(e.damage)} ｜ **移動速度(m/s)**：${val(e.moveSpeed)} ｜ **弱點倍率**：${val(e.weakPointMultiplier)}`);
     lines.push(`- **弱點**：${val(e.weakPoint)}`);
+    lines.push(`- **抗衝擊等級**：${val(e.staggerResist?.toString())} ｜ **踉蹌保護冷卻(秒)**：${val(e.staggerImmune)}`);
     lines.push(`- **仇恨倍率**：${threat || '全職業 1'}`);
     for (const m of e.mechanics || []) {
       lines.push(`- **機制・${val(m.name)}**（可應對：${m.counters.join('、') || '無'}）：${val(m.description)}`);

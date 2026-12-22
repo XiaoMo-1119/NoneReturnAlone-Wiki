@@ -8,15 +8,18 @@ import {
   createWeaponTreeTemplate,
   DESIGN_STATUS_OPTIONS,
   emptyWeaponDef,
+  IMPACT_META,
   type ClassType,
   type DesignStatus,
   type FactionRecord,
   type WeaponDef,
+  type WeaponInputKey,
 } from '../types/schema';
 import { ClassBadge, ClassIcon } from './ClassIcon';
 import { DetailModal } from './DetailModal';
 import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, nextSerialId, SectionTitle } from './DetailParts';
 import { buildStarSectors } from './talent/graph';
+import { LevelPicker } from './ImpactLevel';
 import { TalentGraphCanvas } from './TalentGraphCanvas';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 
@@ -24,7 +27,7 @@ type ClassKey = Exclude<ClassType, ''>;
 
 /** 武器層的四個操作（依設計文件的按鍵配置） */
 export const WEAPON_INPUTS: {
-  key: keyof Pick<WeaponDef, 'primaryTap' | 'primaryHold' | 'secondaryAction' | 'weaponMechanism' | 'weaponSkill'>;
+  key: WeaponInputKey;
   label: string;
   keys: string[];
   hint: string;
@@ -383,8 +386,9 @@ function WeaponDetail({
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
             {WEAPON_INPUTS.map((row) => {
               const val = w[row.key];
+              const impact = w.impact?.[row.key];
               return (
-                <div key={row.key} className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 sm:max-xl:last:col-span-2">
+                <div key={row.key} className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 sm:max-xl:last:col-span-2">
                   <dt className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-sm font-semibold text-zinc-200">{row.label}</span>
                     <span className="flex flex-wrap gap-1">
@@ -396,6 +400,19 @@ function WeaponDetail({
                     </span>
                   </dt>
                   <dd className={cn('mt-2 text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-300' : 'text-zinc-600')}>{val || '—'}</dd>
+                  <dd className="mt-auto pt-3">
+                    <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
+                      <span className="text-zinc-500">衝擊等級</span>
+                      {impact === undefined ? (
+                        <span className="text-zinc-600">—</span>
+                      ) : (
+                        <span className="font-semibold whitespace-nowrap" style={{ color: IMPACT_META[impact].color }}>
+                          <span className="mr-1 font-mono text-sm font-bold">{impact}</span>
+                          {IMPACT_META[impact].label}
+                        </span>
+                      )}
+                    </span>
+                  </dd>
                 </div>
               );
             })}
@@ -523,14 +540,27 @@ function WeaponEditor({
         </Field>
 
         {WEAPON_INPUTS.map((row) => (
-          <Field key={row.key} label={`${row.label}（${row.keys.join(' / ')}）`} hint={row.hint}>
-            <textarea
-              rows={2}
-              className={inputClass}
-              value={draft[row.key]}
-              onChange={(e) => onChange({ ...draft, [row.key]: e.target.value })}
+          <div key={row.key} className="space-y-2.5 rounded-xl border border-zinc-800 bg-zinc-950/50 p-3">
+            <Field label={`${row.label}（${row.keys.join(' / ')}）`} hint={row.hint}>
+              <textarea
+                rows={2}
+                className={inputClass}
+                value={draft[row.key]}
+                onChange={(e) => onChange({ ...draft, [row.key]: e.target.value })}
+              />
+            </Field>
+            <LevelPicker
+              label="衝擊等級"
+              metas={IMPACT_META}
+              value={draft.impact?.[row.key]}
+              onChange={(v) => {
+                const impact = { ...draft.impact };
+                if (v === undefined) delete impact[row.key];
+                else impact[row.key] = v;
+                onChange({ ...draft, impact });
+              }}
             />
-          </Field>
+          </div>
         ))}
 
         <Field label="備註">
