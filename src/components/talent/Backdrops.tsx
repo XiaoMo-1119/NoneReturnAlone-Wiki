@@ -135,39 +135,128 @@ export const StarMapBackdrop = memo(function StarMapBackdrop({ uid, sectors }: {
   );
 });
 
-const TIERS: Array<{ kind: TalentNodeKind; label: string; note?: string; color: string }> = [
-  { kind: 'aura', label: '團隊光環', note: '3 選 1', color: '#22d3ee' },
-  { kind: 'ultimate', label: '職業大招', note: '3 選 1', color: '#e879f9' },
+const TIER_KINDS: Array<{ kind: TalentNodeKind; label: string; color: string }> = [
+  { kind: 'aura', label: '團隊光環', color: '#22d3ee' },
+  { kind: 'ultimate', label: '職業大招', color: '#e879f9' },
   { kind: 'abilityMod', label: '大招改造', color: '#c084fc' },
-  { kind: 'keystone', label: '核心基石', note: '3 選 1', color: '#f59e0b' },
+  { kind: 'keystone', label: '核心基石', color: '#f59e0b' },
 ];
 
-/** 職業樹底圖：三路光柱、各層級光帶（跟著節點實際高度走）與頂端職業徽記 */
+/** 同類節點上下相距在這個範圍內算同一層，更遠就另成一層 */
+const TIER_GAP = 100;
+const TIER_PAD = 62;
+/** 區塊左右留白；同一層的節點左右隔太遠會拆成兩塊 */
+const ZONE_PAD = 112;
+const ZONE_GAP = 220;
+/** 兩層重疊超過這個高度，就不能各自佔滿整排 */
+const MAX_OVERLAP = 30;
+
+/** 把排序好的節點依間距切成一段一段 */
+function splitByGap(nodes: TalentNodeDef[], axis: 'x' | 'y', gap: number): TalentNodeDef[][] {
+  const runs: TalentNodeDef[][] = [];
+  for (const n of [...nodes].sort((a, b) => a[axis] - b[axis])) {
+    const run = runs[runs.length - 1];
+    if (run && n[axis] - run[run.length - 1][axis] <= gap) run.push(n);
+    else runs.push([n]);
+  }
+  return runs;
+}
+
+/**
+ * 依節點實際位置標出每一層：
+ * 獨占一排的畫成整排色帶；和別種節點混在同一高度的，改畫只圍住自己的區塊。
+ */
+function buildTiers(nodes: TalentNodeDef[]) {
+  const groupSize = new Map<string, number>();
+  for (const n of nodes) {
+    if (n.exclusiveGroup) groupSize.set(n.exclusiveGroup, (groupSize.get(n.exclusiveGroup) || 0) + 1);
+  }
+  const extent = (row: TalentNodeDef[]) => ({
+    top: Math.min(...row.map((n) => n.y)) - TIER_PAD,
+    bottom: Math.max(...row.map((n) => n.y)) + TIER_PAD,
+  });
+  const rows = TIER_KINDS.flatMap((meta) =>
+    splitByGap(nodes.filter((n) => n.kind === meta.kind), 'y', TIER_GAP).map((row) => ({ ...meta, row, ...extent(row) }))
+  );
+
+  const bands = [];
+  const zones = [];
+  for (const r of rows) {
+    const mixed = rows.some((o) => o !== r && Math.min(o.bottom, r.bottom) - Math.max(o.top, r.top) > MAX_OVERLAP);
+    if (!mixed) {
+      const group = r.row[0].exclusiveGroup;
+      const total = group && r.row.every((n) => n.exclusiveGroup === group) ? groupSize.get(group)! : 0;
+      bands.push({ ...r, note: total > 1 ? `${total} 選 1` : '' });
+      continue;
+    }
+    for (const part of splitByGap(r.row, 'x', ZONE_GAP)) {
+      const left = part[0].x - ZONE_PAD;
+      zones.push({ ...r, ...extent(part), left, width: part[part.length - 1].x + ZONE_PAD - left });
+    }
+  }
+  return { bands, zones };
+}
+
+/** 層級帶（光環／大招／改造／基石），拖曳節點時即時跟著移動 */
+export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] }) {
+  const { bands, zones } = useMemo(() => buildTiers(nodes), [nodes]);
+  return (
+    <g pointerEvents="none">
+      <defs>
+        {TIER_KINDS.map((t) => (
+          <linearGradient key={t.kind} id={`${uid}-tier-${t.kind}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor={t.color} stopOpacity="0" />
+            <stop offset="0.12" stopColor={t.color} stopOpacity="1" />
+            <stop offset="0.88" stopColor={t.color} stopOpacity="1" />
+            <stop offset="1" stopColor={t.color} stopOpacity="0" />
+          </linearGradient>
+        ))}
+      </defs>
+      {bands.map((t) => {
+        const fill = `url(#${uid}-tier-${t.kind})`;
+        const mid = (t.top + t.bottom) / 2;
+        return (
+          <g key={`${t.kind}-${t.row[0].id}`} data-tier={t.kind}>
+            <rect x={-150} y={t.top} width={1300} height={t.bottom - t.top} fill={fill} opacity={0.05} />
+            <rect x={-150} y={t.top} width={1300} height={1} fill={fill} opacity={0.32} />
+            <rect x={-150} y={t.bottom - 1} width={1300} height={1} fill={fill} opacity={0.18} />
+            <text x={20} y={mid + (t.note ? -4 : 6)} textAnchor="end" fontSize={18} fontWeight={600} letterSpacing="0.08em" fill={t.color} opacity={0.9}>
+              {t.label}
+            </text>
+            {t.note && (
+              <text x={20} y={mid + 19} textAnchor="end" fontSize={15} letterSpacing="0.08em" fill={t.color} opacity={0.6}>
+                {t.note}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {zones.map((t) => (
+        <g key={`${t.kind}-${t.left}-${t.top}`} data-tier={t.kind}>
+          <rect x={t.left} y={t.top - 8} width={t.width} height={t.bottom - t.top + 8} rx={18} fill={t.color} fillOpacity={0.045} stroke={t.color} strokeOpacity={0.24} />
+          <text x={t.left + 12} y={t.top + 11} fontSize={14} fontWeight={600} letterSpacing="0.06em" fill={t.color} opacity={0.85}>
+            {t.label}
+          </text>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** 職業樹底圖：三路光柱與頂端職業徽記 */
 export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
   uid,
-  nodes,
   color,
   crest,
   crestIcon,
   bottom,
 }: {
   uid: string;
-  nodes: TalentNodeDef[];
   color: string;
   crest: { x: number; y: number };
   crestIcon?: string;
   bottom: number;
 }) {
-  const tiers = useMemo(
-    () =>
-      TIERS.flatMap((t) => {
-        const ys = nodes.filter((n) => n.kind === t.kind).map((n) => n.y);
-        // 同類節點散在不同高度時就不畫層級帶，避免誤導
-        if (ys.length === 0 || Math.max(...ys) - Math.min(...ys) > 80) return [];
-        return [{ ...t, y: ys.reduce((a, b) => a + b, 0) / ys.length }];
-      }),
-    [nodes]
-  );
   const top = crest.y;
 
   return (
@@ -191,16 +280,6 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
           <stop offset="0" stopColor={color} stopOpacity="0.5" />
           <stop offset="1" stopColor={color} stopOpacity="0" />
         </radialGradient>
-        {tiers.map((t) => (
-          <g key={t.kind}>
-            <linearGradient id={`${uid}-tier-${t.kind}`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor={t.color} stopOpacity="0" />
-              <stop offset="0.12" stopColor={t.color} stopOpacity="1" />
-              <stop offset="0.88" stopColor={t.color} stopOpacity="1" />
-              <stop offset="1" stopColor={t.color} stopOpacity="0" />
-            </linearGradient>
-          </g>
-        ))}
       </defs>
 
       {crestIcon && <image href={crestIcon} x={180} y={(top + bottom) / 2 - 320} width={640} height={640} opacity={0.035} />}
@@ -212,22 +291,6 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
           <circle key={i} cx={500 + s.x * 1.05} cy={(top + bottom) / 2 + s.y * ((bottom - top) / 960)} r={s.r} fill="#dbeafe" opacity={s.o * 0.55} />
         ))}
       </g>
-
-      {tiers.map((t) => (
-        <g key={t.kind}>
-          <rect x={-150} y={t.y - 62} width={1300} height={124} fill={`url(#${uid}-tier-${t.kind})`} opacity={0.05} />
-          <rect x={-150} y={t.y - 62} width={1300} height={1} fill={`url(#${uid}-tier-${t.kind})`} opacity={0.32} />
-          <rect x={-150} y={t.y + 61} width={1300} height={1} fill={`url(#${uid}-tier-${t.kind})`} opacity={0.18} />
-          <text x={20} y={t.y - (t.note ? 4 : -6)} textAnchor="end" fontSize={18} fontWeight={600} letterSpacing="0.08em" fill={t.color} opacity={0.9}>
-            {t.label}
-          </text>
-          {t.note && (
-            <text x={20} y={t.y + 19} textAnchor="end" fontSize={15} letterSpacing="0.08em" fill={t.color} opacity={0.6}>
-              {t.note}
-            </text>
-          )}
-        </g>
-      ))}
 
       {LANE_META.map((lane) => (
         <text key={lane.id} x={lane.x} y={bottom - 8} textAnchor="middle" fontSize={17} letterSpacing="0.5em" fill={color} opacity={0.6}>

@@ -19,7 +19,7 @@ import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import { TALENT_NODE_KIND_META, type TalentNodeDef, type TalentNodeKind, type TalentTreeDef } from '../types/schema';
 import { ConfirmDialog, resolveAssetUrl } from './ui';
-import { ClassTreeBackdrop, StarMapBackdrop } from './talent/Backdrops';
+import { ClassTreeBackdrop, StarMapBackdrop, TierBands } from './talent/Backdrops';
 import { BuildPanel, NodeInfo } from './talent/BuildPanel';
 import {
   createsCycle,
@@ -138,6 +138,11 @@ export function TalentGraphCanvas({
   const viewTouched = useRef(false);
 
   const layoutNodes = isEmpty ? ghostNodes : nodes;
+  /** 套用拖曳中位置的節點，讓層級帶即時跟著移動 */
+  const placedNodes = useMemo(
+    () => (dragPos ? layoutNodes.map((n) => ({ ...n, ...dragPos.get(n.id) })) : layoutNodes),
+    [layoutNodes, dragPos]
+  );
   const crest = useMemo<Point>(() => {
     const roots = layoutNodes.filter((n) => n.prereqIds.length === 0);
     return { x: 500, y: (roots.length ? Math.min(...roots.map((n) => n.y)) : 80) - 122 };
@@ -848,7 +853,10 @@ export function TalentGraphCanvas({
       {isStarMap ? (
         <StarMapBackdrop uid={uid} sectors={sectors} />
       ) : (
-        <ClassTreeBackdrop uid={uid} nodes={layoutNodes} color={accentColor} crest={crest} crestIcon={crestIcon} bottom={classBottom} />
+        <>
+          <ClassTreeBackdrop uid={uid} color={accentColor} crest={crest} crestIcon={crestIcon} bottom={classBottom} />
+          <TierBands uid={uid} nodes={placedNodes} />
+        </>
       )}
       <g opacity={isEmpty ? 0.3 : 1} pointerEvents={isEmpty ? 'none' : undefined}>
         {/* 對齊輔助線 */}
