@@ -182,6 +182,39 @@
     backdrop-filter: blur(6px);
   }
 
+  /* 天賦樹／星盤節點 */
+  .talent-body {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .talent-node:hover .talent-body {
+    transform: scale(1.09);
+  }
+  .talent-node:focus-visible .talent-body {
+    transform: scale(1.09);
+    filter: drop-shadow(0 0 5px #67e8f9);
+  }
+  .talent-pulse {
+    animation: glow 2.6s ease-in-out infinite;
+    opacity: 0.6;
+  }
+  .talent-flow {
+    stroke-dasharray: 3 21;
+    animation: talent-flow 1.6s linear infinite;
+  }
+  @keyframes talent-flow {
+    to { stroke-dashoffset: -24; }
+  }
+  .talent-handle {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .talent-canvas:not([data-editing]) .talent-handle {
+    display: none;
+  }
+  .talent-node:hover .talent-handle {
+    opacity: 1;
+  }
+
   /* 四角金屬角飾 */
   .corner-frame {
     position: relative;
@@ -212,7 +245,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ember,
-  .text-gilded {
+  .text-gilded,
+  .talent-pulse,
+  .talent-flow {
     animation: none !important;
   }
   *, *::before, *::after {

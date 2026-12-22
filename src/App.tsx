@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Bot,
@@ -30,6 +30,7 @@ import type { CharacterRecord, DesignDatabase, FactionRecord, GuidelineEntry } f
 import { AuthSettingsModal } from './components/AuthSettingsModal';
 import { RosterPage } from './components/RosterPage';
 import { CharacterDetailPage } from './components/CharacterDetailPage';
+import { HeroModal } from './components/HeroModal';
 import { FactionsPage } from './components/FactionsPage';
 import { FactionDetailPage } from './components/FactionDetailPage';
 import { FactionTabs } from './components/FactionTabs';
@@ -55,6 +56,8 @@ type RouteState =
   | { view: 'weapons' }
   | { view: 'starmap' }
   | { view: 'ai' };
+
+type PageRoute = Exclude<RouteState, { view: 'character' }>;
 
 function parseHash(): RouteState {
   const hash = window.location.hash.replace(/^#\/?/, '');
@@ -102,10 +105,50 @@ export default function App() {
     linkLabel?: string;
   } | null>(null);
 
+  // 英雄以彈窗開在目前頁面上方：記住底下是哪一頁（直接開英雄連結時，底下放名冊）
+  const pageRouteRef = useRef<PageRoute>({ view: 'roster' });
+  const pageHashRef = useRef('#/heroes');
+  if (route.view !== 'character') {
+    pageRouteRef.current = route;
+    pageHashRef.current = window.location.hash || '#/';
+  }
+  const pageRoute = pageRouteRef.current;
+  /** 彈窗是從站內打開的（關閉時可用上一頁，不多留一筆瀏覽紀錄） */
+  const heroPushed = useRef(false);
+  /** 名冊目前篩選後的英雄順序，供彈窗切換上一位／下一位 */
+  const [heroOrder, setHeroOrder] = useState<string[]>([]);
+
+  const openHero = useCallback((id: string, order?: string[]) => {
+    const hash = `#/hero/${encodeURIComponent(id)}`;
+    if (order) setHeroOrder(order);
+    if (parseHash().view === 'character') {
+      // 彈窗內切換英雄：取代同一筆紀錄，按一次上一頁就能回到原本的頁面
+      window.history.replaceState(null, '', hash);
+      setRoute(parseHash());
+    } else {
+      heroPushed.current = true;
+      window.location.hash = hash;
+    }
+  }, []);
+
+  const closeHero = useCallback(() => {
+    if (heroPushed.current) {
+      window.history.back();
+      return;
+    }
+    window.history.replaceState(null, '', pageHashRef.current);
+    setRoute(parseHash());
+  }, []);
+
   const navigate = useCallback((nextHash: string) => {
+    const hero = nextHash.match(/^#\/hero\/(.+)$/);
+    if (hero) {
+      openHero(decodeURIComponent(hero[1]), []);
+      return;
+    }
     window.location.hash = nextHash;
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
+  }, [openHero]);
 
   // 成功訊息 8 秒後自動收起；錯誤訊息保留到手動關閉
   useEffect(() => {
@@ -140,7 +183,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => setRoute(parseHash());
+    const onHashChange = () => {
+      const next = parseHash();
+      if (next.view !== 'character') heroPushed.current = false;
+      setRoute(next);
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -283,7 +330,10 @@ export default function App() {
       ...prev,
       heroes: prev.heroes.map(c => c.id === updated.id ? next : c),
     } : prev);
-    if (id !== updated.id && route.view === 'character') navigate('#/hero/' + encodeURIComponent(id));
+    if (id !== updated.id && route.view === 'character') {
+      setHeroOrder(prev => prev.map(x => x === updated.id ? id : x));
+      openHero(id);
+    }
     return true;
   };
 
@@ -331,7 +381,58 @@ export default function App() {
       ? db.heroes.find((c) => c.id === route.id) ?? null
       : null;
 
+  const heroSequence = useMemo(() => {
+    if (!db) return [];
+    const byId = new Map(db.heroes.map((c) => [c.id, c]));
+    const listed = heroOrder.map((id) => byId.get(id)).filter((c): c is CharacterRecord => Boolean(c));
+    // 不是從名冊點開（或已不在篩選結果內）時，用全部英雄的順序
+    return route.view === 'character' && listed.some((c) => c.id === route.id)
+      ? listed
+      : [...db.heroes].sort((a, b) => a.sortOrder - b.sortOrder);
+  }, [db, heroOrder, route]);
+  const heroIndex = activeCharacter ? heroSequence.findIndex((c) => c.id === activeCharacter.id) : -1;
+  const prevHero = heroIndex > 0 ? heroSequence[heroIndex - 1] : null;
+  const nextHero = heroIndex >= 0 ? heroSequence[heroIndex + 1] ?? null : null;
+
   const canEdit = localAvailable || Boolean(ghConfig.token);
+
+  const unsavedBar = (
+    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
+      <div className="flex items-center gap-2 text-xs text-sky-100">
+        <span className="size-2 rounded-full bg-sky-400" />
+        <span>
+          有尚未發布的修改
+          {pendingUploads.size > 0 ? `（含 ${pendingUploads.size} 張待上傳圖檔）` : ''}
+          。儲存時會同步自動更新 <code className="text-sky-300">llms.txt</code> 與所有英雄 AI
+          文件。
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          disabled={saving}
+          onClick={handleDiscardChanges}
+          className="inline-flex items-center gap-1 rounded-lg border border-sky-400/30 px-2.5 py-1 text-xs font-medium text-sky-200 hover:bg-sky-900/60"
+        >
+          <RotateCcw className="size-3.5" />
+          放棄變更
+        </button>
+        <button
+          type="button"
+          disabled={saving}
+          onClick={handleSaveAndPublish}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-sky-400 px-3.5 py-1.5 text-xs font-bold text-zinc-950 hover:bg-sky-300 disabled:opacity-50"
+        >
+          <Save className="size-3.5" />
+          {saving
+            ? '儲存與同步中...'
+            : localAvailable
+              ? '寫入本機檔案'
+              : '儲存並推送至 GitHub'}
+        </button>
+      </div>
+    </div>
+  );
 
   return (
     <div className="flex min-h-dvh flex-col text-zinc-100">
@@ -341,7 +442,7 @@ export default function App() {
       <header
         className={cn(
           'sticky top-0 z-30 border-b transition-colors duration-300',
-          scrolled || route.view !== 'home'
+          scrolled || pageRoute.view !== 'home'
             ? 'border-white/5 bg-zinc-950/80 backdrop-blur-md'
             : 'border-transparent bg-transparent'
         )}
@@ -362,44 +463,44 @@ export default function App() {
 
             <nav aria-label="主導覽" className="hidden items-center gap-0.5 md:flex">
               <NavTab
-                active={route.view === 'home'}
+                active={pageRoute.view === 'home'}
                 icon={<Home className="size-5" />}
                 label="首頁"
                 onClick={() => navigate('#/')}
               />
               <NavTab
-                active={route.view === 'classes'}
+                active={pageRoute.view === 'classes'}
                 icon={<Shield className="size-5" />}
                 label="職業"
                 onClick={() => navigate('#/classes')}
               />
               <NavTab
-                active={route.view === 'weapons'}
+                active={pageRoute.view === 'weapons'}
                 icon={<Swords className="size-5" />}
                 label="武器"
                 onClick={() => navigate('#/weapons')}
               />
               <NavTab
-                active={route.view === 'starmap'}
+                active={pageRoute.view === 'starmap'}
                 icon={<Compass className="size-5" />}
                 label="星盤"
                 onClick={() => navigate('#/starmap')}
               />
               <NavTab
-                active={route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage'}
+                active={pageRoute.view === 'factions' || pageRoute.view === 'faction' || pageRoute.view === 'factionsManage'}
                 icon={<Flag className="size-5" />}
                 label="勢力背景"
                 onClick={() => navigate('#/factions')}
               />
               <NavTab
-                active={route.view === 'roster' || route.view === 'character'}
+                active={pageRoute.view === 'roster'}
                 icon={<Users className="size-5" />}
                 label="英雄名冊"
                 onClick={() => navigate('#/heroes')}
               />
               {canEdit && (
                 <NavTab
-                  active={route.view === 'ai'}
+                  active={pageRoute.view === 'ai'}
                   icon={<Bot className="size-5" />}
                   label="AI"
                   onClick={() => navigate('#/ai')}
@@ -461,41 +562,7 @@ export default function App() {
       {/* Sticky Unsaved Changes Bar (Editor Mode Only) */}
       {isEditorMode && hasUnsavedChanges && (
         <div className="sticky top-16 z-20 border-b border-sky-500/30 bg-sky-950/90 backdrop-blur">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
-            <div className="flex items-center gap-2 text-xs text-sky-100">
-              <span className="size-2 rounded-full bg-sky-400" />
-              <span>
-                有尚未發布的修改
-                {pendingUploads.size > 0 ? `（含 ${pendingUploads.size} 張待上傳圖檔）` : ''}
-                。儲存時會同步自動更新 <code className="text-sky-300">llms.txt</code> 與所有英雄 AI
-                文件。
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={saving}
-                onClick={handleDiscardChanges}
-                className="inline-flex items-center gap-1 rounded-lg border border-sky-400/30 px-2.5 py-1 text-xs font-medium text-sky-200 hover:bg-sky-900/60"
-              >
-                <RotateCcw className="size-3.5" />
-                放棄變更
-              </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={handleSaveAndPublish}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-400 px-3.5 py-1.5 text-xs font-bold text-zinc-950 hover:bg-sky-300 disabled:opacity-50"
-              >
-                <Save className="size-3.5" />
-                {saving
-                  ? '儲存與同步中...'
-                  : localAvailable
-                    ? '寫入本機檔案'
-                    : '儲存並推送至 GitHub'}
-              </button>
-            </div>
-          </div>
+          {unsavedBar}
         </div>
       )}
 
@@ -545,7 +612,7 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main key={route.view === 'character' ? `c-${route.id}` : route.view === 'faction' ? 'factions' : route.view === 'roster' ? `r-${route.faction || ''}` : route.view} className="mx-auto w-full max-w-7xl flex-1 animate-fade-in px-4 py-6 pb-24 sm:px-6 md:pb-10">
+      <main key={pageRoute.view === 'faction' ? 'factions' : pageRoute.view === 'roster' ? `r-${pageRoute.faction || ''}` : pageRoute.view} className="mx-auto w-full max-w-7xl flex-1 animate-fade-in px-4 py-6 pb-24 sm:px-6 md:pb-10">
         {loading ? (
           <div className="space-y-4 py-12">
             <div className="h-8 w-48 animate-pulse rounded-lg bg-zinc-900" />
@@ -559,50 +626,23 @@ export default function App() {
           <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-200">
             載入設計手冊資料失敗：{loadError}
           </div>
-        ) : route.view === 'home' ? (
+        ) : pageRoute.view === 'home' ? (
           <HomePage db={db} pendingUploads={pendingUploads} onNavigate={navigate} showAi={canEdit} />
-        ) : route.view === 'roster' ? (
+        ) : pageRoute.view === 'roster' ? (
           <RosterPage
             characters={db.heroes}
             factions={db.factions}
             isEditorMode={isEditorMode}
-            initialFactionFilter={route.faction || 'ALL'}
+            initialFactionFilter={pageRoute.faction || 'ALL'}
             pendingUploads={pendingUploads}
-            onSelectCharacter={(id) => navigate(`#/hero/${encodeURIComponent(id)}`)}
+            onSelectCharacter={openHero}
             onAddCharacter={addCharacter}
             onUpdateCharacter={updateCharacter}
             onDeleteCharacter={deleteCharacter}
             onReorderCharacters={reorderCharacters}
             onQueueUpload={queueUpload}
           />
-        ) : route.view === 'character' ? (
-          activeCharacter ? (
-            <CharacterDetailPage
-              character={activeCharacter}
-              allCharacters={db.heroes}
-              factions={db.factions}
-              changelogs={db.changelogs}
-              showAiTools={canEdit}
-              isEditorMode={isEditorMode}
-              pendingUploads={pendingUploads}
-              onBack={() => navigate('#/heroes')}
-              onSelectCharacter={(id) => navigate(`#/hero/${encodeURIComponent(id)}`)}
-              onUpdateCharacter={updateCharacter}
-              onQueueUpload={queueUpload}
-            />
-          ) : (
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center">
-              <p className="text-sm text-zinc-300">找不到英雄 ID「{route.id}」。</p>
-              <button
-                type="button"
-                onClick={() => navigate('#/heroes')}
-                className="mt-4 rounded-lg bg-sky-500 px-4 py-1.5 text-xs font-semibold text-zinc-950"
-              >
-                返回英雄名冊
-              </button>
-            </div>
-          )
-        ) : route.view === 'classes' ? (
+        ) : pageRoute.view === 'classes' ? (
           <ClassesPage
             classes={db.classes || []}
             weapons={db.weapons || []}
@@ -618,13 +658,13 @@ export default function App() {
                 return { ...prev, classes: exists ? list.map((c) => (c.id === rec.id ? rec : c)) : [...list, rec] };
               })
             }
-            selected={route.cls}
+            selected={pageRoute.cls}
             onSelect={(c) => {
               window.history.replaceState(null, '', `#/classes/${c}`);
               setRoute({ view: 'classes', cls: c });
             }}
           />
-        ) : route.view === 'weapons' ? (
+        ) : pageRoute.view === 'weapons' ? (
           <WeaponsPage
             weapons={db.weapons || []}
             isEditorMode={isEditorMode}
@@ -632,14 +672,16 @@ export default function App() {
             onQueueUpload={queueUpload}
             onUpdateWeapons={(next) => setDb((prev) => (prev ? { ...prev, weapons: next } : prev))}
           />
-        ) : route.view === 'starmap' ? (
+        ) : pageRoute.view === 'starmap' ? (
           <StarMapPage
             starMap={db.factionStarMap}
             factions={db.factions}
             isEditorMode={isEditorMode}
+            pendingUploads={pendingUploads}
+            onQueueUpload={queueUpload}
             onUpdateStarMap={(next) => setDb((prev) => (prev ? { ...prev, factionStarMap: next } : prev))}
           />
-        ) : route.view === 'factionsManage' ? (
+        ) : pageRoute.view === 'factionsManage' ? (
           <FactionsPage
             factions={db.factions}
             characters={db.heroes}
@@ -652,10 +694,10 @@ export default function App() {
             onUpdateFactions={updateFactions}
             onQueueUpload={queueUpload}
           />
-        ) : route.view === 'faction' || route.view === 'factions' ? (
+        ) : pageRoute.view === 'faction' || pageRoute.view === 'factions' ? (
           (() => {
             const sortedFactions = [...db.factions].sort((a, b) => a.sortOrder - b.sortOrder);
-            const f = route.view === 'faction' ? db.factions.find((x) => x.id === route.id) : sortedFactions[0];
+            const f = pageRoute.view === 'faction' ? db.factions.find((x) => x.id === pageRoute.id) : sortedFactions[0];
             return f ? (
               <div className="space-y-6">
               <FactionTabs
@@ -685,7 +727,7 @@ export default function App() {
               </div>
             ) : (
               <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center">
-                <p className="text-sm text-zinc-300">找不到勢力「{route.view === 'faction' ? route.id : ''}」。</p>
+                <p className="text-sm text-zinc-300">找不到勢力「{pageRoute.view === 'faction' ? pageRoute.id : ''}」。</p>
                 <button
                   type="button"
                   onClick={() => navigate('#/factions')}
@@ -774,19 +816,19 @@ export default function App() {
         <div className={cn('grid', canEdit ? 'grid-cols-7' : 'grid-cols-6')}>
           {(
             [
-              { key: 'home', hash: '#/', label: '首頁', icon: Home, active: route.view === 'home' },
-              { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: route.view === 'classes' },
-              { key: 'weapons', hash: '#/weapons', label: '武器', icon: Swords, active: route.view === 'weapons' },
-              { key: 'starmap', hash: '#/starmap', label: '星盤', icon: Compass, active: route.view === 'starmap' },
-              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: route.view === 'factions' || route.view === 'faction' || route.view === 'factionsManage' },
+              { key: 'home', hash: '#/', label: '首頁', icon: Home, active: pageRoute.view === 'home' },
+              { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: pageRoute.view === 'classes' },
+              { key: 'weapons', hash: '#/weapons', label: '武器', icon: Swords, active: pageRoute.view === 'weapons' },
+              { key: 'starmap', hash: '#/starmap', label: '星盤', icon: Compass, active: pageRoute.view === 'starmap' },
+              { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: pageRoute.view === 'factions' || pageRoute.view === 'faction' || pageRoute.view === 'factionsManage' },
               {
                 key: 'roster',
                 hash: '#/heroes',
                 label: '英雄',
                 icon: Users,
-                active: route.view === 'roster' || route.view === 'character',
+                active: pageRoute.view === 'roster',
               },
-              { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: route.view === 'ai' },
+              { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: pageRoute.view === 'ai' },
             ] as const
           )
             .filter((item) => item.key !== 'ai' || canEdit)
@@ -809,6 +851,50 @@ export default function App() {
           ))}
         </div>
       </nav>
+
+      {db && route.view === 'character' && (
+        <HeroModal
+          label={activeCharacter ? `英雄：${activeCharacter.name || activeCharacter.id}` : '找不到英雄'}
+          contentKey={route.id}
+          onClose={closeHero}
+          onPrev={prevHero ? () => openHero(prevHero.id) : undefined}
+          onNext={nextHero ? () => openHero(nextHero.id) : undefined}
+          banner={
+            isEditorMode && hasUnsavedChanges ? (
+              <div className="border-t border-sky-500/30 bg-sky-950/90">{unsavedBar}</div>
+            ) : undefined
+          }
+        >
+          {activeCharacter ? (
+            <CharacterDetailPage
+              key={activeCharacter.id}
+              character={activeCharacter}
+              factions={db.factions}
+              changelogs={db.changelogs}
+              showAiTools={canEdit}
+              isEditorMode={isEditorMode}
+              pendingUploads={pendingUploads}
+              prevChar={prevHero}
+              nextChar={nextHero}
+              onClose={closeHero}
+              onSelectCharacter={openHero}
+              onUpdateCharacter={updateCharacter}
+              onQueueUpload={queueUpload}
+            />
+          ) : (
+            <div className="p-8 text-center">
+              <p className="text-sm text-zinc-300">找不到英雄 ID「{route.id}」。</p>
+              <button
+                type="button"
+                onClick={closeHero}
+                className="mt-4 rounded-lg bg-sky-500 px-4 py-1.5 text-xs font-semibold text-zinc-950"
+              >
+                返回英雄名冊
+              </button>
+            </div>
+          )}
+        </HeroModal>
+      )}
 
       {conflictPrompt && (
         <ConflictModal conflicts={conflictPrompt.conflicts} onDone={conflictPrompt.resolve} />

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Plus, Upload, X } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { type DesignStatus } from '../types/schema';
@@ -213,8 +214,10 @@ export function Modal({
 
   if (!open) return null;
 
-  return (
+  // 掛到 body：避免祖先的 transform／backdrop-filter 把 fixed 定位限制在區塊內
+  return createPortal(
     <div
+      data-top-layer
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
@@ -250,7 +253,8 @@ export function Modal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

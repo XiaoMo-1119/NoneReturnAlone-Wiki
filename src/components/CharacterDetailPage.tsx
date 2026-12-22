@@ -1,12 +1,13 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Hourglass,
   MoveHorizontal,
   MoveRight,
   Target,
   Timer,
+  X,
   ArrowDown,
-  ArrowLeft,
   ArrowUp,
   Bot,
   Check,
@@ -103,39 +104,34 @@ const METRIC_STYLE: Record<string, { chip: string; icon: React.ComponentType<{ c
 
 export function CharacterDetailPage({
   character,
-  allCharacters,
   factions,
   changelogs,
   showAiTools = false,
   isEditorMode,
   pendingUploads,
-  onBack,
+  prevChar,
+  nextChar,
+  onClose,
   onSelectCharacter,
   onUpdateCharacter,
   onQueueUpload,
 }: {
   character: CharacterRecord;
-  allCharacters: CharacterRecord[];
   factions: FactionRecord[];
   changelogs: ChangelogEntry[];
   showAiTools?: boolean;
   isEditorMode: boolean;
   pendingUploads: Map<string, PendingBinaryUpload>;
-  onBack: () => void;
+  /** 上一位／下一位（依照名冊目前的篩選與排序） */
+  prevChar: CharacterRecord | null;
+  nextChar: CharacterRecord | null;
+  onClose: () => void;
   onSelectCharacter: (id: string) => void;
   onUpdateCharacter: (char: CharacterRecord) => boolean;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
   const faction = factions.find((f) => f.id === character.factionId);
   const accent = faction?.accentColor || '#e4b444';
-
-  const sortedAll = useMemo(
-    () => [...allCharacters].sort((a, b) => a.sortOrder - b.sortOrder),
-    [allCharacters]
-  );
-  const currentIndex = sortedAll.findIndex((c) => c.id === character.id);
-  const prevChar = currentIndex > 0 ? sortedAll[currentIndex - 1] : null;
-  const nextChar = currentIndex < sortedAll.length - 1 ? sortedAll[currentIndex + 1] : null;
 
   const visualSlots = useMemo(() => getEffectiveVisualSlots(character), [character]);
   const slotPathSet = useMemo(
@@ -189,6 +185,17 @@ export function CharacterDetailPage({
 
   const [copiedAi, setCopiedAi] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  React.useEffect(() => {
+    if (lightboxIdx === null) return;
+    const last = lightboxItems.length - 1;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      else if (e.key === 'ArrowLeft') setLightboxIdx((i) => (i === null ? i : Math.max(0, i - 1)));
+      else if (e.key === 'ArrowRight') setLightboxIdx((i) => (i === null ? i : Math.min(last, i + 1)));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIdx, lightboxItems.length]);
   const [dragOverSlot, setDragOverSlot] = useState<VisualSlotKey | null>(null);
 
   // Modals state
@@ -284,19 +291,22 @@ export function CharacterDetailPage({
   };
 
   // Scroll-spy: highlight the section currently under the sticky bars
+  const navRef = useRef<HTMLDivElement | null>(null);
   const [activeSection, setActiveSection] = useState<string>(SECTION_LINKS[0].id);
   React.useEffect(() => {
     const onScroll = () => {
       let current = SECTION_LINKS[0].id;
+      const barBottom = navRef.current?.getBoundingClientRect().bottom ?? 0;
       for (const s of SECTION_LINKS) {
         const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top <= 140) current = s.id;
+        if (el && el.getBoundingClientRect().top <= barBottom + 48) current = s.id;
       }
       setActiveSection(current);
     };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    // 彈窗內部捲動的 scroll 事件不會冒泡，用 capture 接
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    return () => window.removeEventListener('scroll', onScroll, { capture: true });
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -332,19 +342,14 @@ export function CharacterDetailPage({
   };
 
   return (
-    <div className="space-y-6 pb-16">
+    <div className="space-y-6 pb-8">
       {/* Top Sticky Sub-Nav */}
-      <div className="sticky top-16 z-20 -mx-4 border-b border-white/5 bg-zinc-950/80 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6">
+      <div
+        ref={navRef}
+        className="sticky top-0 z-20 -mx-4 mb-6 border-b border-white/5 bg-[#0c0d13]/95 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-zinc-100"
-            >
-              <ArrowLeft className="size-3.5" />
-              英雄名冊
-            </button>
             <div className="flex items-center gap-1">
               <button
                 type="button"
@@ -391,9 +396,10 @@ export function CharacterDetailPage({
             ))}
           </nav>
 
+          <div className="flex items-center gap-2">
           {/* AI Export shortcuts (editors only) */}
           {showAiTools && (
-          <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 sm:flex">
             <button
               type="button"
               onClick={handleCopyAiMarkdown}
@@ -415,6 +421,16 @@ export function CharacterDetailPage({
             </a>
           </div>
           )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="關閉英雄視窗"
+              title="關閉（Esc）"
+              className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
+            >
+              <X className="size-4" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -989,8 +1005,9 @@ export function CharacterDetailPage({
       </SectionBlock>
 
       {/* ================= UNIFIED LIGHTBOX ================= */}
-      {lightboxIdx !== null && lightboxItems[lightboxIdx] && (
+      {lightboxIdx !== null && lightboxItems[lightboxIdx] && createPortal(
         <div
+          data-top-layer
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setLightboxIdx(null)}
         >
@@ -1047,7 +1064,8 @@ export function CharacterDetailPage({
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ================= EDIT MODALS ================= */}
@@ -2699,7 +2717,7 @@ export function SectionBlock({
   return (
     <section
       id={id}
-      className="panel scroll-mt-28 rounded-2xl p-5 sm:p-6"
+      className="panel scroll-mt-20 rounded-2xl p-5 sm:p-6"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-4">
         <div className="flex items-center gap-2.5">

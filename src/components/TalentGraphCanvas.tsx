@@ -1,1721 +1,1370 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
-  Check,
   Compass,
-  Link2,
+  Magnet,
   Maximize2,
   Minimize2,
-  MousePointer2,
+  Minus,
   Pencil,
   Play,
   Plus,
+  Redo2,
   RotateCcw,
-  Sparkles,
-  Trash2,
-  Unlink,
+  Scan,
+  Undo2,
   Wand2,
-  ZoomIn,
-  ZoomOut,
 } from 'lucide-react';
 import { cn } from '../lib/cn';
+import type { PendingBinaryUpload } from '../lib/storage';
+import { TALENT_NODE_KIND_META, type TalentNodeDef, type TalentNodeKind, type TalentTreeDef } from '../types/schema';
+import { ConfirmDialog, resolveAssetUrl } from './ui';
+import { ClassTreeBackdrop, StarMapBackdrop, TierBands } from './talent/Backdrops';
+import { BuildPanel, NodeInfo } from './talent/BuildPanel';
 import {
-  DESIGN_STATUS_OPTIONS,
-  TALENT_NODE_KIND_META,
-  type DesignStatus,
-  type FactionRecord,
-  type TalentNodeDef,
-  type TalentNodeKind,
-  type TalentTreeDef,
-} from '../types/schema';
-import { Field, inputClass, StatusBadge } from './ui';
-
-export interface StarSectorMeta {
-  id: string;
-  name: string;
-  color: string;
-}
+  CREST_RADIUS,
+  isRootNode,
+  kindLinkProblem,
+  linkProblem,
+  nearestUltimate,
+  edgePath,
+  getNodeRadius,
+  LANE_META,
+  mixHex,
+  polarToXY,
+  pruneOrphanedRanks,
+  sectorIndexAt,
+  STAR_RINGS,
+  type Point,
+  type StarSectorMeta,
+} from './talent/graph';
+import { EditCheatSheet, MultiNodeEditor, NodeEditor, type ArrangeAction } from './talent/NodeEditor';
+import { GLYPH_PREFIX, glyphFor } from './talent/NodeGlyph';
+import { NodeColorDefs, TalentNodeView, type NodeState } from './talent/TalentNodeView';
 
 interface TalentGraphCanvasProps {
   tree: TalentTreeDef | undefined;
   layout: 'classTree' | 'starMap';
   accentColor: string;
   title: string;
-  subtitle?: string;
+  /** 標題旁與樹頂端的徽記圖片 */
+  crestIcon?: string;
   isEditorMode: boolean;
   /** 勢力星盤的 5 個象限資訊 */
   sectors?: StarSectorMeta[];
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onQueueUpload: (upload: PendingBinaryUpload) => void;
   /** 一鍵產生骨架範本 */
   onCreateTemplate: () => TalentTreeDef;
   onChange: (next: TalentTreeDef) => void;
 }
 
-const LANE_META = [
-  { id: 'left', label: '左線', x: 200 },
-  { id: 'mid', label: '中線', x: 500 },
-  { id: 'right', label: '右線', x: 800 },
-] as const;
-
 const CLASS_TREE_KINDS: TalentNodeKind[] = ['minor', 'aura', 'ultimate', 'abilityMod', 'keystone'];
 const STAR_MAP_KINDS: TalentNodeKind[] = ['unlock', 'starSlot'];
+const MIN_ZOOM = 0.25;
+const MAX_ZOOM = 2.5;
+const HISTORY_LIMIT = 100;
 
-/** 固定亂數種子星空，避免重繪閃爍 */
-const STARFIELD = Array.from({ length: 72 }, (_, i) => {
-  const s1 = Math.sin(i * 127.1 + 311.7) * 43758.5453;
-  const s2 = Math.sin(i * 269.5 + 183.3) * 43758.5453;
-  const s3 = Math.sin(i * 419.2 + 71.9) * 43758.5453;
-  const rx = s1 - Math.floor(s1);
-  const ry = s2 - Math.floor(s2);
-  const rr = s3 - Math.floor(s3);
-  return {
-    x: Math.round((rx - 0.5) * 980),
-    y: Math.round((ry - 0.5) * 980),
-    r: 0.9 + rr * 1.6,
-    o: 0.16 + rr * 0.45,
-  };
-});
-
-/** 檢查新增 fromId -> toId 連線是否造成循環 */
-function createsCycle(nodes: TalentNodeDef[], fromId: string, toId: string): boolean {
-  if (fromId === toId) return true;
-  const map = new Map(nodes.map((n) => [n.id, n]));
-  const visited = new Set<string>();
-  const stack = [fromId];
-  while (stack.length > 0) {
-    const cur = stack.pop()!;
-    if (cur === toId) return true;
-    if (visited.has(cur)) continue;
-    visited.add(cur);
-    const node = map.get(cur);
-    if (node) {
-      for (const p of node.prereqIds) stack.push(p);
-    }
-  }
-  return false;
+interface View {
+  x: number;
+  y: number;
+  k: number;
 }
 
-/** 給定已配點 ranks，清除所有失去根節點連通的孤立節點 */
-function pruneOrphanedRanks(nodes: TalentNodeDef[], ranks: Record<string, number>): {
-  next: Record<string, number>;
-  prunedCount: number;
-} {
-  const childrenMap = new Map<string, string[]>();
-  for (const n of nodes) {
-    for (const p of n.prereqIds) {
-      const list = childrenMap.get(p) || [];
-      list.push(n.id);
-      childrenMap.set(p, list);
-    }
-  }
+type Drag =
+  | { type: 'pan'; start: Point; orig: View; moved: boolean; clickId?: string }
+  | { type: 'nodes'; start: Point; primary: string; orig: Map<string, Point>; moved: boolean }
+  | { type: 'marquee'; from: Point; moved: boolean }
+  | { type: 'link'; fromId: string; moved: boolean }
+  | { type: 'pinch'; dist: number; mid: Point; orig: View };
 
-  const reachable = new Set<string>();
-  const queue: string[] = [];
-  for (const n of nodes) {
-    if ((ranks[n.id] || 0) > 0 && n.prereqIds.length === 0) {
-      reachable.add(n.id);
-      queue.push(n.id);
-    }
-  }
-  while (queue.length > 0) {
-    const cur = queue.shift()!;
-    const kids = childrenMap.get(cur) || [];
-    for (const kid of kids) {
-      if ((ranks[kid] || 0) > 0 && !reachable.has(kid)) {
-        reachable.add(kid);
-        queue.push(kid);
-      }
-    }
-  }
-
-  const next: Record<string, number> = {};
-  let prunedCount = 0;
-  for (const [id, r] of Object.entries(ranks)) {
-    if (r <= 0) continue;
-    if (reachable.has(id)) {
-      next[id] = r;
-    } else {
-      prunedCount++;
-    }
-  }
-  return { next, prunedCount };
-}
-
-function getNodeRadius(kind: TalentNodeKind): number {
-  switch (kind) {
-    case 'keystone':
-      return 34;
-    case 'ultimate':
-      return 33;
-    case 'aura':
-      return 28;
-    case 'abilityMod':
-      return 23;
-    case 'starSlot':
-      return 25;
-    case 'unlock':
-      return 23;
-    case 'minor':
-    default:
-      return 20;
-  }
-}
-
-function polarToXY(deg: number, r: number): { x: number; y: number } {
-  const rad = (deg * Math.PI) / 180;
-  return { x: Math.cos(rad) * r, y: Math.sin(rad) * r };
-}
-
-function wedgePath(startDeg: number, endDeg: number, r: number): string {
-  const p1 = polarToXY(startDeg, r);
-  const p2 = polarToXY(endDeg, r);
-  return `M 0 0 L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${r} ${r} 0 0 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} Z`;
-}
+const clampZoom = (k: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, k));
+const edgeKey = (from: string, to: string) => `${from}→${to}`;
+/** 沒有接到任何大招的大招改造 */
+const isLooseMod = (n: TalentNodeDef) => n.kind === 'abilityMod' && n.prereqIds.length === 0;
 
 export function TalentGraphCanvas({
   tree,
   layout,
   accentColor,
   title,
-  subtitle,
+  crestIcon,
   isEditorMode,
   sectors = [],
+  pendingUploads,
+  onQueueUpload,
   onCreateTemplate,
   onChange,
 }: TalentGraphCanvasProps) {
   const isStarMap = layout === 'starMap';
-  const effectiveTree: TalentTreeDef = tree ?? {
-    layout,
-    budget: isStarMap ? 6 : 15,
-    nodes: [],
-  };
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const effectiveTree = useMemo<TalentTreeDef>(
+    () => tree ?? { layout, budget: isStarMap ? 6 : 15, nodes: [] },
+    [tree, layout, isStarMap]
+  );
   const nodes = effectiveTree.nodes;
+  const isEmpty = nodes.length === 0;
+  const kindChoices = isStarMap ? STAR_MAP_KINDS : CLASS_TREE_KINDS;
+  /** 尚未建立時，畫面上淡淡畫出範本當預覽 */
+  const ghostNodes = useMemo(() => (isEmpty ? onCreateTemplate().nodes : []), [isEmpty]);
 
   const [mode, setMode] = useState<'playtest' | 'edit'>('playtest');
-  const [tool, setTool] = useState<'select' | 'link'>('select');
-  const [snapGrid, setSnapGrid] = useState(true);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [linkSourceId, setLinkSourceId] = useState<string | null>(null);
+  const editing = mode === 'edit' && isEditorMode;
+  const [snap, setSnap] = useState(true);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selectedEdge, setSelectedEdge] = useState<string | null>(null);
+  const [hoverId, setHoverId] = useState<string | null>(null);
   const [ranks, setRanks] = useState<Record<string, number>>({});
-  const [hintMsg, setHintMsg] = useState<string>('');
+  const [hintMsg, setHintMsg] = useState('');
   const [expanded, setExpanded] = useState(false);
   const [confirmTemplate, setConfirmTemplate] = useState(false);
+  const [focusNameTick, setFocusNameTick] = useState(0);
 
-  // Pan & Zoom state
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const svgRef = useRef<SVGSVGElement | null>(null);
-  const dragRef = useRef<{
-    type: 'node' | 'pan';
-    nodeId?: string;
-    startClientX: number;
-    startClientY: number;
-    origX: number;
-    origY: number;
-    moved: boolean;
-  } | null>(null);
+  // 拖曳中的暫時狀態：放開才寫回資料，拖曳過程不會觸發整站重算
+  const [dragPos, setDragPos] = useState<Map<string, Point> | null>(null);
+  const [guides, setGuides] = useState<{ x?: number; y?: number }>({});
+  const [marquee, setMarquee] = useState<{ from: Point; to: Point } | null>(null);
+  const [linkDraft, setLinkDraft] = useState<{ fromId: string; to: Point; targetId: string | null } | null>(null);
+  const [paletteGhost, setPaletteGhost] = useState<{ kind: TalentNodeKind; x: number; y: number } | null>(null);
 
-  // 非編輯者自動切回試點模式
-  useEffect(() => {
-    if (!isEditorMode && mode === 'edit') {
-      setMode('playtest');
-      setTool('select');
-      setLinkSourceId(null);
-    }
-  }, [isEditorMode, mode]);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<Drag | null>(null);
+  const pointers = useRef(new Map<number, Point>());
 
-  // 切換不同職業或重設節點時，清掉不存在的 selectedId 與 ranks
-  useEffect(() => {
-    const idSet = new Set(nodes.map((n) => n.id));
-    setSelectedId((prev) => (prev && idSet.has(prev) ? prev : null));
-    setLinkSourceId((prev) => (prev && idSet.has(prev) ? prev : null));
-    setRanks((prev) => {
-      const cleaned: Record<string, number> = {};
-      let changed = false;
-      for (const [k, v] of Object.entries(prev)) {
-        if (idSet.has(k) && v > 0) cleaned[k] = v;
-        else changed = true;
-      }
-      return changed ? cleaned : prev;
+  const nodeMap = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
+  const posOf = (n: TalentNodeDef): Point => dragPos?.get(n.id) ?? n;
+
+  // ---------- 視野（平移／縮放） ----------
+  const [svgEl, setSvgEl] = useState<SVGSVGElement | null>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  /** 使用者自己動過視野後，就不再自動置中 */
+  const viewTouched = useRef(false);
+
+  const layoutNodes = isEmpty ? ghostNodes : nodes;
+  /** 套用拖曳中位置的節點，讓層級帶即時跟著移動 */
+  const placedNodes = useMemo(
+    () => (dragPos ? layoutNodes.map((n) => ({ ...n, ...dragPos.get(n.id) })) : layoutNodes),
+    [layoutNodes, dragPos]
+  );
+  const crest = useMemo<Point>(() => {
+    const roots = layoutNodes.filter(isRootNode);
+    return { x: 500, y: (roots.length ? Math.min(...roots.map((n) => n.y)) : 80) - 155 };
+  }, [layoutNodes]);
+  const classBottom = useMemo(() => Math.max(300, ...layoutNodes.map((n) => n.y)) + 118, [layoutNodes]);
+
+  const fitView = useCallback(() => {
+    if (!size.w || !size.h) return;
+    const box = isStarMap
+      ? { x0: -548, y0: -548, x1: 548, y1: 548 }
+      : // 窄螢幕犧牲左側的層級名稱，讓節點大一點
+        { x0: size.w < 640 ? 40 : -110, y0: crest.y - CREST_RADIUS - 8, x1: size.w < 640 ? 960 : 1110, y1: classBottom };
+    const pad = size.w < 640 ? 6 : 14;
+    const k = clampZoom(Math.min((size.w - pad * 2) / (box.x1 - box.x0), (size.h - pad * 2) / (box.y1 - box.y0)));
+    setView({
+      k,
+      x: size.w / 2 - ((box.x0 + box.x1) / 2) * k,
+      y: size.h / 2 - ((box.y0 + box.y1) / 2) * k,
     });
-  }, [nodes]);
+  }, [size, isStarMap, crest.y, classBottom]);
 
-  // 暫時提示 4 秒自動淡出
+  useEffect(() => {
+    if (!svgEl) return;
+    const ro = new ResizeObserver(([entry]) => setSize({ w: entry.contentRect.width, h: entry.contentRect.height }));
+    ro.observe(svgEl);
+    return () => ro.disconnect();
+  }, [svgEl]);
+
+  const fitRef = useRef(fitView);
+  fitRef.current = fitView;
+  useEffect(() => {
+    if (!viewTouched.current) fitRef.current();
+  }, [size, isEmpty]);
+
+  const zoomAt = useCallback((px: number, py: number, factor: number) => {
+    viewTouched.current = true;
+    setView((v) => {
+      const k = clampZoom(v.k * factor);
+      const f = k / v.k;
+      return { k, x: px - (px - v.x) * f, y: py - (py - v.y) * f };
+    });
+  }, []);
+
+  // 編輯或全螢幕時滾輪直接縮放；平常要按 Ctrl，才不會卡住整頁捲動
+  const wheelZooms = editing || expanded;
+  useEffect(() => {
+    if (!svgEl || isEmpty) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!wheelZooms && !e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const rect = svgEl.getBoundingClientRect();
+      const step = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaY;
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, Math.exp(-step * (e.ctrlKey ? 0.004 : 0.0014)));
+    };
+    svgEl.addEventListener('wheel', onWheel, { passive: false });
+    return () => svgEl.removeEventListener('wheel', onWheel);
+  }, [svgEl, wheelZooms, zoomAt, isEmpty]);
+
+  const clientToWorld = (clientX: number, clientY: number): Point => {
+    const rect = svgEl?.getBoundingClientRect();
+    if (!rect) return { x: 0, y: 0 };
+    const v = viewRef.current;
+    return { x: (clientX - rect.left - v.x) / v.k, y: (clientY - rect.top - v.y) / v.k };
+  };
+
+  const toggleExpanded = () => {
+    viewTouched.current = false;
+    setExpanded((v) => !v);
+  };
+
+  useEffect(() => {
+    if (!expanded) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = 'hidden';
+    return () => {
+      root.style.overflow = prev;
+    };
+  }, [expanded]);
+
+  // ---------- 狀態清理 ----------
+  useEffect(() => {
+    if (!isEditorMode) setMode('playtest');
+  }, [isEditorMode]);
+
+  useEffect(() => {
+    setSelectedIds((prev) => (prev.every((id) => nodeMap.has(id)) ? prev : prev.filter((id) => nodeMap.has(id))));
+    setHoverId((prev) => (prev && nodeMap.has(prev) ? prev : null));
+    setRanks((prev) => {
+      const entries = Object.entries(prev).filter(([id, r]) => nodeMap.has(id) && r > 0);
+      if (entries.length === Object.keys(prev).length) return prev;
+      return pruneOrphanedRanks(nodes, Object.fromEntries(entries)).next;
+    });
+  }, [nodes, nodeMap]);
+
   useEffect(() => {
     if (!hintMsg) return;
-    const t = window.setTimeout(() => setHintMsg(''), 4000);
+    const t = window.setTimeout(() => setHintMsg(''), 3500);
     return () => window.clearTimeout(t);
   }, [hintMsg]);
 
-  const sectorColorMap = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const s of sectors) map.set(s.id, s.color);
-    return map;
-  }, [sectors]);
+  // ---------- 顏色 ----------
+  const sectorColors = useMemo(() => new Map(sectors.map((s) => [s.id, s.color])), [sectors]);
+  const colorOf = useCallback(
+    (n: TalentNodeDef): string => {
+      if (isStarMap) return sectorColors.get(n.group || '') || '#38bdf8';
+      if (n.kind === 'keystone') return '#f59e0b';
+      if (n.kind === 'ultimate') return '#e879f9';
+      if (n.kind === 'abilityMod') return '#c084fc';
+      if (n.kind === 'aura') return '#22d3ee';
+      return accentColor;
+    },
+    [isStarMap, sectorColors, accentColor]
+  );
+  const colors = useMemo(() => [...new Set(layoutNodes.map(colorOf))], [layoutNodes, colorOf]);
+  const iconOf = (n: TalentNodeDef) =>
+    n.icon && !n.icon.startsWith(GLYPH_PREFIX) ? resolveAssetUrl(n.icon, pendingUploads) : '';
 
-  const getNodeAccent = (n: TalentNodeDef): string => {
-    if (isStarMap && n.group && sectorColorMap.has(n.group)) {
-      return sectorColorMap.get(n.group)!;
-    }
-    if (n.kind === 'keystone') return '#f59e0b';
-    if (n.kind === 'ultimate') return '#e879f9';
-    if (n.kind === 'aura') return '#22d3ee';
-    if (n.kind === 'unlock') return '#f4c25a';
-    return accentColor;
+  /** 星盤已依勢力分區，畫布上的名稱省略「勢力名・」前綴 */
+  const labelOf = (n: TalentNodeDef) => {
+    const name = n.name || n.id;
+    const prefix = isStarMap ? `${sectors.find((s) => s.id === n.group)?.name}・` : '';
+    return prefix && name.startsWith(prefix) ? name.slice(prefix.length) : name;
   };
 
-  // 試點統計
+  // ---------- 試點 ----------
   const { usedBudget, unlockedCount, activeNodes } = useMemo(() => {
-    let budget = 0;
-    let unlocks = 0;
-    const active: Array<{ node: TalentNodeDef; rank: number }> = [];
-    for (const n of nodes) {
-      const r = ranks[n.id] || 0;
-      if (r <= 0) continue;
-      active.push({ node: n, rank: r });
-      if (n.kind === 'unlock') {
-        unlocks++;
-      } else {
-        budget += (n.cost ?? 1) * r;
-      }
-    }
-    return { usedBudget: budget, unlockedCount: unlocks, activeNodes: active };
+    const active = nodes.flatMap((node) => (ranks[node.id] > 0 ? [{ node, rank: ranks[node.id] }] : []));
+    return {
+      activeNodes: active,
+      unlockedCount: active.filter((a) => a.node.kind === 'unlock').length,
+      usedBudget: active.reduce((sum, { node, rank }) => sum + (node.kind === 'unlock' ? 0 : (node.cost ?? 1) * rank), 0),
+    };
   }, [nodes, ranks]);
 
-  const isNodeAvailable = (n: TalentNodeDef): boolean => {
-    if (n.prereqIds.length === 0) return true;
-    return n.prereqIds.some((pid) => (ranks[pid] || 0) > 0);
-  };
+  const isAvailable = (n: TalentNodeDef) => isRootNode(n) || n.prereqIds.some((pid) => ranks[pid] > 0);
 
-  const selectedNode = useMemo(
-    () => nodes.find((n) => n.id === selectedId) || null,
-    [nodes, selectedId]
-  );
-
-  // 把螢幕座標轉為 SVG 世界座標（已扣除 pan/zoom）
-  const clientToWorld = (clientX: number, clientY: number): { x: number; y: number } => {
-    const svg = svgRef.current;
-    if (!svg) return { x: 0, y: 0 };
-    const pt = svg.createSVGPoint();
-    pt.x = clientX;
-    pt.y = clientY;
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return { x: 0, y: 0 };
-    const local = pt.matrixTransform(ctm.inverse());
-    return {
-      x: (local.x - pan.x) / zoom,
-      y: (local.y - pan.y) / zoom,
-    };
-  };
-
-  const clampAndSnap = (x: number, y: number): { x: number; y: number } => {
-    let nx = x;
-    let ny = y;
-    if (isStarMap) {
-      const dist = Math.hypot(nx, ny);
-      if (dist > 455) {
-        const scale = 455 / dist;
-        nx *= scale;
-        ny *= scale;
-      }
-      if (snapGrid) {
-        nx = Math.round(nx / 10) * 10;
-        ny = Math.round(ny / 10) * 10;
-      } else {
-        nx = Math.round(nx);
-        ny = Math.round(ny);
-      }
-    } else {
-      nx = Math.max(60, Math.min(940, nx));
-      ny = Math.max(50, Math.min(1010, ny));
-      if (snapGrid) {
-        nx = Math.round(nx / 20) * 20;
-        ny = Math.round(ny / 20) * 20;
-      } else {
-        nx = Math.round(nx);
-        ny = Math.round(ny);
-      }
-    }
-    return { x: nx, y: ny };
-  };
-
-  // --- 試點互動 ---
-  const handlePlaytestInvest = (node: TalentNodeDef) => {
-    setSelectedId(node.id);
-    const cur = ranks[node.id] || 0;
-    const maxR = Math.max(1, node.maxRank || 1);
-
-    // 單級節點再點一次直接退回，對觸控板超友善
-    if (cur >= maxR) {
-      if (maxR === 1) {
-        handlePlaytestRefund(node);
-      } else {
-        setHintMsg(`「${node.name || node.id}」已達最高等級（右鍵可退回 1 點）。`);
-      }
-      return;
-    }
-
-    if (!isNodeAvailable(node)) {
-      setHintMsg(`需先點亮「${node.name || node.id}」的任一前置節點。`);
-      return;
-    }
-
-    let nextRanks = { ...ranks };
-    let swappedLabel = '';
-
-    // 處理互斥群組（如光環 3 選 1、基石 3 選 1）
-    if (node.exclusiveGroup && cur === 0) {
-      const conflicts = nodes.filter(
-        (other) =>
-          other.id !== node.id &&
-          other.exclusiveGroup === node.exclusiveGroup &&
-          (nextRanks[other.id] || 0) > 0
-      );
-      if (conflicts.length > 0) {
-        for (const c of conflicts) {
-          delete nextRanks[c.id];
-        }
-        const pruned = pruneOrphanedRanks(nodes, nextRanks);
-        nextRanks = pruned.next;
-        swappedLabel = conflicts.map((c) => c.name || c.id).join('、');
-      }
-    }
-
-    // 檢查預算
-    const cost = node.kind === 'unlock' ? 0 : Math.max(0, node.cost ?? 1);
-    let projectedBudget = 0;
-    for (const n of nodes) {
-      const r = nextRanks[n.id] || 0;
-      if (r > 0 && n.kind !== 'unlock') projectedBudget += (n.cost ?? 1) * r;
-    }
-    if (projectedBudget + cost > effectiveTree.budget) {
-      setHintMsg(
-        isStarMap
-          ? `星槽不足（需 ${cost} 槽，剩餘 ${Math.max(0, effectiveTree.budget - projectedBudget)} 槽）。`
-          : `天賦點數不足（需 ${cost} 點，剩餘 ${Math.max(0, effectiveTree.budget - projectedBudget)} 點）。`
-      );
-      return;
-    }
-
-    nextRanks[node.id] = cur + 1;
-    setRanks(nextRanks);
-    if (swappedLabel) {
-      setHintMsg(`互斥群組「${node.exclusiveGroup}」已自動切換，取代「${swappedLabel}」。`);
-    }
-  };
-
-  const handlePlaytestRefund = (node: TalentNodeDef) => {
-    setSelectedId(node.id);
+  const refund = (node: TalentNodeDef) => {
+    setSelectedIds([node.id]);
     const cur = ranks[node.id] || 0;
     if (cur <= 0) return;
-    const nextRanks = { ...ranks };
-    if (cur <= 1) delete nextRanks[node.id];
-    else nextRanks[node.id] = cur - 1;
-
-    const { next, prunedCount } = pruneOrphanedRanks(nodes, nextRanks);
+    const { next, prunedCount } = pruneOrphanedRanks(nodes, { ...ranks, [node.id]: cur - 1 });
     setRanks(next);
-    if (prunedCount > 0) {
-      setHintMsg(`已退回「${node.name || node.id}」，並連動退回 ${prunedCount} 個失去前置的下游節點。`);
-    }
+    if (prunedCount > 0) setHintMsg(`後面 ${prunedCount} 個失去前置的節點也一起退回了`);
   };
 
-  // --- 編輯互動 ---
-  const commitNodes = (nextNodes: TalentNodeDef[]) => {
-    onChange({ ...effectiveTree, nodes: nextNodes });
-  };
-
-  const updateNode = (updated: TalentNodeDef) => {
-    commitNodes(nodes.map((n) => (n.id === updated.id ? updated : n)));
-  };
-
-  const deleteNode = (id: string) => {
-    const nextNodes = nodes
-      .filter((n) => n.id !== id)
-      .map((n) =>
-        n.prereqIds.includes(id) ? { ...n, prereqIds: n.prereqIds.filter((p) => p !== id) } : n
-      );
-    commitNodes(nextNodes);
-    if (selectedId === id) setSelectedId(null);
-    if (linkSourceId === id) setLinkSourceId(null);
-  };
-
-  const addNodeAt = (rawX: number, rawY: number, linkFromId?: string | null) => {
-    const { x, y } = clampAndSnap(rawX, rawY);
-    const id = `${isStarMap ? 'STAR' : 'NODE'}-${Date.now().toString(36).slice(-4).toUpperCase()}`;
-    let group: string | undefined;
-    if (isStarMap && sectors.length > 0) {
-      // 根據角度自動判斷落在哪一個勢力象限
-      const deg = (Math.atan2(y, x) * 180) / Math.PI;
-      const norm = ((deg + 90 + 36 + 360) % 360);
-      const secIdx = Math.floor(norm / 72) % sectors.length;
-      group = sectors[secIdx]?.id;
-    } else if (!isStarMap) {
-      group = x < 350 ? 'left' : x > 650 ? 'right' : 'mid';
-    }
-
-    const defaultKind: TalentNodeKind = isStarMap ? 'starSlot' : 'minor';
-    const nextNode: TalentNodeDef = {
-      id,
-      name: isStarMap ? '新星點' : '新天賦節點',
-      kind: defaultKind,
-      x,
-      y,
-      group,
-      cost: TALENT_NODE_KIND_META[defaultKind].defaultCost,
-      maxRank: 1,
-      prereqIds: linkFromId ? [linkFromId] : [],
-      effect: '',
-      status: '靈感提案',
-    };
-    commitNodes([...nodes, nextNode]);
-    setSelectedId(id);
-  };
-
-  const toggleLink = (fromId: string, toId: string) => {
-    const target = nodes.find((n) => n.id === toId);
-    if (!target || fromId === toId) return;
-    if (target.prereqIds.includes(fromId)) {
-      updateNode({ ...target, prereqIds: target.prereqIds.filter((p) => p !== fromId) });
-      setHintMsg('已移除前置連線。');
+  const invest = (node: TalentNodeDef) => {
+    setSelectedIds([node.id]);
+    const name = node.name || node.id;
+    const cur = ranks[node.id] || 0;
+    const maxRank = Math.max(1, node.maxRank || 1);
+    if (cur >= maxRank) {
+      if (maxRank === 1) refund(node);
+      else setHintMsg(`「${name}」已滿級，按右鍵退回`);
       return;
     }
-    if (createsCycle(nodes, fromId, toId)) {
-      setHintMsg('無法連線：這會形成循環依賴。');
-      return;
-    }
-    updateNode({ ...target, prereqIds: [...target.prereqIds, fromId] });
-    setHintMsg('已建立前置連線。');
-  };
-
-  // --- Pointer 事件（拖曳節點 / 平移畫布） ---
-  const handleNodePointerDown = (e: React.PointerEvent, node: TalentNodeDef) => {
-    if (e.button === 2) return; // 右鍵交給 onContextMenu
-    e.stopPropagation();
-
-    if (mode === 'edit' && tool === 'link') {
-      if (!linkSourceId) {
-        setLinkSourceId(node.id);
-        setSelectedId(node.id);
-      } else if (linkSourceId === node.id) {
-        setLinkSourceId(null);
-      } else {
-        toggleLink(linkSourceId, node.id);
-        setLinkSourceId(null);
+    if (!isAvailable(node)) {
+      if (node.prereqIds.length === 0) {
+        setHintMsg(`「${name}」還沒接到職業大招`);
+        return;
       }
+      const names = node.prereqIds.map((id) => nodeMap.get(id)?.name || id);
+      setHintMsg(`要先點亮${names.map((n) => `「${n}」`).join('或')}`);
       return;
     }
 
-    if (mode === 'edit' && tool === 'select') {
-      (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    let next = { ...ranks };
+    let swapped = '';
+    if (node.exclusiveGroup && cur === 0) {
+      const conflicts = nodes.filter(
+        (o) => o.id !== node.id && o.exclusiveGroup === node.exclusiveGroup && (next[o.id] || 0) > 0
+      );
+      if (conflicts.length > 0) {
+        for (const c of conflicts) delete next[c.id];
+        next = pruneOrphanedRanks(nodes, next).next;
+        // 換掉互斥節點後，這個節點的前置可能也跟著退回了
+        if (node.prereqIds.length > 0 && !node.prereqIds.some((pid) => next[pid] > 0)) {
+          setHintMsg(`「${name}」的前置要經過「${conflicts[0].name || conflicts[0].id}」，不能互換`);
+          return;
+        }
+        swapped = conflicts.map((c) => c.name || c.id).join('、');
+      }
+    }
+
+    const cost = node.kind === 'unlock' ? 0 : Math.max(0, node.cost ?? 1);
+    const spent = nodes.reduce((sum, n) => sum + (n.kind === 'unlock' ? 0 : (n.cost ?? 1) * (next[n.id] || 0)), 0);
+    if (spent + cost > effectiveTree.budget) {
+      setHintMsg(`${isStarMap ? '星槽' : '天賦點'}不夠，還剩 ${Math.max(0, effectiveTree.budget - spent)}，需要 ${cost}`);
+      return;
+    }
+    next[node.id] = cur + 1;
+    setRanks(next);
+    if (swapped) setHintMsg(`只能選 1 個，已換掉「${swapped}」`);
+  };
+
+  // ---------- 編輯：寫回資料與復原紀錄 ----------
+  const history = useRef<{ past: TalentTreeDef[]; future: TalentTreeDef[]; key: string; at: number }>({
+    past: [],
+    future: [],
+    key: '',
+    at: 0,
+  });
+  const lastEmitted = useRef<TalentTreeDef | undefined>(tree);
+  // 資料從外面被換掉（放棄變更、合併別人的修改）時，舊的復原紀錄就不能再用
+  if (tree !== lastEmitted.current) {
+    if (JSON.stringify(tree) !== JSON.stringify(lastEmitted.current)) {
+      history.current = { past: [], future: [], key: '', at: 0 };
+    }
+    lastEmitted.current = tree;
+  }
+
+  const emit = (next: TalentTreeDef) => {
+    lastEmitted.current = next;
+    onChange(next);
+  };
+
+  /** mergeKey 相同且間隔很短的連續修改（打字）合併成一步復原 */
+  const commitTree = (next: TalentTreeDef, mergeKey = '') => {
+    const h = history.current;
+    const now = Date.now();
+    if (!mergeKey || h.key !== mergeKey || now - h.at > 1200) {
+      h.past = [...h.past.slice(-HISTORY_LIMIT + 1), effectiveTree];
+    }
+    h.future = [];
+    h.key = mergeKey;
+    h.at = now;
+    emit(next);
+  };
+  const commitNodes = (nextNodes: TalentNodeDef[], mergeKey?: string) =>
+    commitTree({ ...effectiveTree, nodes: nextNodes }, mergeKey);
+
+  const undo = () => {
+    const h = history.current;
+    const prev = h.past.pop();
+    if (!prev) return;
+    h.future.push(effectiveTree);
+    h.key = '';
+    emit(prev);
+  };
+  const redo = () => {
+    const h = history.current;
+    const next = h.future.pop();
+    if (!next) return;
+    h.past.push(effectiveTree);
+    h.key = '';
+    emit(next);
+  };
+
+  const patchNode = (id: string, patch: Partial<TalentNodeDef>) =>
+    commitNodes(
+      nodes.map((n) => (n.id === id ? { ...n, ...patch } : n)),
+      `${id}:${Object.keys(patch).join()}`
+    );
+
+  /** 改類型時一併整理連線：不合規則的拿掉，變成大招改造的自動接到最近的大招 */
+  const changeKind = (id: string, patch: Partial<TalentNodeDef> & { kind: TalentNodeKind }) => {
+    const changed = nodes.map((n) => (n.id === id ? { ...n, ...patch } : n));
+    const byId = new Map(changed.map((n) => [n.id, n]));
+    let removed = 0;
+    const next = changed.map((n) => {
+      const kept = n.prereqIds.filter((p) => {
+        const from = byId.get(p);
+        return !from || (n.id !== id && p !== id) || !kindLinkProblem(from.kind, n.kind);
+      });
+      removed += n.prereqIds.length - kept.length;
+      return kept.length === n.prereqIds.length ? n : { ...n, prereqIds: kept };
+    });
+    const self = next.find((n) => n.id === id)!;
+    let attached = '';
+    if (self.kind === 'abilityMod' && self.prereqIds.length === 0) {
+      const ult = nearestUltimate(next, self, id);
+      if (!ult) {
+        setHintMsg('要先有一個職業大招，才能加大招改造');
+        return;
+      }
+      next[next.indexOf(self)] = { ...self, prereqIds: [ult.id] };
+      attached = ult.name || ult.id;
+    }
+    commitNodes(next);
+    const notes = [removed > 0 && `拿掉 ${removed} 條不合規則的連線`, attached && `接到「${attached}」`].filter(Boolean);
+    if (notes.length) setHintMsg(`已${notes.join('，並')}`);
+  };
+
+  /** 夾在畫布範圍內；星盤用極座標吸附（星軌＋每 2 度），職業樹用 10 單位方格 */
+  const place = (p: Point, snapping = snap): Point => {
+    if (isStarMap) {
+      let r = Math.min(455, Math.max(90, Math.hypot(p.x, p.y)));
+      let deg = (Math.atan2(p.y, p.x) * 180) / Math.PI;
+      if (snapping) {
+        r = STAR_RINGS.find((ring) => Math.abs(ring - r) < 16) ?? Math.round(r / 5) * 5;
+        deg = Math.round(deg / 2) * 2;
+      }
+      const q = polarToXY(deg, r);
+      return { x: Math.round(q.x), y: Math.round(q.y) };
+    }
+    const step = snapping ? 10 : 1;
+    return {
+      x: Math.min(940, Math.max(60, Math.round(p.x / step) * step)),
+      y: Math.min(1400, Math.max(50, Math.round(p.y / step) * step)),
+    };
+  };
+
+  const groupAt = (p: Point) =>
+    isStarMap ? sectors[sectorIndexAt(p)]?.id : p.x < 350 ? 'left' : p.x > 650 ? 'right' : 'mid';
+
+  const newId = (taken: Set<string>) => {
+    let id = '';
+    do {
+      id = `${isStarMap ? 'STAR' : 'NODE'}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    } while (taken.has(id));
+    taken.add(id);
+    return id;
+  };
+
+  const addNode = (at: Point, kind: TalentNodeKind = isStarMap ? 'starSlot' : 'minor', fromId?: string) => {
+    const p = place(at);
+    let parentId = fromId;
+    if (kind === 'abilityMod' && !parentId) {
+      const ult = nearestUltimate(nodes, p);
+      if (!ult) {
+        setHintMsg('要先有一個職業大招，才能加大招改造');
+        return;
+      }
+      parentId = ult.id;
+      setHintMsg(`已接到最近的「${ult.name || ult.id}」`);
+    }
+    const id = newId(new Set(nodes.map((n) => n.id)));
+    commitNodes([
+      ...nodes,
+      {
+        id,
+        name: isStarMap ? '新星點' : `新${TALENT_NODE_KIND_META[kind].label}`,
+        kind,
+        ...p,
+        group: groupAt(p),
+        exclusiveGroup: ['aura', 'ultimate', 'keystone'].includes(kind) ? kind : undefined,
+        cost: TALENT_NODE_KIND_META[kind].defaultCost,
+        maxRank: 1,
+        prereqIds: parentId ? [parentId] : [],
+        effect: '',
+        status: '靈感提案',
+      },
+    ]);
+    setSelectedIds([id]);
+    setSelectedEdge(null);
+  };
+
+  const deleteNodes = (ids: string[]) => {
+    if (ids.length === 0) return;
+    const gone = new Set(ids);
+    const next = nodes
+      .filter((n) => !gone.has(n.id))
+      .map((n) => (n.prereqIds.some((p) => gone.has(p)) ? { ...n, prereqIds: n.prereqIds.filter((p) => !gone.has(p)) } : n));
+    commitNodes(next);
+    setSelectedIds([]);
+    const loose = next.filter((n) => isLooseMod(n) && !isLooseMod(nodeMap.get(n.id)!)).length;
+    setHintMsg(
+      loose > 0
+        ? `已刪除 ${ids.length} 個節點，有 ${loose} 個大招改造要重新接到大招`
+        : `已刪除 ${ids.length} 個節點，Ctrl+Z 可以復原`
+    );
+  };
+
+  const duplicateNodes = (ids: string[]) => {
+    if (ids.length === 0) return;
+    const taken = new Set(nodes.map((n) => n.id));
+    const idMap = new Map(ids.map((id) => [id, newId(taken)]));
+    const copies = nodes
+      .filter((n) => idMap.has(n.id))
+      .map((n) => ({
+        ...n,
+        id: idMap.get(n.id)!,
+        ...place({ x: n.x + 50, y: n.y + 50 }),
+        // 一起複製的節點之間保留連線，其他前置維持原樣
+        prereqIds: n.prereqIds.map((p) => idMap.get(p) ?? p),
+      }));
+    commitNodes([...nodes, ...copies]);
+    setSelectedIds(copies.map((c) => c.id));
+  };
+
+  const removeEdge = (key: string) => {
+    const [from, to] = key.split('→');
+    commitNodes(nodes.map((n) => (n.id === to ? { ...n, prereqIds: n.prereqIds.filter((p) => p !== from) } : n)));
+    setSelectedEdge(null);
+  };
+
+  const addEdge = (from: string, to: string) => {
+    const target = nodeMap.get(to);
+    const source = nodeMap.get(from);
+    if (!target || !source) return;
+    const problem = linkProblem(nodes, source, target);
+    if (problem) setHintMsg(problem);
+    else commitNodes(nodes.map((n) => (n.id === to ? { ...n, prereqIds: [...n.prereqIds, from] } : n)));
+  };
+
+  const nudge = (dx: number, dy: number) => {
+    const ids = new Set(selectedIds);
+    commitNodes(
+      nodes.map((n) => (ids.has(n.id) ? { ...n, ...place({ x: n.x + dx, y: n.y + dy }, false) } : n)),
+      `nudge:${selectedIds.join()}`
+    );
+  };
+
+  const arrange = (action: ArrangeAction) => {
+    const picked = nodes.filter((n) => selectedIds.includes(n.id));
+    const axis = action === 'row' || action === 'spreadY' ? 'y' : 'x';
+    const next = new Map<string, number>();
+    if (action === 'row' || action === 'column') {
+      const avg = Math.round(picked.reduce((s, n) => s + n[axis], 0) / picked.length / 5) * 5;
+      for (const n of picked) next.set(n.id, avg);
+    } else {
+      const sorted = [...picked].sort((a, b) => a[axis] - b[axis]);
+      const first = sorted[0][axis];
+      const gap = (sorted[sorted.length - 1][axis] - first) / (sorted.length - 1);
+      sorted.forEach((n, i) => next.set(n.id, Math.round(first + gap * i)));
+    }
+    commitNodes(nodes.map((n) => (next.has(n.id) ? { ...n, [axis]: next.get(n.id)! } : n)));
+  };
+
+  // ---------- 指標操作 ----------
+  const hitNode = (p: Point, except?: string, slack = 16): string | null => {
+    let best: string | null = null;
+    let bestDist = Infinity;
+    for (const n of nodes) {
+      if (n.id === except) continue;
+      const d = Math.hypot(n.x - p.x, n.y - p.y);
+      if (d < getNodeRadius(n) + slack && d < bestDist) [best, bestDist] = [n.id, d];
+    }
+    return best;
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (isEmpty) return;
+    rootRef.current?.focus({ preventScroll: true });
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (e.button === 2) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
       dragRef.current = {
-        type: 'node',
-        nodeId: node.id,
-        startClientX: e.clientX,
-        startClientY: e.clientY,
-        origX: node.x,
-        origY: node.y,
+        type: 'pinch',
+        dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+        orig: viewRef.current,
+      };
+      setDragPos(null);
+      setMarquee(null);
+      setLinkDraft(null);
+      return;
+    }
+
+    const el = e.target as Element;
+    const start = { x: e.clientX, y: e.clientY };
+    const nodeId = el.closest('[data-node-id]')?.getAttribute('data-node-id') || undefined;
+    const pan = (): Drag => ({ type: 'pan', start, orig: viewRef.current, moved: false, clickId: editing ? undefined : nodeId });
+
+    if (!editing || e.button === 1) {
+      dragRef.current = pan();
+      return;
+    }
+
+    const handleId = el.closest('[data-link-handle]')?.getAttribute('data-link-handle');
+    if (handleId) {
+      dragRef.current = { type: 'link', fromId: handleId, moved: false };
+      setLinkDraft({ fromId: handleId, to: clientToWorld(e.clientX, e.clientY), targetId: null });
+      return;
+    }
+
+    const edge = el.closest('[data-edge]')?.getAttribute('data-edge');
+    if (edge && !nodeId) {
+      setSelectedEdge(edge);
+      setSelectedIds([]);
+      return;
+    }
+
+    if (nodeId) {
+      setSelectedEdge(null);
+      if (e.shiftKey) {
+        setSelectedIds((prev) => (prev.includes(nodeId) ? prev.filter((x) => x !== nodeId) : [...prev, nodeId]));
+        return;
+      }
+      const group = selectedIds.includes(nodeId) ? selectedIds : [nodeId];
+      if (group !== selectedIds) setSelectedIds(group);
+      dragRef.current = {
+        type: 'nodes',
+        start,
+        primary: nodeId,
+        orig: new Map(group.map((id) => [id, { x: nodeMap.get(id)!.x, y: nodeMap.get(id)!.y }])),
         moved: false,
       };
-      setSelectedId(node.id);
       return;
     }
 
-    // Playtest mode
-    handlePlaytestInvest(node);
-  };
-
-  const handleCanvasPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (e.button !== 0) return;
-    if (mode === 'edit' && tool === 'link' && linkSourceId) {
-      setLinkSourceId(null);
-      return;
-    }
-    e.currentTarget.setPointerCapture(e.pointerId);
-    dragRef.current = {
-      type: 'pan',
-      startClientX: e.clientX,
-      startClientY: e.clientY,
-      origX: pan.x,
-      origY: pan.y,
-      moved: false,
-    };
+    dragRef.current = e.shiftKey ? { type: 'marquee', from: clientToWorld(e.clientX, e.clientY), moved: false } : pan();
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const drag = dragRef.current;
-    if (!drag) return;
-    const dx = e.clientX - drag.startClientX;
-    const dy = e.clientY - drag.startClientY;
-    if (!drag.moved && Math.hypot(dx, dy) > 4) {
-      drag.moved = true;
+    if (!drag) {
+      if (e.pointerType === 'mouse') {
+        const id = (e.target as Element).closest('[data-node-id]')?.getAttribute('data-node-id') || null;
+        if (id !== hoverId) setHoverId(id);
+      }
+      return;
     }
-    if (!drag.moved) return;
 
-    const svg = svgRef.current;
-    if (!svg) return;
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return;
-    const scaleX = ctm.a || 1;
-    const scaleY = ctm.d || 1;
-
-    if (drag.type === 'pan') {
-      setPan({
-        x: drag.origX + dx / scaleX,
-        y: drag.origY + dy / scaleY,
+    if (drag.type === 'pinch') {
+      const [a, b] = [...pointers.current.values()];
+      const rect = svgEl?.getBoundingClientRect();
+      if (!a || !b || !rect) return;
+      viewTouched.current = true;
+      const k = clampZoom((drag.orig.k * Math.hypot(a.x - b.x, a.y - b.y)) / drag.dist);
+      const f = k / drag.orig.k;
+      setView({
+        k,
+        x: (a.x + b.x) / 2 - rect.left - (drag.mid.x - rect.left - drag.orig.x) * f,
+        y: (a.y + b.y) / 2 - rect.top - (drag.mid.y - rect.top - drag.orig.y) * f,
       });
-    } else if (drag.type === 'node' && drag.nodeId) {
-      const worldDx = dx / (scaleX * zoom);
-      const worldDy = dy / (scaleY * zoom);
-      const snapped = clampAndSnap(drag.origX + worldDx, drag.origY + worldDy);
-      commitNodes(
-        nodes.map((n) => (n.id === drag.nodeId ? { ...n, x: snapped.x, y: snapped.y } : n))
-      );
+      return;
     }
-  };
 
-  const handlePointerUp = () => {
-    dragRef.current = null;
-  };
-
-  const handleCanvasDoubleClick = (e: React.MouseEvent<SVGSVGElement>) => {
-    if (mode !== 'edit' || !isEditorMode) return;
-    if ((e.target as HTMLElement).closest('[data-talent-node="true"]')) return;
     const world = clientToWorld(e.clientX, e.clientY);
-    addNodeAt(world.x, world.y, null);
-  };
+    if (drag.type === 'link') {
+      drag.moved = true;
+      setLinkDraft({ fromId: drag.fromId, to: world, targetId: hitNode(world, drag.fromId) });
+      return;
+    }
+    if (drag.type === 'marquee') {
+      drag.moved = true;
+      setMarquee({ from: drag.from, to: world });
+      return;
+    }
 
-  const resetView = () => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-  };
+    const dx = e.clientX - drag.start.x;
+    const dy = e.clientY - drag.start.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    drag.moved = true;
+    if (drag.type === 'pan') {
+      viewTouched.current = true;
+      setHoverId(null);
+      setView({ ...drag.orig, x: drag.orig.x + dx, y: drag.orig.y + dy });
+      return;
+    }
 
-  const nodeMap = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
-
-  const edges = useMemo(() => {
-    const list: Array<{ from: TalentNodeDef; to: TalentNodeDef; lit: boolean }> = [];
-    for (const to of nodes) {
-      for (const pid of to.prereqIds) {
-        const from = nodeMap.get(pid);
-        if (!from) continue;
-        const lit = (ranks[from.id] || 0) > 0 && (ranks[to.id] || 0) > 0;
-        list.push({ from, to, lit });
+    // 拖曳節點：先看能不能對齊其他節點，不行再吸附格線
+    const k = viewRef.current.k;
+    const origin = drag.orig.get(drag.primary)!;
+    const raw = { x: origin.x + dx / k, y: origin.y + dy / k };
+    const target = place(raw);
+    const nextGuides: { x?: number; y?: number } = {};
+    if (snap && !isStarMap) {
+      for (const n of nodes) {
+        if (drag.orig.has(n.id)) continue;
+        if (nextGuides.x === undefined && Math.abs(n.x - raw.x) < 8) nextGuides.x = target.x = n.x;
+        if (nextGuides.y === undefined && Math.abs(n.y - raw.y) < 8) nextGuides.y = target.y = n.y;
       }
     }
-    return list;
-  }, [nodes, nodeMap, ranks]);
+    setGuides(nextGuides);
+    const [mx, my] = [target.x - origin.x, target.y - origin.y];
+    setDragPos(
+      new Map([...drag.orig].map(([id, p]) => [id, id === drag.primary ? target : place({ x: p.x + mx, y: p.y + my }, false)]))
+    );
+  };
 
-  const viewBox = isStarMap ? '-520 -520 1040 1040' : '0 0 1000 1060';
-  const kindChoices = isStarMap ? STAR_MAP_KINDS : CLASS_TREE_KINDS;
+  const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
+    pointers.current.delete(e.pointerId);
+    const drag = dragRef.current;
+    if (!drag) return;
+    dragRef.current = null;
+    const cancelled = e.type === 'pointercancel';
+    const world = clientToWorld(e.clientX, e.clientY);
 
+    if (drag.type === 'pan' && !drag.moved && !cancelled) {
+      const node = drag.clickId ? nodeMap.get(drag.clickId) : undefined;
+      if (node) invest(node);
+      else {
+        setSelectedIds([]);
+        setSelectedEdge(null);
+      }
+    } else if (drag.type === 'nodes' && dragPos && !cancelled) {
+      const moved = nodes.some((n) => {
+        const p = dragPos.get(n.id);
+        return p && (p.x !== n.x || p.y !== n.y);
+      });
+      if (moved) {
+        commitNodes(
+          nodes.map((n) => {
+            const p = dragPos.get(n.id);
+            return p ? { ...n, x: p.x, y: p.y, group: groupAt(p) } : n;
+          })
+        );
+      }
+    } else if (drag.type === 'marquee' && !cancelled) {
+      const [x0, x1] = [drag.from.x, world.x].sort((a, b) => a - b);
+      const [y0, y1] = [drag.from.y, world.y].sort((a, b) => a - b);
+      setSelectedIds(nodes.filter((n) => n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1).map((n) => n.id));
+    } else if (drag.type === 'link' && !cancelled) {
+      const from = nodeMap.get(drag.fromId);
+      const targetId = hitNode(world, drag.fromId);
+      if (targetId) addEdge(drag.fromId, targetId);
+      else if (from && drag.moved && Math.hypot(world.x - from.x, world.y - from.y) > getNodeRadius(from) + 36) {
+        // 大招改造後面只能再接大招改造，其他節點長出小節點
+        addNode(world, from.kind === 'abilityMod' ? 'abilityMod' : undefined, drag.fromId);
+      }
+    }
+    setDragPos(null);
+    setGuides({});
+    setMarquee(null);
+    setLinkDraft(null);
+  };
+
+  const handleDoubleClick = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (!editing) return;
+    // 指標已被 svg 捕捉，e.target 不可靠，改用座標判斷
+    const world = clientToWorld(e.clientX, e.clientY);
+    // slack 涵蓋節點旁的拉線把手
+    if (hitNode(world, undefined, 34)) setFocusNameTick((t) => t + 1);
+    else if (!selectedEdge) addNode(world);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const target = e.target as HTMLElement;
+    if (e.nativeEvent.isComposing || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+    const ctrl = e.ctrlKey || e.metaKey;
+    const key = e.key.toLowerCase();
+
+    if (key === 'escape') {
+      if (selectedIds.length || selectedEdge) {
+        setSelectedIds([]);
+        setSelectedEdge(null);
+      } else if (expanded) toggleExpanded();
+      return;
+    }
+    if (!editing) {
+      const node = nodeMap.get(target.getAttribute('data-node-id') || '');
+      if (node && (key === 'enter' || key === ' ')) {
+        e.preventDefault();
+        invest(node);
+      }
+      return;
+    }
+
+    const arrows: Record<string, [number, number]> = {
+      arrowleft: [-1, 0],
+      arrowright: [1, 0],
+      arrowup: [0, -1],
+      arrowdown: [0, 1],
+    };
+    if (ctrl && key === 'z') (e.shiftKey ? redo : undo)();
+    else if (ctrl && key === 'y') redo();
+    else if (ctrl && key === 'd') duplicateNodes(selectedIds);
+    else if (ctrl && key === 'a') setSelectedIds(nodes.map((n) => n.id));
+    else if (key === 'delete' || key === 'backspace') {
+      if (selectedEdge) removeEdge(selectedEdge);
+      else deleteNodes(selectedIds);
+    } else if (arrows[key] && selectedIds.length) {
+      const step = e.shiftKey ? 20 : 5;
+      nudge(arrows[key][0] * step, arrows[key][1] * step);
+    } else return;
+    e.preventDefault();
+  };
+
+  // 從工具列把節點類型拖進畫布；只點一下則加在畫面中央
+  const paletteHandlers = (kind: TalentNodeKind) => ({
+    onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (e.button !== 0) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setPaletteGhost({ kind, x: e.clientX, y: e.clientY });
+    },
+    onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (paletteGhost) setPaletteGhost({ kind, x: e.clientX, y: e.clientY });
+    },
+    onPointerCancel: () => setPaletteGhost(null),
+    onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (!paletteGhost) return;
+      setPaletteGhost(null);
+      const rect = svgEl?.getBoundingClientRect();
+      if (rect && e.clientX > rect.left && e.clientX < rect.right && e.clientY > rect.top && e.clientY < rect.bottom) {
+        addNode(clientToWorld(e.clientX, e.clientY), kind);
+      }
+    },
+    onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
+      const rect = svgEl?.getBoundingClientRect();
+      const chip = e.currentTarget.getBoundingClientRect();
+      // 放開時還在按鈕上才算「點一下」（拖到畫布的情況已在 pointerup 處理）
+      const onChip = e.detail === 0 || (e.clientX >= chip.left && e.clientX <= chip.right && e.clientY >= chip.top && e.clientY <= chip.bottom);
+      if (!rect || !onChip) return;
+      const center = clientToWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      // 連續點擊時錯開，避免疊在一起
+      while (hitNode(center)) center.y += 70;
+      addNode(center, kind);
+    },
+  });
+
+  const startTemplate = () => {
+    commitTree(onCreateTemplate());
+    setRanks({});
+    setSelectedIds([]);
+    setMode('edit');
+    viewTouched.current = false;
+  };
+
+  // ---------- 繪製 ----------
+  const selectedNode = selectedIds.length === 1 ? nodeMap.get(selectedIds[0]) ?? null : null;
+  const selectedSet = new Set(selectedIds);
+  const hovered = hoverId && !dragRef.current ? nodeMap.get(hoverId) : undefined;
+
+  const stateOf = (n: TalentNodeDef): NodeState =>
+    editing || isEmpty ? 'edit' : ranks[n.id] > 0 ? 'active' : isAvailable(n) ? 'available' : 'locked';
+
+  const drawnMap = isEmpty ? new Map(ghostNodes.map((n) => [n.id, n])) : nodeMap;
+  const rootEdges = layoutNodes.filter(isRootNode);
+
+  const renderEdge = (from: Point, to: TalentNodeDef, fromR: number, fromId: string | null, lit: boolean, open: boolean, broken = false) => {
+    const color = broken ? '#fb7185' : colorOf(to);
+    const d = edgePath(from, posOf(to), fromR, getNodeRadius(to), !isStarMap);
+    const key = fromId ? edgeKey(fromId, to.id) : `hub-${to.id}`;
+    const picked = selectedEdge === key;
+    const touching = editing && fromId && (selectedSet.has(fromId) || selectedSet.has(to.id));
+    return (
+      <g key={key} data-edge={fromId ? key : undefined} className={editing && fromId ? 'cursor-pointer' : undefined}>
+        {editing && fromId && <path d={d} fill="none" stroke="transparent" strokeWidth={20} />}
+        <path d={d} fill="none" stroke="#04050a" strokeWidth={6} strokeOpacity={0.75} />
+        {(lit || picked) && <path d={d} fill="none" stroke={picked ? '#fb7185' : color} strokeWidth={9} strokeOpacity={0.24} strokeLinecap="round" />}
+        <path
+          d={d}
+          fill="none"
+          stroke={picked ? '#fb7185' : lit || open || touching ? color : broken ? color : editing || isEmpty ? mixHex(color, '#4a5468', 0.6) : '#46506a'}
+          strokeWidth={lit || picked ? 3 : 2}
+          strokeOpacity={lit || picked ? 1 : touching ? 0.95 : open ? 0.55 : editing ? 0.75 : 0.5}
+          strokeLinecap="round"
+          strokeDasharray={broken ? '7 7' : undefined}
+        />
+        {lit && <path d={d} fill="none" stroke="#fff" strokeOpacity={0.85} strokeWidth={1.8} strokeLinecap="round" className="talent-flow" />}
+      </g>
+    );
+  };
+
+  const edgeList = layoutNodes.flatMap((to) =>
+    to.prereqIds.flatMap((pid) => {
+      const from = drawnMap.get(pid);
+      if (!from) return [];
+      const fromLit = ranks[pid] > 0;
+      return [{ from, to, lit: !editing && fromLit && ranks[to.id] > 0, open: !editing && fromLit }];
+    })
+  );
+  // 亮的線畫在上層
+  edgeList.sort((a, b) => Number(a.lit) - Number(b.lit));
+
+  const pickedEdge = selectedEdge && editing ? edgeList.find((e) => edgeKey(e.from.id, e.to.id) === selectedEdge) : undefined;
+  const linkFrom = linkDraft ? nodeMap.get(linkDraft.fromId) : undefined;
+  const linkTo = linkDraft?.targetId ? nodeMap.get(linkDraft.targetId) : undefined;
+  /** 正在拉線時，不能接的節點與原因 */
+  const blocked = new Map<string, string>();
+  if (linkFrom) {
+    for (const n of nodes) {
+      const problem = n.id === linkFrom.id ? null : linkProblem(nodes, linkFrom, n);
+      if (problem) blocked.set(n.id, problem);
+    }
+  }
+  const linkBlocked = linkTo ? blocked.get(linkTo.id) : undefined;
+
+  const scene = (
+    <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
+      {isStarMap ? (
+        <StarMapBackdrop uid={uid} sectors={sectors} />
+      ) : (
+        <>
+          <ClassTreeBackdrop uid={uid} color={accentColor} crest={crest} crestIcon={crestIcon} bottom={classBottom} />
+          <TierBands uid={uid} nodes={placedNodes} />
+        </>
+      )}
+      <g opacity={isEmpty ? 0.3 : 1} pointerEvents={isEmpty ? 'none' : undefined}>
+        {/* 對齊輔助線 */}
+        {guides.x !== undefined && <line x1={guides.x} x2={guides.x} y1={crest.y} y2={classBottom} stroke="#f472b6" strokeDasharray="5 5" />}
+        {guides.y !== undefined && <line x1={0} x2={1000} y1={guides.y} y2={guides.y} stroke="#f472b6" strokeDasharray="5 5" />}
+
+        {rootEdges.map((n) =>
+          renderEdge(isStarMap ? { x: 0, y: 0 } : crest, n, isStarMap ? 64 : CREST_RADIUS, null, !editing && ranks[n.id] > 0, !editing)
+        )}
+        {edgeList.map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from), e.from.id, e.lit, e.open, editing && Boolean(kindLinkProblem(e.from.kind, e.to.kind))))}
+
+        {layoutNodes.map((n) => {
+          const p = posOf(n);
+          return (
+            <TalentNodeView
+              key={n.id}
+              uid={uid}
+              node={n}
+              label={labelOf(n)}
+              iconUrl={iconOf(n)}
+              x={p.x}
+              y={p.y}
+              color={colorOf(n)}
+              state={stateOf(n)}
+              rank={ranks[n.id] || 0}
+              selected={selectedSet.has(n.id)}
+              linkTarget={linkDraft?.targetId === n.id ? (linkBlocked ? 'blocked' : 'ok') : undefined}
+              dimmed={blocked.has(n.id)}
+              loose={editing && isLooseMod(n)}
+              showHandle={editing && selectedNode?.id === n.id}
+              focusable={!editing && !isEmpty}
+            />
+          );
+        })}
+
+        {/* 選中連線的移除鈕 */}
+        {pickedEdge && (
+          <g
+            transform={`translate(${(pickedEdge.from.x + pickedEdge.to.x) / 2} ${(pickedEdge.from.y + pickedEdge.to.y) / 2})`}
+            className="cursor-pointer"
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              removeEdge(selectedEdge!);
+            }}
+          >
+            <circle r={14} fill="#3b0d18" stroke="#fb7185" strokeWidth={1.8} />
+            <path d="M -4.5 -4.5 L 4.5 4.5 M 4.5 -4.5 L -4.5 4.5" stroke="#fecdd3" strokeWidth={2.2} strokeLinecap="round" />
+          </g>
+        )}
+
+        {/* 正在拉的線 */}
+        {linkDraft && linkFrom && (
+          <g pointerEvents="none">
+            <path
+              d={edgePath(linkFrom, linkTo ?? linkDraft.to, getNodeRadius(linkFrom), linkTo ? getNodeRadius(linkTo) : 12, !isStarMap)}
+              fill="none"
+              stroke={linkBlocked ? '#fb7185' : '#34d399'}
+              strokeWidth={3}
+              strokeDasharray="8 7"
+              strokeLinecap="round"
+            />
+            {!linkTo && (
+              <g transform={`translate(${linkDraft.to.x} ${linkDraft.to.y})`}>
+                <circle r={12} fill="#0b1a16" stroke="#34d399" strokeWidth={2} />
+                <path d="M -5 0 H 5 M 0 -5 V 5" stroke="#6ee7b7" strokeWidth={2} strokeLinecap="round" />
+              </g>
+            )}
+          </g>
+        )}
+        {marquee && (
+          <rect
+            x={Math.min(marquee.from.x, marquee.to.x)}
+            y={Math.min(marquee.from.y, marquee.to.y)}
+            width={Math.abs(marquee.to.x - marquee.from.x)}
+            height={Math.abs(marquee.to.y - marquee.from.y)}
+            fill="#22d3ee"
+            fillOpacity={0.08}
+            stroke="#22d3ee"
+            strokeWidth={1.2 / view.k}
+          />
+        )}
+      </g>
+    </g>
+  );
+
+  const iconBtn =
+    'inline-flex size-9 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30';
+  const GhostIcon = paletteGhost ? glyphFor(paletteGhost.kind)! : null;
+
+  // 懸停提示：放在節點右側，空間不夠就換到左側
+  let tooltip: React.ReactNode = null;
+  if (hovered && !editing && !isEmpty) {
+    const r = getNodeRadius(hovered) * view.k;
+    const sx = view.x + hovered.x * view.k;
+    const sy = view.y + hovered.y * view.k;
+    const left = sx + r + 300 > size.w;
+    tooltip = (
+      <div
+        className="pointer-events-none absolute z-10 w-64 rounded-xl border bg-[#0b0e17]/95 p-3.5 shadow-[0_18px_50px_-10px_#000]"
+        style={{
+          left: left ? undefined : sx + r + 16,
+          right: left ? size.w - sx + r + 16 : undefined,
+          top: Math.min(Math.max(10, sy - 50), Math.max(10, size.h - 190)),
+          borderColor: `${colorOf(hovered)}66`,
+        }}
+      >
+        <NodeInfo node={hovered} color={colorOf(hovered)} iconUrl={iconOf(hovered)} rank={ranks[hovered.id] || 0} isStarMap={isStarMap} />
+      </div>
+    );
+  }
+
+  const budget = effectiveTree.budget;
   const content = (
     <div
+      ref={rootRef}
+      tabIndex={-1}
+      onKeyDown={handleKeyDown}
+      data-editing={editing || undefined}
       className={cn(
-        'flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#090b12]/90 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)]',
-        expanded && 'fixed inset-4 z-50 h-[calc(100dvh-2rem)]'
+        'talent-canvas flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#090b12] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)] outline-none',
+        expanded && 'fixed inset-3 z-40'
       )}
     >
-      {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 bg-zinc-950/85 px-4 py-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2">
-            {isStarMap ? (
-              <Compass className="size-4 text-sky-400" />
-            ) : (
-              <Sparkles className="size-4" style={{ color: accentColor }} />
-            )}
-            <h3 className="text-sm font-bold text-zinc-100">{title}</h3>
-          </div>
+      {/* 標題列 */}
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 border-b border-white/10 bg-zinc-950/60 px-4 py-2.5">
+        <div className="flex items-center gap-2.5">
+          {crestIcon ? <img src={crestIcon} alt="" className="size-7 object-contain" /> : <Compass className="size-5 text-sky-400" />}
+          <h3 className="font-serif text-lg font-bold text-zinc-50">{title}</h3>
+        </div>
 
-          {/* 試點 / 編輯 切換 */}
-          <div className="inline-flex rounded-lg border border-zinc-800 bg-zinc-900/90 p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => {
-                setMode('playtest');
-                setTool('select');
-                setLinkSourceId(null);
-              }}
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors',
-                mode === 'playtest'
-                  ? 'bg-sky-500/20 text-sky-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.45)]'
-                  : 'text-zinc-400 hover:text-zinc-200'
+        {!isEmpty && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {/* 點數／星槽 */}
+            <div className="flex items-center gap-2.5 text-sm">
+              <span className="text-zinc-400">{isStarMap ? '星槽' : '天賦點'}</span>
+              {budget <= 30 && (
+                <span className="hidden items-center gap-1 sm:flex" aria-hidden="true">
+                  {Array.from({ length: budget }, (_, i) => (
+                    <span
+                      key={i}
+                      className={cn('size-2 rotate-45 rounded-[1px] transition-colors', i >= usedBudget && 'bg-zinc-700/70')}
+                      style={i < usedBudget ? { backgroundColor: accentColor, boxShadow: `0 0 8px ${accentColor}` } : undefined}
+                    />
+                  ))}
+                </span>
               )}
-            >
-              <Play className="size-3.5" />
-              試點模擬
-            </button>
-            {isEditorMode && (
-              <button
-                type="button"
-                onClick={() => setMode('edit')}
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors',
-                  mode === 'edit'
-                    ? 'bg-amber-500/20 text-amber-200 shadow-[inset_0_0_0_1px_rgba(245,158,11,0.45)]'
-                    : 'text-zinc-400 hover:text-zinc-200'
-                )}
-              >
-                <Pencil className="size-3.5" />
-                編輯設計
-              </button>
-            )}
-          </div>
-
-          {/* 試點預算徽章 */}
-          <div className="flex items-center gap-2 text-xs">
-            <span
-              className={cn(
-                'rounded-md border px-2 py-1 font-mono font-semibold tabular-nums',
-                usedBudget >= effectiveTree.budget
-                  ? 'border-amber-500/40 bg-amber-500/15 text-amber-200'
-                  : 'border-zinc-800 bg-zinc-900/80 text-zinc-200'
-              )}
-            >
-              {isStarMap ? '星槽' : '天賦點'} {usedBudget} / {effectiveTree.budget}
-            </span>
-            {isStarMap && (
-              <span className="rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-1 font-mono text-amber-200 tabular-nums">
-                永久解鎖 {unlockedCount}
+              <span className="font-mono font-semibold text-zinc-100 tabular-nums">
+                {usedBudget}/{budget}
               </span>
+              {isStarMap && <span className="text-xs text-zinc-500">已解鎖 {unlockedCount}</span>}
+            </div>
+
+            {!editing && (
+              <button
+                type="button"
+                onClick={() => setRanks({})}
+                disabled={activeNodes.length === 0}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-1.5 text-sm text-zinc-300 hover:border-zinc-600 hover:text-white disabled:opacity-35"
+              >
+                <RotateCcw className="size-4" />
+                全部洗點
+              </button>
+            )}
+
+            {isEditorMode && (
+              <div className="inline-flex rounded-lg border border-zinc-800 bg-zinc-900 p-0.5 text-sm">
+                {(
+                  [
+                    ['playtest', '試點', Play],
+                    ['edit', '編輯', Pencil],
+                  ] as const
+                ).map(([value, label, Icon]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={mode === value}
+                    onClick={() => {
+                      setMode(value);
+                      setSelectedEdge(null);
+                      setSelectedIds((ids) => ids.slice(0, 1));
+                    }}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-md px-3 py-1 font-medium transition-colors',
+                      mode === value ? 'bg-sky-500 font-semibold text-zinc-950' : 'text-zinc-400 hover:text-zinc-100'
+                    )}
+                  >
+                    <Icon className="size-3.5" />
+                    {label}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
-        </div>
-
-        {/* 右側動作列 */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {mode === 'playtest' ? (
-            <button
-              type="button"
-              onClick={() => {
-                setRanks({});
-                setHintMsg('已重置所有試點。');
-              }}
-              disabled={Object.keys(ranks).length === 0}
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-300 hover:border-zinc-700 hover:text-white disabled:opacity-40"
-            >
-              <RotateCcw className="size-3.5" />
-              全部洗點
-            </button>
-          ) : (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  setTool('select');
-                  setLinkSourceId(null);
-                }}
-                className={cn(
-                  'inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium',
-                  tool === 'select'
-                    ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
-                    : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
-                )}
-              >
-                <MousePointer2 className="size-3.5" />
-                拖曳
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTool(tool === 'link' ? 'select' : 'link');
-                  setLinkSourceId(null);
-                }}
-                className={cn(
-                  'inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium',
-                  tool === 'link'
-                    ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
-                    : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
-                )}
-                title="點擊前置節點，再點目標節點建立或移除連線"
-              >
-                <Link2 className="size-3.5" />
-                連線模式
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const base = selectedNode
-                    ? { x: selectedNode.x + (isStarMap ? 40 : 0), y: selectedNode.y + (isStarMap ? 40 : 110) }
-                    : isStarMap
-                      ? { x: 0, y: -150 }
-                      : { x: 500, y: 120 };
-                  addNodeAt(base.x, base.y, selectedNode?.id ?? null);
-                }}
-                className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/25"
-              >
-                <Plus className="size-3.5" />
-                新增節點
-              </button>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-300">
-                <input
-                  type="checkbox"
-                  checked={snapGrid}
-                  onChange={(e) => setSnapGrid(e.target.checked)}
-                  className="accent-sky-400"
-                />
-                吸附
-              </label>
-              <div className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-1 text-xs text-zinc-400">
-                <span>上限</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={99}
-                  value={effectiveTree.budget}
-                  onChange={(e) =>
-                    onChange({
-                      ...effectiveTree,
-                      budget: Math.max(1, Number(e.target.value) || 1),
-                    })
-                  }
-                  className="w-11 rounded bg-zinc-950 px-1.5 py-0.5 text-center font-mono text-zinc-100 focus:outline-none"
-                />
-              </div>
-              {nodes.length > 0 && (
-                confirmTemplate ? (
-                  <div className="inline-flex items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-xs text-amber-200">
-                    <span>覆蓋為範本？</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onChange(onCreateTemplate());
-                        setRanks({});
-                        setSelectedId(null);
-                        setConfirmTemplate(false);
-                      }}
-                      className="rounded bg-amber-400 px-1.5 py-0.5 font-bold text-zinc-950"
-                    >
-                      確定
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmTemplate(false)}
-                      className="px-1 text-zinc-300 hover:text-white"
-                    >
-                      取消
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmTemplate(true)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-400 hover:border-amber-500/40 hover:text-amber-200"
-                    title="以預設範本重設畫布"
-                  >
-                    <Wand2 className="size-3.5" />
-                    重設範本
-                  </button>
-                )
-              )}
-            </>
-          )}
-
-          {/* 縮放（+/- 按鈕）與全螢幕 */}
-          <div className="ml-1 inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900">
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.max(0.55, Number((z - 0.15).toFixed(2))))}
-              className="inline-flex items-center gap-0.5 px-2 py-1.5 font-mono text-xs font-bold text-zinc-300 hover:text-white"
-              title="縮小畫布"
-              aria-label="縮小畫布"
-            >
-              <ZoomOut className="size-3.5" />
-              <span>−</span>
-            </button>
-            <button
-              type="button"
-              onClick={resetView}
-              className="border-x border-zinc-800 px-2 py-1.5 font-mono text-[0.6875rem] text-zinc-400 hover:text-white"
-              title="重設視角與縮放"
-            >
-              {Math.round(zoom * 100)}%
-            </button>
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.min(1.75, Number((z + 0.15).toFixed(2))))}
-              className="inline-flex items-center gap-0.5 px-2 py-1.5 font-mono text-xs font-bold text-zinc-300 hover:text-white"
-              title="放大畫布"
-              aria-label="放大畫布"
-            >
-              <span>+</span>
-              <ZoomIn className="size-3.5" />
-            </button>
-          </div>
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-400 hover:border-zinc-700 hover:text-white"
-            title={expanded ? '退出全寬檢視' : '全寬放大檢視'}
-          >
-            {expanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
-          </button>
-        </div>
+        )}
       </div>
 
-      {/* 子說明與操作提示條 */}
-      {(subtitle || hintMsg || (mode === 'edit' && tool === 'link')) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 bg-zinc-950/60 px-4 py-1.5 text-xs">
-          <span className="text-zinc-400">
-            {mode === 'edit' && tool === 'link'
-              ? linkSourceId
-                ? `連線模式：已選定前置「${nodeMap.get(linkSourceId)?.name || linkSourceId}」，請點選目標節點建立或取消連線（點空白處取消）。`
-                : '連線模式：請先點擊前置節點，再點選目標節點建立或移除連線。'
-              : mode === 'edit'
-                ? '編輯模式：拖曳節點調整位置、雙擊空白處新增節點、拖曳背景平移，使用右上或右下 +/- 縮放。'
-                : subtitle || '試點模式：左鍵點亮節點、再點或右鍵退回；拖曳背景平移，使用 +/- 按鈕縮放。'}
-          </span>
-          {hintMsg && <span className="font-medium text-sky-300">{hintMsg}</span>}
+      {/* 編輯工具列 */}
+      {editing && !isEmpty && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-white/10 bg-zinc-900/50 px-4 py-2 text-sm">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-xs text-zinc-500">拖進畫布</span>
+            {kindChoices.map((k) => {
+              const Icon = glyphFor(k)!;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  title={`${TALENT_NODE_KIND_META[k].desc}（拖進畫布，或點一下加在中央）`}
+                  {...paletteHandlers(k)}
+                  className="inline-flex cursor-grab touch-none items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-200 select-none hover:border-sky-500/60 hover:text-sky-100 active:cursor-grabbing"
+                >
+                  <Icon className="size-3.5" />
+                  {TALENT_NODE_KIND_META[k].label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="ml-auto flex flex-wrap items-center gap-1">
+            <button type="button" className={iconBtn} onClick={undo} disabled={history.current.past.length === 0} title="復原（Ctrl+Z）" aria-label="復原">
+              <Undo2 className="size-4" />
+            </button>
+            <button type="button" className={iconBtn} onClick={redo} disabled={history.current.future.length === 0} title="重做（Ctrl+Y）" aria-label="重做">
+              <Redo2 className="size-4" />
+            </button>
+            <button
+              type="button"
+              className={cn(iconBtn, snap && 'bg-sky-500/15 text-sky-200')}
+              onClick={() => setSnap((v) => !v)}
+              aria-pressed={snap}
+              title={snap ? '自動對齊：開' : '自動對齊：關'}
+              aria-label="自動對齊"
+            >
+              <Magnet className="size-4" />
+            </button>
+            <button type="button" className={iconBtn} onClick={() => setConfirmTemplate(true)} title="重設成範本" aria-label="重設成範本">
+              <Wand2 className="size-4" />
+            </button>
+            <label className="ml-1.5 inline-flex items-center gap-1.5 text-xs text-zinc-400">
+              {isStarMap ? '星槽上限' : '點數上限'}
+              <input
+                type="number"
+                min={1}
+                max={99}
+                value={budget}
+                onChange={(e) => commitTree({ ...effectiveTree, budget: Math.min(99, Math.max(1, Number(e.target.value) || 1)) }, 'budget')}
+                className="w-14 rounded-md border border-zinc-700 bg-zinc-950 px-1.5 py-1 text-center font-mono text-sm text-zinc-100 focus:border-sky-500 focus:outline-none"
+              />
+            </label>
+          </div>
         </div>
       )}
 
-      {/* 主內容：左側畫布 ＋ 右側檢視／編輯面板 */}
-      <div className={cn('grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[1fr_20rem]', !expanded && 'lg:h-[40rem]')}>
-        {/* SVG 互動畫布 */}
-        <div className="relative min-h-[26rem] overflow-hidden bg-[#070910] select-none">
-          {nodes.length === 0 ? (
-            <div className="flex h-full min-h-[24rem] flex-col items-center justify-center gap-4 p-8 text-center">
-              <div
-                className="flex size-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/80"
-                style={{ boxShadow: `0 0 40px -10px ${accentColor}` }}
-              >
-                {isStarMap ? (
-                  <Compass className="size-8 text-sky-400" />
+      {/* 畫布＋側欄 */}
+      <div
+        className={cn(
+          'grid min-h-0 grid-cols-1',
+          !isEmpty && 'lg:grid-cols-[1fr_19rem]',
+          expanded ? 'flex-1 grid-rows-[minmax(0,1fr)_auto] lg:grid-rows-1' : 'lg:h-[clamp(34rem,calc(100dvh-9rem),58rem)]'
+        )}
+      >
+        <div className={cn('relative min-h-0 overflow-hidden bg-[#070910] select-none', expanded ? 'h-full' : 'h-[68dvh] lg:h-full')}>
+          <svg
+            ref={setSvgEl}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onPointerLeave={() => setHoverId(null)}
+            onDoubleClick={handleDoubleClick}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              const node = nodeMap.get((e.target as Element).closest('[data-node-id]')?.getAttribute('data-node-id') || '');
+              if (node && !editing) refund(node);
+            }}
+            className={cn('block size-full', isEmpty ? undefined : 'cursor-grab touch-none active:cursor-grabbing')}
+          >
+            <defs>
+              <NodeColorDefs uid={uid} colors={colors} />
+            </defs>
+            {scene}
+          </svg>
+
+          {tooltip}
+
+          {isEmpty && (
+            <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(closest-side,rgb(7_9_16/0.9),rgb(7_9_16/0.35))] p-6">
+              <div className="max-w-md text-center">
+                <h4 className="font-serif text-2xl font-bold text-zinc-50">{isStarMap ? '星盤還沒建立' : '天賦樹還沒建立'}</h4>
+                {isEditorMode ? (
+                  <>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                      {isStarMap ? '範本有五個勢力、共 30 個節點。' : '範本有三條路線、共 29 個節點。'}載入後都可以自由修改。
+                    </p>
+                    <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={startTemplate}
+                        className="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-5 py-2.5 text-sm font-bold text-zinc-950 hover:bg-sky-300"
+                      >
+                        <Wand2 className="size-4" />
+                        載入範本
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMode('edit');
+                          addNode(isStarMap ? { x: 0, y: -130 } : { x: 500, y: 80 });
+                        }}
+                        className="inline-flex items-center gap-2 rounded-xl border border-zinc-600 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-zinc-400"
+                      >
+                        <Plus className="size-4" />
+                        從空白開始
+                      </button>
+                    </div>
+                  </>
                 ) : (
-                  <Sparkles className="size-8" style={{ color: accentColor }} />
+                  <p className="mt-2 text-sm text-zinc-400">還在設計中，敬請期待。</p>
                 )}
               </div>
-              <div className="max-w-md space-y-1.5">
-                <h4 className="font-serif text-lg font-bold text-zinc-100">
-                  {isStarMap ? '五象限勢力星盤尚未建立' : '此職業尚未建立天賦樹'}
-                </h4>
-                <p className="text-xs leading-relaxed text-zinc-400">
-                  {isStarMap
-                    ? '一鍵載入五角星盤範本（含 4 勢力＋第五勢力象限、永久解鎖與星槽節點），即可開始自由拖曳、連線與試點。'
-                    : '一鍵載入三線交叉天賦樹範本（含 29 節點、光環 3 選 1、三線 M5 大招 3 選 1 與專屬改造、核心基石 3 選 1），馬上開始調整與試點。'}
-                </p>
-              </div>
-              {isEditorMode ? (
-                <div className="flex flex-wrap justify-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onChange(onCreateTemplate());
-                      setMode('edit');
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-sky-400 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-sky-300"
-                  >
-                    <Wand2 className="size-4" />
-                    {isStarMap ? '載入五象限星盤範本' : '載入三線交叉樹範本'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMode('edit');
-                      addNodeAt(isStarMap ? 0 : 500, isStarMap ? -140 : 90, null);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-200 hover:border-zinc-500"
-                  >
-                    <Plus className="size-4" />
-                    從空白新增第一顆節點
-                  </button>
-                </div>
-              ) : (
-                <p className="text-xs text-zinc-500">請切換為編輯模式以建立節點。</p>
-              )}
             </div>
-          ) : (
-            <svg
-              ref={svgRef}
-              viewBox={viewBox}
-              onPointerDown={handleCanvasPointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              onDoubleClick={handleCanvasDoubleClick}
-              onContextMenu={(e) => e.preventDefault()}
-              className={cn(
-                'h-full w-full touch-none',
-                mode === 'edit' && tool === 'link' ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing'
-              )}
-            >
-              <defs>
-                <filter id="node-glow" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-                <radialGradient id="star-center-glow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.22" />
-                  <stop offset="50%" stopColor="#6366f1" stopOpacity="0.07" />
-                  <stop offset="100%" stopColor="#070910" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-
-              <g transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}>
-                {/* 背景幾何指引 */}
-                {isStarMap ? (
-                  <g pointerEvents="none">
-                    <circle cx={0} cy={0} r={480} fill="url(#star-center-glow)" />
-                    {/* 星空粒子 */}
-                    {STARFIELD.map((s, i) => (
-                      <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#e0f2fe" opacity={s.o} />
-                    ))}
-                    {/* 5 個勢力扇區底色與分割線 */}
-                    {sectors.map((sec, idx) => {
-                      const centerDeg = -90 + idx * 72;
-                      const startDeg = centerDeg - 36;
-                      const endDeg = centerDeg + 36;
-                      const divEnd = polarToXY(startDeg, 470);
-                      const labelPos = polarToXY(centerDeg, 472);
-                      return (
-                        <g key={sec.id}>
-                          <path d={wedgePath(startDeg, endDeg, 465)} fill={sec.color} opacity={0.055} />
-                          <line
-                            x1={0}
-                            y1={0}
-                            x2={divEnd.x}
-                            y2={divEnd.y}
-                            stroke={sec.color}
-                            strokeOpacity={0.22}
-                            strokeWidth={1.2}
-                            strokeDasharray="4 6"
-                          />
-                          <text
-                            x={labelPos.x}
-                            y={labelPos.y}
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            fill={sec.color}
-                            fontSize={16}
-                            fontWeight={700}
-                            letterSpacing="0.1em"
-                            opacity={0.85}
-                          >
-                            {sec.name}
-                          </text>
-                        </g>
-                      );
-                    })}
-                    {/* 同心星軌 */}
-                    {[130, 235, 325, 415].map((r) => (
-                      <circle
-                        key={r}
-                        cx={0}
-                        cy={0}
-                        r={r}
-                        fill="none"
-                        stroke="#94a3b8"
-                        strokeOpacity={0.14}
-                        strokeWidth={1}
-                        strokeDasharray={r === 130 ? undefined : '3 6'}
-                      />
-                    ))}
-                    {/* 中心星核 */}
-                    <circle cx={0} cy={0} r={26} fill="#0b101d" stroke="#38bdf8" strokeOpacity={0.55} strokeWidth={1.8} />
-                    <polygon
-                      points="0,-15 4,-4 15,0 4,4 0,15 -4,4 -15,0 -4,-4"
-                      fill="#38bdf8"
-                      opacity={0.85}
-                    />
-                    {/* 起始星點連向中心星核的微光線 */}
-                    {nodes
-                      .filter((n) => n.prereqIds.length === 0)
-                      .map((n) => (
-                        <line
-                          key={`hub-${n.id}`}
-                          x1={0}
-                          y1={0}
-                          x2={n.x}
-                          y2={n.y}
-                          stroke={getNodeAccent(n)}
-                          strokeWidth={(ranks[n.id] || 0) > 0 ? 2.4 : 1.2}
-                          strokeOpacity={(ranks[n.id] || 0) > 0 ? 0.7 : 0.25}
-                          strokeDasharray={(ranks[n.id] || 0) > 0 ? undefined : '4 4'}
-                        />
-                      ))}
-                  </g>
-                ) : (
-                  <g pointerEvents="none">
-                    {/* 職業三路背景柱與層級線 */}
-                    {LANE_META.map((lane) => (
-                      <g key={lane.id}>
-                        <rect
-                          x={lane.x - 125}
-                          y={24}
-                          width={250}
-                          height={1010}
-                          rx={18}
-                          fill={accentColor}
-                          opacity={lane.id === 'mid' ? 0.03 : 0.045}
-                        />
-                        <text
-                          x={lane.x}
-                          y={44}
-                          textAnchor="middle"
-                          fill={accentColor}
-                          fontSize={13}
-                          fontWeight={600}
-                          opacity={0.6}
-                          letterSpacing="0.2em"
-                        >
-                          {lane.label}
-                        </text>
-                      </g>
-                    ))}
-                    {[
-                      { y: 310, label: '光環層 (3 選 1)' },
-                      { y: 560, label: 'M5 職業大招層 (3 選 1)' },
-                      { y: 695, label: '大招專屬改造' },
-                      { y: 960, label: '核心基石 (3 選 1)' },
-                    ].map((tier) => (
-                      <g key={tier.y}>
-                        <line
-                          x1={35}
-                          y1={tier.y}
-                          x2={965}
-                          y2={tier.y}
-                          stroke="#94a3b8"
-                          strokeOpacity={0.12}
-                          strokeDasharray="4 8"
-                        />
-                        <text
-                          x={44}
-                          y={tier.y - 8}
-                          fill="#64748b"
-                          fontSize={11}
-                          fontWeight={600}
-                        >
-                          {tier.label}
-                        </text>
-                      </g>
-                    ))}
-                  </g>
-                )}
-
-                {/* 節點前置連線 */}
-                <g pointerEvents="none">
-                  {edges.map(({ from, to, lit }) => {
-                    const edgeColor = lit ? getNodeAccent(to) : '#475569';
-                    const isSelectedEdge =
-                      selectedId !== null && (from.id === selectedId || to.id === selectedId);
-                    return (
-                      <g key={`${from.id}->${to.id}`}>
-                        {lit && (
-                          <line
-                            x1={from.x}
-                            y1={from.y}
-                            x2={to.x}
-                            y2={to.y}
-                            stroke={edgeColor}
-                            strokeWidth={6}
-                            strokeOpacity={0.22}
-                            strokeLinecap="round"
-                          />
-                        )}
-                        <line
-                          x1={from.x}
-                          y1={from.y}
-                          x2={to.x}
-                          y2={to.y}
-                          stroke={isSelectedEdge && !lit ? '#38bdf8' : edgeColor}
-                          strokeWidth={lit ? 2.8 : isSelectedEdge ? 2.2 : 1.6}
-                          strokeOpacity={lit ? 0.95 : isSelectedEdge ? 0.75 : 0.4}
-                          strokeLinecap="round"
-                        />
-                      </g>
-                    );
-                  })}
-                </g>
-
-                {/* 節點本體 */}
-                {nodes.map((node) => {
-                  const r = getNodeRadius(node.kind);
-                  const curRank = ranks[node.id] || 0;
-                  const maxR = Math.max(1, node.maxRank || 1);
-                  const active = curRank > 0;
-                  const avail = isNodeAvailable(node);
-                  const selected = selectedId === node.id;
-                  const isLinkSrc = linkSourceId === node.id;
-                  const nodeColor = getNodeAccent(node);
-
-                  const fillColor = active
-                    ? `${nodeColor}36`
-                    : avail || mode === 'edit'
-                      ? '#121623'
-                      : '#0a0c13';
-                  const strokeColor = isLinkSrc
-                    ? '#34d399'
-                    : selected
-                      ? '#ffffff'
-                      : active
-                        ? nodeColor
-                        : avail || mode === 'edit'
-                          ? `${nodeColor}99`
-                          : '#334155';
-
-                  return (
-                    <g
-                      key={node.id}
-                      data-talent-node="true"
-                      transform={`translate(${node.x}, ${node.y})`}
-                      onPointerDown={(e) => handleNodePointerDown(e, node)}
-                      onContextMenu={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        if (mode === 'playtest') handlePlaytestRefund(node);
-                      }}
-                      className="cursor-pointer"
-                    >
-                      {/* 選取／連線起點外圈 */}
-                      {(selected || isLinkSrc) && (
-                        <circle
-                          r={r + 8}
-                          fill="none"
-                          stroke={isLinkSrc ? '#34d399' : '#38bdf8'}
-                          strokeWidth={2}
-                          strokeDasharray="5 4"
-                        />
-                      )}
-
-                      {/* 依節點類型繪製辨識幾何形 */}
-                      {node.kind === 'keystone' ? (
-                        <g filter={active ? 'url(#node-glow)' : undefined}>
-                          <polygon
-                            points={`0,${-r} ${r},0 0,${r} ${-r},0`}
-                            fill={fillColor}
-                            stroke={strokeColor}
-                            strokeWidth={active ? 3 : 2}
-                          />
-                          <polygon
-                            points={`0,${-(r - 7)} ${r - 7},0 0,${r - 7} ${-(r - 7)},0`}
-                            fill="none"
-                            stroke={nodeColor}
-                            strokeOpacity={active ? 0.85 : 0.35}
-                            strokeWidth={1.2}
-                          />
-                        </g>
-                      ) : node.kind === 'ultimate' ? (
-                        <g filter={active ? 'url(#node-glow)' : undefined}>
-                          <polygon
-                            points={`0,${-r} ${(r * 0.87).toFixed(1)},${(-r * 0.5).toFixed(1)} ${(r * 0.87).toFixed(1)},${(r * 0.5).toFixed(1)} 0,${r} ${(-r * 0.87).toFixed(1)},${(r * 0.5).toFixed(1)} ${(-r * 0.87).toFixed(1)},${(-r * 0.5).toFixed(1)}`}
-                            fill={fillColor}
-                            stroke={strokeColor}
-                            strokeWidth={active ? 3 : 2.1}
-                          />
-                          <polygon
-                            points={`0,${-(r - 6)} ${((r - 6) * 0.87).toFixed(1)},${(-(r - 6) * 0.5).toFixed(1)} ${((r - 6) * 0.87).toFixed(1)},${((r - 6) * 0.5).toFixed(1)} 0,${r - 6} ${(-(r - 6) * 0.87).toFixed(1)},${((r - 6) * 0.5).toFixed(1)} ${(-(r - 6) * 0.87).toFixed(1)},${(-(r - 6) * 0.5).toFixed(1)}`}
-                            fill="none"
-                            stroke={nodeColor}
-                            strokeOpacity={active ? 0.9 : 0.4}
-                            strokeWidth={1.2}
-                          />
-                        </g>
-                      ) : node.kind === 'aura' ? (
-                        <g filter={active ? 'url(#node-glow)' : undefined}>
-                          <circle r={r} fill={fillColor} stroke={strokeColor} strokeWidth={active ? 2.8 : 2} />
-                          <circle
-                            r={r - 6}
-                            fill="none"
-                            stroke={nodeColor}
-                            strokeOpacity={active ? 0.9 : 0.4}
-                            strokeWidth={1.2}
-                            strokeDasharray="4 3"
-                          />
-                        </g>
-                      ) : node.kind === 'abilityMod' ? (
-                        <rect
-                          x={-r * 0.86}
-                          y={-r * 0.86}
-                          width={r * 1.72}
-                          height={r * 1.72}
-                          rx={7}
-                          fill={fillColor}
-                          stroke={strokeColor}
-                          strokeWidth={active ? 2.6 : 1.8}
-                          filter={active ? 'url(#node-glow)' : undefined}
-                        />
-                      ) : node.kind === 'unlock' ? (
-                        <polygon
-                          points={`0,${-r} ${r * 0.85},0 0,${r} ${-r * 0.85},0`}
-                          fill={fillColor}
-                          stroke={strokeColor}
-                          strokeWidth={active ? 2.6 : 1.8}
-                          filter={active ? 'url(#node-glow)' : undefined}
-                        />
-                      ) : (
-                        <circle
-                          r={r}
-                          fill={fillColor}
-                          stroke={strokeColor}
-                          strokeWidth={active ? 2.6 : 1.8}
-                          filter={active ? 'url(#node-glow)' : undefined}
-                        />
-                      )}
-
-                      {/* 節點中央簡碼或等級 */}
-                      <text
-                        y={1}
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                        fill={active ? '#ffffff' : avail || mode === 'edit' ? '#cbd5e1' : '#64748b'}
-                        fontSize={node.kind === 'minor' ? 10.5 : 11.5}
-                        fontWeight={700}
-                        pointerEvents="none"
-                      >
-                        {mode === 'playtest' && active
-                          ? maxR > 1
-                            ? `${curRank}/${maxR}`
-                            : '✓'
-                          : TALENT_NODE_KIND_META[node.kind].short}
-                      </text>
-
-                      {/* 星槽耗費小角標（僅 starMap 且 cost > 0） */}
-                      {isStarMap && node.kind === 'starSlot' && (
-                        <g transform={`translate(${r - 3}, ${-r + 3})`} pointerEvents="none">
-                          <circle r={8.5} fill="#090b12" stroke={nodeColor} strokeWidth={1.2} />
-                          <text
-                            y={0.5}
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            fill="#e2e8f0"
-                            fontSize={9.5}
-                            fontWeight={700}
-                          >
-                            {node.cost}
-                          </text>
-                        </g>
-                      )}
-
-                      {/* 節點下方名稱標籤 */}
-                      <text
-                        y={r + 16}
-                        textAnchor="middle"
-                        fill={active ? '#f8fafc' : avail || mode === 'edit' ? '#cbd5e1' : '#64748b'}
-                        fontSize={12}
-                        fontWeight={active || selected ? 700 : 500}
-                        pointerEvents="none"
-                        style={{ textShadow: '0 2px 6px rgba(0,0,0,0.95)' }}
-                      >
-                        {node.name || node.id}
-                      </text>
-                    </g>
-                  );
-                })}
-              </g>
-            </svg>
           )}
 
-          {/* 右下角浮動 +/- 縮放控制 */}
-          {nodes.length > 0 && (
-            <div className="absolute right-3 bottom-3 inline-flex items-center overflow-hidden rounded-lg border border-white/10 bg-zinc-950/90 shadow-lg backdrop-blur">
-              <button
-                type="button"
-                onClick={() => setZoom((z) => Math.max(0.55, Number((z - 0.15).toFixed(2))))}
-                className="flex size-8 items-center justify-center font-mono text-base font-bold text-zinc-200 hover:bg-zinc-800 hover:text-white"
-                title="縮小"
-                aria-label="縮小"
-              >
-                −
+          {/* 提示訊息 */}
+          {(linkBlocked || hintMsg) && (
+            <div role="status" className="pointer-events-none absolute inset-x-0 top-4 flex justify-center px-4">
+              <span className="rounded-full border border-white/15 bg-[#0b0e17]/95 px-4 py-2 text-sm font-medium text-zinc-100 shadow-xl">{linkBlocked || hintMsg}</span>
+            </div>
+          )}
+
+          {/* 右上角：縮放 */}
+          {!isEmpty && (
+            <div className="absolute top-3 right-3 inline-flex items-center gap-0.5 rounded-xl border border-white/10 bg-[#0b0e17]/90 p-1 shadow-lg">
+              <button type="button" className={iconBtn} onClick={() => zoomAt(size.w / 2, size.h / 2, 1 / 1.2)} title="縮小" aria-label="縮小">
+                <Minus className="size-4" />
               </button>
+              <span className="w-11 text-center font-mono text-xs text-zinc-400 tabular-nums">{Math.round(view.k * 100)}%</span>
               <button
                 type="button"
-                onClick={resetView}
-                className="border-x border-white/10 px-2 font-mono text-[0.6875rem] text-zinc-400 hover:bg-zinc-800 hover:text-white"
-                title="重設縮放與視角"
-              >
-                {Math.round(zoom * 100)}%
-              </button>
-              <button
-                type="button"
-                onClick={() => setZoom((z) => Math.min(1.75, Number((z + 0.15).toFixed(2))))}
-                className="flex size-8 items-center justify-center font-mono text-base font-bold text-zinc-200 hover:bg-zinc-800 hover:text-white"
-                title="放大"
+                className={iconBtn}
+                onClick={() => zoomAt(size.w / 2, size.h / 2, 1.2)}
+                title={wheelZooms ? '放大（滾輪也可以）' : '放大（Ctrl＋滾輪也可以）'}
                 aria-label="放大"
               >
-                +
+                <Plus className="size-4" />
               </button>
-            </div>
-          )}
-
-          {/* 左下角圖例 */}
-          {nodes.length > 0 && (
-            <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-2 rounded-lg border border-white/5 bg-zinc-950/80 px-2.5 py-1.5 text-[0.6875rem] text-zinc-400 backdrop-blur">
-              {kindChoices.map((k) => (
-                <span key={k} className="inline-flex items-center gap-1">
-                  <span
-                    className={cn(
-                      'inline-block size-2.5 border border-zinc-400',
-                      k === 'keystone' || k === 'unlock'
-                        ? 'rotate-45'
-                        : k === 'abilityMod'
-                          ? 'rounded-[2px]'
-                          : 'rounded-full'
-                    )}
-                  />
-                  {TALENT_NODE_KIND_META[k].label}
-                </span>
-              ))}
+              <button
+                type="button"
+                className={iconBtn}
+                onClick={() => {
+                  viewTouched.current = false;
+                  fitView();
+                }}
+                title="看全部"
+                aria-label="看全部"
+              >
+                <Scan className="size-4" />
+              </button>
+              <button type="button" className={iconBtn} onClick={toggleExpanded} title={expanded ? '離開全螢幕' : '全螢幕'} aria-label={expanded ? '離開全螢幕' : '全螢幕'}>
+                {expanded ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
+              </button>
             </div>
           )}
         </div>
 
-        {/* 右側檢視／編輯／Build 彙總面板 */}
-        <aside className="flex min-h-0 flex-col border-t border-white/5 bg-zinc-950/80 lg:border-t-0 lg:border-l">
-          {mode === 'edit' && isEditorMode ? (
-            selectedNode ? (
-              <div className="flex-1 space-y-3 overflow-y-auto p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-zinc-500">{selectedNode.id}</span>
-                  <button
-                    type="button"
-                    onClick={() => deleteNode(selectedNode.id)}
-                    className="inline-flex items-center gap-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-1 text-xs text-rose-300 hover:bg-rose-500/20"
-                  >
-                    <Trash2 className="size-3.5" />
-                    刪除
-                  </button>
-                </div>
-
-                <Field label="節點名稱">
-                  <input
-                    className={inputClass}
-                    value={selectedNode.name}
-                    onChange={(e) => updateNode({ ...selectedNode, name: e.target.value })}
-                  />
-                </Field>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <Field label="節點類型">
-                    <select
-                      className={inputClass}
-                      value={selectedNode.kind}
-                      onChange={(e) => {
-                        const kind = e.target.value as TalentNodeKind;
-                        updateNode({
-                          ...selectedNode,
-                          kind,
-                          cost: TALENT_NODE_KIND_META[kind].defaultCost,
-                          exclusiveGroup:
-                            kind === 'aura'
-                              ? 'aura'
-                              : kind === 'ultimate'
-                                ? 'ultimate'
-                                : kind === 'keystone'
-                                  ? 'keystone'
-                                  : selectedNode.exclusiveGroup,
-                        });
-                      }}
-                    >
-                      {kindChoices.map((k) => (
-                        <option key={k} value={k}>
-                          {TALENT_NODE_KIND_META[k].label}
-                        </option>
-                      ))}
-                    </select>
-                  </Field>
-                  <Field label={isStarMap ? '所屬勢力象限' : '所屬天賦線'}>
-                    <select
-                      className={inputClass}
-                      value={selectedNode.group || ''}
-                      onChange={(e) => updateNode({ ...selectedNode, group: e.target.value })}
-                    >
-                      {isStarMap
-                        ? sectors.map((s) => (
-                            <option key={s.id} value={s.id}>
-                              {s.name}
-                            </option>
-                          ))
-                        : LANE_META.map((l) => (
-                            <option key={l.id} value={l.id}>
-                              {l.label}
-                            </option>
-                          ))}
-                    </select>
-                  </Field>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <Field label={isStarMap ? '星槽消耗' : '天賦點消耗'}>
-                    <input
-                      type="number"
-                      min={0}
-                      max={10}
-                      disabled={selectedNode.kind === 'unlock'}
-                      className={cn(inputClass, 'font-mono disabled:opacity-50')}
-                      value={selectedNode.kind === 'unlock' ? 0 : selectedNode.cost}
-                      onChange={(e) =>
-                        updateNode({ ...selectedNode, cost: Math.max(0, Number(e.target.value) || 0) })
-                      }
-                    />
-                  </Field>
-                  <Field label="最大等級">
-                    <input
-                      type="number"
-                      min={1}
-                      max={5}
-                      className={cn(inputClass, 'font-mono')}
-                      value={selectedNode.maxRank}
-                      onChange={(e) =>
-                        updateNode({ ...selectedNode, maxRank: Math.max(1, Number(e.target.value) || 1) })
-                      }
-                    />
-                  </Field>
-                </div>
-
-                {!isStarMap && (
-                  <Field label="互斥群組（同組試點僅能選 1）">
-                    <div className="space-y-1.5">
-                      <input
-                        className={cn(inputClass, 'font-mono text-xs')}
-                        value={selectedNode.exclusiveGroup || ''}
-                        placeholder="留空代表不互斥（如 aura / keystone）"
-                        onChange={(e) =>
-                          updateNode({ ...selectedNode, exclusiveGroup: e.target.value.trim() || undefined })
-                        }
-                      />
-                      <div className="flex flex-wrap gap-1.5 text-[0.6875rem]">
-                        {[
-                          { v: '', l: '無' },
-                          { v: 'aura', l: 'aura (光環)' },
-                          { v: 'ultimate', l: 'ultimate (大招)' },
-                          { v: 'keystone', l: 'keystone (基石)' },
-                        ].map((opt) => (
-                          <button
-                            key={opt.l}
-                            type="button"
-                            onClick={() =>
-                              updateNode({ ...selectedNode, exclusiveGroup: opt.v || undefined })
-                            }
-                            className="rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-zinc-400 hover:border-sky-500/40 hover:text-sky-200"
-                          >
-                            {opt.l}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </Field>
-                )}
-
-                <Field label="設計進度">
-                  <select
-                    className={inputClass}
-                    value={selectedNode.status || '靈感提案'}
-                    onChange={(e) => updateNode({ ...selectedNode, status: e.target.value as DesignStatus })}
-                  >
-                    {DESIGN_STATUS_OPTIONS.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-
-                <Field label="效果說明">
-                  <textarea
-                    rows={3}
-                    className={inputClass}
-                    value={selectedNode.effect}
-                    placeholder="填寫數值或機制觸發條件…"
-                    onChange={(e) => updateNode({ ...selectedNode, effect: e.target.value })}
-                  />
-                </Field>
-
-                <Field label="前置節點（滿足任一即可點亮）">
-                  <div className="flex flex-wrap gap-1.5">
-                    {selectedNode.prereqIds.length === 0 ? (
-                      <span className="text-xs text-zinc-500">無（起始節點，可直接點亮）</span>
-                    ) : (
-                      selectedNode.prereqIds.map((pid) => {
-                        const p = nodeMap.get(pid);
-                        return (
-                          <button
-                            key={pid}
-                            type="button"
-                            onClick={() =>
-                              updateNode({
-                                ...selectedNode,
-                                prereqIds: selectedNode.prereqIds.filter((x) => x !== pid),
-                              })
-                            }
-                            className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-xs text-zinc-200 hover:border-rose-500/50 hover:text-rose-200"
-                            title="點擊移除此連線"
-                          >
-                            {p?.name || pid}
-                            <Unlink className="size-3" />
-                          </button>
-                        );
-                      })
-                    )}
-                  </div>
-                </Field>
-
-                <Field label="備註">
-                  <input
-                    className={inputClass}
-                    value={selectedNode.notes || ''}
-                    onChange={(e) => updateNode({ ...selectedNode, notes: e.target.value })}
-                  />
-                </Field>
-              </div>
+        {!isEmpty && (
+          <aside
+            className={cn(
+              'flex min-h-0 flex-col border-t border-white/10 bg-zinc-950/60 lg:border-t-0 lg:border-l',
+              expanded && 'max-h-[38dvh] lg:max-h-none'
+            )}
+          >
+            {!editing ? (
+              <BuildPanel
+                selected={selectedNode}
+                active={activeNodes}
+                ranks={ranks}
+                isStarMap={isStarMap}
+                colorOf={colorOf}
+                iconOf={iconOf}
+                onSelect={(id) => setSelectedIds([id])}
+                onInvest={invest}
+                onRefund={refund}
+              />
+            ) : selectedNode ? (
+              <NodeEditor
+                key={selectedNode.id}
+                node={selectedNode}
+                nodeMap={nodeMap}
+                kinds={kindChoices}
+                groups={isStarMap ? sectors.map((s) => ({ id: s.id, label: s.name })) : LANE_META.map((l) => ({ id: l.id, label: l.label }))}
+                isStarMap={isStarMap}
+                color={colorOf(selectedNode)}
+                pendingUploads={pendingUploads}
+                focusNameTick={focusNameTick}
+                onQueueUpload={onQueueUpload}
+                onPatch={(patch) => (patch.kind ? changeKind(selectedNode.id, { ...patch, kind: patch.kind }) : patchNode(selectedNode.id, patch))}
+                onDuplicate={() => duplicateNodes([selectedNode.id])}
+                onDelete={() => deleteNodes([selectedNode.id])}
+              />
+            ) : selectedIds.length > 1 ? (
+              <MultiNodeEditor
+                count={selectedIds.length}
+                onArrange={arrange}
+                onDuplicate={() => duplicateNodes(selectedIds)}
+                onDelete={() => deleteNodes(selectedIds)}
+              />
             ) : (
-              <div className="flex flex-1 flex-col items-center justify-center p-6 text-center text-xs text-zinc-500">
-                <Pencil className="mb-2 size-5 text-zinc-600" />
-                點選畫布上任意節點以編輯名稱、類型、效果與前置連線；或雙擊空白處新增節點。
-              </div>
-            )
-          ) : (
-            /* 試點模式右側：選中節點詳情 ＋ 目前 Build 彙總 */
-            <div className="flex min-h-0 flex-1 flex-col divide-y divide-white/5 overflow-y-auto">
-              {/* 選中節點卡片 */}
-              <div className="p-4">
-                {selectedNode ? (
-                  <div className="space-y-2.5">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className="rounded px-1.5 py-0.5 text-[0.6875rem] font-semibold"
-                            style={{
-                              color: getNodeAccent(selectedNode),
-                              backgroundColor: `${getNodeAccent(selectedNode)}22`,
-                            }}
-                          >
-                            {TALENT_NODE_KIND_META[selectedNode.kind].label}
-                          </span>
-                          {selectedNode.exclusiveGroup && (
-                            <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[0.6875rem] text-amber-200">
-                              互斥：{selectedNode.exclusiveGroup}
-                            </span>
-                          )}
-                        </div>
-                        <h4 className="mt-1.5 text-base font-bold text-zinc-50">
-                          {selectedNode.name || selectedNode.id}
-                        </h4>
-                      </div>
-                      {selectedNode.status && <StatusBadge status={selectedNode.status} />}
-                    </div>
-
-                    <p className="text-xs leading-relaxed whitespace-pre-line text-zinc-300">
-                      {selectedNode.effect || '尚未填寫效果說明。'}
-                    </p>
-
-                    <div className="flex items-center justify-between pt-1 text-xs">
-                      <span className="font-mono text-zinc-400">
-                        {selectedNode.kind === 'unlock'
-                          ? '永久解鎖（不佔星槽）'
-                          : `${isStarMap ? '消耗星槽' : '消耗點數'}：${selectedNode.cost} ｜ 等級 ${ranks[selectedNode.id] || 0}/${selectedNode.maxRank}`}
-                      </span>
-                      <div className="flex gap-1.5">
-                        {(ranks[selectedNode.id] || 0) > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => handlePlaytestRefund(selectedNode)}
-                            className="rounded-md border border-zinc-700 bg-zinc-900 px-2 py-1 text-zinc-300 hover:text-white"
-                          >
-                            退回
-                          </button>
-                        )}
-                        {(ranks[selectedNode.id] || 0) < Math.max(1, selectedNode.maxRank || 1) && (
-                          <button
-                            type="button"
-                            onClick={() => handlePlaytestInvest(selectedNode)}
-                            className="inline-flex items-center gap-1 rounded-md bg-sky-500 px-2.5 py-1 font-semibold text-zinc-950 hover:bg-sky-400"
-                          >
-                            <Check className="size-3" />
-                            點亮
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <p className="text-xs text-zinc-500">
-                    點擊任意節點查看效果並試點模擬；右鍵或再次點擊可退回。
-                  </p>
-                )}
-              </div>
-
-              {/* 已啟用 Build 效果清單 */}
-              <div className="flex-1 space-y-2 p-4">
-                <div className="flex items-center justify-between text-xs font-semibold text-zinc-300">
-                  <span>{isStarMap ? '目前啟用星盤效果' : '目前 Build 配點總覽'}</span>
-                  <span className="font-mono text-zinc-500">{activeNodes.length} 項</span>
-                </div>
-                {activeNodes.length === 0 ? (
-                  <p className="rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 p-3 text-xs text-zinc-500">
-                    尚未點亮任何節點。從起始節點開始點擊，即時模擬配裝效果。
-                  </p>
-                ) : (
-                  <ul className="space-y-1.5">
-                    {activeNodes.map(({ node, rank }) => (
-                      <li
-                        key={node.id}
-                        onClick={() => setSelectedId(node.id)}
-                        className="cursor-pointer rounded-lg border border-white/5 bg-zinc-900/70 p-2.5 transition-colors hover:border-sky-500/40"
-                      >
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-semibold text-zinc-100">
-                            {node.name || node.id}
-                            {node.maxRank > 1 && (
-                              <span className="ml-1 font-mono text-sky-300">
-                                ({rank}/{node.maxRank})
-                              </span>
-                            )}
-                          </span>
-                          <span
-                            className="shrink-0 rounded px-1.5 py-0.5 text-[0.625rem] font-semibold"
-                            style={{
-                              color: getNodeAccent(node),
-                              backgroundColor: `${getNodeAccent(node)}20`,
-                            }}
-                          >
-                            {TALENT_NODE_KIND_META[node.kind].short}
-                          </span>
-                        </div>
-                        {node.effect && (
-                          <p className="mt-1 line-clamp-2 text-[0.7rem] leading-relaxed text-zinc-400">
-                            {node.effect}
-                          </p>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          )}
-        </aside>
+              <EditCheatSheet />
+            )}
+          </aside>
+        )}
       </div>
+
+      {paletteGhost && GhostIcon &&
+        createPortal(
+          <span
+            className="pointer-events-none fixed z-50 flex size-12 -translate-1/2 items-center justify-center rounded-full border-2 border-sky-400 bg-zinc-950/90 text-sky-200 shadow-[0_0_24px_-4px_#22d3ee]"
+            style={{ left: paletteGhost.x, top: paletteGhost.y }}
+          >
+            <GhostIcon className="size-6" />
+          </span>,
+          document.body
+        )}
+      <ConfirmDialog
+        open={confirmTemplate}
+        title="重設成範本？"
+        description="目前畫布上的節點會全部換成範本。按錯了可以用復原（Ctrl+Z）救回來。"
+        confirmLabel="重設"
+        onCancel={() => setConfirmTemplate(false)}
+        onConfirm={() => {
+          setConfirmTemplate(false);
+          startTemplate();
+        }}
+      />
     </div>
   );
 
-  if (expanded) {
-    return (
-      <>
-        <div className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm" onClick={() => setExpanded(false)} />
-        {content}
-      </>
-    );
-  }
-  return content;
-}
-
-/** 輔助：由資料庫勢力陣列整理出五象限星盤的 5 個扇區定義 */
-export function buildStarSectors(factions: FactionRecord[]): StarSectorMeta[] {
-  const sorted = [...factions].sort((a, b) => a.sortOrder - b.sortOrder);
-  const list: StarSectorMeta[] = sorted.slice(0, 5).map((f) => ({
-    id: f.id,
-    name: f.name,
-    color: f.accentColor || '#38bdf8',
-  }));
-  while (list.length < 5) {
-    const idx = list.length + 1;
-    list.push({
-      id: `F${idx}`,
-      name: '第五勢力（規劃中）',
-      color: '#22c55e',
-    });
-  }
-  return list;
+  if (!expanded) return content;
+  return createPortal(
+    <>
+      <div className="fixed inset-0 z-40 bg-black/80" />
+      {content}
+    </>,
+    document.body
+  );
 }
