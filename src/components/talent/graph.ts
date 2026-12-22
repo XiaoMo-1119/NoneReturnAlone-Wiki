@@ -38,6 +38,34 @@ export function createsCycle(nodes: TalentNodeDef[], fromId: string, toId: strin
   return false;
 }
 
+/** 路線起點：沒有前置。大招改造一定要掛在大招下，落單時不算起點 */
+export function isRootNode(n: Pick<TalentNodeDef, 'kind' | 'prereqIds'>): boolean {
+  return n.prereqIds.length === 0 && n.kind !== 'abilityMod';
+}
+
+/**
+ * 大招改造的連線規則，違反時回傳原因：
+ * 前面只能是職業大招或另一個大招改造，後面只能再接大招改造。
+ */
+export function kindLinkProblem(from: TalentNodeKind, to: TalentNodeKind): string | null {
+  if (to === 'abilityMod' && from !== 'ultimate' && from !== 'abilityMod') return '大招改造只能接在職業大招後面';
+  if (from === 'abilityMod' && to !== 'abilityMod') return '大招改造後面只能再接大招改造';
+  return null;
+}
+
+/** 從 from 拉線到 to 是否可行，不行時回傳原因 */
+export function linkProblem(nodes: TalentNodeDef[], from: TalentNodeDef, to: TalentNodeDef): string | null {
+  if (to.prereqIds.includes(from.id)) return '這兩個節點已經連過了';
+  return kindLinkProblem(from.kind, to.kind) ?? (createsCycle(nodes, from.id, to.id) ? '這樣會繞成一圈，不能連' : null);
+}
+
+/** 離某個位置最近、可以掛改造的職業大招 */
+export function nearestUltimate(nodes: TalentNodeDef[], at: Point, forId?: string): TalentNodeDef | undefined {
+  return nodes
+    .filter((n) => n.kind === 'ultimate' && n.id !== forId && (!forId || !createsCycle(nodes, n.id, forId)))
+    .sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y))[0];
+}
+
 /** 給定已配點 ranks，清除所有失去根節點連通的孤立節點 */
 export function pruneOrphanedRanks(
   nodes: TalentNodeDef[],
@@ -55,7 +83,7 @@ export function pruneOrphanedRanks(
   const reachable = new Set<string>();
   const queue: string[] = [];
   for (const n of nodes) {
-    if ((ranks[n.id] || 0) > 0 && n.prereqIds.length === 0) {
+    if ((ranks[n.id] || 0) > 0 && isRootNode(n)) {
       reachable.add(n.id);
       queue.push(n.id);
     }

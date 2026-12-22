@@ -22,8 +22,11 @@ import { ConfirmDialog, resolveAssetUrl } from './ui';
 import { ClassTreeBackdrop, StarMapBackdrop, TierBands } from './talent/Backdrops';
 import { BuildPanel, NodeInfo } from './talent/BuildPanel';
 import {
-  createsCycle,
   CREST_RADIUS,
+  isRootNode,
+  kindLinkProblem,
+  linkProblem,
+  nearestUltimate,
   edgePath,
   getNodeRadius,
   LANE_META,
@@ -77,6 +80,8 @@ type Drag =
 
 const clampZoom = (k: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, k));
 const edgeKey = (from: string, to: string) => `${from}→${to}`;
+/** 沒有接到任何大招的大招改造 */
+const isLooseMod = (n: TalentNodeDef) => n.kind === 'abilityMod' && n.prereqIds.length === 0;
 
 export function TalentGraphCanvas({
   tree,
@@ -145,7 +150,7 @@ export function TalentGraphCanvas({
     [layoutNodes, dragPos]
   );
   const crest = useMemo<Point>(() => {
-    const roots = layoutNodes.filter((n) => n.prereqIds.length === 0);
+    const roots = layoutNodes.filter(isRootNode);
     return { x: 500, y: (roots.length ? Math.min(...roots.map((n) => n.y)) : 80) - 155 };
   }, [layoutNodes]);
   const classBottom = useMemo(() => Math.max(300, ...layoutNodes.map((n) => n.y)) + 118, [layoutNodes]);
@@ -279,7 +284,7 @@ export function TalentGraphCanvas({
     };
   }, [nodes, ranks]);
 
-  const isAvailable = (n: TalentNodeDef) => n.prereqIds.length === 0 || n.prereqIds.some((pid) => ranks[pid] > 0);
+  const isAvailable = (n: TalentNodeDef) => isRootNode(n) || n.prereqIds.some((pid) => ranks[pid] > 0);
 
   const refund = (node: TalentNodeDef) => {
     setSelectedIds([node.id]);
@@ -301,6 +306,10 @@ export function TalentGraphCanvas({
       return;
     }
     if (!isAvailable(node)) {
+      if (node.prereqIds.length === 0) {
+        setHintMsg(`「${name}」還沒接到職業大招`);
+        return;
+      }
       const names = node.prereqIds.map((id) => nodeMap.get(id)?.name || id);
       setHintMsg(`要先點亮${names.map((n) => `「${n}」`).join('或')}`);
       return;
@@ -394,6 +403,35 @@ export function TalentGraphCanvas({
       `${id}:${Object.keys(patch).join()}`
     );
 
+  /** 改類型時一併整理連線：不合規則的拿掉，變成大招改造的自動接到最近的大招 */
+  const changeKind = (id: string, patch: Partial<TalentNodeDef> & { kind: TalentNodeKind }) => {
+    const changed = nodes.map((n) => (n.id === id ? { ...n, ...patch } : n));
+    const byId = new Map(changed.map((n) => [n.id, n]));
+    let removed = 0;
+    const next = changed.map((n) => {
+      const kept = n.prereqIds.filter((p) => {
+        const from = byId.get(p);
+        return !from || (n.id !== id && p !== id) || !kindLinkProblem(from.kind, n.kind);
+      });
+      removed += n.prereqIds.length - kept.length;
+      return kept.length === n.prereqIds.length ? n : { ...n, prereqIds: kept };
+    });
+    const self = next.find((n) => n.id === id)!;
+    let attached = '';
+    if (self.kind === 'abilityMod' && self.prereqIds.length === 0) {
+      const ult = nearestUltimate(next, self, id);
+      if (!ult) {
+        setHintMsg('要先有一個職業大招，才能加大招改造');
+        return;
+      }
+      next[next.indexOf(self)] = { ...self, prereqIds: [ult.id] };
+      attached = ult.name || ult.id;
+    }
+    commitNodes(next);
+    const notes = [removed > 0 && `拿掉 ${removed} 條不合規則的連線`, attached && `接到「${attached}」`].filter(Boolean);
+    if (notes.length) setHintMsg(`已${notes.join('，並')}`);
+  };
+
   /** 夾在畫布範圍內；星盤用極座標吸附（星軌＋每 2 度），職業樹用 10 單位方格 */
   const place = (p: Point, snapping = snap): Point => {
     if (isStarMap) {
@@ -427,6 +465,16 @@ export function TalentGraphCanvas({
 
   const addNode = (at: Point, kind: TalentNodeKind = isStarMap ? 'starSlot' : 'minor', fromId?: string) => {
     const p = place(at);
+    let parentId = fromId;
+    if (kind === 'abilityMod' && !parentId) {
+      const ult = nearestUltimate(nodes, p);
+      if (!ult) {
+        setHintMsg('要先有一個職業大招，才能加大招改造');
+        return;
+      }
+      parentId = ult.id;
+      setHintMsg(`已接到最近的「${ult.name || ult.id}」`);
+    }
     const id = newId(new Set(nodes.map((n) => n.id)));
     commitNodes([
       ...nodes,
@@ -439,7 +487,7 @@ export function TalentGraphCanvas({
         exclusiveGroup: ['aura', 'ultimate', 'keystone'].includes(kind) ? kind : undefined,
         cost: TALENT_NODE_KIND_META[kind].defaultCost,
         maxRank: 1,
-        prereqIds: fromId ? [fromId] : [],
+        prereqIds: parentId ? [parentId] : [],
         effect: '',
         status: '靈感提案',
       },
@@ -451,13 +499,17 @@ export function TalentGraphCanvas({
   const deleteNodes = (ids: string[]) => {
     if (ids.length === 0) return;
     const gone = new Set(ids);
-    commitNodes(
-      nodes
-        .filter((n) => !gone.has(n.id))
-        .map((n) => (n.prereqIds.some((p) => gone.has(p)) ? { ...n, prereqIds: n.prereqIds.filter((p) => !gone.has(p)) } : n))
-    );
+    const next = nodes
+      .filter((n) => !gone.has(n.id))
+      .map((n) => (n.prereqIds.some((p) => gone.has(p)) ? { ...n, prereqIds: n.prereqIds.filter((p) => !gone.has(p)) } : n));
+    commitNodes(next);
     setSelectedIds([]);
-    setHintMsg(`已刪除 ${ids.length} 個節點，Ctrl+Z 可以復原`);
+    const loose = next.filter((n) => isLooseMod(n) && !isLooseMod(nodeMap.get(n.id)!)).length;
+    setHintMsg(
+      loose > 0
+        ? `已刪除 ${ids.length} 個節點，有 ${loose} 個大招改造要重新接到大招`
+        : `已刪除 ${ids.length} 個節點，Ctrl+Z 可以復原`
+    );
   };
 
   const duplicateNodes = (ids: string[]) => {
@@ -485,9 +537,10 @@ export function TalentGraphCanvas({
 
   const addEdge = (from: string, to: string) => {
     const target = nodeMap.get(to);
-    if (!target) return;
-    if (target.prereqIds.includes(from)) setHintMsg('這兩個節點已經連過了');
-    else if (createsCycle(nodes, from, to)) setHintMsg('這樣會繞成一圈，不能連');
+    const source = nodeMap.get(from);
+    if (!target || !source) return;
+    const problem = linkProblem(nodes, source, target);
+    if (problem) setHintMsg(problem);
     else commitNodes(nodes.map((n) => (n.id === to ? { ...n, prereqIds: [...n.prereqIds, from] } : n)));
   };
 
@@ -699,7 +752,8 @@ export function TalentGraphCanvas({
       const targetId = hitNode(world, drag.fromId);
       if (targetId) addEdge(drag.fromId, targetId);
       else if (from && drag.moved && Math.hypot(world.x - from.x, world.y - from.y) > getNodeRadius(from) + 36) {
-        addNode(world, undefined, drag.fromId);
+        // 大招改造後面只能再接大招改造，其他節點長出小節點
+        addNode(world, from.kind === 'abilityMod' ? 'abilityMod' : undefined, drag.fromId);
       }
     }
     setDragPos(null);
@@ -808,10 +862,10 @@ export function TalentGraphCanvas({
     editing || isEmpty ? 'edit' : ranks[n.id] > 0 ? 'active' : isAvailable(n) ? 'available' : 'locked';
 
   const drawnMap = isEmpty ? new Map(ghostNodes.map((n) => [n.id, n])) : nodeMap;
-  const rootEdges = layoutNodes.filter((n) => n.prereqIds.length === 0);
+  const rootEdges = layoutNodes.filter(isRootNode);
 
-  const renderEdge = (from: Point, to: TalentNodeDef, fromR: number, fromId: string | null, lit: boolean, open: boolean) => {
-    const color = colorOf(to);
+  const renderEdge = (from: Point, to: TalentNodeDef, fromR: number, fromId: string | null, lit: boolean, open: boolean, broken = false) => {
+    const color = broken ? '#fb7185' : colorOf(to);
     const d = edgePath(from, posOf(to), fromR, getNodeRadius(to), !isStarMap);
     const key = fromId ? edgeKey(fromId, to.id) : `hub-${to.id}`;
     const picked = selectedEdge === key;
@@ -824,10 +878,11 @@ export function TalentGraphCanvas({
         <path
           d={d}
           fill="none"
-          stroke={picked ? '#fb7185' : lit || open || touching ? color : editing || isEmpty ? mixHex(color, '#4a5468', 0.6) : '#46506a'}
+          stroke={picked ? '#fb7185' : lit || open || touching ? color : broken ? color : editing || isEmpty ? mixHex(color, '#4a5468', 0.6) : '#46506a'}
           strokeWidth={lit || picked ? 3 : 2}
           strokeOpacity={lit || picked ? 1 : touching ? 0.95 : open ? 0.55 : editing ? 0.75 : 0.5}
           strokeLinecap="round"
+          strokeDasharray={broken ? '7 7' : undefined}
         />
         {lit && <path d={d} fill="none" stroke="#fff" strokeOpacity={0.85} strokeWidth={1.8} strokeLinecap="round" className="talent-flow" />}
       </g>
@@ -848,6 +903,15 @@ export function TalentGraphCanvas({
   const pickedEdge = selectedEdge && editing ? edgeList.find((e) => edgeKey(e.from.id, e.to.id) === selectedEdge) : undefined;
   const linkFrom = linkDraft ? nodeMap.get(linkDraft.fromId) : undefined;
   const linkTo = linkDraft?.targetId ? nodeMap.get(linkDraft.targetId) : undefined;
+  /** 正在拉線時，不能接的節點與原因 */
+  const blocked = new Map<string, string>();
+  if (linkFrom) {
+    for (const n of nodes) {
+      const problem = n.id === linkFrom.id ? null : linkProblem(nodes, linkFrom, n);
+      if (problem) blocked.set(n.id, problem);
+    }
+  }
+  const linkBlocked = linkTo ? blocked.get(linkTo.id) : undefined;
 
   const scene = (
     <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
@@ -867,7 +931,7 @@ export function TalentGraphCanvas({
         {rootEdges.map((n) =>
           renderEdge(isStarMap ? { x: 0, y: 0 } : crest, n, isStarMap ? 64 : CREST_RADIUS, null, !editing && ranks[n.id] > 0, !editing)
         )}
-        {edgeList.map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from), e.from.id, e.lit, e.open))}
+        {edgeList.map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from), e.from.id, e.lit, e.open, editing && Boolean(kindLinkProblem(e.from.kind, e.to.kind))))}
 
         {layoutNodes.map((n) => {
           const p = posOf(n);
@@ -884,7 +948,9 @@ export function TalentGraphCanvas({
               state={stateOf(n)}
               rank={ranks[n.id] || 0}
               selected={selectedSet.has(n.id)}
-              linkTarget={linkDraft?.targetId === n.id}
+              linkTarget={linkDraft?.targetId === n.id ? (linkBlocked ? 'blocked' : 'ok') : undefined}
+              dimmed={blocked.has(n.id)}
+              loose={editing && isLooseMod(n)}
               showHandle={editing && selectedNode?.id === n.id}
               focusable={!editing && !isEmpty}
             />
@@ -912,7 +978,7 @@ export function TalentGraphCanvas({
             <path
               d={edgePath(linkFrom, linkTo ?? linkDraft.to, getNodeRadius(linkFrom), linkTo ? getNodeRadius(linkTo) : 12, !isStarMap)}
               fill="none"
-              stroke="#34d399"
+              stroke={linkBlocked ? '#fb7185' : '#34d399'}
               strokeWidth={3}
               strokeDasharray="8 7"
               strokeLinecap="round"
@@ -1179,9 +1245,9 @@ export function TalentGraphCanvas({
           )}
 
           {/* 提示訊息 */}
-          {hintMsg && (
+          {(linkBlocked || hintMsg) && (
             <div role="status" className="pointer-events-none absolute inset-x-0 top-4 flex justify-center px-4">
-              <span className="rounded-full border border-white/15 bg-[#0b0e17]/95 px-4 py-2 text-sm font-medium text-zinc-100 shadow-xl">{hintMsg}</span>
+              <span className="rounded-full border border-white/15 bg-[#0b0e17]/95 px-4 py-2 text-sm font-medium text-zinc-100 shadow-xl">{linkBlocked || hintMsg}</span>
             </div>
           )}
 
@@ -1251,7 +1317,7 @@ export function TalentGraphCanvas({
                 pendingUploads={pendingUploads}
                 focusNameTick={focusNameTick}
                 onQueueUpload={onQueueUpload}
-                onPatch={(patch) => patchNode(selectedNode.id, patch)}
+                onPatch={(patch) => (patch.kind ? changeKind(selectedNode.id, { ...patch, kind: patch.kind }) : patchNode(selectedNode.id, patch))}
                 onDuplicate={() => duplicateNodes([selectedNode.id])}
                 onDelete={() => deleteNodes([selectedNode.id])}
               />

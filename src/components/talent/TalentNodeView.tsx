@@ -134,8 +134,12 @@ interface TalentNodeViewProps {
   state: NodeState;
   rank: number;
   selected: boolean;
-  /** 連線拖曳時游標停在此節點上 */
-  linkTarget: boolean;
+  /** 連線拖曳時游標停在此節點上，以及能不能接 */
+  linkTarget?: 'ok' | 'blocked';
+  /** 正在拉線但不能接到這裡 */
+  dimmed: boolean;
+  /** 大招改造還沒接到大招 */
+  loose: boolean;
   /** 顯示拉線把手（編輯模式） */
   showHandle: boolean;
   /** 起點節點可用鍵盤點亮（試點模式） */
@@ -154,6 +158,8 @@ export const TalentNodeView = memo(function TalentNodeView({
   rank,
   selected,
   linkTarget,
+  dimmed,
+  loose,
   showHandle,
   focusable,
 }: TalentNodeViewProps) {
@@ -180,6 +186,7 @@ export const TalentNodeView = memo(function TalentNodeView({
       role={focusable ? 'button' : undefined}
       aria-label={focusable ? label : undefined}
       aria-pressed={focusable ? lit : undefined}
+      opacity={dimmed ? 0.35 : undefined}
     >
       {/* 光暈 */}
       {(lit || state === 'available') && (
@@ -194,12 +201,21 @@ export const TalentNodeView = memo(function TalentNodeView({
       {(selected || linkTarget) && (
         <circle
           r={r + 16}
-          fill={linkTarget ? '#34d39926' : '#22d3ee14'}
-          stroke={linkTarget ? '#34d399' : '#67e8f9'}
+          fill={linkTarget === 'blocked' ? '#fb718526' : linkTarget ? '#34d39926' : '#22d3ee14'}
+          stroke={linkTarget === 'blocked' ? '#fb7185' : linkTarget ? '#34d399' : '#67e8f9'}
           strokeWidth={1.6}
           strokeDasharray={linkTarget ? undefined : '6 5'}
           pointerEvents="none"
         />
+      )}
+
+      {loose && (
+        <g pointerEvents="none">
+          <circle r={r + 8} fill="none" stroke="#fb7185" strokeWidth={1.6} strokeDasharray="5 5" />
+          <text y={-r - 17} textAnchor="middle" fontSize={15} fontWeight={600} fill="#fda4af" stroke="#070910" strokeWidth={5} strokeLinejoin="round" paintOrder="stroke">
+            還沒接到大招
+          </text>
+        </g>
       )}
 
       <g className="talent-body" opacity={locked ? 0.85 : 1}>

@@ -138,7 +138,6 @@ export const StarMapBackdrop = memo(function StarMapBackdrop({ uid, sectors }: {
 const TIER_KINDS: Array<{ kind: TalentNodeKind; label: string; color: string }> = [
   { kind: 'aura', label: '團隊光環', color: '#22d3ee' },
   { kind: 'ultimate', label: '職業大招', color: '#e879f9' },
-  { kind: 'abilityMod', label: '大招改造', color: '#c084fc' },
   { kind: 'keystone', label: '核心基石', color: '#f59e0b' },
 ];
 
@@ -150,6 +149,8 @@ const ZONE_PAD = 112;
 const ZONE_GAP = 220;
 /** 兩層重疊超過這個高度，就不能各自佔滿整排 */
 const MAX_OVERLAP = 30;
+/** 改造離上一個節點超過這個高度，就不算在同一層裡 */
+const MOD_REACH = 180;
 
 /** 把排序好的節點依間距切成一段一段 */
 function splitByGap(nodes: TalentNodeDef[], axis: 'x' | 'y', gap: number): TalentNodeDef[][] {
@@ -171,12 +172,23 @@ function buildTiers(nodes: TalentNodeDef[]) {
   for (const n of nodes) {
     if (n.exclusiveGroup) groupSize.set(n.exclusiveGroup, (groupSize.get(n.exclusiveGroup) || 0) + 1);
   }
-  const extent = (row: TalentNodeDef[]) => ({
-    top: Math.min(...row.map((n) => n.y)) - TIER_PAD,
-    bottom: Math.max(...row.map((n) => n.y)) + TIER_PAD,
-  });
+  /** 大招這一層連同掛在下面的改造一起圍起來 */
+  const withMods = (row: TalentNodeDef[]) => {
+    if (row[0].kind !== 'ultimate') return row;
+    const all = [...row];
+    for (const n of all) {
+      for (const m of nodes) {
+        if (m.kind === 'abilityMod' && m.prereqIds.includes(n.id) && !all.includes(m) && Math.abs(m.y - n.y) <= MOD_REACH) all.push(m);
+      }
+    }
+    return all;
+  };
+  const extent = (row: TalentNodeDef[]) => {
+    const ys = row.map((n) => n.y);
+    return { top: Math.min(...ys) - TIER_PAD, bottom: Math.max(...ys) + TIER_PAD };
+  };
   const rows = TIER_KINDS.flatMap((meta) =>
-    splitByGap(nodes.filter((n) => n.kind === meta.kind), 'y', TIER_GAP).map((row) => ({ ...meta, row, ...extent(row) }))
+    splitByGap(nodes.filter((n) => n.kind === meta.kind), 'y', TIER_GAP).map((row) => ({ ...meta, row, ...extent(withMods(row)) }))
   );
 
   const bands = [];
@@ -197,7 +209,7 @@ function buildTiers(nodes: TalentNodeDef[]) {
   return { bands, zones };
 }
 
-/** 層級帶（光環／大招／改造／基石），拖曳節點時即時跟著移動 */
+/** 層級帶（光環／大招／基石，改造併在大招裡），拖曳節點時即時跟著移動 */
 export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] }) {
   const { bands, zones } = useMemo(() => buildTiers(nodes), [nodes]);
   return (
