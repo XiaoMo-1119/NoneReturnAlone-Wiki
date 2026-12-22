@@ -111,7 +111,8 @@ export function RosterPage({
   isEditorMode: boolean;
   initialFactionFilter: string;
   pendingUploads: Map<string, PendingBinaryUpload>;
-  onSelectCharacter: (id: string) => void;
+  /** visibleIds：目前篩選後的順序，讓彈窗的上一位／下一位跟著走 */
+  onSelectCharacter: (id: string, visibleIds?: string[]) => void;
   onAddCharacter: (char: CharacterRecord) => void;
   onUpdateCharacter: (char: CharacterRecord) => boolean;
   onDeleteCharacter: (id: string) => void;
@@ -499,7 +500,7 @@ export function RosterPage({
                   handleDropOnCard(char.id);
                 }}
                 onClick={() => {
-                  if (!reorderMode) onSelectCharacter(char.id);
+                  if (!reorderMode) onSelectCharacter(char.id, filtered.map((c) => c.id));
                 }}
                 style={{ '--accent': accent, animationDelay: `${Math.min(idx, 12) * 35}ms` } as React.CSSProperties}
                 className={cn(

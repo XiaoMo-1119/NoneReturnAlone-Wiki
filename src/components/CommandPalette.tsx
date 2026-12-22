@@ -111,6 +111,7 @@ export function CommandPalette({
 
   return (
     <div
+      data-top-layer
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 p-4 pt-[12vh] backdrop-blur-sm"
       role="dialog"
       aria-modal="true"

@@ -419,7 +419,7 @@ export interface ClassRecord {
   passive?: ClassPassive;
   /** 技能庫（Q / E 小技能池，可新增／刪除） */
   skills?: ClassSkill[];
-  /** 此職業專屬的《暗潮》式三路交叉天賦樹 */
+  /** 此職業專屬的三路交叉天賦樹 */
   talentTree?: TalentTreeDef;
 }
 
@@ -464,6 +464,8 @@ export interface TalentNodeDef {
   /** 前置節點 ID（空陣列表示起點；任一前置點亮即可解鎖，支援交叉匯聚） */
   prereqIds: string[];
   effect: string;
+  /** 圖示：`glyph:<內建圖示>` 或圖片路徑；留空用該類型的預設圖示 */
+  icon?: string;
   notes?: string;
   status?: DesignStatus;
 }
@@ -475,7 +477,7 @@ export interface TalentTreeDef {
   nodes: TalentNodeDef[];
 }
 
-/** 產生《暗潮》式三線交叉職業天賦樹骨架範本（含左中右三線 M5 大招 3 選 1 與專屬改造，共 29 節點、預算 16 點） */
+/** 產生三線交叉職業天賦樹骨架範本（含左中右三線 M5 大招 3 選 1 與專屬改造，共 29 節點、預算 16 點） */
 export function createClassTreeTemplate(classId: Exclude<ClassType, ''>): TalentTreeDef {
   const prefix = classId.slice(0, 3).toUpperCase();
   const n = (
@@ -503,7 +505,17 @@ export function createClassTreeTemplate(classId: Exclude<ClassType, ''>): Talent
     status: '靈感提案',
   });
 
-  return {
+  const icons: Record<string, string> = {
+    L1: 'shield', M1: 'footprints', R1: 'sword',
+    L2: 'battery', LM2: 'wind', MR2: 'eye', R2: 'crosshair',
+    A1: 'shieldcheck', A2: 'users', A3: 'swords',
+    L4: 'heart', M4A: 'orbit', M4B: 'hourglass', R4: 'axe',
+    U1: 'mountain', U2: 'wand', U3: 'flame',
+    L7: 'anchor', M7: 'sparkles', R7: 'target',
+    K1: 'crown', K2: 'gem', K3: 'skull',
+  };
+
+  const tree: TalentTreeDef = {
     layout: 'classTree',
     budget: 16,
     nodes: [
@@ -553,9 +565,16 @@ export function createClassTreeTemplate(classId: Exclude<ClassType, ''>): Talent
       n('K3', '核心基石：極限', 'keystone', 800, 960, 'right', [`${prefix}-M7`, `${prefix}-R7`], '流派核心循環基石 C（3 選 1）', 'keystone'),
     ],
   };
+  return {
+    ...tree,
+    nodes: tree.nodes.map((node) => {
+      const icon = icons[node.id.slice(prefix.length + 1)];
+      return icon ? { ...node, icon: `glyph:${icon}` } : node;
+    }),
+  };
 }
 
-/** 產生《夢之形》式五象限勢力星盤範本（5 勢力 × 永久解鎖＋星槽星群，星槽上限 6） */
+/** 產生五象限勢力星盤範本（5 勢力 × 永久解鎖＋星槽星群，星槽上限 6） */
 export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef {
   const sorted = [...factions].sort((a, b) => a.sortOrder - b.sortOrder);
   const sectors: Array<{ id: string; name: string }> = [
@@ -584,6 +603,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
     nodes.push(
       {
         id: `STAR-${sec.id}-U1`,
+        icon: 'glyph:flag',
         name: `${sec.name}・勢力信物`,
         kind: 'unlock',
         x: p1.x,
@@ -597,6 +617,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
       },
       {
         id: `STAR-${sec.id}-S1`,
+        icon: 'glyph:package',
         name: `${sec.name}・遠征支援 I`,
         kind: 'starSlot',
         x: p2L.x,
@@ -610,6 +631,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
       },
       {
         id: `STAR-${sec.id}-U2`,
+        icon: 'glyph:swords',
         name: `${sec.name}・勢力軍械庫`,
         kind: 'unlock',
         x: p2R.x,
@@ -623,6 +645,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
       },
       {
         id: `STAR-${sec.id}-S2`,
+        icon: 'glyph:dices',
         name: `${sec.name}・戰術星紋`,
         kind: 'starSlot',
         x: p3.x,
@@ -636,6 +659,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
       },
       {
         id: `STAR-${sec.id}-S3`,
+        icon: 'glyph:sparkles',
         name: `${sec.name}・高階星輝 A`,
         kind: 'starSlot',
         x: p4L.x,
@@ -649,6 +673,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
       },
       {
         id: `STAR-${sec.id}-U3`,
+        icon: 'glyph:ban',
         name: `${sec.name}・卡池排除許可`,
         kind: 'unlock',
         x: p4R.x,

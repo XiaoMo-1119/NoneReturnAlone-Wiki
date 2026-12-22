@@ -302,16 +302,18 @@ export function ClassesPage({
           )}
         </div>
 
-        {/* 職業專屬天賦樹（精簡版《暗潮》三路交叉樹） */}
+        {/* 職業專屬天賦樹（三路交叉樹） */}
         <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
           <TalentGraphCanvas
             key={current}
             tree={rec.talentTree}
             layout="classTree"
             accentColor={meta.color}
-            title={`${meta.zh}・職業天賦樹`}
-            subtitle="試點模式：左鍵點亮節點、右鍵／再點退回，自動驗證前置連線、點數上限與光環／大招／基石 3 選 1 互斥（切換大招自動退回舊大招專屬改造）。"
+            title={`${meta.zh}天賦樹`}
+            crestIcon={`./images/classes/${current}.png`}
             isEditorMode={isEditorMode}
+            pendingUploads={pendingUploads}
+            onQueueUpload={onQueueUpload}
             onCreateTemplate={() => createClassTreeTemplate(current)}
             onChange={(nextTree) => onUpdateClass({ ...rec, talentTree: nextTree })}
           />
