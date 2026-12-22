@@ -7,11 +7,13 @@ import {
   Pencil,
   Plus,
   ScrollText,
+  ShieldHalf,
   Signal,
   Skull,
   Sword,
   Swords,
   Target,
+  Timer,
   Trash2,
   X,
 } from 'lucide-react';
@@ -28,7 +30,13 @@ import {
   ENEMY_RANGE_META,
   ENEMY_RANGES,
   ENEMY_TIER_META,
+  ENEMY_TIER_RESIST,
   ENEMY_TIERS,
+  IMPACT_LEVELS,
+  IMPACT_META,
+  STAGGER_RESIST_META,
+  STAGGER_RESULT_META,
+  staggerResult,
   type DesignStatus,
   type EnemyDef,
   type EnemyMechanic,
@@ -38,6 +46,7 @@ import {
 import { ClassIcon } from './ClassIcon';
 import { DetailModal } from './DetailModal';
 import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, nextSerialId, SectionTitle } from './DetailParts';
+import { LevelPicker } from './ImpactLevel';
 import { StatTile } from './StatTile';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 
@@ -344,6 +353,38 @@ function EnemyDetail({
         </section>
 
         <section>
+          <SectionTitle icon={ShieldHalf} note="衝擊等級比抗衝擊高才會踉蹌">
+            受擊反應
+          </SectionTitle>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-[1fr_1fr_3fr]">
+            <StatTile
+              label="抗衝擊等級"
+              value={e.staggerResist?.toString()}
+              unit={e.staggerResist === undefined ? '' : STAGGER_RESIST_META[e.staggerResist].label}
+              icon={ShieldHalf}
+              color="#a78bfa"
+            />
+            <StatTile label="踉蹌保護冷卻" value={e.staggerImmune} unit="秒" icon={Timer} color="#38bdf8" />
+            <dl className="col-span-2 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-800 bg-zinc-800/70 sm:grid-cols-4 lg:col-span-1">
+              {IMPACT_LEVELS.map((lv) => {
+                const result = e.staggerResist === undefined ? undefined : STAGGER_RESULT_META[staggerResult(lv, e.staggerResist)];
+                return (
+                  <div key={lv} title={IMPACT_META[lv].example} className="flex flex-col justify-center bg-zinc-950 px-3 py-2.5 text-center">
+                    <dt className="text-xs whitespace-nowrap text-zinc-400">
+                      <span className="mr-1 font-mono font-bold">{lv}</span>
+                      {IMPACT_META[lv].label}
+                    </dt>
+                    <dd className={cn('mt-0.5 text-sm font-semibold', !result && 'text-zinc-600')} style={result && { color: result.color }} title={result?.desc}>
+                      {result?.label ?? '—'}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
+        </section>
+
+        <section>
           <SectionTitle icon={Target} note="1 是正常，越高越容易被牠盯上">
             對各職業的仇恨倍率
           </SectionTitle>
@@ -454,6 +495,12 @@ function EnemyEditor({
   const setMechanic = (id: string, patch: Partial<EnemyMechanic>) =>
     set({ mechanics: draft.mechanics.map((m) => (m.id === id ? { ...m, ...patch } : m)) });
 
+  // 沒有手動改過抗衝擊等級時，換層級會一起帶入預設值
+  const setTier = (tier: EnemyTier) => {
+    const auto = draft.staggerResist === undefined || draft.staggerResist === ENEMY_TIER_RESIST[draft.tier];
+    set({ tier, ...(auto && { staggerResist: ENEMY_TIER_RESIST[tier] }) });
+  };
+
   const stats: { key: 'hp' | 'damage' | 'moveSpeed' | 'weakPointMultiplier'; label: string; placeholder: string }[] = [
     { key: 'hp', label: '生命', placeholder: '例如 120' },
     { key: 'damage', label: '傷害', placeholder: '例如 15' },
@@ -501,7 +548,7 @@ function EnemyEditor({
                   type="button"
                   aria-pressed={on}
                   title={meta.desc}
-                  onClick={() => set({ tier: t })}
+                  onClick={() => setTier(t)}
                   style={on ? { color: meta.color, backgroundColor: `${meta.color}22`, borderColor: `${meta.color}aa` } : undefined}
                   className={cn(
                     'rounded-lg border px-2.5 py-1.5 text-sm transition-colors',
@@ -568,6 +615,19 @@ function EnemyEditor({
               <input className={inputClass} value={draft[s.key]} placeholder={s.placeholder} onChange={(e) => set({ [s.key]: e.target.value })} />
             </Field>
           ))}
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[3fr_1fr]">
+          <LevelPicker
+            label="抗衝擊等級"
+            hint="衝擊等級比它高才會踉蹌"
+            metas={STAGGER_RESIST_META}
+            value={draft.staggerResist}
+            onChange={(staggerResist) => set({ staggerResist })}
+          />
+          <Field label="踉蹌保護冷卻（秒）" className="flex flex-col">
+            <input className={cn(inputClass, 'flex-1')} value={draft.staggerImmune || ''} placeholder="例如 3" onChange={(e) => set({ staggerImmune: e.target.value })} />
+          </Field>
         </div>
 
         <Field label="弱點" hint="部位、怎麼打得到、打中會怎樣">

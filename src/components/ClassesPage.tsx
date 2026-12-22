@@ -9,6 +9,7 @@ import {
   emptyClassRecord,
   emptyClassSkill,
   emptyClassStats,
+  IMPACT_META,
   type ClassPassive,
   type ClassSkill,
   type ClassStats,
@@ -18,6 +19,7 @@ import {
   type WeaponDef,
 } from '../types/schema';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
+import { LevelPicker } from './ImpactLevel';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
@@ -300,6 +302,7 @@ export function ClassesPage({
                       <>
                         <StatTile label="技能消耗" value={k.cost} unit="" color={meta.color} />
                         <StatTile label="冷卻時間" value={k.cooldown} unit="秒" color={meta.color} />
+                        <StatTile label="衝擊等級" value={k.impact?.toString()} unit={k.impact === undefined ? '' : IMPACT_META[k.impact].label} color={meta.color} />
                       </>
                     }
                     description={k.description}
@@ -583,6 +586,13 @@ export function ClassesPage({
                 </Field>
               </div>
             </div>
+            <LevelPicker
+              label="衝擊等級"
+              hint="能不能把敵人打到踉蹌"
+              metas={IMPACT_META}
+              value={skillDraft.skill.impact}
+              onChange={(impact) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, impact } })}
+            />
             <Field label="效果">
               <textarea
                 rows={4}
@@ -631,13 +641,13 @@ function AbilityRow({
     <div
       className={cn(
         'grid gap-3',
-        middle ? 'grid-cols-[5.5rem_1fr_1fr] sm:grid-cols-[6.5rem_7rem_7rem_1fr]' : 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
+        middle ? 'grid-cols-3 sm:grid-cols-[6.5rem_1fr_1fr_1fr] lg:grid-cols-[6.5rem_7rem_7rem_7.5rem_1fr]' : 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
       )}
     >
       <div
         className={cn(
           'flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70',
-          middle && 'row-span-2 sm:row-span-1'
+          middle && 'self-start max-sm:-order-2 sm:row-span-2 lg:row-span-1'
         )}
       >
         {iconSrc ? (
@@ -647,7 +657,7 @@ function AbilityRow({
         )}
       </div>
       {middle}
-      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'col-span-2 sm:col-span-1')}>
+      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'col-span-2 max-sm:-order-1 sm:col-span-3 lg:col-span-1')}>
         <div className="text-[0.6875rem] text-zinc-500">{descriptionLabel}</div>
         <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
           {description || '—'}
