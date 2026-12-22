@@ -9,6 +9,8 @@ import {
   DESIGN_STATUS_OPTIONS,
   emptyWeaponDef,
   IMPACT_META,
+  isVariantEmpty,
+  resolveWeaponInput,
   type ClassType,
   type DesignStatus,
   type FactionRecord,
@@ -20,6 +22,8 @@ import { DetailModal } from './DetailModal';
 import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, nextSerialId, SectionTitle } from './DetailParts';
 import { buildStarSectors } from './talent/graph';
 import { LevelPicker } from './ImpactLevel';
+import { VariantEditor, VariantTabs } from './WeaponVariants';
+import { FactionGlyph } from './FactionGlyph';
 import { TalentGraphCanvas } from './TalentGraphCanvas';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 
@@ -76,7 +80,7 @@ export function WeaponsPage({
       <PageHeader
         eyebrow="Weapons"
         title="武器"
-        description="每把武器定義武器層的四個操作，並有自己的專精樹。專精滿級 10 級，全職業共用。"
+        description="每把武器有基本版與五個勢力變體，並有自己的專精樹。專精滿級 10 級，全職業共用。"
         actions={
           isEditorMode && (
             <button
@@ -307,6 +311,16 @@ function WeaponCard({
         </div>
         {w.summary && <p className="mt-2 line-clamp-2 text-pretty text-sm text-zinc-300">{w.summary}</p>}
         <WeaponClassBadges classes={w.classes} />
+        {Boolean(w.variants?.length) && (
+          <div className="mt-2.5 flex items-center gap-1.5 text-xs text-zinc-500">
+            變體
+            {w.variants?.map((v) => (
+              <span key={v.id} title={v.name}>
+                <FactionGlyph factionId={v.id} className="size-5" />
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   );
@@ -351,7 +365,15 @@ function WeaponDetail({
   onClose: () => void;
 }) {
   const sectors = useMemo(() => buildStarSectors(factions), [factions]);
+  const orderedFactions = useMemo(() => [...factions].sort((a, b) => a.sortOrder - b.sortOrder), [factions]);
+  const [factionId, setFactionId] = useState('');
+  const [editingVariant, setEditingVariant] = useState(false);
+  const faction = orderedFactions.find((f) => f.id === factionId);
+  const variant = faction && w.variants?.find((v) => v.id === faction.id);
+  const accent = faction?.accentColor || '#38bdf8';
   const name = w.name || '未命名武器';
+  const images = variant?.images.length ? variant.images : w.images;
+  const summary = variant?.summary || w.summary;
   return (
     <DetailModal
       label={`武器：${name}`}
@@ -365,11 +387,33 @@ function WeaponDetail({
     >
       <DetailHeader name={name} id={w.id} status={w.status} noun="把武器" onEdit={onEdit} onPrev={onPrev} onNext={onNext} onClose={onClose} />
       <div className="space-y-7 py-5">
+        <VariantTabs weapon={w} factions={orderedFactions} selected={faction?.id ?? ''} onSelect={setFactionId} />
+
         <div className="flex flex-col gap-5 sm:flex-row">
-          <DetailImages key={w.id} paths={w.images} alt={name} pendingUploads={pendingUploads} fallback={Swords} />
+          <DetailImages key={`${w.id}-${faction?.id ?? ''}`} paths={images} alt={variant?.name || name} pendingUploads={pendingUploads} fallback={Swords} />
           <div className="min-w-0 flex-1">
-            <p className={cn('text-pretty text-base leading-relaxed', w.summary ? 'text-zinc-200' : 'text-zinc-600')}>
-              {w.summary || '尚無武器風格簡介'}
+            {faction && (
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className={cn('font-serif text-xl font-bold', !variant && 'text-zinc-500')} style={variant && { color: accent }}>
+                    {variant ? variant.name || '未命名變體' : `${faction.name}變體尚未設計`}
+                  </h3>
+                  {variant && <StatusBadge status={variant.status} />}
+                </div>
+                {isEditorMode && (
+                  <button
+                    type="button"
+                    onClick={() => setEditingVariant(true)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-sm text-zinc-200 hover:border-sky-500/60 hover:text-sky-200"
+                  >
+                    {variant ? <Pencil className="size-4" /> : <Plus className="size-4" />}
+                    {variant ? '編輯變體' : '設計變體'}
+                  </button>
+                )}
+              </div>
+            )}
+            <p className={cn('text-pretty text-base leading-relaxed', summary ? 'text-zinc-200' : 'text-zinc-600')}>
+              {summary || '尚無武器風格簡介'}
             </p>
             <WeaponClassBadges classes={w.classes} />
             {w.notes && (
@@ -382,13 +426,22 @@ function WeaponDetail({
         </div>
 
         <section>
-          <SectionTitle icon={Keyboard}>武器操作</SectionTitle>
+          <SectionTitle icon={Keyboard} note={variant && '亮框是這個變體改變的操作，其餘同基本版'}>
+            武器操作
+          </SectionTitle>
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
             {WEAPON_INPUTS.map((row) => {
-              const val = w[row.key];
-              const impact = w.impact?.[row.key];
+              const { text: val, impact, changed } = resolveWeaponInput(w, variant, row.key);
               return (
-                <div key={row.key} className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 sm:max-xl:last:col-span-2">
+                <div
+                  key={row.key}
+                  data-changed={changed || undefined}
+                  style={changed ? { borderColor: `${accent}99`, backgroundColor: `${accent}12` } : undefined}
+                  className={cn(
+                    'flex flex-col rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 sm:max-xl:last:col-span-2',
+                    variant && !changed && 'opacity-55'
+                  )}
+                >
                   <dt className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-sm font-semibold text-zinc-200">{row.label}</span>
                     <span className="flex flex-wrap gap-1">
@@ -433,6 +486,25 @@ function WeaponDetail({
           onCreateTemplate={() => createWeaponTreeTemplate(w.id, factions)}
           onChange={(masteryTree) => onUpdateWeapon({ ...w, masteryTree })}
         />
+
+        {editingVariant && faction && (
+          <VariantEditor
+            weapon={w}
+            faction={faction}
+            pendingUploads={pendingUploads}
+            onQueueUpload={onQueueUpload}
+            onCancel={() => setEditingVariant(false)}
+            onSave={(next) => {
+              const byId = new Map((w.variants ?? []).map((v) => [v.id, v]));
+              if (isVariantEmpty(next)) byId.delete(next.id);
+              else byId.set(next.id, next);
+              // 依勢力順序存放，兩個人各自新增時也不會亂掉
+              const rank = (id: string) => orderedFactions.findIndex((f) => f.id === id);
+              onUpdateWeapon({ ...w, variants: [...byId.values()].sort((a, b) => rank(a.id) - rank(b.id)) });
+              setEditingVariant(false);
+            }}
+          />
+        )}
       </div>
     </DetailModal>
   );

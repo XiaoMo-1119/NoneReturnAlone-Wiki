@@ -17,6 +17,7 @@ import {
   type FactionRecord,
   type TalentTreeDef,
   type TalentTreeLayout,
+  type VariantInputKey,
   type WeaponDef,
   getWeaponImages,
 } from '../types/schema';
@@ -258,7 +259,7 @@ function impactNote(v: ImpactLevel | undefined): string {
 }
 
 /** 武器一覽（weapons.md，也收進 llms-full.txt） */
-export function renderWeaponsMarkdown(weapons: WeaponDef[]): string {
+export function renderWeaponsMarkdown(weapons: WeaponDef[], factions: FactionRecord[]): string {
   if (weapons.length === 0) return '';
   const lines: string[] = ['# 武器（Weapons）', ''];
   for (const w of weapons) {
@@ -270,6 +271,18 @@ export function renderWeaponsMarkdown(weapons: WeaponDef[]): string {
     lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}${impactNote(w.impact?.secondaryAction)}`);
     lines.push(`- **武器機制（R）**：${val(w.weaponMechanism)}${impactNote(w.impact?.weaponMechanism)}`);
     lines.push(`- **武器技能（Mouse 4 / C）**：${val(w.weaponSkill)}${impactNote(w.impact?.weaponSkill)}`);
+    for (const v of w.variants || []) {
+      const input = (label: string, key: VariantInputKey) =>
+        (v[key] || v.impact?.[key] !== undefined) && `${label}：${v[key] || '同基本版'}${impactNote(v.impact?.[key])}`;
+      const changes = [
+        v.summary,
+        input('RMB', 'secondaryAction'),
+        input('R', 'weaponMechanism'),
+        input('Mouse 4 / C', 'weaponSkill'),
+      ].filter(Boolean);
+      const faction = factions.find((f) => f.id === v.id)?.name || v.id;
+      lines.push(`- **變體・${faction}｜${val(v.name)}** [${val(v.status)}]（沒列出的操作同基本版）：${changes.join(' ｜ ') || '—'}`);
+    }
     if (w.notes) lines.push(`- **備註**：${w.notes}`);
     lines.push('', ...renderTalentTreeLines(`${val(w.name)}・專精樹`, w.masteryTree, '###'));
   }
@@ -325,7 +338,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   }
   const factionsMd = renderFactionMarkdown(db.factions, db.heroes);
 
-  const weaponsMd = renderWeaponsMarkdown(db.weapons || []);
+  const weaponsMd = renderWeaponsMarkdown(db.weapons || [], db.factions);
   const enemiesMd = renderEnemiesMarkdown(db.enemies || []);
   if (weaponsMd) files.push({ path: 'weapons.md', content: weaponsMd });
   if (enemiesMd) files.push({ path: 'enemies.md', content: enemiesMd });
