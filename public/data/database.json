@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-22T14:31:15.944Z",
+    "updatedAt": "2026-12-22T15:03:43.345Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -3368,7 +3368,7 @@
         "stamina": "200",
         "staminaRegen": "60",
         "sprintSpeed": "6.0",
-        "uniqueResource": "決心",
+        "uniqueResource": "堅毅",
         "resourceIcon": "",
         "resourceMax": "5",
         "resourceRule": "成功格擋攻擊、屏障吸收傷害或替隊友分擔傷害時，獲得 1 層堅毅。每 0.8 秒最多獲得 1 層。停止觸發 5 秒後，每 2 秒失去 1 層。",
@@ -3424,7 +3424,25 @@
         "name": "殘響",
         "icon": "",
         "description": "小技能施放後，3秒內可再按下同一技能，消耗1層心流打出技能派生。"
-      }
+      },
+      "skills": [
+        {
+          "id": "skill-mxyte0i1prsg",
+          "name": "強襲",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "8",
+          "description": "向前突刺 8 公尺，穿過所有敵人。\n\n派生：折返斬，沿原路刺回來。"
+        },
+        {
+          "id": "skill-mxytg0cgka8w",
+          "name": "迴身斬",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "12",
+          "description": "旋身橫掃前方圓形範圍 3.5 公尺。\n\n派生：再轉一圈，範圍更大並踉蹌擊倒普通敵人。"
+        }
+      ]
     },
     {
       "id": "Predator",
@@ -3446,7 +3464,33 @@
         "name": "影襲",
         "icon": "",
         "description": "蓄力重擊會用掉全部獵印，每格讓這一擊傷害 +40%。滿格時，蓄力時間減半。"
-      }
+      },
+      "skills": [
+        {
+          "id": "skill-mxytl3oojfer",
+          "name": "影步",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "10",
+          "description": "瞬移到準心指到的敵人背後（12 公尺內），獲得 1 格獵印。"
+        },
+        {
+          "id": "skill-mxytmysfs4wo",
+          "name": "匿蹤",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "18",
+          "description": "隱身 3 秒，敵人會丟失目標。期間衝刺和閃避獲得的獵印加倍，攻擊後現身。"
+        },
+        {
+          "id": "skill-mxytojkc0yyx",
+          "name": "飛刃",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "6",
+          "description": "投出飛刃，射程 20 公尺，打斷正在施法或瞄準的普通與特殊敵人，若擊殺目標會立刻返還冷卻時間。"
+        }
+      ]
     },
     {
       "id": "Deadeye",
@@ -3468,7 +3512,17 @@
         "name": "致命瞬間",
         "icon": "",
         "description": "滿格時，下一次攻擊用掉全部專注，必定命中弱點(打哪裡都算弱點)。"
-      }
+      },
+      "skills": [
+        {
+          "id": "skill-mxytqcfoklg3",
+          "name": "穿透射擊",
+          "icon": "",
+          "cost": "",
+          "cooldown": "8",
+          "description": "附魔武器1.5秒，下一發子彈會貫穿直線所有目標，每打中一個弱點都會獲得 1 格專注。"
+        }
+      ]
     },
     {
       "id": "Arcanist",
@@ -3534,7 +3588,17 @@
         "name": "戰術指揮",
         "icon": "",
         "description": "用標記鍵標記敵人時消耗 1 格，5 秒內全隊對牠的傷害 +6%。\n\n標記地面，或沒有指令時，就是一般標記，不會花掉。"
-      }
+      },
+      "skills": [
+        {
+          "id": "skill-mxytvain52ss",
+          "name": "鼓舞號令",
+          "icon": "",
+          "cost": "",
+          "cooldown": "18",
+          "description": "放置戰旗，持續15秒，戰旗15公尺內的隊友攻擊速度 +10%，每秒恢復 10 生命值，持續 10 秒。"
+        }
+      ]
     }
   ]
 }
