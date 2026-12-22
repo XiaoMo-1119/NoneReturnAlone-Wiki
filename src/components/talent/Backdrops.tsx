@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import type { TalentNodeDef, TalentNodeKind } from '../../types/schema';
-import { arcPath, bandPath, CREST_RADIUS, LANE_META, polarToXY, STAR_RINGS, type StarSectorMeta } from './graph';
+import { arcPath, bandPath, CREST_RADIUS, LANE_META, mixHex, polarToXY, STAR_RINGS, type StarSectorMeta } from './graph';
 
 /** 固定種子亂數，避免重繪時閃爍 */
 const seeded = (i: number, k: number) => {
@@ -243,6 +243,24 @@ export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] 
   );
 }
 
+/** 一道頭尾收尖、半徑微微內旋的弧光；轉 180 度再畫一次就成對環繞 */
+const SWIRL = (() => {
+  const steps = 60;
+  const outer: string[] = [];
+  const inner: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const deg = 95 + t * 215;
+    const r = CREST_RADIUS + 5 - t * 9;
+    const width = 6.5 * Math.sin(Math.PI * t) ** 1.3;
+    const a = polarToXY(deg, r);
+    const b = polarToXY(deg, r - width);
+    outer.push(`${a.x.toFixed(1)} ${a.y.toFixed(1)}`);
+    inner.unshift(`${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
+  }
+  return `M ${[...outer, ...inner].join(' L ')} Z`;
+})();
+
 /** 職業樹底圖：三路光柱與頂端職業徽記 */
 export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
   uid,
@@ -276,8 +294,21 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
         <mask id={`${uid}-beam-mask`} maskUnits="userSpaceOnUse" x={0} y={top} width={1000} height={bottom - top}>
           <rect x={0} y={top} width={1000} height={bottom - top} fill={`url(#${uid}-fade)`} />
         </mask>
+        <linearGradient id={`${uid}-swirl`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={mixHex(color, '#ffffff', 0.5)} />
+          <stop offset="1" stopColor={mixHex(color, '#0b0d15', 0.2)} />
+        </linearGradient>
+        <filter id={`${uid}-crest-glow`} x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="wide" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near" />
+          <feMerge>
+            <feMergeNode in="wide" />
+            <feMergeNode in="near" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
         <radialGradient id={`${uid}-crest`}>
-          <stop offset="0" stopColor={color} stopOpacity="0.5" />
+          <stop offset="0" stopColor={color} stopOpacity="0.32" />
           <stop offset="1" stopColor={color} stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -298,11 +329,13 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
         </text>
       ))}
 
-      {/* 頂端職業徽記 */}
-      <circle cx={crest.x} cy={crest.y} r={CREST_RADIUS * 1.9} fill={`url(#${uid}-crest)`} />
-      <circle cx={crest.x} cy={crest.y} r={CREST_RADIUS} fill="#090b12" stroke={color} strokeWidth={2.4} />
-      <circle cx={crest.x} cy={crest.y} r={CREST_RADIUS - 6} fill="none" stroke={color} strokeOpacity={0.4} strokeDasharray="1.5 5" strokeWidth={2} />
-      {crestIcon && <image href={crestIcon} x={crest.x - 58} y={crest.y - 58} width={116} height={116} />}
+      {/* 頂端職業徽記：不加框，圖標發光，外圍兩道弧光環繞 */}
+      <g transform={`translate(${crest.x} ${crest.y})`}>
+        <circle r={CREST_RADIUS * 1.7} fill={`url(#${uid}-crest)`} />
+        <path d={SWIRL} fill={`url(#${uid}-swirl)`} opacity={0.8} />
+        <path d={SWIRL} fill={`url(#${uid}-swirl)`} opacity={0.5} transform="rotate(180)" />
+        {crestIcon && <image href={crestIcon} x={-58} y={-58} width={116} height={116} filter={`url(#${uid}-crest-glow)`} />}
+      </g>
     </g>
   );
 });
