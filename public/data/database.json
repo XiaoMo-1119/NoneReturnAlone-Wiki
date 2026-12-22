@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-22T13:07:30.636Z",
+    "updatedAt": "2026-12-22T13:30:10.547Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -3368,10 +3368,10 @@
         "stamina": "200",
         "staminaRegen": "60",
         "sprintSpeed": "6.0",
-        "uniqueResource": "",
+        "uniqueResource": "決心",
         "resourceIcon": "",
-        "resourceMax": "",
-        "resourceRule": "",
+        "resourceMax": "5",
+        "resourceRule": "成功格擋攻擊、屏障吸收傷害或替隊友分擔傷害時，獲得 1 層堅毅。每 0.8 秒最多獲得 1 層。停止觸發 5 秒後，每 2 秒失去 1 層。",
         "critChance": "2.5",
         "damageReduction": "25",
         "notes": ""
@@ -3379,7 +3379,7 @@
       "passive": {
         "name": "不滅誓言",
         "icon": "",
-        "description": ""
+        "description": "每層決心提供 3% 額外減傷與 5% 格擋耐力消耗降低。"
       }
     },
     {
@@ -3412,13 +3412,18 @@
         "stamina": "150",
         "staminaRegen": "75",
         "sprintSpeed": "6.2",
-        "uniqueResource": "",
+        "uniqueResource": "心眼",
         "resourceIcon": "",
-        "resourceMax": "",
-        "resourceRule": "",
+        "resourceMax": "3",
+        "resourceRule": "成功完美閃避、完美格擋或招架時獲得 1 層心眼。",
         "critChance": "7.5",
         "damageReduction": "0",
         "notes": ""
+      },
+      "passive": {
+        "name": "看破",
+        "icon": "",
+        "description": "心眼層數>0時，下一次武器攻擊命中時消耗 1 層心眼，使該次攻擊必定爆擊，並額外造成相當於本次攻擊基礎傷害 30% 的傷害。"
       }
     },
     {
@@ -3465,11 +3470,16 @@
         "sprintSpeed": "6.0",
         "uniqueResource": "魔力",
         "resourceIcon": "",
-        "resourceMax": "",
-        "resourceRule": "",
+        "resourceMax": "100",
+        "resourceRule": "每秒回復8點",
         "critChance": "10",
         "damageReduction": "0",
         "notes": ""
+      },
+      "passive": {
+        "name": "奧術共鳴",
+        "icon": "",
+        "description": "普攻命中可回復3點魔力"
       }
     },
     {
