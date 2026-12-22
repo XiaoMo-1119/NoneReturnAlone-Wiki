@@ -208,7 +208,7 @@ export function ClassesPage({
             </div>
             <StatTile label="基礎上限" value={st.resourceMax} unit="" color={meta.color} />
             <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
-              <div className="text-[0.6875rem] text-zinc-500">回復方式或速度</div>
+              <div className="text-[0.6875rem] text-zinc-500">獲取／回復規則</div>
               <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', st.resourceRule ? 'text-zinc-100' : 'text-zinc-600')}>
                 {st.resourceRule || '—'}
               </p>
@@ -469,7 +469,7 @@ export function ClassesPage({
                 />
               </Field>
             </div>
-            <Field label="回復方式或速度">
+            <Field label="獲取／回復規則">
               <textarea
                 rows={2}
                 className={inputClass}
