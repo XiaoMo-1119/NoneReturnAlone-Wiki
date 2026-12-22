@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import type { TalentNodeDef, TalentNodeKind } from '../../types/schema';
-import { arcPath, bandPath, LANE_META, polarToXY, STAR_RINGS, type StarSectorMeta } from './graph';
+import { arcPath, bandPath, CREST_RADIUS, LANE_META, polarToXY, STAR_RINGS, type StarSectorMeta } from './graph';
 
 /** 固定種子亂數，避免重繪時閃爍 */
 const seeded = (i: number, k: number) => {
@@ -299,10 +299,10 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
       ))}
 
       {/* 頂端職業徽記 */}
-      <circle cx={crest.x} cy={crest.y} r={95} fill={`url(#${uid}-crest)`} />
-      <circle cx={crest.x} cy={crest.y} r={46} fill="#090b12" stroke={color} strokeWidth={2} />
-      <circle cx={crest.x} cy={crest.y} r={39} fill="none" stroke={color} strokeOpacity={0.4} strokeDasharray="1.5 5" strokeWidth={2} />
-      {crestIcon && <image href={crestIcon} x={crest.x - 27} y={crest.y - 27} width={54} height={54} />}
+      <circle cx={crest.x} cy={crest.y} r={CREST_RADIUS * 1.9} fill={`url(#${uid}-crest)`} />
+      <circle cx={crest.x} cy={crest.y} r={CREST_RADIUS} fill="#090b12" stroke={color} strokeWidth={2.4} />
+      <circle cx={crest.x} cy={crest.y} r={CREST_RADIUS - 6} fill="none" stroke={color} strokeOpacity={0.4} strokeDasharray="1.5 5" strokeWidth={2} />
+      {crestIcon && <image href={crestIcon} x={crest.x - 58} y={crest.y - 58} width={116} height={116} />}
     </g>
   );
 });

@@ -23,6 +23,7 @@ import { ClassTreeBackdrop, StarMapBackdrop, TierBands } from './talent/Backdrop
 import { BuildPanel, NodeInfo } from './talent/BuildPanel';
 import {
   createsCycle,
+  CREST_RADIUS,
   edgePath,
   getNodeRadius,
   LANE_META,
@@ -145,7 +146,7 @@ export function TalentGraphCanvas({
   );
   const crest = useMemo<Point>(() => {
     const roots = layoutNodes.filter((n) => n.prereqIds.length === 0);
-    return { x: 500, y: (roots.length ? Math.min(...roots.map((n) => n.y)) : 80) - 122 };
+    return { x: 500, y: (roots.length ? Math.min(...roots.map((n) => n.y)) : 80) - 155 };
   }, [layoutNodes]);
   const classBottom = useMemo(() => Math.max(300, ...layoutNodes.map((n) => n.y)) + 118, [layoutNodes]);
 
@@ -154,7 +155,7 @@ export function TalentGraphCanvas({
     const box = isStarMap
       ? { x0: -548, y0: -548, x1: 548, y1: 548 }
       : // 窄螢幕犧牲左側的層級名稱，讓節點大一點
-        { x0: size.w < 640 ? 40 : -110, y0: crest.y - 56, x1: size.w < 640 ? 960 : 1110, y1: classBottom };
+        { x0: size.w < 640 ? 40 : -110, y0: crest.y - CREST_RADIUS - 8, x1: size.w < 640 ? 960 : 1110, y1: classBottom };
     const pad = size.w < 640 ? 6 : 14;
     const k = clampZoom(Math.min((size.w - pad * 2) / (box.x1 - box.x0), (size.h - pad * 2) / (box.y1 - box.y0)));
     setView({
@@ -521,7 +522,7 @@ export function TalentGraphCanvas({
     for (const n of nodes) {
       if (n.id === except) continue;
       const d = Math.hypot(n.x - p.x, n.y - p.y);
-      if (d < getNodeRadius(n.kind) + slack && d < bestDist) [best, bestDist] = [n.id, d];
+      if (d < getNodeRadius(n) + slack && d < bestDist) [best, bestDist] = [n.id, d];
     }
     return best;
   };
@@ -697,7 +698,7 @@ export function TalentGraphCanvas({
       const from = nodeMap.get(drag.fromId);
       const targetId = hitNode(world, drag.fromId);
       if (targetId) addEdge(drag.fromId, targetId);
-      else if (from && drag.moved && Math.hypot(world.x - from.x, world.y - from.y) > getNodeRadius(from.kind) + 36) {
+      else if (from && drag.moved && Math.hypot(world.x - from.x, world.y - from.y) > getNodeRadius(from) + 36) {
         addNode(world, undefined, drag.fromId);
       }
     }
@@ -811,7 +812,7 @@ export function TalentGraphCanvas({
 
   const renderEdge = (from: Point, to: TalentNodeDef, fromR: number, fromId: string | null, lit: boolean, open: boolean) => {
     const color = colorOf(to);
-    const d = edgePath(from, posOf(to), fromR, getNodeRadius(to.kind), !isStarMap);
+    const d = edgePath(from, posOf(to), fromR, getNodeRadius(to), !isStarMap);
     const key = fromId ? edgeKey(fromId, to.id) : `hub-${to.id}`;
     const picked = selectedEdge === key;
     const touching = editing && fromId && (selectedSet.has(fromId) || selectedSet.has(to.id));
@@ -864,9 +865,9 @@ export function TalentGraphCanvas({
         {guides.y !== undefined && <line x1={0} x2={1000} y1={guides.y} y2={guides.y} stroke="#f472b6" strokeDasharray="5 5" />}
 
         {rootEdges.map((n) =>
-          renderEdge(isStarMap ? { x: 0, y: 0 } : crest, n, isStarMap ? 64 : 46, null, !editing && ranks[n.id] > 0, !editing)
+          renderEdge(isStarMap ? { x: 0, y: 0 } : crest, n, isStarMap ? 64 : CREST_RADIUS, null, !editing && ranks[n.id] > 0, !editing)
         )}
-        {edgeList.map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from.kind), e.from.id, e.lit, e.open))}
+        {edgeList.map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from), e.from.id, e.lit, e.open))}
 
         {layoutNodes.map((n) => {
           const p = posOf(n);
@@ -909,7 +910,7 @@ export function TalentGraphCanvas({
         {linkDraft && linkFrom && (
           <g pointerEvents="none">
             <path
-              d={edgePath(linkFrom, linkTo ?? linkDraft.to, getNodeRadius(linkFrom.kind), linkTo ? getNodeRadius(linkTo.kind) : 12, !isStarMap)}
+              d={edgePath(linkFrom, linkTo ?? linkDraft.to, getNodeRadius(linkFrom), linkTo ? getNodeRadius(linkTo) : 12, !isStarMap)}
               fill="none"
               stroke="#34d399"
               strokeWidth={3}
@@ -947,7 +948,7 @@ export function TalentGraphCanvas({
   // 懸停提示：放在節點右側，空間不夠就換到左側
   let tooltip: React.ReactNode = null;
   if (hovered && !editing && !isEmpty) {
-    const r = getNodeRadius(hovered.kind) * view.k;
+    const r = getNodeRadius(hovered) * view.k;
     const sx = view.x + hovered.x * view.k;
     const sy = view.y + hovered.y * view.k;
     const left = sx + r + 300 > size.w;

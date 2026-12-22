@@ -90,9 +90,16 @@ const RADIUS: Record<TalentNodeKind, number> = {
   starSlot: 30,
 };
 
-export function getNodeRadius(kind: TalentNodeKind): number {
-  return RADIUS[kind] ?? RADIUS.minor;
+/** 沒有前置的小節點是一條路線的起點，比一般小節點大一號 */
+const START_RADIUS = 31;
+
+export function getNodeRadius(node: Pick<TalentNodeDef, 'kind' | 'prereqIds'>): number {
+  if (node.kind === 'minor' && node.prereqIds.length === 0) return START_RADIUS;
+  return RADIUS[node.kind] ?? RADIUS.minor;
 }
+
+/** 職業樹頂端徽記的半徑 */
+export const CREST_RADIUS = 62;
 
 export function polarToXY(deg: number, r: number): Point {
   const rad = (deg * Math.PI) / 180;

@@ -149,7 +149,7 @@ export const TalentNodeView = memo(function TalentNodeView({
   showHandle,
   focusable,
 }: TalentNodeViewProps) {
-  const r = getNodeRadius(node.kind);
+  const r = getNodeRadius(node);
   const key = color.slice(1);
   const lit = state === 'active';
   const locked = state === 'locked';
