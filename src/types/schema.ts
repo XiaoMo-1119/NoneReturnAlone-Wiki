@@ -365,6 +365,8 @@ export interface DesignDatabase {
   classes?: ClassRecord[];
   /** 武器資料（職業制），可標記多個職業 */
   weapons?: WeaponDef[];
+  /** 敵人與首領 */
+  enemies?: EnemyDef[];
   /** 全職業通用的五象限勢力星盤 */
   factionStarMap?: TalentTreeDef;
 }
@@ -390,6 +392,8 @@ export interface WeaponDef {
   weaponSkill: string;
   notes: string;
   images: string[];
+  /** 橫向專精樹（由左往右點，滿級 10 級） */
+  masteryTree?: TalentTreeDef;
 }
 
 export function emptyWeaponDef(id: string): WeaponDef {
@@ -431,7 +435,9 @@ export type TalentNodeKind =
   | 'abilityMod'
   | 'keystone'
   | 'unlock'
-  | 'starSlot';
+  | 'starSlot'
+  | 'affix'
+  | 'variant';
 
 export const TALENT_NODE_KIND_META: Record<
   TalentNodeKind,
@@ -444,6 +450,8 @@ export const TALENT_NODE_KIND_META: Record<
   keystone: { label: '核心基石', short: '基石', defaultCost: 1, desc: '底層流派核心循環（同群組 3 選 1 互斥）' },
   unlock: { label: '永久解鎖', short: '解鎖', defaultCost: 0, desc: '不佔星槽的正向收藏（武器、外觀、重骰／排除／勢力信物）' },
   starSlot: { label: '星槽後勤', short: '星槽', defaultCost: 1, desc: '佔用有限星槽的遠征後勤與規則強化，出發前自由混搭' },
+  affix: { label: '詞條', short: '詞條', defaultCost: 1, desc: '解鎖一個可裝配的詞條，改變打法、不加數值' },
+  variant: { label: '勢力變體', short: '變體', defaultCost: 1, desc: '解鎖該勢力的武器變體，另外需要在星盤點亮該勢力的變體權限' },
 };
 
 export interface TalentNodeDef {
@@ -470,8 +478,11 @@ export interface TalentNodeDef {
   status?: DesignStatus;
 }
 
+/** 職業樹由上往下、武器專精樹由左往右、星盤由中心往外 */
+export type TalentTreeLayout = 'classTree' | 'starMap' | 'weaponTree';
+
 export interface TalentTreeDef {
-  layout: 'classTree' | 'starMap';
+  layout: TalentTreeLayout;
   /** 試點模擬點數／星槽上限 */
   budget: number;
   nodes: TalentNodeDef[];
@@ -632,7 +643,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
       {
         id: `STAR-${sec.id}-U2`,
         icon: 'glyph:swords',
-        name: `${sec.name}・勢力軍械庫`,
+        name: `${sec.name}・武器變體權限`,
         kind: 'unlock',
         x: p2R.x,
         y: p2R.y,
@@ -640,7 +651,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
         cost: 0,
         maxRank: 1,
         prereqIds: [`STAR-${sec.id}-U1`],
-        effect: `永久解鎖（不佔星槽）：解鎖${sec.name}勢力武器與招牌外觀套裝。`,
+        effect: `永久解鎖（不佔星槽）：所有武器都能使用${sec.name}變體（仍需武器專精達標）。`,
         status: '靈感提案',
       },
       {
@@ -693,6 +704,143 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
     budget: 6,
     nodes,
   };
+}
+
+/** 武器專精滿級；每級 1 點 */
+export const WEAPON_MASTERY_MAX = 10;
+
+/** 產生橫向武器專精樹範本：起點 → 小節點 → 詞條 → 勢力變體 → 詞條 → 核心基石 */
+export function createWeaponTreeTemplate(weaponId: string, factions: Pick<FactionRecord, 'id' | 'name' | 'sortOrder'>[]): TalentTreeDef {
+  const id = (s: string) => `${weaponId}-${s}`;
+  const n = (
+    suffix: string,
+    name: string,
+    kind: TalentNodeKind,
+    x: number,
+    y: number,
+    from: string[],
+    icon: string,
+    effect: string,
+    extra: Partial<TalentNodeDef> = {}
+  ): TalentNodeDef => ({
+    id: id(suffix),
+    name,
+    kind,
+    x,
+    y,
+    cost: 1,
+    maxRank: 1,
+    prereqIds: from.map(id),
+    effect,
+    icon: icon ? `glyph:${icon}` : undefined,
+    status: '靈感提案',
+    ...extra,
+  });
+  const sorted = [...factions].sort((a, b) => a.sortOrder - b.sortOrder).slice(0, 5);
+  const variantFrom = [['T1'], ['T1', 'T2'], ['T2'], ['T2', 'T3'], ['T3']];
+  const near = (i: number) => sorted.map((_, k) => k).filter((k) => Math.abs(k - i) <= 1 || sorted.length < 5).map((k) => `V${k + 1}`);
+
+  return {
+    layout: 'weaponTree',
+    budget: WEAPON_MASTERY_MAX,
+    nodes: [
+      n('S', '基礎熟練', 'minor', 100, 320, [], 'sword', '專精樹的起點（可自由修改）'),
+      n('P1', '架勢', 'minor', 260, 180, ['S'], 'shield', '防守向小節點（可自由修改）'),
+      n('P2', '節奏', 'minor', 260, 320, ['S'], 'timer', '連段向小節點（可自由修改）'),
+      n('P3', '鋒芒', 'minor', 260, 460, ['S'], 'crosshair', '進攻向小節點（可自由修改）'),
+      n('T1', '詞條 A', 'affix', 430, 180, ['P1', 'P2'], 'shieldcheck', '解鎖一個防守向詞條'),
+      n('T2', '詞條 B', 'affix', 430, 320, ['P2'], 'zap', '解鎖一個連段向詞條'),
+      n('T3', '詞條 C', 'affix', 430, 460, ['P2', 'P3'], 'swords', '解鎖一個進攻向詞條'),
+      ...sorted.map((f, i) =>
+        n(`V${i + 1}`, f.name, 'variant', 640, 60 + i * 130, variantFrom[i], '', `R：\nM4：\n（${f.name}變體，可自由修改）`, { group: f.id })
+      ),
+      n('M1', '精進 I', 'minor', 840, 180, near(1), 'up', '小節點（可自由修改）'),
+      n('M2', '精進 II', 'minor', 840, 320, near(2), 'up', '小節點（可自由修改）'),
+      n('M3', '精進 III', 'minor', 840, 460, near(3), 'up', '小節點（可自由修改）'),
+      n('T4', '詞條 D', 'affix', 1010, 180, ['M1'], 'flame', '解鎖一個進階詞條'),
+      n('T5', '詞條 E', 'affix', 1010, 320, ['M2'], 'orbit', '解鎖一個進階詞條'),
+      n('T6', '詞條 F', 'affix', 1010, 460, ['M3'], 'wind', '解鎖一個進階詞條'),
+      n('K1', '基石 I', 'keystone', 1210, 240, ['T4', 'T5'], 'crown', '改變這把武器的核心打法（2 選 1）', { exclusiveGroup: 'keystone' }),
+      n('K2', '基石 II', 'keystone', 1210, 400, ['T5', 'T6'], 'gem', '改變這把武器的核心打法（2 選 1）', { exclusiveGroup: 'keystone' }),
+    ],
+  };
+}
+
+/** 敵人的層級，由弱到強 */
+export type EnemyTier = 'minion' | 'special' | 'elite' | 'invader' | 'boss';
+
+export const ENEMY_TIER_META: Record<EnemyTier, { label: string; color: string; desc: string }> = {
+  minion: { label: '雜兵', color: '#94a3b8', desc: '成群出現，單隻威脅低' },
+  special: { label: '特殊', color: '#4ade80', desc: '數量少，要優先處理' },
+  elite: { label: '精英', color: '#fbbf24', desc: '需要隊伍合作應對' },
+  invader: { label: '入侵者', color: '#f472b6', desc: '中途闖入的敵方將領' },
+  boss: { label: '首領', color: '#f87171', desc: '多階段的終點戰' },
+};
+export const ENEMY_TIERS = Object.keys(ENEMY_TIER_META) as EnemyTier[];
+
+/** 玩家可以用哪些方式應對一個招式 */
+export const ENEMY_COUNTERS = ['格擋', '閃避', '打斷'] as const;
+export type EnemyCounter = (typeof ENEMY_COUNTERS)[number];
+
+/** 敵人的一個機制或招式 */
+export interface EnemyMechanic {
+  id: string;
+  name: string;
+  description: string;
+  counters: EnemyCounter[];
+}
+
+export const DIFFICULTY_LABELS = ['I 冒險', 'II 危險', 'III 災厄', 'IV 煉獄', 'V 天譴'] as const;
+
+export interface EnemyDef {
+  id: string;
+  name: string;
+  status: DesignStatus;
+  tier: EnemyTier;
+  /** 所屬勢力 ID，留空代表不屬於任何勢力 */
+  factionId: string;
+  /** 一句話職責：逼玩家改變什麼行為 */
+  summary: string;
+  /** 數值以難度 II 為基準；空白代表尚無資料 */
+  hp: string;
+  damage: string;
+  moveSpeed: string;
+  /** 弱點傷害倍率 */
+  weakPointMultiplier: string;
+  /** 弱點部位與說明 */
+  weakPoint: string;
+  /** 最早出現的難度 1～5 */
+  firstDifficulty: number;
+  /** 對各職業的仇恨倍率；沒有填的職業為 1 */
+  threat: Partial<Record<Exclude<ClassType, ''>, number>>;
+  mechanics: EnemyMechanic[];
+  notes: string;
+  images: string[];
+}
+
+export function emptyEnemyDef(id: string): EnemyDef {
+  return {
+    id,
+    name: '',
+    status: '靈感提案',
+    tier: 'minion',
+    factionId: '',
+    summary: '',
+    hp: '',
+    damage: '',
+    moveSpeed: '',
+    weakPointMultiplier: '',
+    weakPoint: '',
+    firstDifficulty: 1,
+    threat: {},
+    mechanics: [],
+    notes: '',
+    images: [],
+  };
+}
+
+export function emptyEnemyMechanic(): EnemyMechanic {
+  return { id: `mech-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name: '', description: '', counters: [] };
 }
 
 /** 職業基礎數值 */

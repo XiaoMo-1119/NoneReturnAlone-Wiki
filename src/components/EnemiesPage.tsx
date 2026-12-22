@@ -1,0 +1,666 @@
+import { useMemo, useState, type ReactNode } from 'react';
+import {
+  Crosshair,
+  Footprints,
+  Heart,
+  Pencil,
+  Plus,
+  ScrollText,
+  Signal,
+  Skull,
+  Swords,
+  Target,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { cn } from '../lib/cn';
+import type { PendingBinaryUpload } from '../lib/storage';
+import {
+  CLASS_META,
+  CLASS_OPTIONS,
+  DESIGN_STATUS_OPTIONS,
+  DIFFICULTY_LABELS,
+  emptyEnemyDef,
+  emptyEnemyMechanic,
+  ENEMY_COUNTERS,
+  ENEMY_TIER_META,
+  ENEMY_TIERS,
+  type DesignStatus,
+  type EnemyDef,
+  type EnemyMechanic,
+  type EnemyTier,
+  type FactionRecord,
+} from '../types/schema';
+import { ClassIcon } from './ClassIcon';
+import { DetailModal } from './DetailModal';
+import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, nextSerialId, SectionTitle } from './DetailParts';
+import { StatTile } from './StatTile';
+import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
+
+const threatOf = (enemy: EnemyDef, cls: (typeof CLASS_OPTIONS)[number]) => enemy.threat[cls] ?? 1;
+
+/** 敵人圖鑑：依層級篩選，點開看數值、仇恨倍率與機制 */
+export function EnemiesPage({
+  enemies,
+  factions,
+  banner,
+  isEditorMode,
+  pendingUploads,
+  onUpdateEnemies,
+  onQueueUpload,
+}: {
+  enemies: EnemyDef[];
+  factions: FactionRecord[];
+  /** 敵人彈窗底部的未儲存提示 */
+  banner?: ReactNode;
+  isEditorMode: boolean;
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onUpdateEnemies: (next: EnemyDef[]) => void;
+  onQueueUpload: (upload: PendingBinaryUpload) => void;
+}) {
+  const [tier, setTier] = useState<'ALL' | EnemyTier>('ALL');
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{ isNew: boolean; enemy: EnemyDef } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<EnemyDef | null>(null);
+
+  // 由弱到強排列，同層級維持新增順序
+  const shown = useMemo(
+    () => ENEMY_TIERS.flatMap((t) => (tier === 'ALL' || tier === t ? enemies.filter((e) => e.tier === t) : [])),
+    [enemies, tier]
+  );
+  const index = shown.findIndex((e) => e.id === openId);
+  const current = shown[index];
+  const prev = shown[index - 1];
+  const next = index >= 0 ? shown[index + 1] : undefined;
+
+  const edit = (e: EnemyDef) => setDraft({ isNew: false, enemy: structuredClone(e) });
+  const save = () => {
+    if (!draft) return;
+    const enemy = { ...draft.enemy, name: draft.enemy.name.trim() || '未命名敵人' };
+    onUpdateEnemies(draft.isNew ? [...enemies, enemy] : enemies.map((x) => (x.id === enemy.id ? enemy : x)));
+    setDraft(null);
+  };
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Enemies"
+        title="敵人"
+        description="每種敵人的層級、數值、弱點與機制，以及對各職業的仇恨倍率。"
+        actions={
+          isEditorMode && (
+            <button
+              type="button"
+              onClick={() => setDraft({ isNew: true, enemy: { ...emptyEnemyDef(nextSerialId('E', enemies)), tier: tier === 'ALL' ? 'minion' : tier } })}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-2 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
+            >
+              <Plus className="size-4" />
+              新增敵人
+            </button>
+          )
+        }
+      />
+
+      {/* 層級篩選 */}
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+        {(['ALL', ...ENEMY_TIERS] as const).map((t) => {
+          const meta = t === 'ALL' ? undefined : ENEMY_TIER_META[t];
+          const active = tier === t;
+          return (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={active}
+              title={meta?.desc}
+              onClick={() => setTier(t)}
+              style={active && meta ? { color: meta.color, backgroundColor: `${meta.color}22`, borderColor: `${meta.color}99` } : undefined}
+              className={cn(
+                'inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors',
+                active
+                  ? meta
+                    ? 'font-semibold'
+                    : 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
+                  : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+              )}
+            >
+              {meta && <span className="size-2 rotate-45 rounded-[1px]" style={{ backgroundColor: meta.color }} />}
+              {meta ? meta.label : '全部'}
+              <span className="font-mono text-[0.6875rem] tabular-nums opacity-70">
+                {t === 'ALL' ? enemies.length : enemies.filter((e) => e.tier === t).length}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {shown.length === 0 ? (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/30 px-6 py-16 text-center">
+          <Skull className="mb-3 size-8 text-zinc-600" />
+          <p className="text-sm text-zinc-400">{enemies.length === 0 ? '還沒有任何敵人。' : '這個層級還沒有敵人。'}</p>
+          {isEditorMode && <p className="mt-1 text-xs text-zinc-500">點右上角「新增敵人」開始建立。</p>}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {shown.map((e) => (
+            <EnemyCard
+              key={e.id}
+              enemy={e}
+              faction={factions.find((f) => f.id === e.factionId)}
+              pendingUploads={pendingUploads}
+              onOpen={() => setOpenId(e.id)}
+              onEdit={isEditorMode ? () => edit(e) : undefined}
+              onDelete={isEditorMode ? () => setConfirmDelete(e) : undefined}
+            />
+          ))}
+        </div>
+      )}
+
+      {current && (
+        <EnemyDetail
+          enemy={current}
+          faction={factions.find((f) => f.id === current.factionId)}
+          banner={banner}
+          pendingUploads={pendingUploads}
+          onEdit={isEditorMode ? () => edit(current) : undefined}
+          onPrev={prev && (() => setOpenId(prev.id))}
+          onNext={next && (() => setOpenId(next.id))}
+          onClose={() => setOpenId(null)}
+        />
+      )}
+
+      {draft && (
+        <EnemyEditor
+          draft={draft.enemy}
+          isNew={draft.isNew}
+          error={idProblem(draft.isNew, draft.enemy.id, enemies)}
+          factions={factions}
+          pendingUploads={pendingUploads}
+          onQueueUpload={onQueueUpload}
+          onChange={(enemy) => setDraft({ ...draft, enemy })}
+          onCancel={() => setDraft(null)}
+          onSave={save}
+        />
+      )}
+
+      <ConfirmDialog
+        open={!!confirmDelete}
+        title="刪除敵人"
+        description={`確定要刪除「${confirmDelete?.name || confirmDelete?.id}」嗎？`}
+        onCancel={() => setConfirmDelete(null)}
+        onConfirm={() => {
+          if (confirmDelete) onUpdateEnemies(enemies.filter((x) => x.id !== confirmDelete.id));
+          setConfirmDelete(null);
+        }}
+      />
+    </div>
+  );
+}
+
+function TierBadge({ tier }: { tier: EnemyTier }) {
+  const meta = ENEMY_TIER_META[tier];
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap"
+      style={{ color: meta.color, backgroundColor: `${meta.color}1a`, borderColor: `${meta.color}55` }}
+    >
+      <span className="size-1.5 rotate-45" style={{ backgroundColor: meta.color }} />
+      {meta.label}
+    </span>
+  );
+}
+
+function FactionBadge({ faction }: { faction?: FactionRecord }) {
+  if (!faction) return null;
+  return (
+    <span
+      className="inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap"
+      style={{ color: faction.accentColor, borderColor: `${faction.accentColor}55`, backgroundColor: `${faction.accentColor}14` }}
+    >
+      {faction.name}
+    </span>
+  );
+}
+
+function EnemyCard({
+  enemy: e,
+  faction,
+  pendingUploads,
+  onOpen,
+  onEdit,
+  onDelete,
+}: {
+  enemy: EnemyDef;
+  faction?: FactionRecord;
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onOpen: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
+}) {
+  const color = ENEMY_TIER_META[e.tier].color;
+  const img = resolveAssetUrl(e.images[0], pendingUploads);
+  return (
+    <article
+      id={`enemy-${e.id}`}
+      role="button"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={(ev) => {
+        if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) {
+          ev.preventDefault();
+          onOpen();
+        }
+      }}
+      className="panel flex cursor-pointer gap-4 rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-[0_16px_36px_-20px_rgba(34,211,238,0.6)] focus-visible:outline-2 focus-visible:outline-sky-400"
+    >
+      <div
+        className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-zinc-950/70"
+        style={{ borderColor: `${color}55` }}
+      >
+        {img ? <img src={img} alt={e.name} className="size-full object-contain" /> : <Skull className="size-7" style={{ color, opacity: 0.55 }} />}
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h3 className="truncate font-serif text-xl font-bold text-zinc-50">{e.name || '未命名敵人'}</h3>
+            <p className="mt-0.5 font-mono text-[0.6875rem] text-zinc-500">{e.id}</p>
+          </div>
+          {onEdit && onDelete && (
+            <div className="flex shrink-0 items-center gap-0.5" onClick={(ev) => ev.stopPropagation()}>
+              <button type="button" aria-label="編輯敵人" onClick={onEdit} className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100">
+                <Pencil className="size-4" />
+              </button>
+              <button type="button" aria-label="刪除敵人" onClick={onDelete} className="rounded-md p-1.5 text-zinc-400 hover:bg-rose-500/15 hover:text-rose-300">
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          )}
+        </div>
+        {e.summary && <p className="mt-2 line-clamp-2 text-pretty text-sm text-zinc-300">{e.summary}</p>}
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          <TierBadge tier={e.tier} />
+          <FactionBadge faction={faction} />
+          <StatusBadge status={e.status} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function EnemyDetail({
+  enemy: e,
+  faction,
+  banner,
+  pendingUploads,
+  onEdit,
+  onPrev,
+  onNext,
+  onClose,
+}: {
+  enemy: EnemyDef;
+  faction?: FactionRecord;
+  banner?: ReactNode;
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onEdit?: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  onClose: () => void;
+}) {
+  const name = e.name || '未命名敵人';
+  return (
+    <DetailModal label={`敵人：${name}`} noun="種敵人" contentKey={e.id} onClose={onClose} onPrev={onPrev} onNext={onNext} banner={banner}>
+      <DetailHeader name={name} id={e.id} status={e.status} noun="種敵人" onEdit={onEdit} onPrev={onPrev} onNext={onNext} onClose={onClose} />
+      <div className="space-y-7 py-5">
+        <div className="flex flex-col gap-5 sm:flex-row">
+          <DetailImages key={e.id} paths={e.images} alt={name} pendingUploads={pendingUploads} fallback={Skull} />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap gap-1.5">
+              <TierBadge tier={e.tier} />
+              <FactionBadge faction={faction} />
+            </div>
+            <p className={cn('mt-3 text-pretty text-base leading-relaxed', e.summary ? 'text-zinc-200' : 'text-zinc-600')}>
+              {e.summary || '尚無職責說明'}
+            </p>
+            {e.notes && (
+              <p className="mt-4 text-pretty text-sm whitespace-pre-line text-zinc-400">
+                <span className="font-semibold text-zinc-500">備註　</span>
+                {e.notes}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <section>
+          <SectionTitle icon={Heart} note="以難度 II 為基準">
+            數值
+          </SectionTitle>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <StatTile label="生命" value={e.hp} unit="" icon={Heart} color="#f87171" />
+            <StatTile label="傷害" value={e.damage} unit="" icon={Swords} color="#fbbf24" />
+            <StatTile label="移動速度" value={e.moveSpeed} unit="m/s" icon={Footprints} color="#4ade80" />
+            <StatTile label="弱點倍率" value={e.weakPointMultiplier} unit="倍" icon={Crosshair} color="#f472b6" />
+            <div className="col-span-2 lg:col-span-1 [&>div]:h-full">
+              <StatTile label="最早出現難度" value={DIFFICULTY_LABELS[e.firstDifficulty - 1]} unit="" text icon={Signal} color="#38bdf8" />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <SectionTitle icon={Target} note="1 是正常，越高越容易被牠盯上">
+            對各職業的仇恨倍率
+          </SectionTitle>
+          <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
+            {CLASS_OPTIONS.map((c) => {
+              const v = threatOf(e, c);
+              const meta = CLASS_META[c];
+              const plain = v === 1 || v === 0;
+              return (
+                <div
+                  key={c}
+                  className="flex flex-col items-center rounded-xl border bg-zinc-950/60 px-1 py-3"
+                  style={{ borderColor: plain ? 'rgb(255 255 255 / 0.07)' : `${meta.color}66` }}
+                >
+                  <ClassIcon cls={c} className={cn('size-9', plain && 'opacity-45')} />
+                  <span className={cn('mt-1.5 text-xs', plain ? 'text-zinc-500' : 'text-zinc-300')}>{meta.zh}</span>
+                  <span className={cn('font-mono text-lg font-bold tabular-nums', plain && 'text-zinc-500')} style={plain ? undefined : { color: meta.color }}>
+                    ×{v}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section>
+          <SectionTitle icon={Crosshair}>弱點</SectionTitle>
+          <p className={cn('rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 text-pretty text-sm whitespace-pre-line', e.weakPoint ? 'text-zinc-200' : 'text-zinc-600')}>
+            {e.weakPoint || '—'}
+          </p>
+        </section>
+
+        <section>
+          <SectionTitle icon={ScrollText}>機制</SectionTitle>
+          {e.mechanics.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4 text-xs text-zinc-500">還沒有任何機制。</p>
+          ) : (
+            <div className="space-y-3">
+              {e.mechanics.map((m) => (
+                <div key={m.id} className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="font-semibold text-zinc-100">{m.name || '未命名機制'}</h4>
+                    <CounterBadges counters={m.counters} />
+                  </div>
+                  <p className={cn('mt-2 text-pretty text-sm whitespace-pre-line', m.description ? 'text-zinc-300' : 'text-zinc-600')}>
+                    {m.description || '—'}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+    </DetailModal>
+  );
+}
+
+/** 三種應對方式固定都列出來，不適用的變暗 */
+function CounterBadges({ counters }: { counters: EnemyMechanic['counters'] }) {
+  return (
+    <span className="flex gap-1.5">
+      {ENEMY_COUNTERS.map((c) => {
+        const on = counters.includes(c);
+        return (
+          <span
+            key={c}
+            className={cn(
+              'rounded border px-2 py-0.5 text-xs font-medium',
+              on ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' : 'border-zinc-800 text-zinc-600'
+            )}
+          >
+            {on ? '可' : '不可'}
+            {c}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+function EnemyEditor({
+  draft,
+  isNew,
+  error,
+  factions,
+  pendingUploads,
+  onQueueUpload,
+  onChange,
+  onCancel,
+  onSave,
+}: {
+  draft: EnemyDef;
+  isNew: boolean;
+  error?: string;
+  factions: FactionRecord[];
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onQueueUpload: (upload: PendingBinaryUpload) => void;
+  onChange: (e: EnemyDef) => void;
+  onCancel: () => void;
+  onSave: () => void;
+}) {
+  const set = (patch: Partial<EnemyDef>) => onChange({ ...draft, ...patch });
+  const setThreat = (c: (typeof CLASS_OPTIONS)[number], raw: string) => {
+    const threat = { ...draft.threat };
+    const v = Number(raw);
+    if (raw === '' || !Number.isFinite(v)) delete threat[c];
+    else threat[c] = Math.max(0, v);
+    set({ threat });
+  };
+  const setMechanic = (id: string, patch: Partial<EnemyMechanic>) =>
+    set({ mechanics: draft.mechanics.map((m) => (m.id === id ? { ...m, ...patch } : m)) });
+
+  const stats: { key: 'hp' | 'damage' | 'moveSpeed' | 'weakPointMultiplier'; label: string; placeholder: string }[] = [
+    { key: 'hp', label: '生命', placeholder: '例如 120' },
+    { key: 'damage', label: '傷害', placeholder: '例如 15' },
+    { key: 'moveSpeed', label: '移動速度（m/s）', placeholder: '例如 4.5' },
+    { key: 'weakPointMultiplier', label: '弱點倍率', placeholder: '例如 1.5' },
+  ];
+
+  return (
+    <Modal
+      open
+      onClose={onCancel}
+      maxWidth="max-w-4xl"
+      title={isNew ? '新增敵人' : `編輯敵人｜${draft.name || draft.id}`}
+      subtitle="數值以難度 II 為基準。空白代表尚無資料。"
+      footer={<EditorFooter isNew={isNew} error={error} onCancel={onCancel} onSave={onSave} />}
+    >
+      <div className="space-y-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_8rem_10rem]">
+          <Field label="敵人名稱">
+            <input className={inputClass} value={draft.name} onChange={(e) => set({ name: e.target.value })} placeholder="例如：盾衛" />
+          </Field>
+          <Field label="ID">
+            <input className={cn(inputClass, 'font-mono')} value={draft.id} disabled={!isNew} onChange={(e) => set({ id: e.target.value.trim() })} />
+          </Field>
+          <Field label="設計進度">
+            <select className={inputClass} value={draft.status} onChange={(e) => set({ status: e.target.value as DesignStatus })}>
+              {DESIGN_STATUS_OPTIONS.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+
+        <div className="space-y-1.5">
+          <span className="text-xs font-medium text-zinc-300">層級</span>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {ENEMY_TIERS.map((t) => {
+              const meta = ENEMY_TIER_META[t];
+              const on = draft.tier === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={on}
+                  title={meta.desc}
+                  onClick={() => set({ tier: t })}
+                  style={on ? { color: meta.color, backgroundColor: `${meta.color}22`, borderColor: `${meta.color}aa` } : undefined}
+                  className={cn(
+                    'rounded-lg border px-2.5 py-1.5 text-sm transition-colors',
+                    on ? 'font-semibold' : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
+                  )}
+                >
+                  {meta.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="所屬勢力">
+            <select className={inputClass} value={draft.factionId} onChange={(e) => set({ factionId: e.target.value })}>
+              <option value="">無所屬</option>
+              {[...factions]
+                .sort((a, b) => a.sortOrder - b.sortOrder)
+                .map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.name}
+                  </option>
+                ))}
+            </select>
+          </Field>
+          <Field label="最早出現難度">
+            <select className={inputClass} value={draft.firstDifficulty} onChange={(e) => set({ firstDifficulty: Number(e.target.value) })}>
+              {DIFFICULTY_LABELS.map((d, i) => (
+                <option key={d} value={i + 1}>
+                  {d}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+
+        <Field label="職責" hint="牠逼玩家改變什麼行為">
+          <input
+            className={inputClass}
+            value={draft.summary}
+            onChange={(e) => set({ summary: e.target.value })}
+            placeholder="例如：舉盾擋住正面，逼隊伍繞背或破防"
+          />
+        </Field>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {stats.map((s) => (
+            <Field key={s.key} label={s.label}>
+              <input className={inputClass} value={draft[s.key]} placeholder={s.placeholder} onChange={(e) => set({ [s.key]: e.target.value })} />
+            </Field>
+          ))}
+        </div>
+
+        <Field label="弱點" hint="部位、怎麼打得到、打中會怎樣">
+          <textarea rows={2} className={inputClass} value={draft.weakPoint} onChange={(e) => set({ weakPoint: e.target.value })} />
+        </Field>
+
+        <div className="space-y-1.5">
+          <span className="flex items-baseline justify-between gap-2">
+            <span className="text-xs font-medium text-zinc-300">對各職業的仇恨倍率</span>
+            <span className="text-[0.6875rem] text-zinc-500">空白等於 1</span>
+          </span>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {CLASS_OPTIONS.map((c) => (
+              <label key={c} className="flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-950 py-1 pr-1 pl-2.5 focus-within:border-sky-500">
+                <ClassIcon cls={c} className="size-5" />
+                <span className="flex-1 text-sm whitespace-nowrap text-zinc-300">{CLASS_META[c].zh}</span>
+                <input
+                  type="number"
+                  min={0}
+                  step={0.1}
+                  value={draft.threat[c] ?? ''}
+                  placeholder="1"
+                  aria-label={`${CLASS_META[c].zh}仇恨倍率`}
+                  onChange={(e) => setThreat(c, e.target.value)}
+                  className="w-16 rounded-md bg-zinc-900 px-2 py-1 text-right font-mono text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none"
+                />
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-zinc-300">機制（招式、階段、特殊行為）</span>
+            <button
+              type="button"
+              onClick={() => set({ mechanics: [...draft.mechanics, emptyEnemyMechanic()] })}
+              className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-2.5 py-1 text-xs text-zinc-200 hover:border-sky-500/60 hover:text-sky-200"
+            >
+              <Plus className="size-3.5" />
+              新增機制
+            </button>
+          </div>
+          {draft.mechanics.map((m) => (
+            <div key={m.id} className="space-y-2 rounded-xl border border-zinc-800 bg-zinc-950/50 p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  className={cn(inputClass, 'min-w-40 flex-1')}
+                  value={m.name}
+                  aria-label="機制名稱"
+                  placeholder="機制名稱"
+                  onChange={(e) => setMechanic(m.id, { name: e.target.value })}
+                />
+                {ENEMY_COUNTERS.map((c) => {
+                  const on = m.counters.includes(c);
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setMechanic(m.id, { counters: ENEMY_COUNTERS.filter((x) => (x === c ? !on : m.counters.includes(x))) })}
+                      className={cn(
+                        'rounded-lg border px-2.5 py-1.5 text-xs transition-colors',
+                        on ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300' : 'border-zinc-700 text-zinc-500 hover:text-zinc-300'
+                      )}
+                    >
+                      可{c}
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  aria-label="刪除機制"
+                  onClick={() => set({ mechanics: draft.mechanics.filter((x) => x.id !== m.id) })}
+                  className="rounded-md p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+              <textarea
+                rows={2}
+                className={inputClass}
+                value={m.description}
+                aria-label="機制說明"
+                placeholder="前搖提示、效果、玩家怎麼應對"
+                onChange={(e) => setMechanic(m.id, { description: e.target.value })}
+              />
+            </div>
+          ))}
+        </div>
+
+        <Field label="備註">
+          <input className={inputClass} value={draft.notes} onChange={(e) => set({ notes: e.target.value })} />
+        </Field>
+
+        <ImageListField
+          label="敵人圖片"
+          images={draft.images}
+          slug={draft.id || 'enemy'}
+          pendingUploads={pendingUploads}
+          onQueueUpload={onQueueUpload}
+          onChange={(images) => set({ images })}
+        />
+      </div>
+    </Modal>
+  );
+}

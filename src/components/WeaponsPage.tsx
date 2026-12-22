@@ -1,18 +1,24 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pencil, Plus, Swords, Trash2, X } from 'lucide-react';
+import { Keyboard, Pencil, Plus, Swords, Trash2 } from 'lucide-react';
 import { cn } from '../lib/cn';
-import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
+import type { PendingBinaryUpload } from '../lib/storage';
 import {
   CLASS_META,
   CLASS_OPTIONS,
+  createWeaponTreeTemplate,
   DESIGN_STATUS_OPTIONS,
   emptyWeaponDef,
   type ClassType,
   type DesignStatus,
+  type FactionRecord,
   type WeaponDef,
 } from '../types/schema';
 import { ClassBadge, ClassIcon } from './ClassIcon';
-import { ConfirmDialog, Field, ImageDropzone, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
+import { DetailModal } from './DetailModal';
+import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, nextSerialId, SectionTitle } from './DetailParts';
+import { buildStarSectors } from './talent/graph';
+import { TalentGraphCanvas } from './TalentGraphCanvas';
+import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 
 type ClassKey = Exclude<ClassType, ''>;
 
@@ -32,12 +38,17 @@ export const WEAPON_INPUTS: {
 
 export function WeaponsPage({
   weapons,
+  factions,
+  banner,
   isEditorMode,
   pendingUploads,
   onUpdateWeapons,
   onQueueUpload,
 }: {
   weapons: WeaponDef[];
+  factions: FactionRecord[];
+  /** 武器彈窗底部的未儲存提示 */
+  banner?: ReactNode;
   isEditorMode: boolean;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onUpdateWeapons: (next: WeaponDef[]) => void;
@@ -52,13 +63,6 @@ export function WeaponsPage({
     [weapons, classFilter]
   );
 
-  const nextId = () => {
-    let n = weapons.length + 1;
-    const ids = new Set(weapons.map((w) => w.id));
-    while (ids.has(`W${String(n).padStart(3, '0')}`)) n++;
-    return `W${String(n).padStart(3, '0')}`;
-  };
-
   const save = (w: WeaponDef) => {
     const exists = weapons.some((x) => x.id === w.id);
     onUpdateWeapons(exists ? weapons.map((x) => (x.id === w.id ? w : x)) : [...weapons, w]);
@@ -69,12 +73,12 @@ export function WeaponsPage({
       <PageHeader
         eyebrow="Weapons"
         title="武器"
-        description="每把武器定義武器層的四個操作，並標記哪些職業可以使用。"
+        description="每把武器定義武器層的四個操作，並有自己的專精樹。專精滿級 10 級，全職業共用。"
         actions={
           isEditorMode && (
             <button
               type="button"
-              onClick={() => setDraft({ isNew: true, weapon: emptyWeaponDef(nextId()) })}
+              onClick={() => setDraft({ isNew: true, weapon: emptyWeaponDef(nextSerialId('W', weapons)) })}
               className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-2 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
             >
               <Plus className="size-4" />
@@ -101,7 +105,7 @@ export function WeaponsPage({
                   : undefined
               }
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors',
+                'inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
                 active
                   ? meta
                     ? 'font-semibold'
@@ -128,43 +132,24 @@ export function WeaponsPage({
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((w) => (
-            <WeaponCard
-              key={w.id}
-              weapon={w}
-              pendingUploads={pendingUploads}
-              actions={
-                isEditorMode && (
-                  <>
-                    <button
-                      type="button"
-                      aria-label="編輯武器"
-                      onClick={() => setDraft({ isNew: false, weapon: structuredClone(w) })}
-                      className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
-                    >
-                      <Pencil className="size-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="刪除武器"
-                      onClick={() => setConfirmDelete(w)}
-                      className="rounded-md p-1.5 text-zinc-400 hover:bg-rose-500/15 hover:text-rose-300"
-                    >
-                      <Trash2 className="size-4" />
-                    </button>
-                  </>
-                )
-              }
-            />
-          ))}
-        </div>
+        <WeaponGrid
+          weapons={filtered}
+          factions={factions}
+          banner={banner}
+          isEditorMode={isEditorMode}
+          pendingUploads={pendingUploads}
+          onQueueUpload={onQueueUpload}
+          onUpdateWeapon={save}
+          onEdit={(w) => setDraft({ isNew: false, weapon: structuredClone(w) })}
+          onDelete={setConfirmDelete}
+        />
       )}
 
       {draft && (
         <WeaponEditor
           draft={draft.weapon}
           isNew={draft.isNew}
+          error={idProblem(draft.isNew, draft.weapon.id, weapons)}
           pendingUploads={pendingUploads}
           onQueueUpload={onQueueUpload}
           onChange={(weapon) => setDraft({ ...draft, weapon })}
@@ -190,62 +175,137 @@ export function WeaponsPage({
   );
 }
 
-/** 一把武器的卡片（預覽）：武器頁與職業頁共用，點擊開啟完整內容彈窗 */
-export function WeaponCard({
+/** 武器卡片牆：武器頁與職業頁共用，點擊開啟完整內容與專精樹 */
+export function WeaponGrid({
+  weapons,
+  factions,
+  banner,
+  isEditorMode,
+  pendingUploads,
+  onQueueUpload,
+  onUpdateWeapon,
+  onEdit,
+  onDelete,
+}: {
+  weapons: WeaponDef[];
+  factions: FactionRecord[];
+  banner?: ReactNode;
+  isEditorMode: boolean;
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onQueueUpload: (upload: PendingBinaryUpload) => void;
+  onUpdateWeapon: (w: WeaponDef) => void;
+  /** 有提供時，編輯模式會顯示編輯與刪除 */
+  onEdit?: (w: WeaponDef) => void;
+  onDelete?: (w: WeaponDef) => void;
+}) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const index = weapons.findIndex((w) => w.id === openId);
+  const current = weapons[index];
+  const prev = weapons[index - 1];
+  const next = index >= 0 ? weapons[index + 1] : undefined;
+  return (
+    <>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {weapons.map((w) => (
+          <WeaponCard
+            key={w.id}
+            weapon={w}
+            pendingUploads={pendingUploads}
+            onOpen={() => setOpenId(w.id)}
+            actions={
+              isEditorMode &&
+              onEdit &&
+              onDelete && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="編輯武器"
+                    onClick={() => onEdit(w)}
+                    className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                  >
+                    <Pencil className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="刪除武器"
+                    onClick={() => onDelete(w)}
+                    className="rounded-md p-1.5 text-zinc-400 hover:bg-rose-500/15 hover:text-rose-300"
+                  >
+                    <Trash2 className="size-4" />
+                  </button>
+                </>
+              )
+            }
+          />
+        ))}
+      </div>
+      {current && (
+        <WeaponDetail
+          weapon={current}
+          factions={factions}
+          banner={banner}
+          isEditorMode={isEditorMode}
+          pendingUploads={pendingUploads}
+          onQueueUpload={onQueueUpload}
+          onUpdateWeapon={onUpdateWeapon}
+          onEdit={isEditorMode && onEdit ? () => onEdit(current) : undefined}
+          onPrev={prev && (() => setOpenId(prev.id))}
+          onNext={next && (() => setOpenId(next.id))}
+          onClose={() => setOpenId(null)}
+        />
+      )}
+    </>
+  );
+}
+
+function WeaponCard({
   weapon: w,
   pendingUploads,
+  onOpen,
   actions,
 }: {
   weapon: WeaponDef;
   pendingUploads: Map<string, PendingBinaryUpload>;
+  onOpen: () => void;
   actions?: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
   const img = resolveAssetUrl(w.images[0], pendingUploads);
   return (
-    <>
-      <article
-        id={`weapon-${w.id}`}
-        role="button"
-        tabIndex={0}
-        onClick={() => setOpen(true)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setOpen(true);
-          }
-        }}
-        className="panel flex cursor-pointer gap-4 rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-[0_16px_36px_-20px_rgba(34,211,238,0.6)] focus-visible:outline-2 focus-visible:outline-sky-400"
-      >
-        <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
-          {img ? (
-            <img src={img} alt={w.name} className="size-full object-contain" />
-          ) : (
-            <Swords className="size-7 text-zinc-700" />
+    <article
+      id={`weapon-${w.id}`}
+      role="button"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className="panel flex cursor-pointer gap-4 rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-[0_16px_36px_-20px_rgba(34,211,238,0.6)] focus-visible:outline-2 focus-visible:outline-sky-400"
+    >
+      <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
+        {img ? <img src={img} alt={w.name} className="size-full object-contain" /> : <Swords className="size-7 text-zinc-700" />}
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="truncate font-serif text-xl font-bold text-zinc-50">{w.name || '未命名武器'}</h3>
+              <StatusBadge status={w.status} />
+            </div>
+            <p className="mt-0.5 font-mono text-[0.6875rem] text-zinc-500">{w.id}</p>
+          </div>
+          {actions && (
+            <div className="flex shrink-0 items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
+              {actions}
+            </div>
           )}
         </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="truncate font-serif text-xl font-bold text-zinc-50">{w.name || '未命名武器'}</h3>
-                <StatusBadge status={w.status} />
-              </div>
-              <p className="mt-0.5 font-mono text-[0.6875rem] text-zinc-500">{w.id}</p>
-            </div>
-            {actions && (
-              <div className="flex shrink-0 items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
-                {actions}
-              </div>
-            )}
-          </div>
-          {w.summary && <p className="mt-2 line-clamp-2 text-pretty text-sm text-zinc-300">{w.summary}</p>}
-          <WeaponClassBadges classes={w.classes} />
-        </div>
-      </article>
-
-      {open && <WeaponDetailModal weapon={w} pendingUploads={pendingUploads} onClose={() => setOpen(false)} />}
-    </>
+        {w.summary && <p className="mt-2 line-clamp-2 text-pretty text-sm text-zinc-300">{w.summary}</p>}
+        <WeaponClassBadges classes={w.classes} />
+      </div>
+    </article>
   );
 }
 
@@ -261,98 +321,110 @@ function WeaponClassBadges({ classes }: { classes: WeaponDef['classes'] }) {
   );
 }
 
-/** 武器完整內容彈窗 */
-function WeaponDetailModal({
+/** 武器完整內容：基本資料、四個操作與專精樹 */
+function WeaponDetail({
   weapon: w,
+  factions,
+  banner,
+  isEditorMode,
   pendingUploads,
+  onQueueUpload,
+  onUpdateWeapon,
+  onEdit,
+  onPrev,
+  onNext,
   onClose,
 }: {
   weapon: WeaponDef;
+  factions: FactionRecord[];
+  banner?: ReactNode;
+  isEditorMode: boolean;
   pendingUploads: Map<string, PendingBinaryUpload>;
+  onQueueUpload: (upload: PendingBinaryUpload) => void;
+  onUpdateWeapon: (w: WeaponDef) => void;
+  onEdit?: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
   onClose: () => void;
 }) {
-  const images = w.images.map((p) => resolveAssetUrl(p, pendingUploads)).filter(Boolean);
-  const [active, setActive] = useState(0);
+  const sectors = useMemo(() => buildStarSectors(factions), [factions]);
+  const name = w.name || '未命名武器';
   return (
-    <Modal open onClose={onClose} maxWidth="max-w-3xl" title={w.name || '未命名武器'}>
-      <div className="space-y-5">
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <div className="flex shrink-0 flex-col gap-2">
-            <div className="flex size-44 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
-              {images[active] ? (
-                <img src={images[active]} alt={w.name} className="size-full object-contain" />
-              ) : (
-                <Swords className="size-10 text-zinc-700" />
-              )}
-            </div>
-            {images.length > 1 && (
-              <div className="flex gap-2">
-                {images.map((src, i) => (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => setActive(i)}
-                    className={cn(
-                      'size-12 overflow-hidden rounded-lg border bg-zinc-950',
-                      i === active ? 'border-sky-500' : 'border-zinc-800 opacity-70 hover:opacity-100'
-                    )}
-                  >
-                    <img src={src} alt="" className="size-full object-contain" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+    <DetailModal
+      label={`武器：${name}`}
+      noun="把武器"
+      width="max-w-[92rem]"
+      contentKey={w.id}
+      onClose={onClose}
+      onPrev={onPrev}
+      onNext={onNext}
+      banner={banner}
+    >
+      <DetailHeader name={name} id={w.id} status={w.status} noun="把武器" onEdit={onEdit} onPrev={onPrev} onNext={onNext} onClose={onClose} />
+      <div className="space-y-7 py-5">
+        <div className="flex flex-col gap-5 sm:flex-row">
+          <DetailImages key={w.id} paths={w.images} alt={name} pendingUploads={pendingUploads} fallback={Swords} />
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge status={w.status} />
-              <span className="font-mono text-xs text-zinc-500">{w.id}</span>
-            </div>
-            {w.summary && <p className="mt-3 text-pretty text-sm text-zinc-200">{w.summary}</p>}
+            <p className={cn('text-pretty text-base leading-relaxed', w.summary ? 'text-zinc-200' : 'text-zinc-600')}>
+              {w.summary || '尚無武器風格簡介'}
+            </p>
             <WeaponClassBadges classes={w.classes} />
+            {w.notes && (
+              <p className="mt-4 text-pretty text-sm whitespace-pre-line text-zinc-400">
+                <span className="font-semibold text-zinc-500">備註　</span>
+                {w.notes}
+              </p>
+            )}
           </div>
         </div>
 
-        <dl className="divide-y divide-white/5 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/40">
-          {WEAPON_INPUTS.map((row) => {
-            const val = w[row.key];
-            return (
-              <div key={row.key} className="grid grid-cols-[7.5rem_1fr] gap-3 px-4 py-3 sm:grid-cols-[9.5rem_1fr]">
-                <dt className="flex flex-col gap-1">
-                  <span className="text-sm font-semibold text-zinc-200">{row.label}</span>
-                  <span className="flex flex-wrap gap-1">
-                    {row.keys.map((k) => (
-                      <kbd
-                        key={k}
-                        className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-px font-mono text-[0.625rem] text-zinc-400"
-                      >
-                        {k}
-                      </kbd>
-                    ))}
-                  </span>
-                </dt>
-                <dd className={cn('text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-100' : 'text-zinc-600')}>
-                  {val || '—'}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
+        <section>
+          <SectionTitle icon={Keyboard}>武器操作</SectionTitle>
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+            {WEAPON_INPUTS.map((row) => {
+              const val = w[row.key];
+              return (
+                <div key={row.key} className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 sm:max-xl:last:col-span-2">
+                  <dt className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="text-sm font-semibold text-zinc-200">{row.label}</span>
+                    <span className="flex flex-wrap gap-1">
+                      {row.keys.map((k) => (
+                        <kbd key={k} className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-px font-mono text-[0.625rem] text-zinc-400">
+                          {k}
+                        </kbd>
+                      ))}
+                    </span>
+                  </dt>
+                  <dd className={cn('mt-2 text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-300' : 'text-zinc-600')}>{val || '—'}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
 
-        {w.notes && (
-          <p className="text-sm text-zinc-400">
-            <span className="font-semibold text-zinc-500">備註　</span>
-            {w.notes}
-          </p>
-        )}
+        <TalentGraphCanvas
+          key={w.id}
+          tree={w.masteryTree}
+          layout="weaponTree"
+          accentColor="#22d3ee"
+          title={`${name}專精樹`}
+          crestIcon={resolveAssetUrl(w.images[0], pendingUploads) || undefined}
+          isEditorMode={isEditorMode}
+          sectors={sectors}
+          pendingUploads={pendingUploads}
+          onQueueUpload={onQueueUpload}
+          onCreateTemplate={() => createWeaponTreeTemplate(w.id, factions)}
+          onChange={(masteryTree) => onUpdateWeapon({ ...w, masteryTree })}
+        />
       </div>
-    </Modal>
+    </DetailModal>
   );
 }
 
 function WeaponEditor({
   draft,
   isNew,
+  error,
   pendingUploads,
   onQueueUpload,
   onChange,
@@ -361,6 +433,7 @@ function WeaponEditor({
 }: {
   draft: WeaponDef;
   isNew: boolean;
+  error?: string;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
   onChange: (w: WeaponDef) => void;
@@ -379,24 +452,7 @@ function WeaponEditor({
       onClose={onCancel}
       maxWidth="max-w-3xl"
       title={isNew ? '新增武器' : `編輯武器｜${draft.name || draft.id}`}
-      footer={
-        <>
-          <button
-            type="button"
-            onClick={onCancel}
-            className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
-          >
-            取消
-          </button>
-          <button
-            type="button"
-            onClick={onSave}
-            className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
-          >
-            {isNew ? '新增' : '套用修改'}
-          </button>
-        </>
-      }
+      footer={<EditorFooter isNew={isNew} error={error} onCancel={onCancel} onSave={onSave} />}
     >
       <div className="space-y-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_8rem_10rem]">
@@ -481,37 +537,14 @@ function WeaponEditor({
           <input className={inputClass} value={draft.notes} onChange={(e) => onChange({ ...draft, notes: e.target.value })} />
         </Field>
 
-        <div className="space-y-2">
-          <span className="text-xs font-medium text-zinc-300">武器圖片（最多 3 張，第一張當封面）</span>
-          {draft.images.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {draft.images.map((p, i) => (
-                <div key={p} className="relative size-20 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950">
-                  <img src={resolveAssetUrl(p, pendingUploads)} alt="" className="size-full object-contain" />
-                  <button
-                    type="button"
-                    aria-label="移除圖片"
-                    onClick={() => onChange({ ...draft, images: draft.images.filter((_, j) => j !== i) })}
-                    className="absolute top-1 right-1 rounded bg-zinc-950/80 p-0.5 text-zinc-300 hover:text-rose-300"
-                  >
-                    <X className="size-3.5" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-          {draft.images.length < 3 && (
-            <ImageDropzone
-              compact
-              label="上傳武器圖片"
-              onFile={async (file) => {
-                const up = await prepareImageUpload(file, 'items', `${draft.id || 'weapon'}`);
-                onQueueUpload(up);
-                onChange({ ...draft, images: [...draft.images, up.path] });
-              }}
-            />
-          )}
-        </div>
+        <ImageListField
+          label="武器圖片"
+          images={draft.images}
+          slug={draft.id || 'weapon'}
+          pendingUploads={pendingUploads}
+          onQueueUpload={onQueueUpload}
+          onChange={(images) => onChange({ ...draft, images })}
+        />
       </div>
     </Modal>
   );

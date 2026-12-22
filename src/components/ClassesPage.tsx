@@ -14,10 +14,12 @@ import {
   type ClassStats,
   type ClassRecord,
   type ClassType,
+  type FactionRecord,
   type WeaponDef,
 } from '../types/schema';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
-import { WeaponCard } from './WeaponsPage';
+import { StatTile } from './StatTile';
+import { WeaponGrid } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
 import { TalentGraphCanvas } from './TalentGraphCanvas';
 import { Field, ImageDropzone, inputClass, Modal, resolveAssetUrl } from './ui';
@@ -32,8 +34,11 @@ export function ClassesPage({
   isEditorMode,
   onUpdateClass,
   weapons,
+  factions,
+  banner,
   pendingUploads,
   onOpenWeapons,
+  onUpdateWeapon,
   onQueueUpload,
 }: {
   selected?: string;
@@ -42,8 +47,12 @@ export function ClassesPage({
   isEditorMode: boolean;
   onUpdateClass: (rec: ClassRecord) => void;
   weapons: WeaponDef[];
+  factions: FactionRecord[];
+  /** 武器彈窗底部的未儲存提示 */
+  banner?: React.ReactNode;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onOpenWeapons: () => void;
+  onUpdateWeapon: (w: WeaponDef) => void;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
   const current: ClassKey = CLASS_OPTIONS.includes(selected as ClassKey) ? (selected as ClassKey) : CLASS_OPTIONS[0];
@@ -340,11 +349,16 @@ export function ClassesPage({
               還沒有武器標記這個職業。到武器頁編輯武器，勾選「{meta.zh}」就會出現在這裡。
             </p>
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {classWeapons.map((w) => (
-                <WeaponCard key={w.id} weapon={w} pendingUploads={pendingUploads} />
-              ))}
-            </div>
+            <WeaponGrid
+              key={current}
+              weapons={classWeapons}
+              factions={factions}
+              banner={banner}
+              isEditorMode={isEditorMode}
+              pendingUploads={pendingUploads}
+              onQueueUpload={onQueueUpload}
+              onUpdateWeapon={onUpdateWeapon}
+            />
           )}
         </div>
       </section>
@@ -682,53 +696,5 @@ function IconField({
         </div>
       </div>
     </Field>
-  );
-}
-
-function StatTile({
-  label,
-  value,
-  unit,
-  text = false,
-  icon: Icon,
-  color,
-}: {
-  label: string;
-  value?: string;
-  unit: string;
-  text?: boolean;
-  icon?: LucideIcon;
-  color?: string;
-}) {
-  // 數字用該欄圖示的顏色；0 顯示為黯淡灰色
-  const num = value ? Number(value.replace(/[%\s]/g, '')) : NaN;
-  const valueColor = value && color && num !== 0 ? color : undefined;
-  return (
-    <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
-      <div className="flex items-center gap-1.5 text-[0.6875rem] text-zinc-400">
-        {Icon && (
-          <span
-            className="flex size-6 shrink-0 items-center justify-center rounded-md"
-            style={{ color, backgroundColor: `${color}1f` }}
-          >
-            <Icon className="size-3.5" />
-          </span>
-        )}
-        {label}
-      </div>
-      <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
-        <span
-          className={cn(
-            'font-bold',
-            text ? 'text-lg' : 'font-display font-mono text-2xl',
-            !value ? 'text-zinc-600' : num === 0 ? 'text-zinc-500' : 'text-zinc-50'
-          )}
-          style={valueColor ? { color: valueColor } : undefined}
-        >
-          {value || '—'}
-        </span>
-        {value && unit && <span className="font-mono text-[0.6875rem] text-zinc-500">{unit}</span>}
-      </div>
-    </div>
   );
 }
