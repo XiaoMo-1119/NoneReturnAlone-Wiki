@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-22T13:30:10.547Z",
+    "updatedAt": "2026-12-22T14:31:15.944Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -3374,12 +3374,12 @@
         "resourceRule": "成功格擋攻擊、屏障吸收傷害或替隊友分擔傷害時，獲得 1 層堅毅。每 0.8 秒最多獲得 1 層。停止觸發 5 秒後，每 2 秒失去 1 層。",
         "critChance": "2.5",
         "damageReduction": "25",
-        "notes": ""
+        "notes": "開局為 0"
       },
       "passive": {
         "name": "不滅誓言",
         "icon": "",
-        "description": "每層決心提供 3% 額外減傷與 5% 格擋耐力消耗降低。"
+        "description": "每層決心提供 3% 額外減傷與 5% 格擋耐力消耗降低，滿層後使用職業技能將消耗所有層數，為全隊提供 50 點護盾。\n"
       }
     },
     {
@@ -3393,15 +3393,15 @@
         "uniqueResource": "戰意",
         "resourceIcon": "",
         "resourceMax": "100",
-        "resourceRule": "承受傷害和造成傷害",
+        "resourceRule": "承受傷害時，每扣 1 點血量就增加 1 點戰意。\n\n每次普攻命中時增加5點。",
         "critChance": "5",
         "damageReduction": "10",
-        "notes": ""
+        "notes": "開局為 0"
       },
       "passive": {
         "name": "天下無雙",
         "icon": "",
-        "description": "每10點戰意值，提升1%攻擊力+1%攻擊速度+1%減傷"
+        "description": "每10點戰意值，提升1%攻擊力+1%攻擊速度+1%減傷，滿層後下一次蓄力重擊會觸發無雙。\n\n無雙：踉蹌一次周圍敵人，戰意在 8 秒內流到 0，戰意歸零之前不再累積，期間內提高造成的踉蹌值。"
       }
     },
     {
@@ -3412,18 +3412,18 @@
         "stamina": "150",
         "staminaRegen": "75",
         "sprintSpeed": "6.2",
-        "uniqueResource": "心眼",
+        "uniqueResource": "心流",
         "resourceIcon": "",
         "resourceMax": "3",
-        "resourceRule": "成功完美閃避、完美格擋或招架時獲得 1 層心眼。",
+        "resourceRule": "成功完美閃避、完美格擋或招架時獲得 1 層心流。",
         "critChance": "7.5",
         "damageReduction": "0",
-        "notes": ""
+        "notes": "開局為滿層數"
       },
       "passive": {
-        "name": "看破",
+        "name": "殘響",
         "icon": "",
-        "description": "心眼層數>0時，下一次武器攻擊命中時消耗 1 層心眼，使該次攻擊必定爆擊，並額外造成相當於本次攻擊基礎傷害 30% 的傷害。"
+        "description": "小技能施放後，3秒內可再按下同一技能，消耗1層心流打出技能派生。"
       }
     },
     {
@@ -3434,13 +3434,18 @@
         "stamina": "150",
         "staminaRegen": "100",
         "sprintSpeed": "6.2",
-        "uniqueResource": "",
+        "uniqueResource": "獵印",
         "resourceIcon": "",
-        "resourceMax": "",
-        "resourceRule": "",
+        "resourceMax": "3",
+        "resourceRule": "擊殺獲得 1 格、按下閃避獲得 1 格、衝刺每滿 1 秒獲得 1 格。\n\n若 5 秒沒有獲得，每秒少 1 格。",
         "critChance": "10",
         "damageReduction": "0",
-        "notes": ""
+        "notes": "開局為 0"
+      },
+      "passive": {
+        "name": "影襲",
+        "icon": "",
+        "description": "蓄力重擊會用掉全部獵印，每格讓這一擊傷害 +40%。滿格時，蓄力時間減半。"
       }
     },
     {
@@ -3451,13 +3456,18 @@
         "stamina": "100",
         "staminaRegen": "50",
         "sprintSpeed": "6.0",
-        "uniqueResource": "",
+        "uniqueResource": "專注",
         "resourceIcon": "",
-        "resourceMax": "",
-        "resourceRule": "",
+        "resourceMax": "5",
+        "resourceRule": "打中弱點，獲得 1 格，每 0.4 秒最多獲得 1 格。\n\n被打中失去 1 格。",
         "critChance": "10",
         "damageReduction": "0",
         "notes": ""
+      },
+      "passive": {
+        "name": "致命瞬間",
+        "icon": "",
+        "description": "滿格時，下一次攻擊用掉全部專注，必定命中弱點(打哪裡都算弱點)。"
       }
     },
     {
@@ -3471,7 +3481,7 @@
         "uniqueResource": "魔力",
         "resourceIcon": "",
         "resourceMax": "100",
-        "resourceRule": "每秒回復8點",
+        "resourceRule": "每秒回復 4 點，普攻命中可回復 5 點魔力，每次攻擊只算一次。",
         "critChance": "10",
         "damageReduction": "0",
         "notes": ""
@@ -3479,7 +3489,7 @@
       "passive": {
         "name": "奧術共鳴",
         "icon": "",
-        "description": "普攻命中可回復3點魔力"
+        "description": "魔力高於 70 時施放技能時傷害增加 15 %。\n\n"
       }
     },
     {
@@ -3490,13 +3500,18 @@
         "stamina": "100",
         "staminaRegen": "50",
         "sprintSpeed": "6.0",
-        "uniqueResource": "",
+        "uniqueResource": "恩惠",
         "resourceIcon": "",
-        "resourceMax": "",
-        "resourceRule": "",
+        "resourceMax": "100",
+        "resourceRule": "普攻命中獲得 4 點，每次攻擊只算一次，不會流失。",
         "critChance": "2.5",
         "damageReduction": "0",
         "notes": ""
+      },
+      "passive": {
+        "name": "慈悲垂憐",
+        "icon": "",
+        "description": "施放治療或護盾的職業技能時，用掉 25 點，使此次效果提升 30%。"
       }
     },
     {
@@ -3507,13 +3522,18 @@
         "stamina": "100",
         "staminaRegen": "50",
         "sprintSpeed": "6.2",
-        "uniqueResource": "",
+        "uniqueResource": "先機",
         "resourceIcon": "",
-        "resourceMax": "",
-        "resourceRule": "",
+        "resourceMax": "3",
+        "resourceRule": "每 15 秒回復 1 格。被戰術指揮標記的敵人在期間死亡，立刻返還 1 格。",
         "critChance": "2.5",
         "damageReduction": "0",
         "notes": ""
+      },
+      "passive": {
+        "name": "戰術指揮",
+        "icon": "",
+        "description": "用標記鍵標記敵人時消耗 1 格，5 秒內全隊對牠的傷害 +6%。\n\n標記地面，或沒有指令時，就是一般標記，不會花掉。"
       }
     }
   ]
