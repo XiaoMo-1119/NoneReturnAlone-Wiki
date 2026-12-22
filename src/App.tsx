@@ -459,13 +459,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('#/')}
-              className="group flex shrink-0 items-center gap-3 text-left"
+              className="group flex shrink-0 items-center"
               aria-label="回到首頁"
             >
               <BrandMark className="size-11 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
-              <span className={cn('font-display text-base leading-none font-bold tracking-[0.08em] min-[430px]:text-xl text-zinc-50 md:hidden 2xl:inline', !canEdit && 'sm:text-2xl')}>
-                {db?.meta.projectName || 'NoneReturnAlone'}
-              </span>
             </button>
 
             <nav aria-label="主導覽" className="hidden items-center gap-0.5 md:flex">
@@ -488,12 +485,6 @@ export default function App() {
                 onClick={() => navigate('#/weapons')}
               />
               <NavTab
-                active={pageRoute.view === 'enemies'}
-                icon={<Skull className="size-5" />}
-                label="敵人"
-                onClick={() => navigate('#/enemies')}
-              />
-              <NavTab
                 active={pageRoute.view === 'starmap'}
                 icon={<Compass className="size-5" />}
                 label="星盤"
@@ -510,6 +501,12 @@ export default function App() {
                 icon={<Users className="size-5" />}
                 label="英雄名冊"
                 onClick={() => navigate('#/heroes')}
+              />
+              <NavTab
+                active={pageRoute.view === 'enemies'}
+                icon={<Skull className="size-5" />}
+                label="敵人"
+                onClick={() => navigate('#/enemies')}
               />
               {canEdit && (
                 <NavTab
@@ -565,7 +562,7 @@ export default function App() {
               title={canEdit ? '儲存設定' : '編輯者登入'}
             >
               <Lock className="size-[1.05rem]" />
-              <span className={cn('hidden whitespace-nowrap', canEdit ? "" : "lg:inline")}>{canEdit ? '儲存設定' : '編輯者登入'}</span>
+              {!canEdit && <span className="whitespace-nowrap">編輯者登入</span>}
             </button>
           </div>
         </div>
@@ -694,7 +691,6 @@ export default function App() {
         ) : pageRoute.view === 'enemies' ? (
           <EnemiesPage
             enemies={db.enemies || []}
-            factions={db.factions}
             banner={modalBanner}
             isEditorMode={isEditorMode}
             pendingUploads={pendingUploads}
@@ -848,7 +844,6 @@ export default function App() {
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: pageRoute.view === 'home' },
               { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: pageRoute.view === 'classes' },
               { key: 'weapons', hash: '#/weapons', label: '武器', icon: Swords, active: pageRoute.view === 'weapons' },
-              { key: 'enemies', hash: '#/enemies', label: '敵人', icon: Skull, active: pageRoute.view === 'enemies' },
               { key: 'starmap', hash: '#/starmap', label: '星盤', icon: Compass, active: pageRoute.view === 'starmap' },
               { key: 'factions', hash: '#/factions', label: '勢力', icon: Flag, active: pageRoute.view === 'factions' || pageRoute.view === 'faction' || pageRoute.view === 'factionsManage' },
               {
@@ -858,6 +853,7 @@ export default function App() {
                 icon: Users,
                 active: pageRoute.view === 'roster',
               },
+              { key: 'enemies', hash: '#/enemies', label: '敵人', icon: Skull, active: pageRoute.view === 'enemies' },
               { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: pageRoute.view === 'ai' },
             ] as const
           )
@@ -972,7 +968,7 @@ function NavTab({
         active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
-      <span className="hidden min-[1440px]:inline-flex">{icon}</span>
+      <span className="hidden lg:inline-flex">{icon}</span>
       <span>{label}</span>
       <span
         aria-hidden="true"

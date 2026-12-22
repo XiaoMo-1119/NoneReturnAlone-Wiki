@@ -63,6 +63,7 @@ const FIELD_LABELS: Record<string, string> = {
   talentTree: '天賦樹',
   masteryTree: '專精樹',
   tier: '層級',
+  range: '攻擊距離',
   threat: '仇恨倍率',
   hp: '生命',
   damage: '傷害',

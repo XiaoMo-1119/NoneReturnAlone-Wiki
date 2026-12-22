@@ -107,6 +107,7 @@ const KIND_DEFAULT: Record<TalentNodeKind, string> = {
   keystone: 'gem',
   unlock: 'key',
   starSlot: 'star',
+  mastery: 'sword',
   affix: 'sparkles',
   variant: 'flag',
 };

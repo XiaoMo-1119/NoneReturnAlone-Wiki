@@ -436,6 +436,7 @@ export type TalentNodeKind =
   | 'keystone'
   | 'unlock'
   | 'starSlot'
+  | 'mastery'
   | 'affix'
   | 'variant';
 
@@ -450,6 +451,7 @@ export const TALENT_NODE_KIND_META: Record<
   keystone: { label: '核心基石', short: '基石', defaultCost: 1, desc: '底層流派核心循環（同群組 3 選 1 互斥）' },
   unlock: { label: '永久解鎖', short: '解鎖', defaultCost: 0, desc: '不佔星槽的正向收藏（武器、外觀、重骰／排除／勢力信物）' },
   starSlot: { label: '星槽後勤', short: '星槽', defaultCost: 1, desc: '佔用有限星槽的遠征後勤與規則強化，出發前自由混搭' },
+  mastery: { label: '熟練', short: '熟練', defaultCost: 1, desc: '武器專精樹的起點與關卡，前後每條路線都會經過' },
   affix: { label: '詞條', short: '詞條', defaultCost: 1, desc: '解鎖一個可裝配的詞條，改變打法、不加數值' },
   variant: { label: '勢力變體', short: '變體', defaultCost: 1, desc: '解鎖該勢力的武器變體，另外需要在星盤點亮該勢力的變體權限' },
 };
@@ -709,7 +711,10 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
 /** 武器專精滿級；每級 1 點 */
 export const WEAPON_MASTERY_MAX = 10;
 
-/** 產生橫向武器專精樹範本：起點 → 小節點 → 詞條 → 勢力變體 → 詞條 → 核心基石 */
+/**
+ * 產生橫向武器專精樹範本。一排只能選一個，十排剛好用完 10 點：
+ * 基礎熟練 → 3 選 1 → 詞條 → 3 選 1 → 勢力變體 → 3 選 1 → 詞條 → 3 選 1 → 精通熟練 → 核心基石 2 選 1
+ */
 export function createWeaponTreeTemplate(weaponId: string, factions: Pick<FactionRecord, 'id' | 'name' | 'sortOrder'>[]): TalentTreeDef {
   const id = (s: string) => `${weaponId}-${s}`;
   const n = (
@@ -737,31 +742,59 @@ export function createWeaponTreeTemplate(weaponId: string, factions: Pick<Factio
     ...extra,
   });
   const sorted = [...factions].sort((a, b) => a.sortOrder - b.sortOrder).slice(0, 5);
-  const variantFrom = [['T1'], ['T1', 'T2'], ['T2'], ['T2', 'T3'], ['T3']];
-  const near = (i: number) => sorted.map((_, k) => k).filter((k) => Math.abs(k - i) <= 1 || sorted.length < 5).map((k) => `V${k + 1}`);
+  const free = '（可自由修改）';
+
+  /** 一整排只能選一個；每個節點都接得到上一排的任何一個 */
+  type Option = [suffix: string, name: string, icon: string, effect: string, extra?: Partial<TalentNodeDef>];
+  const column = (group: string, kind: TalentNodeKind, x: number, gap: number, from: string[], options: Option[]) =>
+    options.map(([suffix, name, icon, effect, extra], i) =>
+      n(suffix, name, kind, x, 320 + (i - (options.length - 1) / 2) * gap, from, icon, effect, { exclusiveGroup: group, ...extra })
+    );
+  const ids = (prefix: string, count = 3) => Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`);
 
   return {
     layout: 'weaponTree',
     budget: WEAPON_MASTERY_MAX,
     nodes: [
-      n('S', '基礎熟練', 'minor', 100, 320, [], 'sword', '專精樹的起點（可自由修改）'),
-      n('P1', '架勢', 'minor', 260, 180, ['S'], 'shield', '防守向小節點（可自由修改）'),
-      n('P2', '節奏', 'minor', 260, 320, ['S'], 'timer', '連段向小節點（可自由修改）'),
-      n('P3', '鋒芒', 'minor', 260, 460, ['S'], 'crosshair', '進攻向小節點（可自由修改）'),
-      n('T1', '詞條 A', 'affix', 430, 180, ['P1', 'P2'], 'shieldcheck', '解鎖一個防守向詞條'),
-      n('T2', '詞條 B', 'affix', 430, 320, ['P2'], 'zap', '解鎖一個連段向詞條'),
-      n('T3', '詞條 C', 'affix', 430, 460, ['P2', 'P3'], 'swords', '解鎖一個進攻向詞條'),
-      ...sorted.map((f, i) =>
-        n(`V${i + 1}`, f.name, 'variant', 640, 60 + i * 130, variantFrom[i], '', `R：\nM4：\n（${f.name}變體，可自由修改）`, { group: f.id })
-      ),
-      n('M1', '精進 I', 'minor', 840, 180, near(1), 'up', '小節點（可自由修改）'),
-      n('M2', '精進 II', 'minor', 840, 320, near(2), 'up', '小節點（可自由修改）'),
-      n('M3', '精進 III', 'minor', 840, 460, near(3), 'up', '小節點（可自由修改）'),
-      n('T4', '詞條 D', 'affix', 1010, 180, ['M1'], 'flame', '解鎖一個進階詞條'),
-      n('T5', '詞條 E', 'affix', 1010, 320, ['M2'], 'orbit', '解鎖一個進階詞條'),
-      n('T6', '詞條 F', 'affix', 1010, 460, ['M3'], 'wind', '解鎖一個進階詞條'),
-      n('K1', '基石 I', 'keystone', 1210, 240, ['T4', 'T5'], 'crown', '改變這把武器的核心打法（2 選 1）', { exclusiveGroup: 'keystone' }),
-      n('K2', '基石 II', 'keystone', 1210, 400, ['T5', 'T6'], 'gem', '改變這把武器的核心打法（2 選 1）', { exclusiveGroup: 'keystone' }),
+      n('S', '基礎熟練', 'mastery', 100, 320, [], 'sword', `專精樹的起點${free}`),
+      ...column('小節點 1', 'minor', 240, 140, ['S'], [
+        ['A1', '架勢', 'shield', `防守向小節點${free}`],
+        ['A2', '節奏', 'timer', `連段向小節點${free}`],
+        ['A3', '鋒芒', 'crosshair', `進攻向小節點${free}`],
+      ]),
+      ...column('詞條 1', 'affix', 390, 140, ids('A'), [
+        ['T1', '詞條 A', 'shieldcheck', '解鎖一個防守向詞條'],
+        ['T2', '詞條 B', 'zap', '解鎖一個連段向詞條'],
+        ['T3', '詞條 C', 'swords', '解鎖一個進攻向詞條'],
+      ]),
+      ...column('小節點 2', 'minor', 540, 140, ids('T'), [
+        ['B1', '沉穩', 'shield', `防守向小節點${free}`],
+        ['B2', '餘勁', 'timer', `連段向小節點${free}`],
+        ['B3', '追擊', 'crosshair', `進攻向小節點${free}`],
+      ]),
+      ...column('勢力變體', 'variant', 715, 130, ids('B'), sorted.map((f, i): Option =>
+        [`V${i + 1}`, f.name, '', `R：\nM4：\n（${f.name}變體，可自由修改）`, { group: f.id }]
+      )),
+      ...column('小節點 3', 'minor', 890, 140, ids('V', sorted.length), [
+        ['C1', '堅守', 'shield', `防守向小節點${free}`],
+        ['C2', '流轉', 'timer', `連段向小節點${free}`],
+        ['C3', '破勢', 'crosshair', `進攻向小節點${free}`],
+      ]),
+      ...column('詞條 2', 'affix', 1040, 140, ids('C'), [
+        ['T4', '詞條 D', 'flame', '解鎖一個進階詞條'],
+        ['T5', '詞條 E', 'orbit', '解鎖一個進階詞條'],
+        ['T6', '詞條 F', 'wind', '解鎖一個進階詞條'],
+      ]),
+      ...column('小節點 4', 'minor', 1190, 140, ['T4', 'T5', 'T6'], [
+        ['D1', '不屈', 'shield', `防守向小節點${free}`],
+        ['D2', '連貫', 'timer', `連段向小節點${free}`],
+        ['D3', '決意', 'crosshair', `進攻向小節點${free}`],
+      ]),
+      n('M', '精通熟練', 'mastery', 1335, 320, ids('D'), 'swords', `點亮後才能選核心基石${free}`),
+      ...column('keystone', 'keystone', 1490, 160, ['M'], [
+        ['K1', '基石 I', 'crown', '改變這把武器的核心打法'],
+        ['K2', '基石 II', 'gem', '改變這把武器的核心打法'],
+      ]),
     ],
   };
 }
@@ -777,6 +810,13 @@ export const ENEMY_TIER_META: Record<EnemyTier, { label: string; color: string; 
   boss: { label: '首領', color: '#f87171', desc: '多階段的終點戰' },
 };
 export const ENEMY_TIERS = Object.keys(ENEMY_TIER_META) as EnemyTier[];
+
+export type EnemyRange = 'melee' | 'ranged';
+export const ENEMY_RANGE_META: Record<EnemyRange, { label: string; color: string }> = {
+  melee: { label: '近戰', color: '#fb923c' },
+  ranged: { label: '遠程', color: '#60a5fa' },
+};
+export const ENEMY_RANGES = Object.keys(ENEMY_RANGE_META) as EnemyRange[];
 
 /** 玩家可以用哪些方式應對一個招式 */
 export const ENEMY_COUNTERS = ['格擋', '閃避', '打斷'] as const;
@@ -797,8 +837,8 @@ export interface EnemyDef {
   name: string;
   status: DesignStatus;
   tier: EnemyTier;
-  /** 所屬勢力 ID，留空代表不屬於任何勢力 */
-  factionId: string;
+  /** 攻擊距離 */
+  range: EnemyRange;
   /** 一句話職責：逼玩家改變什麼行為 */
   summary: string;
   /** 數值以難度 II 為基準；空白代表尚無資料 */
@@ -824,7 +864,7 @@ export function emptyEnemyDef(id: string): EnemyDef {
     name: '',
     status: '靈感提案',
     tier: 'minion',
-    factionId: '',
+    range: 'melee',
     summary: '',
     hp: '',
     damage: '',

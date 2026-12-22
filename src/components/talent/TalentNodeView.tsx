@@ -79,6 +79,7 @@ function Ornament({ kind, r, color, lit }: { kind: TalentNodeDef['kind']; r: num
       </>
     );
   }
+  if (kind === 'mastery') return <circle r={r + 7} {...stroke} />;
   if (kind === 'variant') {
     return (
       <>

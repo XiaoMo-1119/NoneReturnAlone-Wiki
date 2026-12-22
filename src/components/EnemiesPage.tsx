@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import {
+  BowArrow,
   Crosshair,
   Footprints,
   Heart,
@@ -8,6 +9,7 @@ import {
   ScrollText,
   Signal,
   Skull,
+  Sword,
   Swords,
   Target,
   Trash2,
@@ -23,13 +25,15 @@ import {
   emptyEnemyDef,
   emptyEnemyMechanic,
   ENEMY_COUNTERS,
+  ENEMY_RANGE_META,
+  ENEMY_RANGES,
   ENEMY_TIER_META,
   ENEMY_TIERS,
   type DesignStatus,
   type EnemyDef,
   type EnemyMechanic,
+  type EnemyRange,
   type EnemyTier,
-  type FactionRecord,
 } from '../types/schema';
 import { ClassIcon } from './ClassIcon';
 import { DetailModal } from './DetailModal';
@@ -37,12 +41,13 @@ import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, ne
 import { StatTile } from './StatTile';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 
+const RANGE_ICON = { melee: Sword, ranged: BowArrow } as const;
+
 const threatOf = (enemy: EnemyDef, cls: (typeof CLASS_OPTIONS)[number]) => enemy.threat[cls] ?? 1;
 
 /** 敵人圖鑑：依層級篩選，點開看數值、仇恨倍率與機制 */
 export function EnemiesPage({
   enemies,
-  factions,
   banner,
   isEditorMode,
   pendingUploads,
@@ -50,7 +55,6 @@ export function EnemiesPage({
   onQueueUpload,
 }: {
   enemies: EnemyDef[];
-  factions: FactionRecord[];
   /** 敵人彈窗底部的未儲存提示 */
   banner?: ReactNode;
   isEditorMode: boolean;
@@ -145,7 +149,6 @@ export function EnemiesPage({
             <EnemyCard
               key={e.id}
               enemy={e}
-              faction={factions.find((f) => f.id === e.factionId)}
               pendingUploads={pendingUploads}
               onOpen={() => setOpenId(e.id)}
               onEdit={isEditorMode ? () => edit(e) : undefined}
@@ -158,7 +161,6 @@ export function EnemiesPage({
       {current && (
         <EnemyDetail
           enemy={current}
-          faction={factions.find((f) => f.id === current.factionId)}
           banner={banner}
           pendingUploads={pendingUploads}
           onEdit={isEditorMode ? () => edit(current) : undefined}
@@ -173,7 +175,6 @@ export function EnemiesPage({
           draft={draft.enemy}
           isNew={draft.isNew}
           error={idProblem(draft.isNew, draft.enemy.id, enemies)}
-          factions={factions}
           pendingUploads={pendingUploads}
           onQueueUpload={onQueueUpload}
           onChange={(enemy) => setDraft({ ...draft, enemy })}
@@ -209,28 +210,28 @@ function TierBadge({ tier }: { tier: EnemyTier }) {
   );
 }
 
-function FactionBadge({ faction }: { faction?: FactionRecord }) {
-  if (!faction) return null;
+function RangeBadge({ range }: { range: EnemyRange }) {
+  const meta = ENEMY_RANGE_META[range];
+  const Icon = RANGE_ICON[range];
   return (
     <span
-      className="inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap"
-      style={{ color: faction.accentColor, borderColor: `${faction.accentColor}55`, backgroundColor: `${faction.accentColor}14` }}
+      className="inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap"
+      style={{ color: meta.color, backgroundColor: `${meta.color}1a`, borderColor: `${meta.color}55` }}
     >
-      {faction.name}
+      <Icon className="size-3.5" />
+      {meta.label}
     </span>
   );
 }
 
 function EnemyCard({
   enemy: e,
-  faction,
   pendingUploads,
   onOpen,
   onEdit,
   onDelete,
 }: {
   enemy: EnemyDef;
-  faction?: FactionRecord;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onOpen: () => void;
   onEdit?: () => void;
@@ -278,7 +279,7 @@ function EnemyCard({
         {e.summary && <p className="mt-2 line-clamp-2 text-pretty text-sm text-zinc-300">{e.summary}</p>}
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           <TierBadge tier={e.tier} />
-          <FactionBadge faction={faction} />
+          <RangeBadge range={e.range} />
           <StatusBadge status={e.status} />
         </div>
       </div>
@@ -288,7 +289,6 @@ function EnemyCard({
 
 function EnemyDetail({
   enemy: e,
-  faction,
   banner,
   pendingUploads,
   onEdit,
@@ -297,7 +297,6 @@ function EnemyDetail({
   onClose,
 }: {
   enemy: EnemyDef;
-  faction?: FactionRecord;
   banner?: ReactNode;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onEdit?: () => void;
@@ -315,7 +314,7 @@ function EnemyDetail({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap gap-1.5">
               <TierBadge tier={e.tier} />
-              <FactionBadge faction={faction} />
+              <RangeBadge range={e.range} />
             </div>
             <p className={cn('mt-3 text-pretty text-base leading-relaxed', e.summary ? 'text-zinc-200' : 'text-zinc-600')}>
               {e.summary || '尚無職責說明'}
@@ -429,7 +428,6 @@ function EnemyEditor({
   draft,
   isNew,
   error,
-  factions,
   pendingUploads,
   onQueueUpload,
   onChange,
@@ -439,7 +437,6 @@ function EnemyEditor({
   draft: EnemyDef;
   isNew: boolean;
   error?: string;
-  factions: FactionRecord[];
   pendingUploads: Map<string, PendingBinaryUpload>;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
   onChange: (e: EnemyDef) => void;
@@ -519,18 +516,32 @@ function EnemyEditor({
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label="所屬勢力">
-            <select className={inputClass} value={draft.factionId} onChange={(e) => set({ factionId: e.target.value })}>
-              <option value="">無所屬</option>
-              {[...factions]
-                .sort((a, b) => a.sortOrder - b.sortOrder)
-                .map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.name}
-                  </option>
-                ))}
-            </select>
-          </Field>
+          <div className="space-y-1.5">
+            <span className="block text-xs font-medium text-zinc-300">攻擊距離</span>
+            <div className="grid grid-cols-2 gap-2">
+              {ENEMY_RANGES.map((v) => {
+                const meta = ENEMY_RANGE_META[v];
+                const Icon = RANGE_ICON[v];
+                const on = draft.range === v;
+                return (
+                  <button
+                    key={v}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => set({ range: v })}
+                    style={on ? { color: meta.color, backgroundColor: `${meta.color}22`, borderColor: `${meta.color}aa` } : undefined}
+                    className={cn(
+                      'inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-sm transition-colors',
+                      on ? 'font-semibold' : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
+                    )}
+                  >
+                    <Icon className="size-4" />
+                    {meta.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
           <Field label="最早出現難度">
             <select className={inputClass} value={draft.firstDifficulty} onChange={(e) => set({ firstDifficulty: Number(e.target.value) })}>
               {DIFFICULTY_LABELS.map((d, i) => (

@@ -34,7 +34,9 @@ import {
   kindLinkProblem,
   linkProblem,
   nearestUltimate,
+  bundleEdges,
   edgePath,
+  type EdgeBundle,
   type EdgeFlow,
   getNodeRadius,
   LANE_META,
@@ -69,7 +71,7 @@ interface TalentGraphCanvasProps {
 }
 
 const CLASS_TREE_KINDS: TalentNodeKind[] = ['minor', 'aura', 'ultimate', 'abilityMod', 'keystone'];
-const WEAPON_TREE_KINDS: TalentNodeKind[] = ['minor', 'affix', 'variant', 'keystone'];
+const WEAPON_TREE_KINDS: TalentNodeKind[] = ['mastery', 'minor', 'affix', 'variant', 'keystone'];
 const STAR_MAP_KINDS: TalentNodeKind[] = ['unlock', 'starSlot'];
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 2.5;
@@ -92,8 +94,48 @@ type Drag =
 const LAYOUT_TEXT: Record<TalentTreeLayout, { budget: number; points: string; cap: string; empty: string; template: string }> = {
   classTree: { budget: 16, points: '天賦點', cap: '點數上限', empty: '天賦樹還沒建立', template: '範本有三條路線、共 29 個節點。' },
   starMap: { budget: 6, points: '星槽', cap: '星槽上限', empty: '星盤還沒建立', template: '範本有五個勢力、共 30 個節點。' },
-  weaponTree: { budget: WEAPON_MASTERY_MAX, points: '專精點', cap: '專精上限', empty: '專精樹還沒建立', template: '範本由左往右、共 20 個節點，含五種勢力變體。' },
+  weaponTree: { budget: WEAPON_MASTERY_MAX, points: '專精點', cap: '專精上限', empty: '專精樹還沒建立', template: '範本由左往右、共 27 個節點，一排只能選一個，剛好用完 10 點。' },
 };
+
+/** 一條連線的描邊：底影、光暈、本體、流動光點 */
+function EdgeStroke({
+  d,
+  color,
+  lit,
+  open,
+  picked = false,
+  touching = false,
+  broken = false,
+  muted,
+}: {
+  d: string;
+  color: string;
+  lit: boolean;
+  open: boolean;
+  picked?: boolean;
+  touching?: boolean;
+  broken?: boolean;
+  /** 試點時沒走到的線用灰色 */
+  muted: boolean;
+}) {
+  const strong = lit || picked;
+  return (
+    <>
+      <path d={d} fill="none" stroke="#04050a" strokeWidth={6} strokeOpacity={0.75} />
+      {strong && <path d={d} fill="none" stroke={color} strokeWidth={9} strokeOpacity={0.24} strokeLinecap="round" />}
+      <path
+        d={d}
+        fill="none"
+        stroke={strong || open || touching || broken ? color : muted ? '#46506a' : mixHex(color, '#4a5468', 0.6)}
+        strokeWidth={strong ? 3 : 2}
+        strokeOpacity={strong ? 1 : touching ? 0.95 : open ? 0.55 : muted ? 0.5 : 0.75}
+        strokeLinecap="round"
+        strokeDasharray={broken ? '7 7' : undefined}
+      />
+      {lit && <path d={d} fill="none" stroke="#fff" strokeOpacity={0.85} strokeWidth={1.8} strokeLinecap="round" className="talent-flow" />}
+    </>
+  );
+}
 
 const clampZoom = (k: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, k));
 const edgeKey = (from: string, to: string) => `${from}→${to}`;
@@ -186,7 +228,7 @@ export function TalentGraphCanvas({
   const weaponBox = useMemo(
     () => ({
       x0: crest.x - CREST_RADIUS - 14,
-      y0: Math.min(crest.y - 140, ...layoutNodes.map((n) => n.y - 128)),
+      y0: Math.min(crest.y - 140, ...layoutNodes.map((n) => n.y - 144)),
       x1: Math.max(crest.x + 700, ...layoutNodes.map((n) => n.x + 96)),
       y1: Math.max(crest.y + 140, ...layoutNodes.map((n) => n.y + 104)),
     }),
@@ -305,6 +347,7 @@ export function TalentGraphCanvas({
       if (isStarMap) return sectorColors.get(n.group || '') || '#38bdf8';
       if (isWeapon && n.kind === 'minor') return '#cbd5e1';
       if (n.kind === 'variant') return sectorColors.get(n.group || '') || accentColor;
+      if (n.kind === 'mastery') return '#67e8f9';
       if (n.kind === 'affix') return '#a78bfa';
       if (n.kind === 'keystone') return '#f59e0b';
       if (n.kind === 'ultimate') return '#e879f9';
@@ -374,9 +417,12 @@ export function TalentGraphCanvas({
       );
       if (conflicts.length > 0) {
         for (const c of conflicts) delete next[c.id];
-        next = pruneOrphanedRanks(nodes, next).next;
+        // 先放上新的再清掉斷線的節點：後面的節點如果也接得到新的這個，就能保留
+        next = pruneOrphanedRanks(nodes, { ...next, [node.id]: 1 }).next;
+        const kept = next[node.id] > 0;
+        delete next[node.id];
         // 換掉互斥節點後，這個節點的前置可能也跟著退回了
-        if (node.prereqIds.length > 0 && !node.prereqIds.some((pid) => next[pid] > 0)) {
+        if (!kept) {
           setHintMsg(`「${name}」的前置要經過「${conflicts[0].name || conflicts[0].id}」，不能互換`);
           return;
         }
@@ -525,6 +571,10 @@ export function TalentGraphCanvas({
     return id;
   };
 
+  /** 武器樹：加進既有的一排時，自動加入那一排的互斥群組 */
+  const columnGroup = (p: Point, kind: TalentNodeKind) =>
+    isWeapon ? nodes.find((n) => n.kind === kind && n.exclusiveGroup && Math.abs(n.x - p.x) <= 40)?.exclusiveGroup : undefined;
+
   const addNode = (at: Point, kind: TalentNodeKind = isStarMap ? 'starSlot' : 'minor', fromId?: string) => {
     const p = place(at);
     let parentId = fromId;
@@ -546,7 +596,7 @@ export function TalentGraphCanvas({
         kind,
         ...p,
         group: groupAt(p, kind === 'variant' ? nextFaction() : undefined),
-        exclusiveGroup: ['aura', 'ultimate', 'keystone'].includes(kind) ? kind : undefined,
+        exclusiveGroup: columnGroup(p, kind) ?? (['aura', 'ultimate', 'keystone'].includes(kind) ? kind : undefined),
         cost: TALENT_NODE_KIND_META[kind].defaultCost,
         maxRank: 1,
         prereqIds: parentId ? [parentId] : [],
@@ -935,18 +985,7 @@ export function TalentGraphCanvas({
     return (
       <g key={key} data-edge={fromId ? key : undefined} className={editing && fromId ? 'cursor-pointer' : undefined}>
         {editing && fromId && <path d={d} fill="none" stroke="transparent" strokeWidth={20} />}
-        <path d={d} fill="none" stroke="#04050a" strokeWidth={6} strokeOpacity={0.75} />
-        {(lit || picked) && <path d={d} fill="none" stroke={picked ? '#fb7185' : color} strokeWidth={9} strokeOpacity={0.24} strokeLinecap="round" />}
-        <path
-          d={d}
-          fill="none"
-          stroke={picked ? '#fb7185' : lit || open || touching ? color : broken ? color : editing || isEmpty ? mixHex(color, '#4a5468', 0.6) : '#46506a'}
-          strokeWidth={lit || picked ? 3 : 2}
-          strokeOpacity={lit || picked ? 1 : touching ? 0.95 : open ? 0.55 : editing ? 0.75 : 0.5}
-          strokeLinecap="round"
-          strokeDasharray={broken ? '7 7' : undefined}
-        />
-        {lit && <path d={d} fill="none" stroke="#fff" strokeOpacity={0.85} strokeWidth={1.8} strokeLinecap="round" className="talent-flow" />}
+        <EdgeStroke d={d} color={picked ? '#fb7185' : color} lit={lit} open={open} picked={picked} touching={Boolean(touching)} broken={broken} muted={!editing && !isEmpty} />
       </g>
     );
   };
@@ -961,6 +1000,52 @@ export function TalentGraphCanvas({
   );
   // 亮的線畫在上層
   edgeList.sort((a, b) => Number(a.lit) - Number(b.lit));
+
+  const bundles = isWeapon ? bundleEdges(layoutNodes) : [];
+  const bundled = new Set(bundles.flatMap((b) => b.targets.map((t) => t.id)));
+  /** 收束的線平常不逐條畫；選到節點或連線時才單獨顯示，方便刪除 */
+  const isDrawn = (e: (typeof edgeList)[number]) =>
+    !bundled.has(e.to.id) ||
+    (editing && (selectedSet.has(e.from.id) || selectedSet.has(e.to.id) || selectedEdge === edgeKey(e.from.id, e.to.id)));
+
+  const renderBundle = (b: EdgeBundle) => {
+    const from = b.sources.map((n) => ({ n, p: posOf(n), r: getNodeRadius(n) }));
+    const to = b.targets.map((n) => ({ n, p: posOf(n), r: getNodeRadius(n) }));
+    const ys = [...from, ...to].map((o) => o.p.y);
+    const hub = {
+      x: (Math.max(...from.map((o) => o.p.x + o.r)) + Math.min(...to.map((o) => o.p.x - o.r))) / 2,
+      y: (Math.min(...ys) + Math.max(...ys)) / 2,
+    };
+    const anySource = !editing && b.sources.some((n) => ranks[n.id] > 0);
+    const litTarget = editing ? undefined : b.targets.find((n) => anySource && ranks[n.id] > 0);
+    const palette = [...new Set(b.targets.map(colorOf))];
+    const shared = palette.length === 1 ? palette[0] : '#cbd5e1';
+    const halves = [
+      ...from.map((o) => ({
+        key: o.n.id,
+        d: edgePath(o.p, hub, o.r, 0, flow),
+        color: litTarget ? colorOf(litTarget) : shared,
+        lit: Boolean(litTarget) && ranks[o.n.id] > 0,
+        open: !editing && ranks[o.n.id] > 0,
+      })),
+      ...to.map((o) => ({
+        key: o.n.id,
+        d: edgePath(hub, o.p, 0, o.r, flow),
+        color: colorOf(o.n),
+        lit: o.n === litTarget,
+        open: anySource,
+      })),
+    ].sort((a, c) => Number(a.lit) - Number(c.lit));
+    const hubColor = litTarget ? colorOf(litTarget) : anySource ? shared : editing ? mixHex(shared, '#4a5468', 0.6) : '#46506a';
+    return (
+      <g key={b.key} pointerEvents="none">
+        {halves.map((h) => (
+          <EdgeStroke key={h.key} d={h.d} color={h.color} lit={h.lit} open={h.open} muted={!editing && !isEmpty} />
+        ))}
+        <polygon points="0,-6 6,0 0,6 -6,0" transform={`translate(${hub.x} ${hub.y})`} fill="#0b0e17" stroke={hubColor} strokeWidth={2} />
+      </g>
+    );
+  };
 
   const pickedEdge = selectedEdge && editing ? edgeList.find((e) => edgeKey(e.from.id, e.to.id) === selectedEdge) : undefined;
   const linkFrom = linkDraft ? nodeMap.get(linkDraft.fromId) : undefined;
@@ -998,7 +1083,8 @@ export function TalentGraphCanvas({
         {rootEdges.map((n) =>
           renderEdge(isStarMap ? { x: 0, y: 0 } : crest, n, isStarMap ? 64 : CREST_RADIUS, null, !editing && ranks[n.id] > 0, !editing)
         )}
-        {edgeList.map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from), e.from.id, e.lit, e.open, editing && Boolean(kindLinkProblem(e.from.kind, e.to.kind))))}
+        {bundles.map(renderBundle)}
+        {edgeList.filter(isDrawn).map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from), e.from.id, e.lit, e.open, editing && Boolean(kindLinkProblem(e.from.kind, e.to.kind))))}
 
         {layoutNodes.map((n) => {
           const p = posOf(n);
@@ -1401,7 +1487,7 @@ export function TalentGraphCanvas({
                 onDelete={() => deleteNodes(selectedIds)}
               />
             ) : (
-              <EditCheatSheet />
+              <EditCheatSheet layout={layout} />
             )}
           </aside>
         )}

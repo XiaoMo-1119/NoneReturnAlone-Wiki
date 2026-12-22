@@ -370,11 +370,11 @@ export function MultiNodeEditor({
 }
 
 /** 沒有選取節點時的操作說明 */
-export function EditCheatSheet() {
+export function EditCheatSheet({ layout }: { layout: TalentTreeLayout }) {
   const rows: Array<[string, string]> = [
     ['拖曳節點', '移動，靠近別人會自動對齊'],
     ['拖曳綠色 ＋', '拉線；放在空白處會長出新節點'],
-    ['點連線', '出現 ✕，按下就移除'],
+    ['點連線', layout === 'weaponTree' ? '先選節點，再點它的線移除' : '出現 ✕，按下就移除'],
     ['雙擊空白處', '新增節點'],
     ['雙擊節點', '改名'],
     ['Shift＋拖曳', '框選多個'],

@@ -1,6 +1,7 @@
 import {
   CLASS_META,
   CLASS_OPTIONS,
+  ENEMY_RANGE_META,
   ENEMY_TIER_META,
   formatGenderBilingual,
   getClassLabel,
@@ -269,13 +270,13 @@ export function renderWeaponsMarkdown(weapons: WeaponDef[]): string {
 }
 
 /** 敵人一覽（enemies.md，也收進 llms-full.txt） */
-export function renderEnemiesMarkdown(enemies: EnemyDef[], factions: FactionRecord[]): string {
+export function renderEnemiesMarkdown(enemies: EnemyDef[]): string {
   if (enemies.length === 0) return '';
   const lines: string[] = ['# 敵人（Enemies）', '', '數值以難度 II 為基準；仇恨倍率沒列出的職業為 1。', ''];
   for (const e of enemies) {
     const threat = CLASS_OPTIONS.filter((c) => (e.threat[c] ?? 1) !== 1).map((c) => `${CLASS_META[c].zh} (${CLASS_META[c].en}) ${e.threat[c]}`).join('、');
     lines.push(`## ${e.id}｜${val(e.name)} [${val(e.status)}]`, '');
-    lines.push(`- **層級**：${ENEMY_TIER_META[e.tier].label} ｜ **勢力**：${val(factions.find((f) => f.id === e.factionId)?.name, '無所屬')} ｜ **最早出現難度**：${e.firstDifficulty}`);
+    lines.push(`- **層級**：${ENEMY_TIER_META[e.tier].label} ｜ **攻擊距離**：${ENEMY_RANGE_META[e.range].label} ｜ **最早出現難度**：${e.firstDifficulty}`);
     lines.push(`- **職責**：${val(e.summary)}`);
     lines.push(`- **生命**：${val(e.hp)} ｜ **傷害**：${val(e.damage)} ｜ **移動速度(m/s)**：${val(e.moveSpeed)} ｜ **弱點倍率**：${val(e.weakPointMultiplier)}`);
     lines.push(`- **弱點**：${val(e.weakPoint)}`);
@@ -317,7 +318,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   const factionsMd = renderFactionMarkdown(db.factions, db.heroes);
 
   const weaponsMd = renderWeaponsMarkdown(db.weapons || []);
-  const enemiesMd = renderEnemiesMarkdown(db.enemies || [], db.factions);
+  const enemiesMd = renderEnemiesMarkdown(db.enemies || []);
   if (weaponsMd) files.push({ path: 'weapons.md', content: weaponsMd });
   if (enemiesMd) files.push({ path: 'enemies.md', content: enemiesMd });
 

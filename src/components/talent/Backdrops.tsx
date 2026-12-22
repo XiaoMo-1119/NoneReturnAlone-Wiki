@@ -256,23 +256,27 @@ export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] 
   );
 }
 
+/** 左右超過這個距離就算另一排 */
+const COLUMN_GAP = 60;
 const COLUMN_KINDS: Array<{ kind: TalentNodeKind; label: string; color: string; note?: string }> = [
+  { kind: 'minor', label: '小節點', color: '#94a3b8' },
   { kind: 'affix', label: '詞條', color: '#a78bfa' },
   { kind: 'variant', label: '勢力變體', color: '#cbd5e1', note: '需星盤權限' },
   { kind: 'keystone', label: '核心基石', color: '#f59e0b' },
 ];
-const COLUMN_PAD = 72;
+const COLUMN_PAD = 62;
 
 /** 武器專精樹的直欄標示：位置跟著節點走，和別種節點混在一起時只留標題 */
 export function TierColumns({ nodes }: { nodes: TalentNodeDef[] }) {
   const columns = useMemo(() => {
     const cols = COLUMN_KINDS.flatMap((meta) =>
-      splitByGap(nodes.filter((n) => n.kind === meta.kind), 'x', TIER_GAP).map((run) => ({
+      splitByGap(nodes.filter((n) => n.kind === meta.kind), 'x', COLUMN_GAP).map((run) => ({
         ...meta,
         key: `${meta.kind}-${run[0].id}`,
         left: run[0].x - COLUMN_PAD,
         right: run[run.length - 1].x + COLUMN_PAD,
         rowTop: Math.min(...run.map((n) => n.y)),
+        pick: run.length > 1 && run[0].exclusiveGroup && run.every((n) => n.exclusiveGroup === run[0].exclusiveGroup) ? `${run.length} 選 1` : '',
       }))
     );
     return cols.map((c) => ({
@@ -281,7 +285,7 @@ export function TierColumns({ nodes }: { nodes: TalentNodeDef[] }) {
     }));
   }, [nodes]);
   if (nodes.length === 0) return null;
-  const top = Math.min(...nodes.map((n) => n.y)) - 118;
+  const top = Math.min(...nodes.map((n) => n.y)) - 134;
   const bottom = Math.max(...nodes.map((n) => n.y)) + 92;
   return (
     <g pointerEvents="none">
@@ -295,11 +299,12 @@ export function TierColumns({ nodes }: { nodes: TalentNodeDef[] }) {
             <text x={(c.left + c.right) / 2} y={y} textAnchor="middle" fontSize={17} fontWeight={600} letterSpacing="0.08em" fill={c.color} opacity={0.9}>
               {c.label}
             </text>
-            {c.note && !c.mixed && (
-              <text x={(c.left + c.right) / 2} y={y + 20} textAnchor="middle" fontSize={13} letterSpacing="0.06em" fill={c.color} opacity={0.6}>
-                {c.note}
-              </text>
-            )}
+            {!c.mixed &&
+              [c.pick, c.note].filter(Boolean).map((line, i) => (
+                <text key={line} x={(c.left + c.right) / 2} y={y + 20 + i * 18} textAnchor="middle" fontSize={13} letterSpacing="0.06em" fill={c.color} opacity={0.65}>
+                  {line}
+                </text>
+              ))}
           </g>
         );
       })}

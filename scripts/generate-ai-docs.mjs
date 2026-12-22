@@ -47,6 +47,7 @@ const TALENT_KIND_LABELS = {
   keystone: '核心基石',
   unlock: '永久解鎖',
   starSlot: '星槽後勤',
+  mastery: '熟練',
   affix: '詞條',
   variant: '勢力變體',
 };
@@ -100,13 +101,13 @@ function renderWeaponsMarkdown(weapons) {
 const ENEMY_TIER_LABELS = { minion: '雜兵', special: '特殊', elite: '精英', invader: '入侵者', boss: '首領' };
 
 /** 敵人一覽（enemies.md，也收進 llms-full.txt） */
-function renderEnemiesMarkdown(enemies, factions) {
+function renderEnemiesMarkdown(enemies) {
   if (enemies.length === 0) return '';
   const lines = ['# 敵人（Enemies）', '', '數值以難度 II 為基準；仇恨倍率沒列出的職業為 1。', ''];
   for (const e of enemies) {
     const threat = Object.keys(CLASS_META).filter((c) => (e.threat?.[c] ?? 1) !== 1).map((c) => `${CLASS_META[c]} ${e.threat[c]}`).join('、');
     lines.push(`## ${e.id}｜${val(e.name)} [${val(e.status)}]`, '');
-    lines.push(`- **層級**：${ENEMY_TIER_LABELS[e.tier] || e.tier} ｜ **勢力**：${val(factions.find((f) => f.id === e.factionId)?.name, '無所屬')} ｜ **最早出現難度**：${e.firstDifficulty}`);
+    lines.push(`- **層級**：${ENEMY_TIER_LABELS[e.tier] || e.tier} ｜ **攻擊距離**：${e.range === 'ranged' ? '遠程' : '近戰'} ｜ **最早出現難度**：${e.firstDifficulty}`);
     lines.push(`- **職責**：${val(e.summary)}`);
     lines.push(`- **生命**：${val(e.hp)} ｜ **傷害**：${val(e.damage)} ｜ **移動速度(m/s)**：${val(e.moveSpeed)} ｜ **弱點倍率**：${val(e.weakPointMultiplier)}`);
     lines.push(`- **弱點**：${val(e.weakPoint)}`);
@@ -345,7 +346,7 @@ export function generateAllAiFiles(db) {
   const factionsMd = renderFactionMarkdown(db.factions, db.heroes);
 
   const weaponsMd = renderWeaponsMarkdown(db.weapons || []);
-  const enemiesMd = renderEnemiesMarkdown(db.enemies || [], db.factions);
+  const enemiesMd = renderEnemiesMarkdown(db.enemies || []);
   if (weaponsMd) files.set('weapons.md', weaponsMd);
   if (enemiesMd) files.set('enemies.md', enemiesMd);
 
