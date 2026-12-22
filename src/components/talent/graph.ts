@@ -80,9 +80,9 @@ export function pruneOrphanedRanks(
   return { next, prunedCount };
 }
 
-const RADIUS: Record<TalentNodeKind, number> = {
+export const RADIUS: Record<TalentNodeKind, number> = {
   minor: 24,
-  aura: 34,
+  aura: 48,
   ultimate: 43,
   abilityMod: 28,
   keystone: 47,
@@ -166,4 +166,21 @@ export function buildStarSectors(factions: FactionRecord[]): StarSectorMeta[] {
     list.push({ id: `F${list.length + 1}`, name: '第五勢力（規劃中）', color: '#22c55e' });
   }
   return list;
+}
+
+/** 頭尾收尖的弧形飾條：從 startDeg 掃過 sweep 度，外緣半徑從 r 漸變為 r - drift */
+export function taperedArc(startDeg: number, sweep: number, r: number, width: number, drift = 0): string {
+  const steps = 40;
+  const outer: string[] = [];
+  const inner: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const deg = startDeg + t * sweep;
+    const edge = r - t * drift;
+    const a = polarToXY(deg, edge);
+    const b = polarToXY(deg, edge - width * Math.sin(Math.PI * t) ** 1.3);
+    outer.push(`${a.x.toFixed(1)} ${a.y.toFixed(1)}`);
+    inner.unshift(`${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
+  }
+  return `M ${[...outer, ...inner].join(' L ')} Z`;
 }

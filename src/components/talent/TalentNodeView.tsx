@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import type { TalentNodeDef } from '../../types/schema';
-import { getNodeRadius, mixHex } from './graph';
+import { RADIUS, bandPath, getNodeRadius, mixHex } from './graph';
 import { glyphFor } from './NodeGlyph';
 
 export type NodeState = 'active' | 'available' | 'locked' | 'edit';
@@ -61,6 +61,10 @@ function Shape({ kind, r, ...rest }: { kind: TalentNodeDef['kind']; r: number } 
   return <circle r={r} {...rest} />;
 }
 
+/** 光環的核心圓比外框內縮多少 */
+const AURA_INSET = 13;
+const AURA_ARC = bandPath(-78, 18, RADIUS.aura - 7.5, RADIUS.aura - 2.5);
+
 /** 特殊節點的外圍裝飾 */
 function Ornament({ kind, r, color, lit }: { kind: TalentNodeDef['kind']; r: number; color: string; lit: boolean }) {
   const stroke = { fill: 'none', stroke: color, strokeOpacity: lit ? 0.85 : 0.35, strokeWidth: 1.2 };
@@ -93,11 +97,15 @@ function Ornament({ kind, r, color, lit }: { kind: TalentNodeDef['kind']; r: num
   if (kind === 'aura') {
     return (
       <>
-        <circle r={r + 7} strokeDasharray="2 5" {...stroke} />
-        {[-90, 30, 150].map((d) => {
-          const a = (d * Math.PI) / 180;
-          return <circle key={d} cx={Math.cos(a) * (r + 7)} cy={Math.sin(a) * (r + 7)} r={2.6} fill={color} opacity={lit ? 1 : 0.55} />;
-        })}
+        {/* 圓形外框：深色底盤、細環，三段等寬圓環之間各嵌一顆菱形 */}
+        <circle r={r + 1} fill="#000" opacity={0.55} cy={4} />
+        <circle r={r} fill="#090b12" stroke={color} strokeOpacity={lit ? 0.9 : 0.45} strokeWidth={1.3} />
+        {[0, 120, 240].map((d) => (
+          <g key={d} fill={color} transform={`rotate(${d})`}>
+            <path d={AURA_ARC} opacity={lit ? 1 : 0.6} />
+            <polygon points={`0,${-r - 2} 5,${-r + 5} 0,${-r + 12} -5,${-r + 5}`} fill={lit ? '#ffffff' : color} />
+          </g>
+        ))}
       </>
     );
   }
@@ -150,13 +158,15 @@ export const TalentNodeView = memo(function TalentNodeView({
   focusable,
 }: TalentNodeViewProps) {
   const r = getNodeRadius(node);
+  /** 本體大小；光環的外框算在半徑內，本體較小 */
+  const body = node.kind === 'aura' ? r - AURA_INSET : r;
   const key = color.slice(1);
   const lit = state === 'active';
   const locked = state === 'locked';
   const big = node.kind === 'ultimate' || node.kind === 'keystone';
   const maxRank = Math.max(1, node.maxRank || 1);
   const Glyph = glyphFor(node.kind, node.icon);
-  const glyphSize = r * (node.kind === 'keystone' ? 0.8 : node.kind === 'unlock' ? 0.78 : 1);
+  const glyphSize = body * (node.kind === 'keystone' ? 0.8 : node.kind === 'unlock' ? 0.78 : 1);
   const glyphColor = lit ? '#ffffff' : locked ? '#8791a6' : mixHex(color, '#ffffff', 0.45);
   const clipId = `${uid}-clip-${node.id}`;
   const slotCost = node.kind !== 'unlock' && node.cost > 1 ? node.cost : 0;
@@ -195,11 +205,11 @@ export const TalentNodeView = memo(function TalentNodeView({
       <g className="talent-body" opacity={locked ? 0.85 : 1}>
         <Ornament kind={node.kind} r={r} color={locked ? STEEL : color} lit={lit} />
         {/* 投影、金屬框、內底 */}
-        <Shape kind={node.kind} r={r + 1} fill="#000" opacity={0.55} transform="translate(0 4)" />
-        <Shape kind={node.kind} r={r} fill={lit ? `url(#${uid}-frame-${key})` : `url(#${uid}-steel)`} stroke="#05060a" strokeWidth={1.5} />
+        <Shape kind={node.kind} r={body + 1} fill="#000" opacity={0.55} transform="translate(0 4)" />
+        <Shape kind={node.kind} r={body} fill={lit ? `url(#${uid}-frame-${key})` : `url(#${uid}-steel)`} stroke="#05060a" strokeWidth={1.5} />
         <Shape
           kind={node.kind}
-          r={r - (big ? 5 : 3.6)}
+          r={body - (big ? 5 : 3.6)}
           fill={lit ? `url(#${uid}-core-${key})` : `url(#${uid}-ink)`}
           stroke={lit ? mixHex(color, '#ffffff', 0.4) : locked ? '#1a1e29' : color}
           strokeOpacity={lit ? 0.9 : 0.75}
@@ -219,14 +229,14 @@ export const TalentNodeView = memo(function TalentNodeView({
         ) : (
           <>
             <clipPath id={clipId}>
-              <Shape kind={node.kind} r={r - (big ? 6 : 4.6)} />
+              <Shape kind={node.kind} r={body - (big ? 6 : 4.6)} />
             </clipPath>
             <image
               href={iconUrl}
-              x={-r}
-              y={-r}
-              width={r * 2}
-              height={r * 2}
+              x={-body}
+              y={-body}
+              width={body * 2}
+              height={body * 2}
               preserveAspectRatio="xMidYMid slice"
               clipPath={`url(#${clipId})`}
               opacity={locked ? 0.45 : 1}
@@ -256,7 +266,7 @@ export const TalentNodeView = memo(function TalentNodeView({
 
       {/* 名稱 */}
       <text
-        y={r + (big ? 35 : node.kind === 'aura' || node.kind === 'starSlot' ? 29 : 23) + (maxRank > 1 ? 5 : 0)}
+        y={r + (big ? 35 : node.kind === 'starSlot' ? 29 : 23) + (maxRank > 1 ? 5 : 0)}
         textAnchor="middle"
         fontSize={big ? 20 : 18}
         fontWeight={big || lit ? 700 : 500}

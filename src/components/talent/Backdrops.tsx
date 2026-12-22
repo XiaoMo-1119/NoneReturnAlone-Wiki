@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import type { TalentNodeDef, TalentNodeKind } from '../../types/schema';
-import { arcPath, bandPath, CREST_RADIUS, LANE_META, mixHex, polarToXY, STAR_RINGS, type StarSectorMeta } from './graph';
+import { arcPath, bandPath, CREST_RADIUS, LANE_META, mixHex, polarToXY, taperedArc, STAR_RINGS, type StarSectorMeta } from './graph';
 
 /** 固定種子亂數，避免重繪時閃爍 */
 const seeded = (i: number, k: number) => {
@@ -244,22 +244,7 @@ export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] 
 }
 
 /** 一道頭尾收尖、半徑微微內旋的弧光；轉 180 度再畫一次就成對環繞 */
-const SWIRL = (() => {
-  const steps = 60;
-  const outer: string[] = [];
-  const inner: string[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const deg = 95 + t * 215;
-    const r = CREST_RADIUS + 5 - t * 9;
-    const width = 6.5 * Math.sin(Math.PI * t) ** 1.3;
-    const a = polarToXY(deg, r);
-    const b = polarToXY(deg, r - width);
-    outer.push(`${a.x.toFixed(1)} ${a.y.toFixed(1)}`);
-    inner.unshift(`${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
-  }
-  return `M ${[...outer, ...inner].join(' L ')} Z`;
-})();
+const SWIRL = taperedArc(95, 215, CREST_RADIUS + 5, 6.5, 9);
 
 /** 職業樹底圖：三路光柱與頂端職業徽記 */
 export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
