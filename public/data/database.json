@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-23T02:11:02.355Z",
+    "updatedAt": "2026-12-23T02:27:00.835Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -514,7 +514,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/MO03-fated-mxzih0gh.png"
+      }
     },
     {
       "id": "MO04",
@@ -1085,7 +1088,7 @@
       "factionId": "OE",
       "classTitle": "皇家決鬥代理人",
       "status": "靈感提案",
-      "defaultWeapon": "熱能刺劍",
+      "defaultWeapon": "皇家刺劍",
       "gameplaySummary": "側步避開正面攻勢，連續刺中同一處積熱，再用精準一刺貫穿防禦。",
       "gender": "Female",
       "sortOrder": 10,
@@ -1141,7 +1144,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/OE03-fated-mxzihtr1.png"
+      }
     },
     {
       "id": "OE04",
@@ -1463,7 +1469,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Redeemer"
+      "classType": "Redeemer",
+      "fatedWeapon": {
+        "image": "images/items/OE07-fated-mxzihyxo.png"
+      }
     },
     {
       "id": "OE08",
@@ -2002,7 +2011,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/DI06-fated-mxzi5hx1.png"
+      }
     },
     {
       "id": "DI07",
