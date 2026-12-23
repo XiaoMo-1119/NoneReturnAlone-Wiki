@@ -25,14 +25,14 @@
 - [OE01 維克托 (Viktor)](./heroes/OE01.md): 黑曜帝國 · 鐵壁軍士長 · 守護者 (Guardian) · 靈感提案 — 展開塔盾兩翼封住隘口，以戰錘擊退越過盾線的敵人。
 - [OE02 盧修斯 (Lucius)](./heroes/OE02.md): 黑曜帝國 · 禁衛軍團長 · 征服者 (Conqueror) · 討論中
 - [OE03 奧菲莉亞 (Ophelia)](./heroes/OE03.md): 黑曜帝國 · 皇家決鬥代理人 · 決鬥家 (Duelist) · 靈感提案 — 側步避開正面攻勢，連續刺中同一處積熱，再用精準一刺貫穿防禦。
-- [OE04 薇絲帕 (Vespera)](./heroes/OE04.md): 黑曜帝國 · 暗殺者 · 追獵者 (Predator) · 討論中
-- [OE05 雷蒙德 (Raymond)](./heroes/OE05.md): 黑曜帝國 · 重火力軍官 · 神射手 (Deadeye) · 討論中
+- [OE04 薇絲帕 (Vespera)](./heroes/OE04.md): 黑曜帝國 · 宮廷暗殺者 · 追獵者 (Predator) · 討論中
+- [OE05 雷蒙德 (Raymond)](./heroes/OE05.md): 黑曜帝國 · 狙擊連隊上尉 · 神射手 (Deadeye) · 討論中
 - [OE06 維羅妮卡 (Veronica)](./heroes/OE06.md): 黑曜帝國 · 首席魔導技師 · 秘法師 (Arcanist) · 靈感提案 — 遙控浮游砲重排陣列，在交叉掃射與集中轟擊間切換。
 - [OE07 伊蓮娜 (Elena)](./heroes/OE07.md): 黑曜帝國 · 戰地軍醫官 · 救贖使 (Redeemer) · 討論中
 - [OE08 艾薇亞娜 (Aviana)](./heroes/OE08.md): 黑曜帝國 · 帝國指揮官 · 戰術家 (Tactician) · 討論中
 - [DI01 石鎮嶽 (Zhenyue Shi)](./heroes/DI01.md): 潛龍群島 · 金剛武僧 · 守護者 (Guardian) · 靈感提案 — 橫棍架招，以金鐘罩硬接重擊，再掃開逼近隊友的群敵。
 - [DI02 墨鳶 (Yuan Mo)](./heroes/DI02.md): 潛龍群島 · 巾幗女將 · 征服者 (Conqueror) · 討論中 — 有戰意值
-- [DI03 白無痕 (Wuhen Bai)](./heroes/DI03.md): 潛龍群島 · 劍客 · 決鬥家 (Duelist) · 討論中 — 講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
+- [DI03 白無痕 (Wuhen Bai)](./heroes/DI03.md): 潛龍群島 · 孤高劍客 · 決鬥家 (Duelist) · 討論中 — 講求快劍連招、卸力反打與無影位移，可天賦變成劍氣流
 - [DI04 夜無聲 (Wusheng Ye)](./heroes/DI04.md): 潛龍群島 · 影樓刺客 · 追獵者 (Predator) · 靈感提案 — 甩出鏈刃勾住目標，借力將自己拉過敵陣，繞背收刃。
 - [DI05 唐嵐 (Lan Tang)](./heroes/DI05.md): 潛龍群島 · 墨家唐門機關 · 神射手 (Deadeye) · 討論中 — 墨家 / 唐門風格
 - [DI06 洛清霜 (Qingshuang Luo)](./heroes/DI06.md): 潛龍群島 · 御劍宗主 · 秘法師 (Arcanist) · 靈感提案 — 以指訣引飛劍離匣，令劍群懸停，再斜落成劍雨封鎖一片區域。
