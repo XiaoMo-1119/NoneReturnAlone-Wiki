@@ -83,6 +83,15 @@ function parseHash(): RouteState {
   return { view: 'home' };
 }
 
+/** 只換網址、不多留瀏覽紀錄；環境不允許時略過 */
+function replaceHash(hash: string) {
+  try {
+    window.history.replaceState(null, '', hash);
+  } catch {
+    // 網址沒換成不影響畫面
+  }
+}
+
 export default function App() {
   const [route, setRoute] = useState<RouteState>(parseHash);
   const [db, setDb] = useState<DesignDatabase | null>(null);
@@ -115,7 +124,8 @@ export default function App() {
   const pageHashRef = useRef('#/heroes');
   if (route.view !== 'character') {
     pageRouteRef.current = route;
-    pageHashRef.current = window.location.hash || '#/';
+    // 剛關掉彈窗、網址還沒退回來時，別把英雄網址當成底下那一頁
+    if (parseHash().view !== 'character') pageHashRef.current = window.location.hash || '#/';
   }
   const pageRoute = pageRouteRef.current;
   /** 彈窗是從站內打開的（關閉時可用上一頁，不多留一筆瀏覽紀錄） */
@@ -123,13 +133,16 @@ export default function App() {
   /** 名冊目前篩選後的英雄順序，供彈窗切換上一位／下一位 */
   const [heroOrder, setHeroOrder] = useState<string[]>([]);
 
+  const closeTimer = useRef(0);
+
   const openHero = useCallback((id: string, order?: string[]) => {
     const hash = `#/hero/${encodeURIComponent(id)}`;
     if (order) setHeroOrder(order);
     if (parseHash().view === 'character') {
       // 彈窗內切換英雄：取代同一筆紀錄，按一次上一頁就能回到原本的頁面
-      window.history.replaceState(null, '', hash);
-      setRoute(parseHash());
+      window.clearTimeout(closeTimer.current);
+      replaceHash(hash);
+      setRoute({ view: 'character', id });
     } else {
       heroPushed.current = true;
       window.location.hash = hash;
@@ -137,12 +150,15 @@ export default function App() {
   }, []);
 
   const closeHero = useCallback(() => {
-    if (heroPushed.current) {
-      window.history.back();
-      return;
-    }
-    window.history.replaceState(null, '', pageHashRef.current);
-    setRoute(parseHash());
+    // 先關畫面再整理網址：有些環境（例如嵌在別的網頁裡）不允許程式退回上一頁
+    setRoute(pageRouteRef.current);
+    const restore = () => {
+      if (parseHash().view === 'character') replaceHash(pageHashRef.current);
+      heroPushed.current = false;
+    };
+    if (!heroPushed.current) return restore();
+    window.history.back();
+    closeTimer.current = window.setTimeout(restore, 300);
   }, []);
 
   const navigate = useCallback((nextHash: string) => {
