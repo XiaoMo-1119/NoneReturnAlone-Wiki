@@ -45,6 +45,7 @@ import { HeroFilters } from './HeroFilters';
 import { StarFields } from './HeroStars';
 import { ClassBadge, ClassPicker } from './ClassIcon';
 import { StatusFilter } from './StatusFilter';
+import { SmoothImage } from './SmoothImage';
 import { firstVacancy, heroId } from '../lib/heroIds';
 
 function createEmptyCharacter(factionId: string, characters: CharacterRecord[]): CharacterRecord {
@@ -503,10 +504,9 @@ export function RosterPage({
                         }}
                       />
                       <div className="relative z-0 size-full overflow-hidden pb-1">
-                        <img
+                        <SmoothImage
                           src={coverSrc}
                           alt={char.name || char.id}
-                          loading="lazy"
                           className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
                         />
                       </div>

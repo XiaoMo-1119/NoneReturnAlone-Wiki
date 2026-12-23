@@ -10,6 +10,7 @@ import { FactionGlyph } from './FactionGlyph';
 import { HeroFilters } from './HeroFilters';
 import { TagButton, TagList, TagPicker } from './SkillTags';
 import { Field, inputClass, Modal, PageHeader, resolveAssetUrl } from './ui';
+import { SmoothImage } from './SmoothImage';
 
 const weaponName = (h: CharacterRecord) => h.defaultWeapon || '未命名武器';
 
@@ -189,7 +190,7 @@ export function FatedWeaponsPage({
 }
 
 /** 武器圖；還沒上傳時用職業圖示頂著 */
-function FatedArt({ hero: h, accent, pendingUploads, iconClass, className }: { hero: CharacterRecord; accent: string; pendingUploads: Map<string, PendingBinaryUpload>; iconClass: string; className?: string }) {
+function FatedArt({ hero: h, accent, pendingUploads, iconClass, iconBox, imageClass }: { hero: CharacterRecord; accent: string; pendingUploads: Map<string, PendingBinaryUpload>; iconClass: string; iconBox?: string; imageClass?: string }) {
   const src = resolveAssetUrl(h.fatedWeapon?.image, pendingUploads);
   return (
     <>
@@ -200,13 +201,13 @@ function FatedArt({ hero: h, accent, pendingUploads, iconClass, className }: { h
           background: `radial-gradient(ellipse 90% 72% at 50% 42%, color-mix(in oklab, ${accent} 34%, transparent), color-mix(in oklab, ${accent} 12%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(15 15 19) 68%, rgb(24 24 27) 100%)`,
         }}
       />
-      <div className={cn('relative flex size-full items-center justify-center', className)}>
+      <div className={cn('relative flex size-full items-center justify-center', src ? imageClass : iconBox)}>
         {src ? (
-          <img
+          <SmoothImage
+            trim
             src={src}
             alt={weaponName(h)}
-            loading="lazy"
-            className="size-full object-contain p-3 transition-transform duration-700 group-hover:scale-[1.05]"
+            className="size-full object-contain p-2 transition-transform duration-700 group-hover:scale-[1.05]"
           />
         ) : (
           h.classType && (
@@ -253,7 +254,7 @@ function FatedCard({
       className="group relative isolate flex animate-fade-in cursor-pointer flex-col overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900 transition-[translate,border-color,box-shadow] duration-300 [backface-visibility:hidden] [transform:translateZ(0)] hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_60%,transparent)] hover:shadow-[0_18px_40px_-20px_var(--accent)] focus-visible:outline-2 focus-visible:outline-sky-400"
     >
       <div className="relative -mb-px aspect-[4/5] w-full overflow-hidden bg-zinc-950">
-        <FatedArt hero={h} accent={accent} pendingUploads={pendingUploads} iconClass="size-20" className="pb-[22%]" />
+        <FatedArt hero={h} accent={accent} pendingUploads={pendingUploads} iconClass="size-20" iconBox="pb-[22%]" imageClass="pt-3.5 pb-[13%]" />
         <div className="pointer-events-none absolute inset-x-0 -bottom-px h-3/5 bg-gradient-to-t from-zinc-900 from-[3px] via-zinc-900/60 to-transparent" />
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70"
@@ -367,7 +368,7 @@ function FatedDetail({
             className="group/hero flex items-center gap-3 rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-2.5 text-left transition-colors hover:border-zinc-600"
           >
             <span className="size-12 shrink-0 overflow-hidden rounded-lg border border-white/10" style={{ backgroundColor: `${accent}1f` }}>
-              {portrait && <img src={portrait} alt="" className="size-full object-cover object-top" />}
+              {portrait && <SmoothImage src={portrait} alt="" className="size-full object-cover object-top" />}
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold text-zinc-100">{h.name || h.id}</span>

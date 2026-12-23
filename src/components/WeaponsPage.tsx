@@ -26,6 +26,7 @@ import { VariantEditor, VariantTabs } from './WeaponVariants';
 import { FactionGlyph } from './FactionGlyph';
 import { TalentGraphCanvas } from './TalentGraphCanvas';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
+import { SmoothImage } from './SmoothImage';
 
 type ClassKey = Exclude<ClassType, ''>;
 
@@ -292,7 +293,7 @@ function WeaponCard({
       className="panel flex cursor-pointer gap-4 rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/40 hover:shadow-[0_16px_36px_-20px_rgba(34,211,238,0.6)] focus-visible:outline-2 focus-visible:outline-sky-400"
     >
       <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
-        {img ? <img src={img} alt={w.name} className="size-full object-contain" /> : <Swords className="size-7 text-zinc-700" />}
+        {img ? <SmoothImage src={img} alt={w.name} className="size-full object-contain" /> : <Swords className="size-7 text-zinc-700" />}
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">

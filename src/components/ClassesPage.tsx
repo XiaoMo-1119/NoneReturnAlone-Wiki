@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Crosshair, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Swords, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
+import { BookOpen, Crosshair, Droplet, Hammer, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Swords, Timer, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
   CLASS_META,
@@ -20,6 +20,7 @@ import {
   type ClassRecord,
   type ClassType,
   type FactionRecord,
+  type ImpactLevel,
   type WeaponDef,
 } from '../types/schema';
 import { IconField } from './DetailParts';
@@ -317,9 +318,9 @@ export function ClassesPage({
                     iconAlt={k.name || '技能圖示'}
                     middle={
                       <>
-                        <StatTile label="技能消耗" value={k.cost} unit="" color={meta.color} />
-                        <StatTile label="冷卻時間" value={k.cooldown} unit="秒" color={meta.color} />
-                        <StatTile label="衝擊等級" value={k.impact?.toString()} unit={k.impact === undefined ? '' : IMPACT_META[k.impact].label} color={meta.color} />
+                        <StatTile compact icon={Droplet} label="技能消耗" value={k.cost} unit="" color={meta.color} />
+                        <StatTile compact icon={Timer} label="冷卻時間" value={k.cooldown} unit="秒" color="#fafafa" />
+                        <ImpactTile impact={k.impact} />
                       </>
                     }
                     description={k.description}
@@ -736,13 +737,19 @@ function AbilityRow({
       </div>
       {middle}
       <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'col-span-2 max-sm:-order-1 sm:col-span-3 lg:col-span-1')}>
-        <div className="text-[0.6875rem] text-zinc-500">{descriptionLabel}</div>
+        <div className={cn('text-[0.6875rem] text-zinc-500', middle && 'flex min-h-6 items-center')}>{descriptionLabel}</div>
         <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
           {description || '—'}
         </p>
       </div>
     </div>
   );
+}
+
+/** 衝擊等級：圖示、數字和名稱都用該等級的顏色 */
+function ImpactTile({ impact }: { impact: ImpactLevel | undefined }) {
+  const { label, color } = IMPACT_META[impact ?? 0];
+  return <StatTile compact icon={Hammer} label="衝擊等級" value={impact?.toString()} unit={impact === undefined ? '' : label} color={color} unitColor={color} />;
 }
 
 /** 派生：由技能圖示下方拉一條向下再向右的虛線，接到自己的圖示；欄位和上一列對齊，少了冷卻時間 */
@@ -783,10 +790,10 @@ function FollowUpRow({
             <ImageIcon className="size-7 text-zinc-700" />
           )}
         </div>
-        <StatTile label="派生消耗" value={f.cost} unit={resourceName} color={color} />
-        <StatTile label="衝擊等級" value={f.impact?.toString()} unit={f.impact === undefined ? '' : IMPACT_META[f.impact].label} color={color} />
+        <StatTile compact icon={Droplet} label="派生消耗" value={f.cost} unit={resourceName} color={color} />
+        <ImpactTile impact={f.impact} />
         <div className="col-span-3 rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5 lg:col-span-1">
-          <div className="text-[0.6875rem] text-zinc-500">再按一次</div>
+          <div className="flex min-h-6 items-center text-[0.6875rem] text-zinc-500">再按一次</div>
           <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', f.description ? 'text-zinc-100' : 'text-zinc-600')}>
             {f.description || '—'}
           </p>

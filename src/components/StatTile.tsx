@@ -9,6 +9,8 @@ export function StatTile({
   text = false,
   icon: Icon,
   color,
+  unitColor,
+  compact = false,
 }: {
   label: string;
   value?: string;
@@ -16,17 +18,24 @@ export function StatTile({
   text?: boolean;
   icon?: LucideIcon;
   color?: string;
+  /** 單位也跟著上色，例如衝擊等級的名稱；數值是 0 時維持黯淡 */
+  unitColor?: string;
+  /** 一排三格的窄方格：手機上縮小邊距與圖示，讓標題維持一行 */
+  compact?: boolean;
 }) {
   // 數字用該欄圖示的顏色；0 顯示為黯淡灰色
   const num = value ? Number(value.replace(/[%\s]/g, '')) : NaN;
   const valueColor = value && color && num !== 0 ? color : undefined;
   return (
-    <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
-      <div className="flex items-center gap-1.5 text-[0.6875rem] text-zinc-400">
+    <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', compact && 'max-sm:px-2.5')}>
+      <div className={cn('flex items-center gap-1.5 text-[0.6875rem] text-zinc-400', compact && 'min-h-6 whitespace-nowrap max-sm:gap-1')}>
         {Icon && (
           <span
-            className="flex size-6 shrink-0 items-center justify-center rounded-md"
-            style={{ color, backgroundColor: `${color}1f` }}
+            className={cn(
+              'flex size-6 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,currentColor_12%,transparent)]',
+              compact && 'max-sm:size-3.5 max-sm:bg-transparent'
+            )}
+            style={{ color }}
           >
             <Icon className="size-3.5" />
           </span>
@@ -44,7 +53,11 @@ export function StatTile({
         >
           {value || '—'}
         </span>
-        {value && unit && <span className="font-mono text-[0.6875rem] text-zinc-500">{unit}</span>}
+        {value && unit && (
+          <span className="font-mono text-[0.6875rem] text-zinc-500" style={unitColor && num !== 0 ? { color: unitColor } : undefined}>
+            {unit}
+          </span>
+        )}
       </div>
     </div>
   );

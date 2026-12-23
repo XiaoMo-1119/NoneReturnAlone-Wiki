@@ -11,6 +11,7 @@ import {
 import { resolveAssetUrl } from './ui';
 import { ClassIcon } from './ClassIcon';
 import { FactionGlyph } from './FactionGlyph';
+import { SmoothImage } from './SmoothImage';
 
 export const STATUS_BAR: Record<string, string> = {
   已定案: 'bg-emerald-400',
@@ -197,7 +198,7 @@ export function HomePage({
                         }}
                       />
                       <div className="absolute inset-x-0 top-0 bottom-1">
-                        <img
+                        <SmoothImage
                           key={hero.id}
                           src={heroSrc}
                           alt={hero.name || hero.id}
@@ -431,10 +432,9 @@ export function HomePage({
                             background: `radial-gradient(ellipse 90% 72% at 50% 28%, color-mix(in oklab, ${accent} 34%, transparent), color-mix(in oklab, ${accent} 12%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(15 15 19) 68%, rgb(9 9 11) 100%)`,
                           }}
                         />
-                        <img
+                        <SmoothImage
                           src={src}
                           alt={c.name}
-                          loading="lazy"
                           className="relative z-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         />
                       </>
