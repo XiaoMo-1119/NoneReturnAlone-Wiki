@@ -79,6 +79,7 @@ const FIELD_LABELS: Record<string, string> = {
   skills: '技能',
   ultimates: '終極技能',
   skillId: '對應技能',
+  lane: '路線',
   preset: 'LV1 預設點亮',
   talents: '局外天賦',
   talentTree: '天賦樹',

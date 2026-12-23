@@ -648,6 +648,36 @@ export function classLevelForPoints(points: number): number {
 export type ClassSkillList = 'skills' | 'ultimates';
 export const SKILL_NODE_LIST: Partial<Record<TalentNodeKind, ClassSkillList>> = { skill: 'skills', ultimate: 'ultimates' };
 
+/** 依左線、中線、右線排序，還沒選路線的排最後；同一線維持原本順序 */
+export function sortByLane(items: ClassSkill[]): ClassSkill[] {
+  const rank = (k: ClassSkill) => (k.lane ? SKILL_LANES.indexOf(k.lane) : SKILL_LANES.length);
+  return [...items].sort((a, b) => rank(a) - rank(b));
+}
+
+/**
+ * 依路線標籤把技能放進天賦樹的節點：選了路線的只放在該線，沒選的補進剩下的空位。
+ * 位置已經正確的不會移動；該線節點不夠時，多的技能不放進樹裡。
+ */
+export function placeSkillsInTree(tree: TalentTreeDef, list: ClassSkillList, items: ClassSkill[]): TalentTreeDef {
+  const slots = tree.nodes.filter((n) => SKILL_NODE_LIST[n.kind] === list);
+  const placed = new Map<string, string>(); // 節點 ID → 技能 ID
+  const fits = (n: TalentNodeDef, k: ClassSkill) => !placed.has(n.id) && (!k.lane || n.group === k.lane);
+  const place = (group: ClassSkill[]) => {
+    const waiting = group.filter((k) => {
+      const now = slots.find((n) => n.skillId === k.id && fits(n, k));
+      if (now) placed.set(now.id, k.id);
+      return !now;
+    });
+    for (const k of waiting) {
+      const free = slots.find((n) => fits(n, k));
+      if (free) placed.set(free.id, k.id);
+    }
+  };
+  place(items.filter((k) => k.lane));
+  place(items.filter((k) => !k.lane));
+  return { ...tree, nodes: tree.nodes.map((n) => (slots.includes(n) ? { ...n, skillId: placed.get(n.id) } : n)) };
+}
+
 /** 節點連到技能時，名稱、效果、圖示都以技能為準 */
 export function resolveSkillNodes(tree: TalentTreeDef | undefined, rec: Pick<ClassRecord, 'skills' | 'ultimates'>): TalentTreeDef | undefined {
   if (!tree || !tree.nodes.some((n) => n.skillId)) return tree;
@@ -701,14 +731,12 @@ export function createClassTreeTemplate(
       const order = i * 2 + j;
       add(`S${n}${side}`, 'skill', `職業技能 ${order + 1}`, lane.x + (j ? 70 : -70), 80, lane.key, [], '尚未對應到職業技能', {
         ...preset,
-        skillId: rec.skills?.[order]?.id,
       });
     });
     add(`U${n}`, 'ultimate', `終極技能 ${n}`, lane.x, 225, lane.key, [`S${n}A`, `S${n}B`], '尚未對應到終極技能', {
       ...preset,
       icon: `glyph:${lane.ult}`,
       exclusiveGroup: 'ultimate',
-      skillId: rec.ultimates?.[i]?.id,
     });
     ['A', 'B'].forEach((side, j) =>
       add(`UM${n}${side}`, 'abilityMod', `大招 ${n}・改造 ${side}`, lane.x + (j ? 70 : -70), 360, lane.key, [`U${n}`], `終極技能 ${n} 專屬質變分支 ${side}`)
@@ -745,7 +773,8 @@ export function createClassTreeTemplate(
     });
   });
 
-  return { layout: 'classTree', budget: CLASS_TALENT_POINTS, nodes };
+  const tree: TalentTreeDef = { layout: 'classTree', budget: CLASS_TALENT_POINTS, nodes };
+  return placeSkillsInTree(placeSkillsInTree(tree, 'skills', rec.skills || []), 'ultimates', rec.ultimates || []);
 }
 
 /** 產生五象限勢力星盤範本（5 勢力 × 永久解鎖＋星槽星群，星槽上限 6） */
@@ -1099,6 +1128,11 @@ export function emptyClassPassive(): ClassPassive {
 }
 
 /** 職業技能或終極技能的一招：圖示、名稱、技能消耗、效果 */
+/** 天賦樹的三條路線，由左到右 */
+export const SKILL_LANES = ['left', 'mid', 'right'] as const;
+export type SkillLane = (typeof SKILL_LANES)[number];
+export const LANE_LABELS: Record<SkillLane, string> = { left: '左線', mid: '中線', right: '右線' };
+
 export interface ClassSkill {
   id: string;
   name: string;
@@ -1110,6 +1144,8 @@ export interface ClassSkill {
   impact?: ImpactLevel;
   /** 技能標籤：命定武器的改造效果依標籤套用 */
   tags?: SkillTag[];
+  /** 放在天賦樹的哪一線；沒有填代表尚未決定 */
+  lane?: SkillLane;
   description: string;
   /** 派生：施放後再按一次同一個鍵打出的第二段（目前只有決鬥家） */
   followUp?: SkillFollowUp;

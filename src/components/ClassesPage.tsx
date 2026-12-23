@@ -12,8 +12,10 @@ import {
   emptySkillFollowUp,
   FOLLOW_UP_CLASSES,
   IMPACT_META,
+  LANE_LABELS,
+  placeSkillsInTree,
   resolveSkillNodes,
-  SKILL_NODE_LIST,
+  sortByLane,
   splitFollowUp,
   type ClassPassive,
   type ClassSkill,
@@ -29,7 +31,7 @@ import {
 import { IconField } from './DetailParts';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import { LevelPicker } from './ImpactLevel';
-import { TagList, TagPicker } from './SkillTags';
+import { LanePicker, LaneTag, TagList, TagPicker } from './SkillTags';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
@@ -91,6 +93,14 @@ export function ClassesPage({
   const ultimates = rec.ultimates || [];
   /** 目前編輯的這一招有沒有派生：終極技能沒有派生 */
   const draftHasFollowUp = hasFollowUps && skillDraft?.list === 'skills';
+  /** 同一線超過天賦樹放得下的數量時提醒 */
+  const draftLane = skillDraft?.skill.lane;
+  const laneCapacity = skillDraft?.list === 'skills' ? 2 : 1;
+  const laneOthers = (skillDraft?.list === 'skills' ? skills : ultimates).filter((k) => k.lane === draftLane && k.id !== skillDraft?.skill.id);
+  const laneNote =
+    draftLane && laneOthers.length >= laneCapacity
+      ? `${LANE_LABELS[draftLane]}已經有 ${laneOthers.map((k) => k.name || '未命名').join('、')}，範本每線只放得下 ${laneCapacity} 招，多的不會出現在天賦樹。`
+      : undefined;
   const talentTree = useMemo(() => resolveSkillNodes(rec.talentTree, rec), [rec.talentTree, rec.skills, rec.ultimates]);
 
   const saveSkill = (list: ClassSkillList, input: ClassSkill, isNew: boolean) => {
@@ -99,23 +109,20 @@ export function ClassesPage({
     const skill = f && !f.name && !f.icon && !f.description.trim() ? { ...input, followUp: undefined } : input;
     const current = list === 'skills' ? skills : ultimates;
     const next = isNew ? [...current, skill] : current.map((k) => (k.id === skill.id ? skill : k));
-    // 新的一招自動放進天賦樹裡第一個還沒對應的節點
-    const slot = isNew ? rec.talentTree?.nodes.find((n) => SKILL_NODE_LIST[n.kind] === list && !n.skillId) : undefined;
+    // 新增一招或改了路線，就依路線重新放進天賦樹
+    const moved = isNew || current.find((k) => k.id === skill.id)?.lane !== skill.lane;
     onUpdateClass({
       ...rec,
       [list]: next,
-      ...(slot && rec.talentTree
-        ? { talentTree: { ...rec.talentTree, nodes: rec.talentTree.nodes.map((n) => (n === slot ? { ...n, skillId: skill.id } : n)) } }
-        : {}),
+      ...(moved && rec.talentTree ? { talentTree: placeSkillsInTree(rec.talentTree, list, next) } : {}),
     });
   };
   const deleteSkill = (list: ClassSkillList, id: string) => {
+    const next = (list === 'skills' ? skills : ultimates).filter((k) => k.id !== id);
     onUpdateClass({
       ...rec,
-      [list]: (list === 'skills' ? skills : ultimates).filter((k) => k.id !== id),
-      ...(rec.talentTree
-        ? { talentTree: { ...rec.talentTree, nodes: rec.talentTree.nodes.map((n) => (n.skillId === id ? { ...n, skillId: undefined } : n)) } }
-        : {}),
+      [list]: next,
+      ...(rec.talentTree ? { talentTree: placeSkillsInTree(rec.talentTree, list, next) } : {}),
     });
     setPendingDelete(null);
   };
@@ -147,10 +154,11 @@ export function ClassesPage({
           </p>
         ) : (
           <div className="space-y-5">
-            {items.map((k) => (
+            {sortByLane(items).map((k) => (
               <div key={k.id}>
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <LaneTag lane={k.lane} color={meta.color} />
                     <span
                       className={cn('text-base font-bold', k.name ? '' : 'text-zinc-600')}
                       style={k.name ? { color: meta.color } : undefined}
@@ -655,6 +663,12 @@ export function ClassesPage({
               metas={IMPACT_META}
               value={skillDraft.skill.impact}
               onChange={(impact) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, impact } })}
+            />
+            <LanePicker
+              value={skillDraft.skill.lane}
+              color={meta.color}
+              onChange={(lane) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, lane } })}
+              note={laneNote}
             />
             <TagPicker value={skillDraft.skill.tags} onChange={(tags) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, tags } })} />
             <Field label={draftHasFollowUp ? '效果（第一次按下）' : '效果'}>
