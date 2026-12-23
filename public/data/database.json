@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-23T01:53:52.752Z",
+    "updatedAt": "2026-12-23T02:11:02.355Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -445,7 +445,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/MO02-fated-mxzhtwpr.png"
+      }
     },
     {
       "id": "MO03",
@@ -577,7 +580,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Predator"
+      "classType": "Predator",
+      "fatedWeapon": {
+        "image": "images/items/MO04-fated-mxzhu447.png"
+      }
     },
     {
       "id": "MO05",
@@ -682,7 +688,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Deadeye"
+      "classType": "Deadeye",
+      "fatedWeapon": {
+        "image": "images/items/MO05-fated-mxzhu80j.png"
+      }
     },
     {
       "id": "MO06",
@@ -757,7 +766,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/MO06-fated-mxzhui77.png"
+      }
     },
     {
       "id": "MO07",
@@ -856,7 +868,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Redeemer"
+      "classType": "Redeemer",
+      "fatedWeapon": {
+        "image": "images/items/MO07-fated-mxzhuo8h.png"
+      }
     },
     {
       "id": "MO08",
@@ -922,7 +937,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/MO08-fated-mxzhur0r.png"
+      }
     },
     {
       "id": "OE01",
@@ -988,7 +1006,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Guardian"
+      "classType": "Guardian",
+      "fatedWeapon": {
+        "image": "images/items/OE01-fated-mxzhuwus.png"
+      }
     },
     {
       "id": "OE02",
@@ -1186,7 +1207,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Predator"
+      "classType": "Predator",
+      "fatedWeapon": {
+        "image": "images/items/OE04-fated-mxzhvrcx.png"
+      }
     },
     {
       "id": "OE05",
@@ -1571,7 +1595,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Guardian"
+      "classType": "Guardian",
+      "fatedWeapon": {
+        "image": "images/items/DI01-fated-mxzhssey.png"
+      }
     },
     {
       "id": "DI02",
@@ -2125,7 +2152,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/DI08-fated-mxzhtc5o.png"
+      }
     },
     {
       "id": "AG01",
@@ -2191,7 +2221,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Guardian"
+      "classType": "Guardian",
+      "fatedWeapon": {
+        "image": "images/items/AG01-fated-mxzhqxqx.png"
+      }
     },
     {
       "id": "AG02",
@@ -2266,7 +2299,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/AG02-fated-mxzhr4cs.png"
+      }
     },
     {
       "id": "AG03",
@@ -2332,7 +2368,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/AG03-fated-mxzhrb1y.png"
+      }
     },
     {
       "id": "AG04",
@@ -2398,7 +2437,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Predator"
+      "classType": "Predator",
+      "fatedWeapon": {
+        "image": "images/items/AG04-fated-mxzhrwrh.png"
+      }
     },
     {
       "id": "AG05",
@@ -2473,7 +2515,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Deadeye"
+      "classType": "Deadeye",
+      "fatedWeapon": {
+        "image": "images/items/AG05-fated-mxzhs16s.png"
+      }
     },
     {
       "id": "AG06",
@@ -2539,7 +2584,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/AG06-fated-mxzhs7hb.png"
+      }
     },
     {
       "id": "AG07",
@@ -2605,7 +2653,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Redeemer"
+      "classType": "Redeemer",
+      "fatedWeapon": {
+        "image": "images/items/AG07-fated-mxzhseoa.png"
+      }
     },
     {
       "id": "AG08",
@@ -2671,7 +2722,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/AG08-fated-mxzhsleq.png"
+      }
     },
     {
       "id": "TA01",
@@ -2737,7 +2791,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Guardian"
+      "classType": "Guardian",
+      "fatedWeapon": {
+        "image": "images/items/TA01-fated-mxzhwhlb.png"
+      }
     },
     {
       "id": "TA02",
@@ -2803,7 +2860,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/TA02-fated-mxzhwmah.png"
+      }
     },
     {
       "id": "TA03",
@@ -2869,7 +2929,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/TA03-fated-mxzhwp21.png"
+      }
     },
     {
       "id": "TA04",
@@ -2935,7 +2998,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Predator"
+      "classType": "Predator",
+      "fatedWeapon": {
+        "image": "images/items/TA04-fated-mxzhwulw.png"
+      }
     },
     {
       "id": "TA05",
@@ -3001,7 +3067,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Deadeye"
+      "classType": "Deadeye",
+      "fatedWeapon": {
+        "image": "images/items/TA05-fated-mxzhwy9x.png"
+      }
     },
     {
       "id": "TA06",
@@ -3067,7 +3136,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/TA06-fated-mxzhx162.png"
+      }
     },
     {
       "id": "TA07",
@@ -3133,7 +3205,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Redeemer"
+      "classType": "Redeemer",
+      "fatedWeapon": {
+        "image": "images/items/TA07-fated-mxzhx4fk.png"
+      }
     },
     {
       "id": "TA08",
@@ -3199,7 +3274,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/TA08-fated-mxzhx7gh.png"
+      }
     }
   ],
   "changelogs": [
