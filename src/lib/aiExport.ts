@@ -21,6 +21,7 @@ import {
   type VariantInputKey,
   type WeaponDef,
   getWeaponImages,
+  resolveSkillNodes,
 } from '../types/schema';
 
 const TREE_LABELS: Record<TalentTreeLayout, { mode: string; budget: string }> = {
@@ -405,7 +406,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     if (cls.talentTree && cls.talentTree.nodes.length > 0) {
       const m = CLASS_META[cls.id];
       talentSections.push(
-        ...renderTalentTreeLines(`${m ? `${m.zh} (${m.en})` : cls.id}・職業天賦樹`, cls.talentTree)
+        ...renderTalentTreeLines(`${m ? `${m.zh} (${m.en})` : cls.id}・職業天賦樹`, resolveSkillNodes(cls.talentTree, cls))
       );
     }
   }

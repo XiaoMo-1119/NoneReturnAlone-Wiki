@@ -137,8 +137,9 @@ export const StarMapBackdrop = memo(function StarMapBackdrop({ uid, sectors }: {
 });
 
 const TIER_KINDS: Array<{ kind: TalentNodeKind; label: string; color: string }> = [
+  { kind: 'skill', label: '職業技能', color: '#60a5fa' },
   { kind: 'aura', label: '團隊光環', color: '#22d3ee' },
-  { kind: 'ultimate', label: '職業大招', color: '#e879f9' },
+  { kind: 'ultimate', label: '終極技能', color: '#e879f9' },
   { kind: 'keystone', label: '核心基石', color: '#f59e0b' },
 ];
 
@@ -210,7 +211,7 @@ function buildTiers(nodes: TalentNodeDef[]) {
   return { bands, zones };
 }
 
-/** 層級帶（光環／大招／基石，改造併在大招裡），拖曳節點時即時跟著移動 */
+/** 層級帶（職業技能／光環／大招／基石，改造併在大招裡），拖曳節點時即時跟著移動 */
 export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] }) {
   const { bands, zones } = useMemo(() => buildTiers(nodes), [nodes]);
   return (

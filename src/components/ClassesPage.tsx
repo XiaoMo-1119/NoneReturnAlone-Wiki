@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BookOpen, Crosshair, Droplet, Hammer, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Swords, Timer, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
@@ -12,9 +12,12 @@ import {
   emptySkillFollowUp,
   FOLLOW_UP_CLASSES,
   IMPACT_META,
+  resolveSkillNodes,
+  SKILL_NODE_LIST,
   splitFollowUp,
   type ClassPassive,
   type ClassSkill,
+  type ClassSkillList,
   type SkillFollowUp,
   type ClassStats,
   type ClassRecord,
@@ -78,23 +81,146 @@ export function ClassesPage({
   const skills: ClassSkill[] = hasFollowUps ? (rec.skills || []).map(splitFollowUp) : rec.skills || [];
   const classWeapons = weapons.filter((w) => w.classes.includes(current));
   const [draft, setDraft] = useState<ClassRecord | null>(null);
-  const [skillDraft, setSkillDraft] = useState<{ skill: ClassSkill; isNew: boolean } | null>(null);
+  const [skillDraft, setSkillDraft] = useState<{ skill: ClassSkill; isNew: boolean; list: ClassSkillList } | null>(null);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   const draftFollowUp = skillDraft?.skill.followUp ?? emptySkillFollowUp();
   const setFollowUp = (patch: Partial<SkillFollowUp>) =>
     setSkillDraft((d) => (d ? { ...d, skill: { ...d.skill, followUp: { ...(d.skill.followUp ?? emptySkillFollowUp()), ...patch } } } : d));
 
-  const saveSkill = (input: ClassSkill, isNew: boolean) => {
+  const ultimates = rec.ultimates || [];
+  /** 目前編輯的這一招有沒有派生：終極技能沒有派生 */
+  const draftHasFollowUp = hasFollowUps && skillDraft?.list === 'skills';
+  const talentTree = useMemo(() => resolveSkillNodes(rec.talentTree, rec), [rec.talentTree, rec.skills, rec.ultimates]);
+
+  const saveSkill = (list: ClassSkillList, input: ClassSkill, isNew: boolean) => {
     // 派生沒寫名稱、圖示、效果就不存，畫面上也不會多出空的一行
     const f = input.followUp;
     const skill = f && !f.name && !f.icon && !f.description.trim() ? { ...input, followUp: undefined } : input;
-    const next = isNew ? [...skills, skill] : skills.map((k) => (k.id === skill.id ? skill : k));
-    onUpdateClass({ ...rec, skills: next });
+    const current = list === 'skills' ? skills : ultimates;
+    const next = isNew ? [...current, skill] : current.map((k) => (k.id === skill.id ? skill : k));
+    // 新的一招自動放進天賦樹裡第一個還沒對應的節點
+    const slot = isNew ? rec.talentTree?.nodes.find((n) => SKILL_NODE_LIST[n.kind] === list && !n.skillId) : undefined;
+    onUpdateClass({
+      ...rec,
+      [list]: next,
+      ...(slot && rec.talentTree
+        ? { talentTree: { ...rec.talentTree, nodes: rec.talentTree.nodes.map((n) => (n === slot ? { ...n, skillId: skill.id } : n)) } }
+        : {}),
+    });
   };
-  const deleteSkill = (id: string) => {
-    onUpdateClass({ ...rec, skills: skills.filter((k) => k.id !== id) });
+  const deleteSkill = (list: ClassSkillList, id: string) => {
+    onUpdateClass({
+      ...rec,
+      [list]: (list === 'skills' ? skills : ultimates).filter((k) => k.id !== id),
+      ...(rec.talentTree
+        ? { talentTree: { ...rec.talentTree, nodes: rec.talentTree.nodes.map((n) => (n.skillId === id ? { ...n, skillId: undefined } : n)) } }
+        : {}),
+    });
     setPendingDelete(null);
+  };
+
+  const renderSkillSection = (list: ClassSkillList, items: ClassSkill[]) => {
+    const title = list === 'skills' ? '職業技能' : '終極技能';
+    return (
+      <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="flex items-baseline gap-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+            {title}
+            <span className="font-mono text-xs tracking-normal text-zinc-500 tabular-nums">{items.length}</span>
+            <span className="hidden font-sans text-xs font-normal tracking-normal text-zinc-500 normal-case sm:inline">在天賦樹點亮後啟用</span>
+          </h2>
+          {isEditorMode && (
+            <button
+              type="button"
+              onClick={() => setSkillDraft({ skill: emptyClassSkill(), isNew: true, list })}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60"
+            >
+              <Plus className="size-3.5" />
+              新增{title}
+            </button>
+          )}
+        </div>
+        {items.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4 text-xs text-zinc-500">
+            {isEditorMode ? `還沒有${title}，按右上角「新增${title}」開始。` : `${title}尚未公開。`}
+          </p>
+        ) : (
+          <div className="space-y-5">
+            {items.map((k) => (
+              <div key={k.id}>
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <span
+                      className={cn('text-base font-bold', k.name ? '' : 'text-zinc-600')}
+                      style={k.name ? { color: meta.color } : undefined}
+                    >
+                      {k.name || '尚未命名'}
+                    </span>
+                    <TagList tags={k.tags} className="px-1.5 py-px text-[0.6875rem]" />
+                  </div>
+                  {isEditorMode && (
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        title="編輯技能"
+                        onClick={() => setSkillDraft({ skill: { ...k }, isNew: false, list })}
+                        className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                      >
+                        <Pencil className="size-3.5" />
+                      </button>
+                      {pendingDelete === k.id ? (
+                        <button
+                          type="button"
+                          onClick={() => deleteSkill(list, k.id)}
+                          onBlur={() => setPendingDelete(null)}
+                          autoFocus
+                          className="rounded-md bg-rose-500/15 px-2 py-1 text-xs font-semibold text-rose-300 hover:bg-rose-500/25"
+                        >
+                          確定刪除？
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          title="刪除技能"
+                          onClick={() => setPendingDelete(k.id)}
+                          className="rounded-md p-1.5 text-zinc-400 hover:bg-rose-500/10 hover:text-rose-300"
+                        >
+                          <Trash2 className="size-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <AbilityRow
+                  iconSrc={resolveAssetUrl(k.icon, pendingUploads)}
+                  iconAlt={k.name || '技能圖示'}
+                  middle={
+                    <>
+                      {list === 'skills' && <StatTile compact icon={Droplet} label="技能消耗" value={k.cost} unit="" color={meta.color} />}
+                      <StatTile compact icon={Timer} label="冷卻時間" value={k.cooldown} unit="秒" color="#fafafa" />
+                      <ImpactTile impact={k.impact} />
+                    </>
+                  }
+                  tiles={list === 'skills' ? 3 : 2}
+                  description={k.description}
+                  descriptionLabel={k.followUp ? '第一次按下' : '效果'}
+                  stretchIcon={Boolean(k.followUp)}
+                />
+                {k.followUp && (
+                  <FollowUpRow
+                    followUp={k.followUp}
+                    resourceName={st.uniqueResource}
+                    color={meta.color}
+                    iconSrc={resolveAssetUrl(k.followUp.icon, pendingUploads)}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -244,108 +370,15 @@ export function ClassesPage({
           />
         </div>
 
-        {/* 技能庫：放在天賦樹上方，先看基礎技能，再看天賦怎麼強化 */}
-        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="flex items-baseline gap-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
-              技能庫
-              <span className="font-mono text-xs tracking-normal text-zinc-500 tabular-nums">{skills.length}</span>
-            </h2>
-            {isEditorMode && (
-              <button
-                type="button"
-                onClick={() => setSkillDraft({ skill: emptyClassSkill(), isNew: true })}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60"
-              >
-                <Plus className="size-3.5" />
-                新增技能
-              </button>
-            )}
-          </div>
-          {skills.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 p-4 text-xs text-zinc-500">
-              {isEditorMode ? '還沒有技能，按右上角「新增技能」開始。' : '技能尚未公開。'}
-            </p>
-          ) : (
-            <div className="space-y-5">
-              {skills.map((k) => (
-                <div key={k.id}>
-                  <div className="mb-2 flex items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                      <span
-                        className={cn('text-base font-bold', k.name ? '' : 'text-zinc-600')}
-                        style={k.name ? { color: meta.color } : undefined}
-                      >
-                        {k.name || '尚未命名'}
-                      </span>
-                      <TagList tags={k.tags} className="px-1.5 py-px text-[0.6875rem]" />
-                    </div>
-                    {isEditorMode && (
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          title="編輯技能"
-                          onClick={() => setSkillDraft({ skill: { ...k }, isNew: false })}
-                          className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
-                        >
-                          <Pencil className="size-3.5" />
-                        </button>
-                        {pendingDelete === k.id ? (
-                          <button
-                            type="button"
-                            onClick={() => deleteSkill(k.id)}
-                            onBlur={() => setPendingDelete(null)}
-                            autoFocus
-                            className="rounded-md bg-rose-500/15 px-2 py-1 text-xs font-semibold text-rose-300 hover:bg-rose-500/25"
-                          >
-                            確定刪除？
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            title="刪除技能"
-                            onClick={() => setPendingDelete(k.id)}
-                            className="rounded-md p-1.5 text-zinc-400 hover:bg-rose-500/10 hover:text-rose-300"
-                          >
-                            <Trash2 className="size-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                  <AbilityRow
-                    iconSrc={resolveAssetUrl(k.icon, pendingUploads)}
-                    iconAlt={k.name || '技能圖示'}
-                    middle={
-                      <>
-                        <StatTile compact icon={Droplet} label="技能消耗" value={k.cost} unit="" color={meta.color} />
-                        <StatTile compact icon={Timer} label="冷卻時間" value={k.cooldown} unit="秒" color="#fafafa" />
-                        <ImpactTile impact={k.impact} />
-                      </>
-                    }
-                    description={k.description}
-                    descriptionLabel={k.followUp ? '第一次按下' : '效果'}
-                    stretchIcon={Boolean(k.followUp)}
-                  />
-                  {k.followUp && (
-                    <FollowUpRow
-                      followUp={k.followUp}
-                      resourceName={st.uniqueResource}
-                      color={meta.color}
-                      iconSrc={resolveAssetUrl(k.followUp.icon, pendingUploads)}
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        {/* 職業技能與終極技能：放在天賦樹上方，先看每一招，再看天賦怎麼點 */}
+        {renderSkillSection('skills', skills)}
+        {renderSkillSection('ultimates', ultimates)}
 
         {/* 職業專屬天賦樹（三路交叉樹） */}
         <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
           <TalentGraphCanvas
             key={current}
-            tree={rec.talentTree}
+            tree={talentTree}
             layout="classTree"
             accentColor={meta.color}
             title={`${meta.zh}天賦樹`}
@@ -353,7 +386,8 @@ export function ClassesPage({
             isEditorMode={isEditorMode}
             pendingUploads={pendingUploads}
             onQueueUpload={onQueueUpload}
-            onCreateTemplate={() => createClassTreeTemplate(current)}
+            onCreateTemplate={() => createClassTreeTemplate(current, rec)}
+            skillSource={{ skills, ultimates }}
             onChange={(nextTree) => onUpdateClass({ ...rec, talentTree: nextTree })}
           />
         </div>
@@ -551,7 +585,7 @@ export function ClassesPage({
         <Modal
           open
           onClose={() => setSkillDraft(null)}
-          title={`${skillDraft.isNew ? '新增技能' : '編輯技能'}｜${meta.zh}`}
+          title={`${skillDraft.isNew ? '新增' : '編輯'}${skillDraft.list === 'skills' ? '職業技能' : '終極技能'}｜${meta.zh}`}
           footer={
             <>
               <button
@@ -564,7 +598,7 @@ export function ClassesPage({
               <button
                 type="button"
                 onClick={() => {
-                  saveSkill(skillDraft.skill, skillDraft.isNew);
+                  saveSkill(skillDraft.list, skillDraft.skill, skillDraft.isNew);
                   setSkillDraft(null);
                 }}
                 className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
@@ -595,14 +629,16 @@ export function ClassesPage({
                 />
               </Field>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="技能消耗">
-                  <input
-                    className={cn(inputClass, 'font-mono')}
-                    value={skillDraft.skill.cost}
-                    onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, cost: e.target.value } })}
-                    placeholder="例如：30"
-                  />
-                </Field>
+                {skillDraft.list === 'skills' && (
+                  <Field label="技能消耗">
+                    <input
+                      className={cn(inputClass, 'font-mono')}
+                      value={skillDraft.skill.cost}
+                      onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, cost: e.target.value } })}
+                      placeholder="例如：30"
+                    />
+                  </Field>
+                )}
                 <Field label="冷卻時間（秒）">
                   <input
                     className={cn(inputClass, 'font-mono')}
@@ -621,15 +657,15 @@ export function ClassesPage({
               onChange={(impact) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, impact } })}
             />
             <TagPicker value={skillDraft.skill.tags} onChange={(tags) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, tags } })} />
-            <Field label={hasFollowUps ? '效果（第一次按下）' : '效果'}>
+            <Field label={draftHasFollowUp ? '效果（第一次按下）' : '效果'}>
               <textarea
-                rows={hasFollowUps ? 3 : 4}
+                rows={draftHasFollowUp ? 3 : 4}
                 className={inputClass}
                 value={skillDraft.skill.description}
                 onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, description: e.target.value } })}
               />
             </Field>
-            {hasFollowUps && (
+            {draftHasFollowUp && (
               <fieldset className="space-y-3 rounded-xl border border-dashed p-3.5" style={{ borderColor: `${meta.color}66` }}>
                 <legend className="px-1.5 text-sm font-semibold" style={{ color: meta.color }}>
                   派生（再按一次）
@@ -702,6 +738,7 @@ function AbilityRow({
   iconSrc,
   iconAlt,
   middle,
+  tiles = 3,
   description,
   descriptionLabel,
   stretchIcon = false,
@@ -709,6 +746,8 @@ function AbilityRow({
   iconSrc: string;
   iconAlt: string;
   middle?: React.ReactNode;
+  /** 中間有幾格數值 */
+  tiles?: 2 | 3;
   description: string;
   descriptionLabel: string;
   /** 圖示格撐滿整列高度，讓下方的派生虛線能直接接上 */
@@ -718,7 +757,9 @@ function AbilityRow({
     <div
       className={cn(
         'grid gap-3',
-        middle ? 'grid-cols-3 sm:grid-cols-[6.5rem_1fr_1fr_1fr] lg:grid-cols-[6.5rem_7rem_7rem_7.5rem_1fr]' : 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
+        middle && tiles === 3 && 'grid-cols-3 sm:grid-cols-[6.5rem_1fr_1fr_1fr] lg:grid-cols-[6.5rem_7rem_7rem_7.5rem_1fr]',
+        middle && tiles === 2 && 'grid-cols-2 sm:grid-cols-[6.5rem_1fr_1fr] lg:grid-cols-[6.5rem_7rem_7.5rem_1fr]',
+        !middle && 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
       )}
     >
       <div
@@ -736,7 +777,7 @@ function AbilityRow({
         )}
       </div>
       {middle}
-      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'col-span-2 max-sm:-order-1 sm:col-span-3 lg:col-span-1')}>
+      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'max-sm:-order-1 lg:col-span-1', middle && (tiles === 3 ? 'col-span-2 sm:col-span-3' : 'sm:col-span-2'))}>
         <div className={cn('text-[0.6875rem] text-zinc-500', middle && 'flex min-h-6 items-center')}>{descriptionLabel}</div>
         <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
           {description || '—'}

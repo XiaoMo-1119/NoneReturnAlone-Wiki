@@ -13,7 +13,9 @@ import { cn } from '../../lib/cn';
 import { prepareImageUpload, type PendingBinaryUpload } from '../../lib/storage';
 import {
   DESIGN_STATUS_OPTIONS,
+  SKILL_NODE_LIST,
   TALENT_NODE_KIND_META,
+  type ClassRecord,
   type DesignStatus,
   type TalentNodeDef,
   type TalentNodeKind,
@@ -39,6 +41,7 @@ export function NodeEditor({
   groups,
   layout,
   color,
+  skillSource,
   pendingUploads,
   focusNameTick,
   onQueueUpload,
@@ -52,6 +55,8 @@ export function NodeEditor({
   groups: Array<{ id: string; label: string }>;
   layout: TalentTreeLayout;
   color: string;
+  /** 可以連到節點的職業技能與終極技能 */
+  skillSource?: Pick<ClassRecord, 'skills' | 'ultimates'>;
   pendingUploads: Map<string, PendingBinaryUpload>;
   /** 數字改變時把游標移到名稱欄（雙擊節點改名） */
   focusNameTick: number;
@@ -76,6 +81,10 @@ export function NodeEditor({
   const exclusiveChoices = Object.entries(EXCLUSIVE_LABEL).filter(([key]) => kinds.includes(key as TalentNodeKind));
   const Glyph = glyphFor(node.kind, node.icon);
   const emblem = variantEmblem(node);
+  const skillList = SKILL_NODE_LIST[node.kind];
+  const skillChoices = (skillList && skillSource?.[skillList]) || [];
+  /** 連到技能後，名稱、效果、圖示都在上方的技能區塊改 */
+  const linked = skillChoices.some((k) => k.id === node.skillId);
   const customExclusive = Boolean(node.exclusiveGroup && !EXCLUSIVE_LABEL[node.exclusiveGroup]);
 
   return (
@@ -112,8 +121,9 @@ export function NodeEditor({
           <input
             ref={nameRef}
             aria-label="節點名稱"
-            className={cn(inputClass, 'mt-1 py-1.5 font-semibold')}
+            className={cn(inputClass, 'mt-1 py-1.5 font-semibold disabled:opacity-60')}
             value={node.name}
+            disabled={linked}
             placeholder="節點名稱"
             onChange={(e) => onPatch({ name: e.target.value })}
           />
@@ -170,10 +180,24 @@ export function NodeEditor({
         </div>
       )}
 
-      <Field label="效果說明">
+      {skillList && (
+        <Field label={`對應的${TALENT_NODE_KIND_META[node.kind].label}`}>
+          <select className={inputClass} value={linked ? node.skillId : ''} onChange={(e) => onPatch({ skillId: e.target.value || undefined })}>
+            <option value="">尚未對應</option>
+            {skillChoices.map((k) => (
+              <option key={k.id} value={k.id}>
+                {k.name || '尚未命名'}
+              </option>
+            ))}
+          </select>
+        </Field>
+      )}
+
+      <Field label={linked ? '效果說明（在上方的技能區塊修改）' : '效果說明'}>
         <textarea
           rows={4}
-          className={inputClass}
+          disabled={linked}
+          className={cn(inputClass, 'disabled:opacity-60')}
           value={node.effect}
           placeholder="填寫數值或機制觸發條件…"
           onChange={(e) => onPatch({ effect: e.target.value })}
@@ -197,6 +221,7 @@ export function NodeEditor({
                     kind: k,
                     cost: TALENT_NODE_KIND_META[k].defaultCost,
                     exclusiveGroup: DEFAULT_EXCLUSIVE[k],
+                    skillId: undefined,
                   })
                 }
                 className={cn(
@@ -248,6 +273,18 @@ export function NodeEditor({
           />
         </Field>
       </div>
+
+      {layout === 'classTree' && (
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-200">
+          <input
+            type="checkbox"
+            className="size-4 accent-sky-500"
+            checked={Boolean(node.preset)}
+            onChange={(e) => onPatch({ preset: e.target.checked || undefined })}
+          />
+          LV1 預設點亮
+        </label>
+      )}
 
       {!isStarMap && (
         <div>

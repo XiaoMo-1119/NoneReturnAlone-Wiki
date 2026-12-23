@@ -553,8 +553,10 @@ export interface ClassRecord {
   stats: ClassStats;
   /** 職業被動（一個） */
   passive?: ClassPassive;
-  /** 技能庫（Q / E 小技能池，可新增／刪除） */
+  /** 職業技能（Q / E 小技能池，可新增／刪除） */
   skills?: ClassSkill[];
+  /** 終極技能（三線各一招，3 選 1），沒有技能消耗 */
+  ultimates?: ClassSkill[];
   /** 此職業專屬的三路交叉天賦樹 */
   talentTree?: TalentTreeDef;
   /** 局內職業羈絆：同職業英雄湊滿 2／3／4／5 位的效果 */
@@ -565,6 +567,7 @@ export interface ClassRecord {
 export type TalentNodeKind =
   | 'minor'
   | 'aura'
+  | 'skill'
   | 'ultimate'
   | 'abilityMod'
   | 'keystone'
@@ -580,8 +583,9 @@ export const TALENT_NODE_KIND_META: Record<
 > = {
   minor: { label: '小節點', short: '基礎', defaultCost: 1, desc: '基礎屬性微調（血量、耐力、爆擊、閃避延遲等）' },
   aura: { label: '團隊光環', short: '光環', defaultCost: 1, desc: '全隊光環效果（同群組 3 選 1 互斥）' },
-  ultimate: { label: '職業大招', short: '大招', defaultCost: 1, desc: 'M5 職業大招（左／中／右三線 3 選 1 互斥）' },
-  abilityMod: { label: '大招改造', short: '改造', defaultCost: 1, desc: '掛在職業大招下方的專屬質變分支，只能接在大招或另一個大招改造後面' },
+  skill: { label: '職業技能', short: '技能', defaultCost: 1, desc: 'Q / E 職業技能，點亮後才能裝備' },
+  ultimate: { label: '終極技能', short: '大招', defaultCost: 1, desc: 'M5 終極技能，點亮後才能使用（左／中／右三線 3 選 1 互斥）' },
+  abilityMod: { label: '大招改造', short: '改造', defaultCost: 1, desc: '掛在終極技能下方的專屬質變分支，只能接在大招或另一個大招改造後面' },
   keystone: { label: '核心基石', short: '基石', defaultCost: 1, desc: '底層流派核心循環（同群組 3 選 1 互斥）' },
   unlock: { label: '永久解鎖', short: '解鎖', defaultCost: 0, desc: '不佔星槽的正向收藏（武器、外觀、重骰／排除／勢力信物）' },
   starSlot: { label: '星槽後勤', short: '星槽', defaultCost: 1, desc: '佔用有限星槽的遠征後勤與規則強化，出發前自由混搭' },
@@ -612,6 +616,10 @@ export interface TalentNodeDef {
   icon?: string;
   notes?: string;
   status?: DesignStatus;
+  /** 對應的職業技能／終極技能；名稱、效果、圖示跟著那一招走 */
+  skillId?: string;
+  /** LV1 就預設點亮 */
+  preset?: boolean;
 }
 
 /** 職業樹由上往下、武器專精樹由左往右、星盤由中心往外 */
@@ -624,101 +632,120 @@ export interface TalentTreeDef {
   nodes: TalentNodeDef[];
 }
 
-/** 產生三線交叉職業天賦樹骨架範本（含左中右三線 M5 大招 3 選 1 與專屬改造，共 29 節點、預算 16 點） */
-export function createClassTreeTemplate(classId: Exclude<ClassType, ''>): TalentTreeDef {
+/** 職業等級上限 */
+export const CLASS_MAX_LEVEL = 10;
+/** LV1 就有的天賦點，之後每升一級多 1 點 */
+export const CLASS_START_POINTS = 3;
+/** 滿等時的天賦點總數 */
+export const CLASS_TALENT_POINTS = CLASS_START_POINTS + CLASS_MAX_LEVEL - 1;
+
+/** 花掉這些天賦點至少要幾級 */
+export function classLevelForPoints(points: number): number {
+  return Math.max(1, points - CLASS_START_POINTS + 1);
+}
+
+/** 節點類型對應到職業的哪一份技能清單 */
+export type ClassSkillList = 'skills' | 'ultimates';
+export const SKILL_NODE_LIST: Partial<Record<TalentNodeKind, ClassSkillList>> = { skill: 'skills', ultimate: 'ultimates' };
+
+/** 節點連到技能時，名稱、效果、圖示都以技能為準 */
+export function resolveSkillNodes(tree: TalentTreeDef | undefined, rec: Pick<ClassRecord, 'skills' | 'ultimates'>): TalentTreeDef | undefined {
+  if (!tree || !tree.nodes.some((n) => n.skillId)) return tree;
+  return {
+    ...tree,
+    nodes: tree.nodes.map((n) => {
+      const list = SKILL_NODE_LIST[n.kind];
+      const skill = list && n.skillId ? rec[list]?.find((k) => k.id === n.skillId) : undefined;
+      return skill ? { ...n, name: skill.name || n.name, effect: skill.description, icon: skill.icon || n.icon } : n;
+    }),
+  };
+}
+
+/**
+ * 產生職業天賦樹骨架範本（共 34 節點、預算 12 點）：
+ * 三線各自 2 招職業技能 → 終極技能（3 選 1，下掛改造）→ 通用節點 1
+ * → 團隊光環（3 選 1）→ 通用節點 2 → 5 個小強化 → 各線強化 → 核心基石（3 選 1）。
+ */
+export function createClassTreeTemplate(
+  classId: Exclude<ClassType, ''>,
+  rec: Pick<ClassRecord, 'skills' | 'ultimates'> = {}
+): TalentTreeDef {
   const prefix = classId.slice(0, 3).toUpperCase();
-  const n = (
+  const id = (suffix: string) => `${prefix}-${suffix}`;
+  const nodes: TalentNodeDef[] = [];
+  const add = (
     suffix: string,
-    name: string,
     kind: TalentNodeKind,
+    name: string,
     x: number,
     y: number,
     group: string,
-    prereqIds: string[],
+    prereqs: string[],
     effect: string,
-    exclusiveGroup?: string
-  ): TalentNodeDef => ({
-    id: `${prefix}-${suffix}`,
-    name,
-    kind,
-    x,
-    y,
-    group,
-    exclusiveGroup,
-    cost: 1,
-    maxRank: 1,
-    prereqIds,
-    effect,
-    status: '靈感提案',
+    extra: Partial<TalentNodeDef> = {}
+  ) =>
+    nodes.push({ id: id(suffix), name, kind, x, y, group, cost: 1, maxRank: 1, prereqIds: prereqs.map(id), effect, status: '靈感提案', ...extra });
+
+  const lanes = [
+    { key: 'left', label: '左線', x: 200, ult: 'mountain', minor: ['shield', 'heart'], aura: 'shieldcheck', keystone: 'crown' },
+    { key: 'mid', label: '中線', x: 500, ult: 'wand', minor: ['footprints', 'battery'], aura: 'users', keystone: 'gem' },
+    { key: 'right', label: '右線', x: 800, ult: 'flame', minor: ['sword', 'crosshair'], aura: 'swords', keystone: 'skull' },
+  ];
+
+  // 上段：任一招職業技能就能接到該線的終極技能
+  lanes.forEach((lane, i) => {
+    const n = i + 1;
+    // 還沒設定預設配置前，先用左線當 LV1 的預設
+    const preset = i === 0 ? { preset: true } : {};
+    ['A', 'B'].forEach((side, j) => {
+      const order = i * 2 + j;
+      add(`S${n}${side}`, 'skill', `職業技能 ${order + 1}`, lane.x + (j ? 70 : -70), 80, lane.key, [], '尚未對應到職業技能', {
+        ...preset,
+        skillId: rec.skills?.[order]?.id,
+      });
+    });
+    add(`U${n}`, 'ultimate', `終極技能 ${n}`, lane.x, 225, lane.key, [`S${n}A`, `S${n}B`], '尚未對應到終極技能', {
+      ...preset,
+      icon: `glyph:${lane.ult}`,
+      exclusiveGroup: 'ultimate',
+      skillId: rec.ultimates?.[i]?.id,
+    });
+    ['A', 'B'].forEach((side, j) =>
+      add(`UM${n}${side}`, 'abilityMod', `大招 ${n}・改造 ${side}`, lane.x + (j ? 70 : -70), 360, lane.key, [`U${n}`], `終極技能 ${n} 專屬質變分支 ${side}`)
+    );
   });
 
-  const icons: Record<string, string> = {
-    L1: 'shield', M1: 'footprints', R1: 'sword',
-    L2: 'battery', LM2: 'wind', MR2: 'eye', R2: 'crosshair',
-    A1: 'shieldcheck', A2: 'users', A3: 'swords',
-    L4: 'heart', M4A: 'orbit', M4B: 'hourglass', R4: 'axe',
-    U1: 'mountain', U2: 'wand', U3: 'flame',
-    L7: 'anchor', M7: 'sparkles', R7: 'target',
-    K1: 'crown', K2: 'gem', K3: 'skull',
-  };
+  // 中段：三招終極技能匯入通用節點 1，再選一個光環
+  add('C1', 'minor', '通用節點 1', 500, 500, 'mid', ['U1', 'U2', 'U3'], '三線共用的基礎強化（可自由修改）', { icon: 'glyph:up' });
+  lanes.forEach((lane, i) =>
+    add(`A${i + 1}`, 'aura', `團隊光環 ${i + 1}`, lane.x, 635, lane.key, ['C1'], '團隊光環（同種光環不疊加，3 選 1）', {
+      icon: `glyph:${lane.aura}`,
+      exclusiveGroup: 'aura',
+    })
+  );
 
-  const tree: TalentTreeDef = {
-    layout: 'classTree',
-    budget: 16,
-    nodes: [
-      // Tier 1：三線起點
-      n('L1', '左線起點', 'minor', 200, 80, 'left', [], '基礎生存／防禦小節點（可自由修改）'),
-      n('M1', '中線起點', 'minor', 500, 80, 'mid', [], '基礎資源／機動小節點（可自由修改）'),
-      n('R1', '右線起點', 'minor', 800, 80, 'right', [], '基礎輸出／爆擊小節點（可自由修改）'),
+  // 下段：全部匯入通用節點 2，經過一排小強化，再分開到三個核心基石
+  add('C2', 'minor', '通用節點 2', 500, 775, 'mid', ['A1', 'A2', 'A3'], '三線共用的基礎強化（可自由修改）', { icon: 'glyph:orbit' });
+  // 5 個小強化排在 6 個強化的間隔上方，每個連到左右相鄰的兩個強化
+  const smallBoosts = ['anchor', 'leaf', 'sparkles', 'timer', 'target'];
+  smallBoosts.forEach((glyph, i) =>
+    add(`M${i + 1}`, 'minor', `小強化 ${i + 1}`, 200 + i * 150, 895, ['left', 'left', 'mid', 'right', 'right'][i], ['C2'], '小幅強化（可自由修改）', { icon: `glyph:${glyph}` })
+  );
+  lanes.forEach((lane, i) => {
+    ['A', 'B'].forEach((side, j) => {
+      const order = i * 2 + j; // 由左到右第幾個強化（0～5）
+      const above = [order, order + 1].filter((n) => n >= 1 && n <= smallBoosts.length).map((n) => `M${n}`);
+      add(`E${i + 1}${side}`, 'minor', `${lane.label}強化 ${j + 1}`, lane.x + (j ? 70 : -70), 1015, lane.key, above, '該線的強化（可自由修改）', {
+        icon: `glyph:${lane.minor[j]}`,
+      });
+    });
+    add(`K${i + 1}`, 'keystone', `核心基石 ${i + 1}`, lane.x, 1150, lane.key, [`E${i + 1}A`, `E${i + 1}B`], '流派核心循環基石（3 選 1）', {
+      icon: `glyph:${lane.keystone}`,
+      exclusiveGroup: 'keystone',
+    });
+  });
 
-      // Tier 2：分歧小節點
-      n('L2', '穩固架勢', 'minor', 140, 185, 'left', [`${prefix}-L1`], '耐力恢復或格擋效率提升'),
-      n('LM2', '交叉節點 A', 'minor', 350, 185, 'mid', [`${prefix}-L1`, `${prefix}-M1`], '左／中線橋接小節點'),
-      n('MR2', '交叉節點 B', 'minor', 650, 185, 'mid', [`${prefix}-M1`, `${prefix}-R1`], '中／右線橋接小節點'),
-      n('R2', '銳利節奏', 'minor', 860, 185, 'right', [`${prefix}-R1`], '爆擊機率或閃避延遲縮短'),
-
-      // Tier 3：團隊光環（3 選 1 互斥）
-      n('A1', '光環：堅守陣線', 'aura', 200, 310, 'left', [`${prefix}-L2`, `${prefix}-LM2`], '團隊防禦向光環（同種光環不疊加）', 'aura'),
-      n('A2', '光環：戰術協同', 'aura', 500, 310, 'mid', [`${prefix}-LM2`, `${prefix}-MR2`], '團隊機能／資源向光環（同種光環不疊加）', 'aura'),
-      n('A3', '光環：鋒芒壓制', 'aura', 800, 310, 'right', [`${prefix}-MR2`, `${prefix}-R2`], '團隊輸出向光環（同種光環不疊加）', 'aura'),
-
-      // Tier 4：中段交叉小節點
-      n('L4', '前排強化', 'minor', 160, 425, 'left', [`${prefix}-A1`], '基礎生命值或減傷強化'),
-      n('M4A', '跨線節點 C', 'minor', 360, 425, 'mid', [`${prefix}-A1`, `${prefix}-A2`], '允許從左線光環跨向中線大招'),
-      n('M4B', '跨線節點 D', 'minor', 640, 425, 'mid', [`${prefix}-A2`, `${prefix}-A3`], '允許從中線光環跨向右線大招'),
-      n('R4', '破敵強化', 'minor', 840, 425, 'right', [`${prefix}-A3`], '傷害或技能冷卻縮減'),
-
-      // Tier 5：M5 職業大招（左／中／右三線 3 選 1 互斥）
-      n('U1', '大招 I（左線）', 'ultimate', 200, 560, 'left', [`${prefix}-L4`, `${prefix}-M4A`], 'M5 職業終極技 A（團隊防禦／支援流向，3 選 1）', 'ultimate'),
-      n('U2', '大招 II（中線）', 'ultimate', 500, 560, 'mid', [`${prefix}-M4A`, `${prefix}-M4B`], 'M5 職業終極技 B（戰術控場／資源流向，3 選 1）', 'ultimate'),
-      n('U3', '大招 III（右線）', 'ultimate', 800, 560, 'right', [`${prefix}-M4B`, `${prefix}-R4`], 'M5 職業終極技 C（極限爆發／獨狼流向，3 選 1）', 'ultimate'),
-
-      // Tier 6：各招大招專屬改造節點（僅前置對應大招，換大招會自動退回）
-      n('UM1A', '大招 I・改造 A', 'abilityMod', 130, 695, 'left', [`${prefix}-U1`], '大招 I 專屬質變分支 A'),
-      n('UM1B', '大招 I・改造 B', 'abilityMod', 270, 695, 'left', [`${prefix}-U1`], '大招 I 專屬質變分支 B'),
-      n('UM2A', '大招 II・改造 A', 'abilityMod', 430, 695, 'mid', [`${prefix}-U2`], '大招 II 專屬質變分支 A'),
-      n('UM2B', '大招 II・改造 B', 'abilityMod', 570, 695, 'mid', [`${prefix}-U2`], '大招 II 專屬質變分支 B'),
-      n('UM3A', '大招 III・改造 A', 'abilityMod', 730, 695, 'right', [`${prefix}-U3`], '大招 III 專屬質變分支 A'),
-      n('UM3B', '大招 III・改造 B', 'abilityMod', 870, 695, 'right', [`${prefix}-U3`], '大招 III 專屬質變分支 B'),
-
-      // Tier 7：底層橋接（各招大招直下，左右兩線可橫向匯入中央；大招改造是支線終點，不往下接）
-      n('L7', '流派收束 I', 'minor', 200, 830, 'left', [`${prefix}-U1`], '流派收束小節點'),
-      n('M7', '流派收束 II', 'minor', 500, 830, 'mid', [`${prefix}-L7`, `${prefix}-U2`, `${prefix}-R7`], '中央跨線收束小節點'),
-      n('R7', '流派收束 III', 'minor', 800, 830, 'right', [`${prefix}-U3`], '流派收束小節點'),
-
-      // Tier 8：核心基石（3 選 1 互斥）
-      n('K1', '核心基石：壁壘', 'keystone', 200, 960, 'left', [`${prefix}-L7`, `${prefix}-M7`], '流派核心循環基石 A（3 選 1）', 'keystone'),
-      n('K2', '核心基石：均衡', 'keystone', 500, 960, 'mid', [`${prefix}-L7`, `${prefix}-M7`, `${prefix}-R7`], '流派核心循環基石 B（3 選 1）', 'keystone'),
-      n('K3', '核心基石：極限', 'keystone', 800, 960, 'right', [`${prefix}-M7`, `${prefix}-R7`], '流派核心循環基石 C（3 選 1）', 'keystone'),
-    ],
-  };
-  return {
-    ...tree,
-    nodes: tree.nodes.map((node) => {
-      const icon = icons[node.id.slice(prefix.length + 1)];
-      return icon ? { ...node, icon: `glyph:${icon}` } : node;
-    }),
-  };
+  return { layout: 'classTree', budget: CLASS_TALENT_POINTS, nodes };
 }
 
 /** 產生五象限勢力星盤範本（5 勢力 × 永久解鎖＋星槽星群，星槽上限 6） */
@@ -1071,7 +1098,7 @@ export function emptyClassPassive(): ClassPassive {
   return { name: '', icon: '', description: '' };
 }
 
-/** 技能庫中的一招：圖示、名稱、技能消耗、效果 */
+/** 職業技能或終極技能的一招：圖示、名稱、技能消耗、效果 */
 export interface ClassSkill {
   id: string;
   name: string;
@@ -1097,7 +1124,7 @@ export interface SkillFollowUp {
   description: string;
 }
 
-/** 技能有派生的職業：技能庫會把每一招拆成「第一次按下」與「再按一次」兩行 */
+/** 技能有派生的職業：職業技能會把每一招拆成「第一次按下」與「再按一次」兩行 */
 export const FOLLOW_UP_CLASSES: ClassType[] = ['Duelist'];
 
 export function emptySkillFollowUp(): SkillFollowUp {

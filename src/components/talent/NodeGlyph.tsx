@@ -102,6 +102,7 @@ export const NODE_GLYPHS: Record<string, { icon: LucideIcon; label: string }> = 
 const KIND_DEFAULT: Record<TalentNodeKind, string> = {
   minor: 'up',
   aura: 'radio',
+  skill: 'wand',
   ultimate: 'flame',
   abilityMod: 'zap',
   keystone: 'gem',

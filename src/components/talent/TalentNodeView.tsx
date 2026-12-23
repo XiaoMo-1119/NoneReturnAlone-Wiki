@@ -52,11 +52,12 @@ const points = (r: number, count: number, startDeg: number) =>
     return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`;
   }).join(' ');
 
-/** 依節點類型決定外形：圓＝基礎／光環／星槽、六角＝大招／勢力變體、切角方＝改造／詞條、菱形＝基石／解鎖 */
+/** 依節點類型決定外形：圓＝基礎／光環／星槽、六角＝大招／勢力變體、方＝職業技能、切角方＝改造／詞條、菱形＝基石／解鎖 */
 function Shape({ kind, r, ...rest }: { kind: TalentNodeDef['kind']; r: number } & React.SVGProps<SVGPolygonElement> & React.SVGProps<SVGCircleElement>) {
   if (kind === 'ultimate') return <polygon points={points(r, 6, -90)} strokeLinejoin="round" {...rest} />;
   if (kind === 'variant') return <polygon points={points(r, 6, 0)} strokeLinejoin="round" {...rest} />;
   if (kind === 'abilityMod' || kind === 'affix') return <polygon points={points(r * 1.04, 8, 22.5)} strokeLinejoin="round" {...rest} />;
+  if (kind === 'skill') return <polygon points={points(r * 1.18, 4, 45)} strokeLinejoin="round" {...rest} />;
   if (kind === 'keystone' || kind === 'unlock')
     return <polygon points={points(r, 4, -90)} strokeLinejoin="round" {...rest} />;
   return <circle r={r} {...rest} />;

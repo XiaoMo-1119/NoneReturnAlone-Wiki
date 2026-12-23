@@ -42,7 +42,8 @@ function getClassLabel(c) {
 const TALENT_KIND_LABELS = {
   minor: '小節點',
   aura: '團隊光環',
-  ultimate: '職業大招',
+  skill: '職業技能',
+  ultimate: '終極技能',
   abilityMod: '大招改造',
   keystone: '核心基石',
   unlock: '永久解鎖',
@@ -57,6 +58,18 @@ const TREE_LABELS = {
   starMap: { mode: '五象限勢力星盤', budget: '星槽上限' },
   weaponTree: { mode: '橫向武器專精樹（由左往右）', budget: '專精上限' },
 };
+
+/** 節點連到技能時，名稱與效果以技能為準（與 src/types/schema.ts 相同） */
+function resolveSkillNodes(tree, cls) {
+  const lists = { skill: cls.skills, ultimate: cls.ultimates };
+  return {
+    ...tree,
+    nodes: tree.nodes.map((n) => {
+      const skill = n.skillId ? lists[n.kind]?.find((k) => k.id === n.skillId) : undefined;
+      return skill ? { ...n, name: skill.name || n.name, effect: skill.description } : n;
+    }),
+  };
+}
 
 function renderTalentTreeLines(title, tree, h = '##') {
   if (!tree || !Array.isArray(tree.nodes) || tree.nodes.length === 0) return [];
@@ -424,7 +437,7 @@ export function generateAllAiFiles(db) {
   for (const cls of db.classes || []) {
     if (cls.talentTree && Array.isArray(cls.talentTree.nodes) && cls.talentTree.nodes.length > 0) {
       talentSections.push(
-        ...renderTalentTreeLines(`${CLASS_META[cls.id] || cls.id}・職業天賦樹`, cls.talentTree)
+        ...renderTalentTreeLines(`${CLASS_META[cls.id] || cls.id}・職業天賦樹`, resolveSkillNodes(cls.talentTree, cls))
       );
     }
   }

@@ -18,8 +18,13 @@ import {
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
+  CLASS_MAX_LEVEL,
+  CLASS_START_POINTS,
+  CLASS_TALENT_POINTS,
+  classLevelForPoints,
   TALENT_NODE_KIND_META,
   WEAPON_MASTERY_MAX,
+  type ClassRecord,
   type TalentNodeDef,
   type TalentNodeKind,
   type TalentTreeDef,
@@ -63,6 +68,8 @@ interface TalentGraphCanvasProps {
   isEditorMode: boolean;
   /** 五大勢力（星盤的象限、武器變體的顏色） */
   sectors?: StarSectorMeta[];
+  /** 職業樹：可以連到節點的職業技能與終極技能 */
+  skillSource?: Pick<ClassRecord, 'skills' | 'ultimates'>;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
   /** 一鍵產生骨架範本 */
@@ -70,7 +77,7 @@ interface TalentGraphCanvasProps {
   onChange: (next: TalentTreeDef) => void;
 }
 
-const CLASS_TREE_KINDS: TalentNodeKind[] = ['minor', 'aura', 'ultimate', 'abilityMod', 'keystone'];
+const CLASS_TREE_KINDS: TalentNodeKind[] = ['skill', 'ultimate', 'abilityMod', 'minor', 'aura', 'keystone'];
 const WEAPON_TREE_KINDS: TalentNodeKind[] = ['mastery', 'minor', 'affix', 'variant', 'keystone'];
 const STAR_MAP_KINDS: TalentNodeKind[] = ['unlock', 'starSlot'];
 const MIN_ZOOM = 0.25;
@@ -92,7 +99,7 @@ type Drag =
 
 /** 三種版面各自的用詞與預設點數 */
 const LAYOUT_TEXT: Record<TalentTreeLayout, { budget: number; points: string; cap: string; empty: string; template: string }> = {
-  classTree: { budget: 16, points: '天賦點', cap: '點數上限', empty: '天賦樹還沒建立', template: '範本有三條路線、共 29 個節點。' },
+  classTree: { budget: CLASS_TALENT_POINTS, points: '天賦點', cap: '點數上限', empty: '天賦樹還沒建立', template: '範本有三條路線、共 34 個節點，會自動帶入已經寫好的技能。' },
   starMap: { budget: 6, points: '星槽', cap: '星槽上限', empty: '星盤還沒建立', template: '範本有五個勢力、共 30 個節點。' },
   weaponTree: { budget: WEAPON_MASTERY_MAX, points: '專精點', cap: '專精上限', empty: '專精樹還沒建立', template: '範本由左往右、共 27 個節點，一排只能選一個，剛好用完 10 點。' },
 };
@@ -139,6 +146,8 @@ function EdgeStroke({
 
 const clampZoom = (k: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, k));
 const edgeKey = (from: string, to: string) => `${from}→${to}`;
+/** LV1 預設點亮的節點 */
+const presetRanks = (nodes: TalentNodeDef[]): Record<string, number> => Object.fromEntries(nodes.filter((n) => n.preset).map((n) => [n.id, 1]));
 /** 沒有接到任何大招的大招改造 */
 const isLooseMod = (n: TalentNodeDef) => n.kind === 'abilityMod' && n.prereqIds.length === 0;
 
@@ -150,6 +159,7 @@ export function TalentGraphCanvas({
   crestIcon,
   isEditorMode,
   sectors = [],
+  skillSource,
   pendingUploads,
   onQueueUpload,
   onCreateTemplate,
@@ -161,7 +171,7 @@ export function TalentGraphCanvas({
   const flow: EdgeFlow = isStarMap ? 'straight' : isWeapon ? 'horizontal' : 'vertical';
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const effectiveTree = useMemo<TalentTreeDef>(
-    () => tree ?? { layout, budget: LAYOUT_TEXT[layout].budget, nodes: [] },
+    () => (tree?.nodes.length ? tree : { layout, budget: LAYOUT_TEXT[layout].budget, nodes: [] }),
     [tree, layout]
   );
   const nodes = effectiveTree.nodes;
@@ -176,7 +186,7 @@ export function TalentGraphCanvas({
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [selectedEdge, setSelectedEdge] = useState<string | null>(null);
   const [hoverId, setHoverId] = useState<string | null>(null);
-  const [ranks, setRanks] = useState<Record<string, number>>({});
+  const [ranks, setRanks] = useState<Record<string, number>>(() => presetRanks(nodes));
   const [hintMsg, setHintMsg] = useState('');
   const [expanded, setExpanded] = useState(false);
   const [confirmTemplate, setConfirmTemplate] = useState(false);
@@ -350,6 +360,7 @@ export function TalentGraphCanvas({
       if (n.kind === 'mastery') return '#67e8f9';
       if (n.kind === 'affix') return '#a78bfa';
       if (n.kind === 'keystone') return '#f59e0b';
+      if (n.kind === 'skill') return '#60a5fa';
       if (n.kind === 'ultimate') return '#e879f9';
       if (n.kind === 'abilityMod') return '#c084fc';
       if (n.kind === 'aura') return '#22d3ee';
@@ -401,7 +412,7 @@ export function TalentGraphCanvas({
     }
     if (!isAvailable(node)) {
       if (node.prereqIds.length === 0) {
-        setHintMsg(`「${name}」還沒接到職業大招`);
+        setHintMsg(`「${name}」還沒接到終極技能`);
         return;
       }
       const names = node.prereqIds.map((id) => nodeMap.get(id)?.name || id);
@@ -522,7 +533,7 @@ export function TalentGraphCanvas({
     if (self.kind === 'abilityMod' && self.prereqIds.length === 0) {
       const ult = nearestUltimate(next, self, id);
       if (!ult) {
-        setHintMsg('要先有一個職業大招，才能加大招改造');
+        setHintMsg('要先有一個終極技能，才能加大招改造');
         return;
       }
       next[next.indexOf(self)] = { ...self, prereqIds: [ult.id] };
@@ -581,7 +592,7 @@ export function TalentGraphCanvas({
     if (kind === 'abilityMod' && !parentId) {
       const ult = nearestUltimate(nodes, p);
       if (!ult) {
-        setHintMsg('要先有一個職業大招，才能加大招改造');
+        setHintMsg('要先有一個終極技能，才能加大招改造');
         return;
       }
       parentId = ult.id;
@@ -633,6 +644,8 @@ export function TalentGraphCanvas({
       .map((n) => ({
         ...n,
         id: idMap.get(n.id)!,
+        skillId: undefined,
+        preset: undefined,
         ...place({ x: n.x + 50, y: n.y + 50 }),
         // 一起複製的節點之間保留連線，其他前置維持原樣
         prereqIds: n.prereqIds.map((p) => idMap.get(p) ?? p),
@@ -958,8 +971,9 @@ export function TalentGraphCanvas({
   });
 
   const startTemplate = () => {
-    commitTree(onCreateTemplate());
-    setRanks({});
+    const template = onCreateTemplate();
+    commitTree(template);
+    setRanks(presetRanks(template.nodes));
     setSelectedIds([]);
     setMode('edit');
     viewTouched.current = false;
@@ -1188,6 +1202,9 @@ export function TalentGraphCanvas({
   }
 
   const budget = effectiveTree.budget;
+  const preset = presetRanks(nodes);
+  const hasPreset = Object.keys(preset).length > 0;
+  const atPreset = activeNodes.length === Object.keys(preset).length && activeNodes.every((a) => preset[a.node.id] === a.rank);
   const content = (
     <div
       ref={rootRef}
@@ -1227,18 +1244,26 @@ export function TalentGraphCanvas({
               <span className="font-mono font-semibold text-zinc-100 tabular-nums">
                 {usedBudget}/{budget}
               </span>
+              {layout === 'classTree' && (
+                <span
+                  className="text-xs text-zinc-400"
+                  title={`LV1 有 ${CLASS_START_POINTS} 點，每升一級多 1 點，滿等 LV${CLASS_MAX_LEVEL} 共 ${CLASS_TALENT_POINTS} 點`}
+                >
+                  需要 LV{classLevelForPoints(usedBudget)}，滿等 LV{CLASS_MAX_LEVEL}
+                </span>
+              )}
               {isStarMap && <span className="text-xs text-zinc-500">已解鎖 {unlockedCount}</span>}
             </div>
 
             {!editing && (
               <button
                 type="button"
-                onClick={() => setRanks({})}
-                disabled={activeNodes.length === 0}
+                onClick={() => setRanks(preset)}
+                disabled={atPreset}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-1.5 text-sm text-zinc-300 hover:border-zinc-600 hover:text-white disabled:opacity-35"
               >
                 <RotateCcw className="size-4" />
-                全部洗點
+                {hasPreset ? '回到 LV1 預設' : '全部洗點'}
               </button>
             )}
 
@@ -1465,6 +1490,7 @@ export function TalentGraphCanvas({
               />
             ) : selectedNode ? (
               <NodeEditor
+                skillSource={skillSource}
                 key={selectedNode.id}
                 node={selectedNode}
                 nodeMap={nodeMap}

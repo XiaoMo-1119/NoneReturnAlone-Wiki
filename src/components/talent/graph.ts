@@ -52,10 +52,10 @@ export function isRootNode(n: Pick<TalentNodeDef, 'kind' | 'prereqIds'>): boolea
 
 /**
  * 大招改造的連線規則，違反時回傳原因：
- * 前面只能是職業大招或另一個大招改造，後面只能再接大招改造。
+ * 前面只能是終極技能或另一個大招改造，後面只能再接大招改造。
  */
 export function kindLinkProblem(from: TalentNodeKind, to: TalentNodeKind): string | null {
-  if (to === 'abilityMod' && from !== 'ultimate' && from !== 'abilityMod') return '大招改造只能接在職業大招後面';
+  if (to === 'abilityMod' && from !== 'ultimate' && from !== 'abilityMod') return '大招改造只能接在終極技能後面';
   if (from === 'abilityMod' && to !== 'abilityMod') return '大招改造後面只能再接大招改造';
   return null;
 }
@@ -66,7 +66,7 @@ export function linkProblem(nodes: TalentNodeDef[], from: TalentNodeDef, to: Tal
   return kindLinkProblem(from.kind, to.kind) ?? (createsCycle(nodes, from.id, to.id) ? '這樣會繞成一圈，不能連' : null);
 }
 
-/** 離某個位置最近、可以掛改造的職業大招 */
+/** 離某個位置最近、可以掛改造的終極技能 */
 export function nearestUltimate(nodes: TalentNodeDef[], at: Point, forId?: string): TalentNodeDef | undefined {
   return nodes
     .filter((n) => n.kind === 'ultimate' && n.id !== forId && (!forId || !createsCycle(nodes, n.id, forId)))
@@ -118,6 +118,7 @@ export function pruneOrphanedRanks(
 export const RADIUS: Record<TalentNodeKind, number> = {
   minor: 24,
   aura: 48,
+  skill: 35,
   ultimate: 43,
   abilityMod: 28,
   keystone: 47,
