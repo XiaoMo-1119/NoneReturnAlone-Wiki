@@ -503,7 +503,8 @@ export function RosterPage({
                           background: `radial-gradient(ellipse 90% 72% at 50% 28%, color-mix(in oklab, ${accent} 34%, transparent), color-mix(in oklab, ${accent} 12%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(15 15 19) 68%, rgb(24 24 27) 100%)`,
                         }}
                       />
-                      <div className="relative z-0 size-full overflow-hidden pb-1">
+                      {/* 左右各讓 1px：螢幕縮放 125%／150% 時，下方漸層蓋不到最邊緣那一排像素，會露出亮線 */}
+                      <div className="relative z-0 size-full overflow-hidden pb-1 [clip-path:inset(0_1px)]">
                         <SmoothImage
                           src={coverSrc}
                           alt={char.name || char.id}
@@ -515,7 +516,7 @@ export function RosterPage({
                     <Silhouette accent={accent} flag={flagSrc} />
                   )}
 
-                  <div className="pointer-events-none absolute inset-x-0 -bottom-px h-3/5 bg-gradient-to-t from-zinc-900 from-[3px] via-zinc-900/60 to-transparent" />
+                  <div className="pointer-events-none absolute -inset-x-px -bottom-px h-3/5 bg-gradient-to-t from-zinc-900 from-[3px] via-zinc-900/60 to-transparent" />
                   <div
                     className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70"
                     style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}

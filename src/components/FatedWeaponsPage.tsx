@@ -255,7 +255,7 @@ function FatedCard({
     >
       <div className="relative -mb-px aspect-[4/5] w-full overflow-hidden bg-zinc-950">
         <FatedArt hero={h} accent={accent} pendingUploads={pendingUploads} iconClass="size-20" iconBox="pb-[22%]" imageClass="pt-3.5 pb-[13%]" />
-        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-3/5 bg-gradient-to-t from-zinc-900 from-[3px] via-zinc-900/60 to-transparent" />
+        <div className="pointer-events-none absolute -inset-x-px -bottom-px h-3/5 bg-gradient-to-t from-zinc-900 from-[3px] via-zinc-900/60 to-transparent" />
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70"
           style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}

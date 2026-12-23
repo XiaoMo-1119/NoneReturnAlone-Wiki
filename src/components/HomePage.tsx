@@ -435,13 +435,13 @@ export function HomePage({
                         <SmoothImage
                           src={src}
                           alt={c.name}
-                          className="relative z-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          className="relative z-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-105 [clip-path:inset(0_1px_2px)]"
                         />
                       </>
                     ) : (
                       <Silhouette accent={accent} flag={f ? resolveAssetUrl(f.flagImage, pendingUploads) : ''} />
                     )}
-                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-zinc-950 to-transparent" />
+                    <div className="absolute -inset-x-px bottom-0 h-1/2 bg-gradient-to-t from-zinc-950 to-transparent" />
                     <div className="absolute inset-x-0 top-0 h-0.5" style={{ backgroundColor: accent }} />
                     <div className="absolute inset-x-0 bottom-0 p-2.5">
                       <div className="font-serif text-sm font-bold text-zinc-50">{c.name}</div>
