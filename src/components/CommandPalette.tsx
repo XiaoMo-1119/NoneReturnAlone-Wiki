@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Bot, Compass, CornerDownLeft, Flag, Home, Search, Shield, Skull, Swords, Users } from 'lucide-react';
+import { Bot, Compass, CornerDownLeft, Flag, Gem, Home, Search, Shield, Skull, Swords, Users } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import { CLASS_META, type DesignDatabase } from '../types/schema';
@@ -55,6 +55,7 @@ export function CommandPalette({
       { key: 'p-starmap', group: '頁面', title: '星盤', subtitle: '全職業通用的勢力星盤', hash: '#/starmap', icon: <Compass className="size-4" />, haystack: '星盤 勢力 starmap' },
       { key: 'p-roster', group: '頁面', title: '英雄名冊', subtitle: `${db.heroes.length} 位英雄`, hash: '#/heroes', icon: <Users className="size-4" />, haystack: '英雄 名冊 roster' },
       { key: 'p-factions', group: '頁面', title: '勢力背景', subtitle: `${db.factions.length} 個勢力`, hash: '#/factions', icon: <Flag className="size-4" />, haystack: '勢力 factions' },
+      { key: 'p-fated', group: '頁面', title: '命定武器', subtitle: `${db.heroes.length} 把命定武器`, hash: '#/fated-weapons', icon: <Gem className="size-4" />, haystack: '命定武器 fated weapons' },
       { key: 'p-enemies', group: '頁面', title: '敵人', subtitle: `${db.enemies?.length ?? 0} 種敵人`, hash: '#/enemies', icon: <Skull className="size-4" />, haystack: '敵人 首領 怪物 enemies' },
       { key: 'p-ai', group: '頁面', title: 'AI 讀取與規範', subtitle: 'llms.txt、Markdown 與 JSON', hash: '#/ai', icon: <Bot className="size-4" />, haystack: 'ai llms 規範 json markdown' },
     ];

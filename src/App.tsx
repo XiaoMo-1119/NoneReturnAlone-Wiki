@@ -6,6 +6,7 @@ import {
   Compass,
   ExternalLink,
   Flag,
+  Gem,
   Home,
   Lock,
   Search,
@@ -43,6 +44,7 @@ import { ConflictModal } from './components/ConflictModal';
 import { buildBonds } from './components/Bonds';
 import { ClassesPage } from './components/ClassesPage';
 import { EnemiesPage } from './components/EnemiesPage';
+import { FatedWeaponsPage } from './components/FatedWeaponsPage';
 import { WeaponsPage } from './components/WeaponsPage';
 import { heroId, moveHero, resolveFactionId, resolveHeroId } from './lib/heroIds';
 import { StarMapPage } from './components/StarMapPage';
@@ -57,6 +59,7 @@ type RouteState =
   | { view: 'faction'; id: string }
   | { view: 'classes'; cls?: string }
   | { view: 'weapons' }
+  | { view: 'fated' }
   | { view: 'enemies' }
   | { view: 'starmap' }
   | { view: 'ai' };
@@ -73,6 +76,7 @@ function parseHash(): RouteState {
   if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: resolveFactionId(decodeURIComponent(parts[1])) } : { view: 'roster' };
   if (parts[0] === 'factions') return parts[1] === 'manage' ? { view: 'factionsManage' } : { view: 'factions' };
   if (parts[0] === 'weapons') return { view: 'weapons' };
+  if (parts[0] === 'fated-weapons') return { view: 'fated' };
   if (parts[0] === 'enemies') return { view: 'enemies' };
   if (parts[0] === 'starmap') return { view: 'starmap' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
@@ -539,6 +543,12 @@ export default function App() {
                 onClick={() => navigate('#/heroes')}
               />
               <NavTab
+                active={pageRoute.view === 'fated'}
+                icon={<Gem className="size-5" />}
+                label="命定武器"
+                onClick={() => navigate('#/fated-weapons')}
+              />
+              <NavTab
                 active={pageRoute.view === 'enemies'}
                 icon={<Skull className="size-5" />}
                 label="敵人"
@@ -718,6 +728,17 @@ export default function App() {
             onQueueUpload={queueUpload}
             onUpdateWeapons={(next) => setDb((prev) => (prev ? { ...prev, weapons: next } : prev))}
           />
+        ) : pageRoute.view === 'fated' ? (
+          <FatedWeaponsPage
+            characters={db.heroes}
+            factions={db.factions}
+            banner={modalBanner}
+            isEditorMode={isEditorMode}
+            pendingUploads={pendingUploads}
+            onOpenHero={(id) => openHero(id, [])}
+            onUpdateCharacter={updateCharacter}
+            onQueueUpload={queueUpload}
+          />
         ) : pageRoute.view === 'enemies' ? (
           <EnemiesPage
             enemies={db.enemies || []}
@@ -868,7 +889,7 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-8' : 'grid-cols-7')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-9' : 'grid-cols-8')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: pageRoute.view === 'home' },
@@ -883,6 +904,7 @@ export default function App() {
                 icon: Users,
                 active: pageRoute.view === 'roster',
               },
+              { key: 'fated', hash: '#/fated-weapons', label: '命定', icon: Gem, active: pageRoute.view === 'fated' },
               { key: 'enemies', hash: '#/enemies', label: '敵人', icon: Skull, active: pageRoute.view === 'enemies' },
               { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: pageRoute.view === 'ai' },
             ] as const

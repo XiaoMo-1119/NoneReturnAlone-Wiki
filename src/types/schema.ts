@@ -319,6 +319,25 @@ export interface CharacterRecord {
   drafts: DraftRecord[];
   /** 局內英雄卡：升到 1～3 星的效果 */
   starEffects?: StarEffects;
+  /** 命定武器：局內的高稀有卡，名稱就是 defaultWeapon */
+  fatedWeapon?: FatedWeapon;
+}
+
+/** 技能標籤：改造效果會套用到帶有同一標籤的技能 */
+export const SKILL_TAGS = ['投射物', '範圍', '位移', '護盾／治療', '強化'] as const;
+export type SkillTag = (typeof SKILL_TAGS)[number];
+export const SKILL_TAG_COLOR: Record<SkillTag, string> = {
+  投射物: '#fb923c',
+  範圍: '#a78bfa',
+  位移: '#38bdf8',
+  '護盾／治療': '#4ade80',
+  強化: '#facc15',
+};
+
+export interface FatedWeapon {
+  effect?: string;
+  tags?: SkillTag[];
+  image?: string;
 }
 
 export type StarKey = 's1' | 's2' | 's3';
@@ -1062,6 +1081,8 @@ export interface ClassSkill {
   cooldown?: string;
   /** 衝擊等級；沒有填代表尚未設定 */
   impact?: ImpactLevel;
+  /** 技能標籤：命定武器的改造效果依標籤套用 */
+  tags?: SkillTag[];
   description: string;
   /** 派生：施放後再按一次同一個鍵打出的第二段（目前只有決鬥家） */
   followUp?: SkillFollowUp;

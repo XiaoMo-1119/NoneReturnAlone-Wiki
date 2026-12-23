@@ -225,7 +225,9 @@ export function renderCharacterMarkdown(c, faction) {
     `- **稱號**：${val(c.classTitle)}`,
     `- **職業**：${getClassLabel(c) || '—'}`,
     `- **性別**：${val(genderText)}`,
-    `- **預設武器**：${val(c.defaultWeapon)}`,
+    `- **命定武器**：${val(c.defaultWeapon)}`,
+    `- **命定武器效果**：${val(c.fatedWeapon?.effect)}`,
+    `- **命定武器標籤**：${val(c.fatedWeapon?.tags?.join('、'))}`,
     `- **設計進度**：${val(c.status)}`,
     `- **玩法簡介**：${val(c.gameplaySummary)}`,
     '',
@@ -399,7 +401,7 @@ export function generateAllAiFiles(db) {
     '',
     '# 英雄總覽表',
     '',
-    '| ID | 英雄名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 英雄名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 命定武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {

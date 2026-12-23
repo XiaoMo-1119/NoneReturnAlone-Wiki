@@ -28,7 +28,6 @@ import {
   Upload,
   User,
   Users,
-  Zap,
 } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { renderCharacterMarkdown } from '../lib/aiExport';
@@ -52,7 +51,6 @@ import {
   type CharacterProfile,
   type CharacterRecord,
   type CharacterStats,
-  type ClassRecord,
   type DesignStatus,
   type DraftRecord,
   type FactionRecord,

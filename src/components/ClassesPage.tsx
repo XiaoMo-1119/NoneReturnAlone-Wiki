@@ -22,8 +22,10 @@ import {
   type FactionRecord,
   type WeaponDef,
 } from '../types/schema';
+import { IconField } from './DetailParts';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import { LevelPicker } from './ImpactLevel';
+import { TagList, TagPicker } from './SkillTags';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
@@ -268,12 +270,15 @@ export function ClassesPage({
               {skills.map((k) => (
                 <div key={k.id}>
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <span
-                      className={cn('text-base font-bold', k.name ? '' : 'text-zinc-600')}
-                      style={k.name ? { color: meta.color } : undefined}
-                    >
-                      {k.name || '尚未命名'}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span
+                        className={cn('text-base font-bold', k.name ? '' : 'text-zinc-600')}
+                        style={k.name ? { color: meta.color } : undefined}
+                      >
+                        {k.name || '尚未命名'}
+                      </span>
+                      <TagList tags={k.tags} className="px-1.5 py-px text-[0.6875rem]" />
+                    </div>
                     {isEditorMode && (
                       <div className="flex items-center gap-1">
                         <button
@@ -614,6 +619,7 @@ export function ClassesPage({
               value={skillDraft.skill.impact}
               onChange={(impact) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, impact } })}
             />
+            <TagPicker value={skillDraft.skill.tags} onChange={(tags) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, tags } })} />
             <Field label={hasFollowUps ? '效果（第一次按下）' : '效果'}>
               <textarea
                 rows={hasFollowUps ? 3 : 4}
@@ -787,47 +793,5 @@ function FollowUpRow({
         </div>
       </div>
     </div>
-  );
-}
-
-/** 圖示上傳欄位（預覽 + 移除 + 拖曳上傳） */
-function IconField({
-  label,
-  value,
-  pendingUploads,
-  onClear,
-  onFile,
-}: {
-  label: string;
-  value: string;
-  pendingUploads: Map<string, PendingBinaryUpload>;
-  onClear: () => void;
-  onFile: (file: File) => void | Promise<void>;
-}) {
-  return (
-    <Field label={label}>
-      <div className="flex items-center gap-3">
-        <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
-          {value ? (
-            <>
-              <img src={resolveAssetUrl(value, pendingUploads)} alt="" className="size-full object-contain p-1.5" />
-              <button
-                type="button"
-                title="移除圖示"
-                onClick={onClear}
-                className="absolute top-1 right-1 rounded-md bg-black/70 p-0.5 text-zinc-300 hover:text-white"
-              >
-                <X className="size-3.5" />
-              </button>
-            </>
-          ) : (
-            <ImageIcon className="size-6 text-zinc-700" />
-          )}
-        </div>
-        <div className="flex-1">
-          <ImageDropzone compact label="拖曳或點擊上傳圖檔" onFile={onFile} />
-        </div>
-      </div>
-    </Field>
   );
 }

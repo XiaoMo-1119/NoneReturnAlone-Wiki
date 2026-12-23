@@ -6,13 +6,10 @@ import {
   Flag,
   GalleryHorizontalEnd,
   GripVertical,
-  Image as ImageIcon,
   Pencil,
   Plus,
   Search,
   Shield,
-  Sparkles,
-  Swords,
   Trash2,
   User,
 } from 'lucide-react';
@@ -21,7 +18,6 @@ import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import {
   DESIGN_STATUS_OPTIONS,
   GENDER_OPTIONS,
-  CLASS_META,
   CLASS_OPTIONS,
   cleanTiers,
   getEffectiveVisualSlots,
@@ -45,8 +41,9 @@ import {
 import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
 import { BondRow, type Bond } from './Bonds';
+import { HeroFilters } from './HeroFilters';
 import { StarFields } from './HeroStars';
-import { ClassBadge, ClassIcon, ClassPicker } from './ClassIcon';
+import { ClassBadge, ClassPicker } from './ClassIcon';
 import { StatusFilter } from './StatusFilter';
 import { firstVacancy, heroId } from '../lib/heroIds';
 
@@ -399,92 +396,14 @@ export function RosterPage({
         <>
       {/* Filter Bar */}
       {!reorderMode && (
-        <div className="panel relative z-20 space-y-3 rounded-2xl p-3 sm:p-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setFactionFilter('ALL')}
-              className={cn(
-                'inline-flex flex-[1_1_7rem] items-center justify-center gap-2 self-stretch rounded-lg border px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
-                factionFilter === 'ALL'
-                  ? 'border-sky-500 bg-sky-500 font-semibold text-zinc-950'
-                  : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
-              )}
-            >
-              全勢力
-              <span className="font-mono text-[0.6875rem] tabular-nums opacity-75">{characters.length}</span>
-            </button>
-            {sortedFactions.map((f) => {
-              const count = characters.filter((c) => c.factionId === f.id).length;
-              const active = factionFilter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setFactionFilter(f.id)}
-                  style={
-                    active
-                      ? {
-                          borderColor: `${f.accentColor || '#22d3ee'}`,
-                          backgroundColor: `${f.accentColor || '#22d3ee'}26`,
-                        }
-                      : undefined
-                  }
-                  className={cn(
-                    'inline-flex flex-[1_1_10rem] items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
-                    active
-                      ? 'font-semibold text-zinc-50'
-                      : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
-                  )}
-                >
-                  <FactionGlyph factionId={f.id} color={f.accentColor || '#22d3ee'} className="size-7" />
-                  <span>{f.name}</span>
-                  <span className="font-mono text-[0.6875rem] tabular-nums opacity-70">{count}</span>
-                </button>
-              );
-            })}
-
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex w-full flex-wrap rounded-lg border border-zinc-800 bg-zinc-950 p-0.5">
-              {(['ALL', ...CLASS_OPTIONS] as const).map((r) => {
-                const meta = r === 'ALL' ? undefined : CLASS_META[r];
-                const active = classFilter === r;
-                return (
-                  <button
-                    key={r}
-                    type="button"
-                    title={meta ? `${meta.zh} ${meta.en}` : '全部職業'}
-                    onClick={() => setClassFilter(r)}
-                    className={cn(
-                      'inline-flex flex-[1_1_5.5rem] items-center justify-center gap-1.5 rounded-md px-2 sm:flex-[1_1_7rem] sm:px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
-                      active
-                        ? meta
-                          ? 'font-semibold'
-                          : 'bg-sky-500 font-semibold text-zinc-950'
-                        : 'text-zinc-400 hover:text-zinc-200'
-                    )}
-                    style={
-                      active && meta
-                        ? { color: meta.color, backgroundColor: `${meta.color}22`, boxShadow: `inset 0 0 0 1px ${meta.color}80` }
-                        : undefined
-                    }
-                  >
-                    {meta && (
-                      <span style={{ color: meta.color }} className={cn(!active && 'opacity-70')}>
-                        <ClassIcon cls={r} className="size-7" />
-                      </span>
-                    )}
-                    {meta ? meta.zh : '全職業'}
-                  </button>
-                );
-              })}
-            </div>
-
-          </div>
-
-        </div>
+        <HeroFilters
+          characters={characters}
+          factions={sortedFactions}
+          factionFilter={factionFilter}
+          classFilter={classFilter}
+          onFaction={setFactionFilter}
+          onClass={setClassFilter}
+        />
       )}
 
       {!reorderMode && (
