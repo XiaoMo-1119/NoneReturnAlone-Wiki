@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-23T04:01:12.545Z",
+    "updatedAt": "2026-12-23T10:44:07.046Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -1299,7 +1299,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Deadeye"
+      "classType": "Deadeye",
+      "fatedWeapon": {
+        "image": "images/items/OE05-fated-my008vyw.png"
+      }
     },
     {
       "id": "OE06",
@@ -1544,7 +1547,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/OE08-fated-my006bf7.png"
+      }
     },
     {
       "id": "DI01",
@@ -1710,7 +1716,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/DI02-fated-my006jhk.png"
+      }
     },
     {
       "id": "DI03",
@@ -1796,7 +1805,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/DI03-fated-my006rg8.png"
+      }
     },
     {
       "id": "DI04",
@@ -3479,7 +3491,43 @@
         "name": "不滅誓言",
         "icon": "",
         "description": "每層堅毅提供 3% 額外減傷與 5% 格擋耐力消耗降低。\n"
-      }
+      },
+      "skills": [
+        {
+          "id": "skill-mxzm2twumsgd",
+          "name": "威壓",
+          "icon": "",
+          "cost": "",
+          "cooldown": "12",
+          "description": "嘲諷周圍8公尺內的敵人，強制攻擊自己，持續8秒。",
+          "impact": 0,
+          "tags": [
+            "範圍"
+          ]
+        },
+        {
+          "id": "skill-mxzm5rjns8r9",
+          "name": "守護誓言",
+          "icon": "",
+          "cost": "10",
+          "cooldown": "20",
+          "description": "為其他所有隊友提供 50 點護盾。",
+          "tags": [
+            "護盾／治療"
+          ]
+        },
+        {
+          "id": "skill-mxzm6uzhv017",
+          "name": "堅不可摧",
+          "icon": "",
+          "cost": "2",
+          "cooldown": "15",
+          "description": "使自身獲得 50 護盾，並恢復 100 點耐力。",
+          "tags": [
+            "護盾／治療"
+          ]
+        }
+      ]
     },
     {
       "id": "Conqueror",
