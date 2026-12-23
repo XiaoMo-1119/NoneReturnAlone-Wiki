@@ -4,6 +4,7 @@ import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import { CLASS_META, type DesignDatabase } from '../types/schema';
 import { resolveAssetUrl } from './ui';
+import { SmoothImage } from './SmoothImage';
 
 type Item = {
   key: string;
@@ -183,7 +184,7 @@ export function CommandPalette({
                     style={item.accent ? { borderColor: `${item.accent}66` } : undefined}
                   >
                     {item.image ? (
-                      <img
+                      <SmoothImage
                         src={item.image}
                         alt=""
                         className={cn('size-full', item.group === '勢力' ? 'object-contain p-1' : 'object-cover object-top')}

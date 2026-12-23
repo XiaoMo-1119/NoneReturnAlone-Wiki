@@ -30,6 +30,7 @@ import { FactionEditModal } from './FactionsPage';
 import { EmptyState, SectionBlock } from './CharacterDetailPage';
 import { Silhouette } from './HomePage';
 import { StorySection } from './StorySection';
+import { SmoothImage } from './SmoothImage';
 
 /**
  * 單一勢力的獨立頁面：
@@ -439,10 +440,9 @@ export function FactionDetailPage({
                             background: `radial-gradient(ellipse 90% 72% at 50% 28%, color-mix(in oklab, ${accent} 34%, transparent), color-mix(in oklab, ${accent} 12%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(15 15 19) 70%, rgb(9 9 11) 100%)`,
                           }}
                         />
-                        <img
+                        <SmoothImage
                           src={src}
                           alt={c.name}
-                          loading="lazy"
                           className="relative z-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         />
                       </>

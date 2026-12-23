@@ -77,6 +77,7 @@ import { StorySection } from './StorySection';
 import { BondRow, type Bond } from './Bonds';
 import { StarSection } from './HeroStars';
 import { ClassPicker } from './ClassIcon';
+import { SmoothImage } from './SmoothImage';
 
 const SECTION_LINKS = [
   { id: 'sec-stars', label: '星級效果' },
@@ -475,7 +476,7 @@ export function CharacterDetailPage({
                       background: `radial-gradient(ellipse 92% 70% at 50% 26%, color-mix(in oklab, ${accent} 32%, transparent), color-mix(in oklab, ${accent} 11%, transparent) 56%, transparent 84%), linear-gradient(180deg, color-mix(in oklab, ${accent} 14%, rgb(9 9 11)) 0%, rgb(14 14 18) 72%, rgb(9 9 11) 100%)`,
                     }}
                   />
-                  <img
+                  <SmoothImage
                     src={coverSrc}
                     alt={character.name || character.id}
                     className="relative z-0 size-full object-cover object-top transition-transform duration-700 group-hover/cover:scale-[1.04]"

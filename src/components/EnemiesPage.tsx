@@ -49,6 +49,7 @@ import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, ne
 import { LevelPicker } from './ImpactLevel';
 import { StatTile } from './StatTile';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
+import { SmoothImage } from './SmoothImage';
 
 const RANGE_ICON = { melee: Sword, ranged: BowArrow } as const;
 
@@ -266,7 +267,7 @@ function EnemyCard({
         className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-zinc-950/70"
         style={{ borderColor: `${color}55` }}
       >
-        {img ? <img src={img} alt={e.name} className="size-full object-contain" /> : <Skull className="size-7" style={{ color, opacity: 0.55 }} />}
+        {img ? <SmoothImage src={img} alt={e.name} className="size-full object-contain" /> : <Skull className="size-7" style={{ color, opacity: 0.55 }} />}
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">

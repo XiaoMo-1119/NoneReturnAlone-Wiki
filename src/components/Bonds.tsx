@@ -19,6 +19,7 @@ import { ClassIcon } from './ClassIcon';
 import { EditorFooter } from './DetailParts';
 import { FactionGlyph } from './FactionGlyph';
 import { Field, inputClass, Modal, resolveAssetUrl } from './ui';
+import { SmoothImage } from './SmoothImage';
 
 export interface Bond {
   key: string;
@@ -134,7 +135,7 @@ export function BondRow({
                 )}
               >
                 {src ? (
-                  <img src={src} alt="" loading="lazy" className="size-full object-cover object-top" />
+                  <SmoothImage src={src} alt="" className="size-full object-cover object-top" />
                 ) : (
                   <span className="text-xs text-zinc-400">{(h.name || h.id).slice(0, 1)}</span>
                 )}
