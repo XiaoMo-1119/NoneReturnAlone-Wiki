@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Image as ImageIcon, Pencil, X, type LucideIc
 import { cn } from '../lib/cn';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import type { DesignStatus } from '../types/schema';
-import { ImageDropzone, resolveAssetUrl, StatusBadge } from './ui';
+import { Field, ImageDropzone, resolveAssetUrl, StatusBadge } from './ui';
 
 const MAX_IMAGES = 3;
 
@@ -20,7 +20,8 @@ export function DetailHeader({
 }: {
   name: string;
   id: string;
-  status: DesignStatus;
+  /** 沒有設計進度的資料（例如命定武器）可省略 */
+  status?: DesignStatus;
   noun: string;
   onEdit?: () => void;
   onPrev?: () => void;
@@ -33,7 +34,7 @@ export function DetailHeader({
     <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-white/5 bg-[#0c0d13]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <h2 className="truncate font-serif text-2xl font-bold text-zinc-50">{name}</h2>
-        <StatusBadge status={status} className="max-sm:hidden" />
+        {status && <StatusBadge status={status} className="max-sm:hidden" />}
         <span className="hidden font-mono text-xs text-zinc-500 sm:inline">{id}</span>
       </div>
       <div className="flex shrink-0 items-center gap-1">
@@ -217,4 +218,46 @@ export function idProblem(isNew: boolean, id: string, items: { id: string }[]): 
   if (!isNew) return undefined;
   if (!id) return '請填 ID';
   return items.some((x) => x.id === id) ? `ID「${id}」已經有人用了` : undefined;
+}
+
+/** 圖示上傳欄位（預覽 + 移除 + 拖曳上傳） */
+export function IconField({
+  label,
+  value,
+  pendingUploads,
+  onClear,
+  onFile,
+}: {
+  label: string;
+  value: string;
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onClear: () => void;
+  onFile: (file: File) => void | Promise<void>;
+}) {
+  return (
+    <Field label={label}>
+      <div className="flex items-center gap-3">
+        <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70">
+          {value ? (
+            <>
+              <img src={resolveAssetUrl(value, pendingUploads)} alt="" className="size-full object-contain p-1.5" />
+              <button
+                type="button"
+                title="移除圖示"
+                onClick={onClear}
+                className="absolute top-1 right-1 rounded-md bg-black/70 p-0.5 text-zinc-300 hover:text-white"
+              >
+                <X className="size-3.5" />
+              </button>
+            </>
+          ) : (
+            <ImageIcon className="size-6 text-zinc-700" />
+          )}
+        </div>
+        <div className="flex-1">
+          <ImageDropzone compact label="拖曳或點擊上傳圖檔" onFile={onFile} />
+        </div>
+      </div>
+    </Field>
+  );
 }

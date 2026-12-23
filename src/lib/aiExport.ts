@@ -14,6 +14,7 @@ import {
   type DesignDatabase,
   type EnemyDef,
   type ImpactLevel,
+  type BondEffects,
   type FactionRecord,
   type TalentTreeDef,
   type TalentTreeLayout,
@@ -53,6 +54,10 @@ function val(v: unknown, fallback = '—'): string {
   return s || fallback;
 }
 
+function bondLines(bond: BondEffects): string[] {
+  return ([2, 3, 4, 5, 6, 8] as const).flatMap((n) => (bond[`b${n}`] ? [`- **${n} 位**：${bond[`b${n}`]}`] : []));
+}
+
 function factionBodyLines(f: FactionRecord, members: CharacterRecord[], h: string, root = '..'): string[] {
   const lines: string[] = [];
   lines.push(`- **象徵**：${val(f.symbol)}`);
@@ -72,6 +77,7 @@ function factionBodyLines(f: FactionRecord, members: CharacterRecord[], h: strin
     lines.push('', `${h} 設定資料`, '');
     for (const row of details) lines.push(`- **${row.label || '設定'}**：${val(row.value)}`);
   }
+  if (f.bond) lines.push('', `${h} 勢力羈絆`, '', ...bondLines(f.bond));
   const gallery = (f.gallery || []).filter((img) => img.path);
   if (gallery.length) {
     lines.push('', `${h} 圖庫與截圖`, '');
@@ -126,7 +132,9 @@ export function renderCharacterMarkdown(
     `- **稱號**：${val(c.classTitle)}`,
     `- **職業**：${getClassLabel(c) || '—'}`,
     `- **性別**：${val(genderText)}`,
-    `- **預設武器**：${val(c.defaultWeapon)}`,
+    `- **命定武器**：${val(c.defaultWeapon)}`,
+    `- **命定武器效果**：${val(c.fatedWeapon?.effect)}`,
+    `- **命定武器標籤**：${val(c.fatedWeapon?.tags?.join('、'))}`,
     `- **設計進度**：${val(c.status)}`,
     `- **玩法簡介**：${val(c.gameplaySummary)}`,
     '',
@@ -145,6 +153,12 @@ export function renderCharacterMarkdown(
     }
     lines.push('');
   }
+
+  lines.push('## 星級效果（局內英雄卡）');
+  for (const [key, label] of [['s1', '1 星'], ['s2', '2 星'], ['s3', '3 星']] as const) {
+    lines.push(`- **${label}**：${val(c.starEffects?.[key])}`);
+  }
+  lines.push('');
 
   const p = c.profile;
   lines.push('## 人物設定');
@@ -215,30 +229,6 @@ export function renderCharacterMarkdown(
       lines.push('');
     }
   }
-
-  lines.push('## 局外天賦');
-  if (c.talents.length === 0) {
-    lines.push('尚無局外天賦資料。');
-  } else {
-    for (const t of c.talents) {
-      lines.push(
-        `- **${t.id}**${t.branch ? ` [${t.branch}]` : ''}${t.name ? ` ${t.name}` : ''} (${val(t.status)})：${val(t.effectAndCondition)}${t.prerequisiteId ? ` ｜ 前置：${t.prerequisiteId}` : ''}${t.maxLevel ? ` ｜ 上限：Lv.${t.maxLevel}` : ''}${t.source ? ` ｜ 來源：${t.source}` : ''}`
-      );
-    }
-  }
-  lines.push('');
-
-  lines.push('## 局內強化');
-  if (c.upgrades.length === 0) {
-    lines.push('尚無局內強化資料。');
-  } else {
-    for (const u of c.upgrades) {
-      lines.push(
-        `- **${u.id}** ${val(u.name, '（預留項目）')} (${val(u.status)})${u.linkedId ? ` [關聯 ${u.linkedId}]` : ''}：觸發 ${val(u.triggerCondition)} → ${val(u.effect)}${u.notes ? `（${u.notes}）` : ''}`
-      );
-    }
-  }
-  lines.push('');
 
   if (c.drafts.length > 0) {
     lines.push('## 靈感草稿（非定案）');
@@ -388,7 +378,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     '',
     '# 英雄總覽表',
     '',
-    '| ID | 英雄名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 預設武器 | 玩法簡介 |',
+    '| ID | 英雄名 | 英文名 | 勢力 | 稱號 | 職業 | 性別 | 進度 | 命定武器 | 玩法簡介 |',
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const c of sortedChars) {
@@ -398,6 +388,15 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     );
   }
   fullLines.push('', '---', '');
+  const classBonds = (db.classes || []).filter((c) => c.bond);
+  if (classBonds.length > 0) {
+    fullLines.push('# 職業羈絆', '');
+    for (const c of classBonds) {
+      const m = CLASS_META[c.id];
+      fullLines.push(`## ${m ? `${m.zh} (${m.en})` : c.id}`, '', ...bondLines(c.bond!), '');
+    }
+    fullLines.push('---', '');
+  }
   const talentSections: string[] = [];
   if (db.factionStarMap && db.factionStarMap.nodes.length > 0) {
     talentSections.push(...renderTalentTreeLines('五象限勢力星盤（全職業通用）', db.factionStarMap));

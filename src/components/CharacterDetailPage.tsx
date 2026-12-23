@@ -25,10 +25,9 @@ import {
   Star,
   Swords,
   Trash2,
-  Trees,
   Upload,
   User,
-  Zap,
+  Users,
 } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { renderCharacterMarkdown } from '../lib/aiExport';
@@ -59,8 +58,6 @@ import {
   type ImageCategory,
   type SkillRecord,
   type SkillType,
-  type TalentRecord,
-  type UpgradeRecord,
   type VisualSlotKey,
   type WeaponRecord,
 } from '../types/schema';
@@ -77,13 +74,15 @@ import {
 import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
 import { StorySection } from './StorySection';
+import { BondRow, type Bond } from './Bonds';
+import { StarSection } from './HeroStars';
 import { ClassPicker } from './ClassIcon';
 
 const SECTION_LINKS = [
+  { id: 'sec-stars', label: '星級效果' },
+  { id: 'sec-bonds', label: '羈絆' },
   { id: 'sec-profile', label: '人物設定' },
   { id: 'sec-story', label: '英雄故事' },
-  { id: 'sec-talents', label: '局外天賦' },
-  { id: 'sec-upgrades', label: '局內強化' },
   { id: 'sec-drafts', label: '靈感草稿' },
 ];
 
@@ -105,6 +104,7 @@ const METRIC_STYLE: Record<string, { chip: string; icon: React.ComponentType<{ c
 export function CharacterDetailPage({
   character,
   factions,
+  bonds,
   changelogs,
   showAiTools = false,
   isEditorMode,
@@ -118,6 +118,7 @@ export function CharacterDetailPage({
 }: {
   character: CharacterRecord;
   factions: FactionRecord[];
+  bonds: Bond[];
   changelogs: ChangelogEntry[];
   showAiTools?: boolean;
   isEditorMode: boolean;
@@ -210,8 +211,6 @@ export function CharacterDetailPage({
 
   const [weaponModal, setWeaponModal] = useState<{ index: number | null; draft: WeaponRecord } | null>(null);
   const [skillModal, setSkillModal] = useState<{ index: number | null; draft: SkillRecord } | null>(null);
-  const [talentModal, setTalentModal] = useState<{ index: number | null; draft: TalentRecord } | null>(null);
-  const [upgradeModal, setUpgradeModal] = useState<{ index: number | null; draft: UpgradeRecord } | null>(null);
   const [draftModal, setDraftModal] = useState<{ index: number | null; draft: DraftRecord } | null>(null);
   const [imageModal, setImageModal] = useState<{
     index: number | null;
@@ -317,16 +316,7 @@ export function CharacterDetailPage({
     }
   };
 
-  // Group talents by branch
-  const groupedTalents = useMemo(() => {
-    const map = new Map<string, Array<{ talent: TalentRecord; idx: number }>>();
-    character.talents.forEach((t, idx) => {
-      const key = t.branch?.trim() || '通用／未分流派';
-      if (!map.has(key)) map.set(key, []);
-      map.get(key)!.push({ talent: t, idx });
-    });
-    return Array.from(map.entries());
-  }, [character.talents]);
+  const heroBonds = bonds.filter((b) => b.key === (b.kind === 'faction' ? character.factionId : character.classType));
 
   const coverSrc = resolveAssetUrl(character.coverImage || visualSlots.portrait, pendingUploads);
   const genderZh = formatGenderZh(character.gender);
@@ -611,10 +601,7 @@ export function CharacterDetailPage({
             {/* Quick Counts Summary */}
             <div className="flex flex-wrap items-center gap-2 border-t border-white/5 pt-3 text-xs text-zinc-400 tabular-nums [&>span]:bg-zinc-950/60">
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
-                局外天賦 <strong className="text-zinc-100">{character.talents.length}</strong>
-              </span>
-              <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
-                局內強化 <strong className="text-zinc-100">{character.upgrades.length}</strong>
+                星級效果 <strong className="text-zinc-100">{Object.keys(character.starEffects ?? {}).length} / 3</strong>
               </span>
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 靈感草稿 <strong className="text-zinc-100">{character.drafts.length}</strong>
@@ -626,6 +613,28 @@ export function CharacterDetailPage({
           </div>
         </div>
       </section>
+
+      {/* 局內英雄卡：星級效果與這張卡能湊的羈絆 */}
+      <StarSection
+        id="sec-stars"
+        hero={character}
+        isEditorMode={isEditorMode}
+        onSave={(starEffects) => onUpdateCharacter({ ...character, starEffects })}
+      />
+      <SectionBlock id="sec-bonds" icon={<Users className="size-4 text-sky-400" />} title="羈絆">
+        <div className="space-y-3">
+          {heroBonds.map((b) => (
+            <BondRow
+              key={b.key}
+              bond={b}
+              isEditorMode={isEditorMode}
+              pendingUploads={pendingUploads}
+              currentHeroId={character.id}
+              onSelectHero={onSelectCharacter}
+            />
+          ))}
+        </div>
+      </SectionBlock>
 
       {/* SECTION 2: PROFILE & LORE */}
       <SectionBlock
@@ -682,230 +691,6 @@ export function CharacterDetailPage({
         emptyText="還沒有英雄故事。可以寫出身、經歷、加入勢力的契機等。"
         onSave={(story) => onUpdateCharacter({ ...character, story })}
       />
-
-      {/* SECTION 6: OUT-OF-RUN TALENTS */}
-      <SectionBlock
-        id="sec-talents"
-        icon={<Trees className="size-4 text-sky-400" />}
-        title="局外天賦"
-        count={character.talents.length}
-        action={
-          isEditorMode && (
-            <button
-              type="button"
-              onClick={() =>
-                setTalentModal({
-                  index: null,
-                  draft: {
-                    id: `${character.id}-T${String(character.talents.length + 1).padStart(2, '0')}`,
-                    branch: '',
-                    name: '',
-                    effectAndCondition: '',
-                    prerequisiteId: '',
-                    maxLevel: '',
-                    status: '靈感提案',
-                    source: '',
-                  },
-                })
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-sky-400"
-            >
-              <Plus className="size-3.5" />
-              新增天賦
-            </button>
-          )
-        }
-      >
-        {character.talents.length === 0 ? (
-          <EmptyState text="尚未設計局外天賦節點。" />
-        ) : (
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {groupedTalents.map(([branch, items]) => (
-              <div
-                key={branch}
-                className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-950/60 p-4"
-              >
-                <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-2">
-                  <h3 className="text-sm font-bold text-zinc-100">{branch}</h3>
-                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
-                    {items.length} 節點
-                  </span>
-                </div>
-                <div className="space-y-2.5">
-                  {items.map(({ talent: t, idx }) => (
-                    <div
-                      key={t.id}
-                      className="rounded-lg border border-zinc-800/90 bg-zinc-900/70 p-3"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-mono text-[0.6875rem] font-semibold text-sky-400">
-                            {t.id}
-                          </span>
-                          {t.name && (
-                            <span className="text-sm font-semibold text-zinc-100">{t.name}</span>
-                          )}
-                          <StatusBadge status={t.status} />
-                        </div>
-                        {isEditorMode && (
-                          <div className="flex items-center gap-0.5">
-                            <button
-                              type="button"
-                              aria-label="編輯天賦"
-                              onClick={() => setTalentModal({ index: idx, draft: { ...t } })}
-                              className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
-                            >
-                              <Pencil className="size-3" />
-                            </button>
-                            <button
-                              type="button"
-                              aria-label="刪除天賦"
-                              onClick={() =>
-                                setConfirmDelete({
-                                  title: `刪除天賦「${t.name || t.id}」？`,
-                                  description: '將從此英雄的局外天賦清單中移除。',
-                                  onConfirm: () => {
-                                    onUpdateCharacter({
-                                      ...character,
-                                      talents: character.talents.filter((_, i) => i !== idx),
-                                    });
-                                    setConfirmDelete(null);
-                                  },
-                                })
-                              }
-                              className="rounded p-1 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
-                            >
-                              <Trash2 className="size-3" />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                      <p className="mt-1.5 text-pretty text-xs leading-relaxed text-zinc-300">
-                        {t.effectAndCondition || '尚未填寫效果。'}
-                      </p>
-                      {(t.prerequisiteId || t.maxLevel || t.source) && (
-                        <div className="mt-2 flex flex-wrap gap-2 text-[0.6875rem] text-zinc-500">
-                          {t.prerequisiteId && <span>前置：{t.prerequisiteId}</span>}
-                          {t.maxLevel && <span>上限：Lv.{t.maxLevel}</span>}
-                          {t.source && <span>來源：{t.source}</span>}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </SectionBlock>
-
-      {/* SECTION 7: IN-RUN UPGRADES */}
-      <SectionBlock
-        id="sec-upgrades"
-        icon={<Zap className="size-4 text-sky-400" />}
-        title="局內強化（Roguelike 詞條／變體）"
-        count={character.upgrades.length}
-        action={
-          isEditorMode && (
-            <button
-              type="button"
-              onClick={() =>
-                setUpgradeModal({
-                  index: null,
-                  draft: {
-                    id: `${character.id}-Ug${String(character.upgrades.length + 1).padStart(2, '0')}`,
-                    linkedId: '',
-                    name: '',
-                    triggerCondition: '',
-                    effect: '',
-                    rarity: '',
-                    maxStack: '',
-                    mutuallyExclusive: '',
-                    status: '靈感提案',
-                    notes: '',
-                  },
-                })
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-sky-400"
-            >
-              <Plus className="size-3.5" />
-              新增強化
-            </button>
-          )
-        }
-      >
-        {character.upgrades.length === 0 ? (
-          <EmptyState text="尚未建立局內強化項目。" />
-        ) : (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {character.upgrades.map((u, idx) => (
-              <div
-                key={u.id}
-                className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-sky-400">{u.id}</span>
-                    <span className="text-sm font-bold text-zinc-100">
-                      {u.name || '（預留強化項目）'}
-                    </span>
-                    {u.linkedId && (
-                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[0.6875rem] text-zinc-300">
-                        關聯 {u.linkedId}
-                      </span>
-                    )}
-                    <StatusBadge status={u.status} />
-                  </div>
-                  {isEditorMode && (
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        aria-label="編輯強化"
-                        onClick={() => setUpgradeModal({ index: idx, draft: { ...u } })}
-                        className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
-                      >
-                        <Pencil className="size-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="刪除強化"
-                        onClick={() =>
-                          setConfirmDelete({
-                            title: `刪除局內強化「${u.name || u.id}」？`,
-                            description: '將從此英雄的局內強化清單中移除。',
-                            onConfirm: () => {
-                              onUpdateCharacter({
-                                ...character,
-                                upgrades: character.upgrades.filter((_, i) => i !== idx),
-                              });
-                              setConfirmDelete(null);
-                            },
-                          })
-                        }
-                        className="rounded p-1 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
-                      >
-                        <Trash2 className="size-3.5" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-                {(u.triggerCondition || u.effect) && (
-                  <p className="mt-2 text-pretty text-xs leading-relaxed text-zinc-300">
-                    {u.triggerCondition && <strong className="text-zinc-200">{u.triggerCondition} → </strong>}
-                    {u.effect}
-                  </p>
-                )}
-                <div className="mt-2 flex flex-wrap gap-3 text-[0.6875rem] text-zinc-500">
-                  {u.rarity && <span>稀有度：{u.rarity}</span>}
-                  {u.maxStack && <span>疊加上限：{u.maxStack}</span>}
-                  {u.mutuallyExclusive && <span>互斥：{u.mutuallyExclusive}</span>}
-                  {u.notes && <span>備註：{u.notes}</span>}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </SectionBlock>
 
       {/* SECTION 8: DRAFTS */}
       <SectionBlock
@@ -1981,319 +1766,6 @@ export function CharacterDetailPage({
                 />
               </Field>
             </div>
-          </div>
-        )}
-      </Modal>
-
-      {/* Talent Modal */}
-      <Modal
-        open={Boolean(talentModal)}
-        onClose={() => setTalentModal(null)}
-        title={talentModal?.index === null ? '新增局外天賦' : `編輯天賦｜${talentModal?.draft.id}`}
-        footer={
-          <>
-            <button
-              type="button"
-              onClick={() => setTalentModal(null)}
-              className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
-            >
-              取消
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (!talentModal) return;
-                const next = [...character.talents];
-                if (talentModal.index === null) next.push(talentModal.draft);
-                else next[talentModal.index] = talentModal.draft;
-                onUpdateCharacter({ ...character, talents: next });
-                setTalentModal(null);
-              }}
-              className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
-            >
-              儲存天賦
-            </button>
-          </>
-        }
-      >
-        {talentModal && (
-          <div className="space-y-3">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Field label="天賦 ID">
-                <input
-                  className={cn(inputClass, 'font-mono')}
-                  value={talentModal.draft.id}
-                  onChange={(e) =>
-                    setTalentModal({
-                      ...talentModal,
-                      draft: { ...talentModal.draft, id: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-              <Field label="流派／分支">
-                <input
-                  className={inputClass}
-                  value={talentModal.draft.branch}
-                  onChange={(e) =>
-                    setTalentModal({
-                      ...talentModal,
-                      draft: { ...talentModal.draft, branch: e.target.value },
-                    })
-                  }
-                  placeholder="例如：壁壘、裁決、聖佑"
-                />
-              </Field>
-              <Field label="天賦名稱">
-                <input
-                  className={inputClass}
-                  value={talentModal.draft.name}
-                  onChange={(e) =>
-                    setTalentModal({
-                      ...talentModal,
-                      draft: { ...talentModal.draft, name: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-            </div>
-            <Field label="效果與條件">
-              <textarea
-                rows={3}
-                className={inputClass}
-                value={talentModal.draft.effectAndCondition}
-                onChange={(e) =>
-                  setTalentModal({
-                    ...talentModal,
-                    draft: { ...talentModal.draft, effectAndCondition: e.target.value },
-                  })
-                }
-              />
-            </Field>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Field label="前置 ID">
-                <input
-                  className={cn(inputClass, 'font-mono')}
-                  value={talentModal.draft.prerequisiteId}
-                  onChange={(e) =>
-                    setTalentModal({
-                      ...talentModal,
-                      draft: { ...talentModal.draft, prerequisiteId: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-              <Field label="最高等級">
-                <input
-                  className={cn(inputClass, 'font-mono')}
-                  value={talentModal.draft.maxLevel}
-                  onChange={(e) =>
-                    setTalentModal({
-                      ...talentModal,
-                      draft: { ...talentModal.draft, maxLevel: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-              <Field label="設計狀態">
-                <select
-                  className={inputClass}
-                  value={talentModal.draft.status}
-                  onChange={(e) =>
-                    setTalentModal({
-                      ...talentModal,
-                      draft: { ...talentModal.draft, status: e.target.value as DesignStatus },
-                    })
-                  }
-                >
-                  {DESIGN_STATUS_OPTIONS.map((st) => (
-                    <option key={st} value={st}>
-                      {st}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-            </div>
-            <Field label="來源／備註">
-              <input
-                className={inputClass}
-                value={talentModal.draft.source}
-                onChange={(e) =>
-                  setTalentModal({
-                    ...talentModal,
-                    draft: { ...talentModal.draft, source: e.target.value },
-                  })
-                }
-              />
-            </Field>
-          </div>
-        )}
-      </Modal>
-
-      {/* Upgrade Modal */}
-      <Modal
-        open={Boolean(upgradeModal)}
-        onClose={() => setUpgradeModal(null)}
-        title={upgradeModal?.index === null ? '新增局內強化' : `編輯強化｜${upgradeModal?.draft.id}`}
-        footer={
-          <>
-            <button
-              type="button"
-              onClick={() => setUpgradeModal(null)}
-              className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
-            >
-              取消
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (!upgradeModal) return;
-                const next = [...character.upgrades];
-                if (upgradeModal.index === null) next.push(upgradeModal.draft);
-                else next[upgradeModal.index] = upgradeModal.draft;
-                onUpdateCharacter({ ...character, upgrades: next });
-                setUpgradeModal(null);
-              }}
-              className="rounded-lg bg-sky-500 px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-sky-400"
-            >
-              儲存強化
-            </button>
-          </>
-        }
-      >
-        {upgradeModal && (
-          <div className="space-y-3">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Field label="強化 ID">
-                <input
-                  className={cn(inputClass, 'font-mono')}
-                  value={upgradeModal.draft.id}
-                  onChange={(e) =>
-                    setUpgradeModal({
-                      ...upgradeModal,
-                      draft: { ...upgradeModal.draft, id: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-              <Field label="關聯技能或武器 ID">
-                <input
-                  className={cn(inputClass, 'font-mono')}
-                  value={upgradeModal.draft.linkedId}
-                  onChange={(e) =>
-                    setUpgradeModal({
-                      ...upgradeModal,
-                      draft: { ...upgradeModal.draft, linkedId: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-              <Field label="強化名稱">
-                <input
-                  className={inputClass}
-                  value={upgradeModal.draft.name}
-                  onChange={(e) =>
-                    setUpgradeModal({
-                      ...upgradeModal,
-                      draft: { ...upgradeModal.draft, name: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-            </div>
-            <Field label="觸發條件">
-              <input
-                className={inputClass}
-                value={upgradeModal.draft.triggerCondition}
-                onChange={(e) =>
-                  setUpgradeModal({
-                    ...upgradeModal,
-                    draft: { ...upgradeModal.draft, triggerCondition: e.target.value },
-                  })
-                }
-              />
-            </Field>
-            <Field label="強化效果">
-              <textarea
-                rows={3}
-                className={inputClass}
-                value={upgradeModal.draft.effect}
-                onChange={(e) =>
-                  setUpgradeModal({
-                    ...upgradeModal,
-                    draft: { ...upgradeModal.draft, effect: e.target.value },
-                  })
-                }
-              />
-            </Field>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Field label="稀有度">
-                <input
-                  className={inputClass}
-                  value={upgradeModal.draft.rarity}
-                  onChange={(e) =>
-                    setUpgradeModal({
-                      ...upgradeModal,
-                      draft: { ...upgradeModal.draft, rarity: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-              <Field label="疊加上限">
-                <input
-                  className={cn(inputClass, 'font-mono')}
-                  value={upgradeModal.draft.maxStack}
-                  onChange={(e) =>
-                    setUpgradeModal({
-                      ...upgradeModal,
-                      draft: { ...upgradeModal.draft, maxStack: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-              <Field label="互斥項目">
-                <input
-                  className={inputClass}
-                  value={upgradeModal.draft.mutuallyExclusive}
-                  onChange={(e) =>
-                    setUpgradeModal({
-                      ...upgradeModal,
-                      draft: { ...upgradeModal.draft, mutuallyExclusive: e.target.value },
-                    })
-                  }
-                />
-              </Field>
-              <Field label="狀態">
-                <select
-                  className={inputClass}
-                  value={upgradeModal.draft.status}
-                  onChange={(e) =>
-                    setUpgradeModal({
-                      ...upgradeModal,
-                      draft: { ...upgradeModal.draft, status: e.target.value as DesignStatus },
-                    })
-                  }
-                >
-                  {DESIGN_STATUS_OPTIONS.map((st) => (
-                    <option key={st} value={st}>
-                      {st}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-            </div>
-            <Field label="備註">
-              <input
-                className={inputClass}
-                value={upgradeModal.draft.notes}
-                onChange={(e) =>
-                  setUpgradeModal({
-                    ...upgradeModal,
-                    draft: { ...upgradeModal.draft, notes: e.target.value },
-                  })
-                }
-              />
-            </Field>
           </div>
         )}
       </Modal>

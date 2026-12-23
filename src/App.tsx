@@ -6,6 +6,7 @@ import {
   Compass,
   ExternalLink,
   Flag,
+  Gem,
   Home,
   Lock,
   Search,
@@ -27,7 +28,7 @@ import {
   type GitHubConfig,
   type PendingBinaryUpload,
 } from './lib/storage';
-import type { CharacterRecord, DesignDatabase, FactionRecord, GuidelineEntry } from './types/schema';
+import type { CharacterRecord, ClassRecord, DesignDatabase, FactionRecord, GuidelineEntry } from './types/schema';
 import { AuthSettingsModal } from './components/AuthSettingsModal';
 import { RosterPage } from './components/RosterPage';
 import { CharacterDetailPage } from './components/CharacterDetailPage';
@@ -40,8 +41,10 @@ import { HomePage } from './components/HomePage';
 import { CommandPalette } from './components/CommandPalette';
 import { BrandMark } from './components/ui';
 import { ConflictModal } from './components/ConflictModal';
+import { buildBonds } from './components/Bonds';
 import { ClassesPage } from './components/ClassesPage';
 import { EnemiesPage } from './components/EnemiesPage';
+import { FatedWeaponsPage } from './components/FatedWeaponsPage';
 import { WeaponsPage } from './components/WeaponsPage';
 import { heroId, moveHero, resolveFactionId, resolveHeroId } from './lib/heroIds';
 import { StarMapPage } from './components/StarMapPage';
@@ -56,6 +59,7 @@ type RouteState =
   | { view: 'faction'; id: string }
   | { view: 'classes'; cls?: string }
   | { view: 'weapons' }
+  | { view: 'fated' }
   | { view: 'enemies' }
   | { view: 'starmap' }
   | { view: 'ai' };
@@ -72,6 +76,7 @@ function parseHash(): RouteState {
   if (parts[0] === 'heroes' || parts[0] === 'roster') return parts[1] ? { view: 'roster', faction: resolveFactionId(decodeURIComponent(parts[1])) } : { view: 'roster' };
   if (parts[0] === 'factions') return parts[1] === 'manage' ? { view: 'factionsManage' } : { view: 'factions' };
   if (parts[0] === 'weapons') return { view: 'weapons' };
+  if (parts[0] === 'fated-weapons') return { view: 'fated' };
   if (parts[0] === 'enemies') return { view: 'enemies' };
   if (parts[0] === 'starmap') return { view: 'starmap' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
@@ -80,6 +85,15 @@ function parseHash(): RouteState {
     return { view: 'faction', id: resolveFactionId(decodeURIComponent(parts[1])) };
   }
   return { view: 'home' };
+}
+
+/** 只換網址、不多留瀏覽紀錄；環境不允許時略過 */
+function replaceHash(hash: string) {
+  try {
+    window.history.replaceState(null, '', hash);
+  } catch {
+    // 網址沒換成不影響畫面
+  }
 }
 
 export default function App() {
@@ -114,7 +128,8 @@ export default function App() {
   const pageHashRef = useRef('#/heroes');
   if (route.view !== 'character') {
     pageRouteRef.current = route;
-    pageHashRef.current = window.location.hash || '#/';
+    // 剛關掉彈窗、網址還沒退回來時，別把英雄網址當成底下那一頁
+    if (parseHash().view !== 'character') pageHashRef.current = window.location.hash || '#/';
   }
   const pageRoute = pageRouteRef.current;
   /** 彈窗是從站內打開的（關閉時可用上一頁，不多留一筆瀏覽紀錄） */
@@ -122,13 +137,16 @@ export default function App() {
   /** 名冊目前篩選後的英雄順序，供彈窗切換上一位／下一位 */
   const [heroOrder, setHeroOrder] = useState<string[]>([]);
 
+  const closeTimer = useRef(0);
+
   const openHero = useCallback((id: string, order?: string[]) => {
     const hash = `#/hero/${encodeURIComponent(id)}`;
     if (order) setHeroOrder(order);
     if (parseHash().view === 'character') {
       // 彈窗內切換英雄：取代同一筆紀錄，按一次上一頁就能回到原本的頁面
-      window.history.replaceState(null, '', hash);
-      setRoute(parseHash());
+      window.clearTimeout(closeTimer.current);
+      replaceHash(hash);
+      setRoute({ view: 'character', id });
     } else {
       heroPushed.current = true;
       window.location.hash = hash;
@@ -136,12 +154,15 @@ export default function App() {
   }, []);
 
   const closeHero = useCallback(() => {
-    if (heroPushed.current) {
-      window.history.back();
-      return;
-    }
-    window.history.replaceState(null, '', pageHashRef.current);
-    setRoute(parseHash());
+    // 先關畫面再整理網址：有些環境（例如嵌在別的網頁裡）不允許程式退回上一頁
+    setRoute(pageRouteRef.current);
+    const restore = () => {
+      if (parseHash().view === 'character') replaceHash(pageHashRef.current);
+      heroPushed.current = false;
+    };
+    if (!heroPushed.current) return restore();
+    window.history.back();
+    closeTimer.current = window.setTimeout(restore, 300);
   }, []);
 
   const navigate = useCallback((nextHash: string) => {
@@ -372,6 +393,15 @@ export default function App() {
     setDb((prev) => (prev ? { ...prev, factions: nextFactions } : prev));
   };
 
+  const updateClass = (rec: ClassRecord) => {
+    setDb((prev) => {
+      if (!prev) return prev;
+      const list = prev.classes || [];
+      const exists = list.some((c) => c.id === rec.id);
+      return { ...prev, classes: exists ? list.map((c) => (c.id === rec.id ? rec : c)) : [...list, rec] };
+    });
+  };
+
   const updatePolicy = (policy: string) => {
     setDb((prev) => (prev ? { ...prev, meta: { ...prev.meta, aiReadingPolicy: policy } } : prev));
   };
@@ -397,6 +427,16 @@ export default function App() {
   const heroIndex = activeCharacter ? heroSequence.findIndex((c) => c.id === activeCharacter.id) : -1;
   const prevHero = heroIndex > 0 ? heroSequence[heroIndex - 1] : null;
   const nextHero = heroIndex >= 0 ? heroSequence[heroIndex + 1] ?? null : null;
+
+  const bonds = db
+    ? buildBonds(
+        db.factions,
+        db.classes || [],
+        db.heroes,
+        (f) => updateFactions(db.factions.map((x) => (x.id === f.id ? f : x))),
+        updateClass
+      )
+    : [];
 
   const canEdit = localAvailable || Boolean(ghConfig.token);
 
@@ -501,6 +541,12 @@ export default function App() {
                 icon={<Users className="size-5" />}
                 label="英雄名冊"
                 onClick={() => navigate('#/heroes')}
+              />
+              <NavTab
+                active={pageRoute.view === 'fated'}
+                icon={<Gem className="size-5" />}
+                label="命定武器"
+                onClick={() => navigate('#/fated-weapons')}
               />
               <NavTab
                 active={pageRoute.view === 'enemies'}
@@ -641,6 +687,7 @@ export default function App() {
           <RosterPage
             characters={db.heroes}
             factions={db.factions}
+            bonds={bonds}
             isEditorMode={isEditorMode}
             initialFactionFilter={pageRoute.faction || 'ALL'}
             pendingUploads={pendingUploads}
@@ -664,14 +711,7 @@ export default function App() {
             onOpenWeapons={() => navigate('#/weapons')}
             onQueueUpload={queueUpload}
             isEditorMode={isEditorMode}
-            onUpdateClass={(rec) =>
-              setDb((prev) => {
-                if (!prev) return prev;
-                const list = prev.classes || [];
-                const exists = list.some((c) => c.id === rec.id);
-                return { ...prev, classes: exists ? list.map((c) => (c.id === rec.id ? rec : c)) : [...list, rec] };
-              })
-            }
+            onUpdateClass={updateClass}
             selected={pageRoute.cls}
             onSelect={(c) => {
               window.history.replaceState(null, '', `#/classes/${c}`);
@@ -687,6 +727,17 @@ export default function App() {
             pendingUploads={pendingUploads}
             onQueueUpload={queueUpload}
             onUpdateWeapons={(next) => setDb((prev) => (prev ? { ...prev, weapons: next } : prev))}
+          />
+        ) : pageRoute.view === 'fated' ? (
+          <FatedWeaponsPage
+            characters={db.heroes}
+            factions={db.factions}
+            banner={modalBanner}
+            isEditorMode={isEditorMode}
+            pendingUploads={pendingUploads}
+            onOpenHero={(id) => openHero(id, [])}
+            onUpdateCharacter={updateCharacter}
+            onQueueUpload={queueUpload}
           />
         ) : pageRoute.view === 'enemies' ? (
           <EnemiesPage
@@ -838,7 +889,7 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-8' : 'grid-cols-7')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-9' : 'grid-cols-8')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: pageRoute.view === 'home' },
@@ -853,6 +904,7 @@ export default function App() {
                 icon: Users,
                 active: pageRoute.view === 'roster',
               },
+              { key: 'fated', hash: '#/fated-weapons', label: '命定', icon: Gem, active: pageRoute.view === 'fated' },
               { key: 'enemies', hash: '#/enemies', label: '敵人', icon: Skull, active: pageRoute.view === 'enemies' },
               { key: 'ai', hash: '#/ai', label: 'AI', icon: Bot, active: pageRoute.view === 'ai' },
             ] as const
@@ -893,6 +945,7 @@ export default function App() {
               key={activeCharacter.id}
               character={activeCharacter}
               factions={db.factions}
+              bonds={bonds}
               changelogs={db.changelogs}
               showAiTools={canEdit}
               isEditorMode={isEditorMode}
