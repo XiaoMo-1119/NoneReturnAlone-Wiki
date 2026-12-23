@@ -9,9 +9,13 @@ import {
   emptyClassRecord,
   emptyClassSkill,
   emptyClassStats,
+  emptySkillFollowUp,
+  FOLLOW_UP_CLASSES,
   IMPACT_META,
+  splitFollowUp,
   type ClassPassive,
   type ClassSkill,
+  type SkillFollowUp,
   type ClassStats,
   type ClassRecord,
   type ClassType,
@@ -67,13 +71,21 @@ export function ClassesPage({
   const st = rec.stats;
   const resourceIconSrc = resolveAssetUrl(st.resourceIcon, pendingUploads);
   const passive: ClassPassive = { ...emptyClassPassive(), ...(rec.passive || {}) };
-  const skills: ClassSkill[] = rec.skills || [];
+  const hasFollowUps = FOLLOW_UP_CLASSES.includes(current);
+  const skills: ClassSkill[] = hasFollowUps ? (rec.skills || []).map(splitFollowUp) : rec.skills || [];
   const classWeapons = weapons.filter((w) => w.classes.includes(current));
   const [draft, setDraft] = useState<ClassRecord | null>(null);
   const [skillDraft, setSkillDraft] = useState<{ skill: ClassSkill; isNew: boolean } | null>(null);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
-  const saveSkill = (skill: ClassSkill, isNew: boolean) => {
+  const draftFollowUp = skillDraft?.skill.followUp ?? emptySkillFollowUp();
+  const setFollowUp = (patch: Partial<SkillFollowUp>) =>
+    setSkillDraft((d) => (d ? { ...d, skill: { ...d.skill, followUp: { ...(d.skill.followUp ?? emptySkillFollowUp()), ...patch } } } : d));
+
+  const saveSkill = (input: ClassSkill, isNew: boolean) => {
+    // 派生沒寫名稱、圖示、效果就不存，畫面上也不會多出空的一行
+    const f = input.followUp;
+    const skill = f && !f.name && !f.icon && !f.description.trim() ? { ...input, followUp: undefined } : input;
     const next = isNew ? [...skills, skill] : skills.map((k) => (k.id === skill.id ? skill : k));
     onUpdateClass({ ...rec, skills: next });
   };
@@ -306,8 +318,17 @@ export function ClassesPage({
                       </>
                     }
                     description={k.description}
-                    descriptionLabel="效果"
+                    descriptionLabel={k.followUp ? '第一次按下' : '效果'}
+                    stretchIcon={Boolean(k.followUp)}
                   />
+                  {k.followUp && (
+                    <FollowUpRow
+                      followUp={k.followUp}
+                      resourceName={st.uniqueResource}
+                      color={meta.color}
+                      iconSrc={resolveAssetUrl(k.followUp.icon, pendingUploads)}
+                    />
+                  )}
                 </div>
               ))}
             </div>
@@ -593,14 +614,60 @@ export function ClassesPage({
               value={skillDraft.skill.impact}
               onChange={(impact) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, impact } })}
             />
-            <Field label="效果">
+            <Field label={hasFollowUps ? '效果（第一次按下）' : '效果'}>
               <textarea
-                rows={4}
+                rows={hasFollowUps ? 3 : 4}
                 className={inputClass}
                 value={skillDraft.skill.description}
                 onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, description: e.target.value } })}
               />
             </Field>
+            {hasFollowUps && (
+              <fieldset className="space-y-3 rounded-xl border border-dashed p-3.5" style={{ borderColor: `${meta.color}66` }}>
+                <legend className="px-1.5 text-sm font-semibold" style={{ color: meta.color }}>
+                  派生（再按一次）
+                </legend>
+                <IconField
+                  label="派生圖示"
+                  value={draftFollowUp.icon}
+                  pendingUploads={pendingUploads}
+                  onClear={() => setFollowUp({ icon: '' })}
+                  onFile={async (file) => {
+                    const up = await prepareImageUpload(file, 'items', `${current}-${skillDraft.skill.id}-followup`);
+                    onQueueUpload(up);
+                    setFollowUp({ icon: up.path });
+                  }}
+                />
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <Field label="派生名稱">
+                    <input className={inputClass} value={draftFollowUp.name} onChange={(e) => setFollowUp({ name: e.target.value })} />
+                  </Field>
+                  <Field label={`消耗${st.uniqueResource || '職業核心'}（層）`}>
+                    <input
+                      className={cn(inputClass, 'font-mono')}
+                      value={draftFollowUp.cost}
+                      onChange={(e) => setFollowUp({ cost: e.target.value })}
+                      placeholder="例如：1"
+                    />
+                  </Field>
+                </div>
+                <LevelPicker
+                  label="衝擊等級"
+                  hint="能不能把敵人打到踉蹌"
+                  metas={IMPACT_META}
+                  value={draftFollowUp.impact}
+                  onChange={(impact) => setFollowUp({ impact })}
+                />
+                <Field label="效果（再按一次）">
+                  <textarea
+                    rows={3}
+                    className={inputClass}
+                    value={draftFollowUp.description}
+                    onChange={(e) => setFollowUp({ description: e.target.value })}
+                  />
+                </Field>
+              </fieldset>
+            )}
           </div>
         </Modal>
       )}
@@ -630,12 +697,15 @@ function AbilityRow({
   middle,
   description,
   descriptionLabel,
+  stretchIcon = false,
 }: {
   iconSrc: string;
   iconAlt: string;
   middle?: React.ReactNode;
   description: string;
   descriptionLabel: string;
+  /** 圖示格撐滿整列高度，讓下方的派生虛線能直接接上 */
+  stretchIcon?: boolean;
 }) {
   return (
     <div
@@ -646,8 +716,10 @@ function AbilityRow({
     >
       <div
         className={cn(
-          'flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70',
-          middle && 'self-start max-sm:-order-2 sm:row-span-2 lg:row-span-1'
+          'flex items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70',
+          stretchIcon ? 'min-h-[6.5rem]' : 'aspect-square',
+          middle && 'max-sm:-order-2 sm:row-span-2 lg:row-span-1',
+          middle && !stretchIcon && 'self-start'
         )}
       >
         {iconSrc ? (
@@ -662,6 +734,57 @@ function AbilityRow({
         <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
           {description || '—'}
         </p>
+      </div>
+    </div>
+  );
+}
+
+/** 派生：由技能圖示下方拉一條向下再向右的虛線，接到自己的圖示；欄位和上一列對齊，少了冷卻時間 */
+function FollowUpRow({
+  followUp: f,
+  resourceName,
+  color,
+  iconSrc,
+}: {
+  followUp: SkillFollowUp;
+  resourceName: string;
+  color: string;
+  iconSrc: string;
+}) {
+  return (
+    <div className="mt-3 pl-8 sm:pl-[7.25rem]">
+      <div className="mb-2 flex h-6 items-center gap-2">
+        <span className="rounded border px-1.5 py-px text-[0.6875rem] font-medium" style={{ color, borderColor: `${color}55`, backgroundColor: `${color}14` }}>
+          派生
+        </span>
+        {f.name && (
+          <span className="text-base font-bold" style={{ color }}>
+            {f.name}
+          </span>
+        )}
+      </div>
+      <div className="relative grid grid-cols-3 gap-3 lg:grid-cols-[7rem_7rem_7.5rem_1fr]">
+        {/* 2.75rem ＝ 上方間距 0.75 ＋ 名稱列 1.5 ＋ 名稱下距 0.5 */}
+        <span
+          aria-hidden="true"
+          className="absolute -top-[2.75rem] bottom-1/2 -left-5 w-5 rounded-bl-xl border-b-2 border-l-2 border-dashed max-lg:bottom-auto max-lg:h-[6rem] sm:-left-16 sm:w-16"
+          style={{ borderColor: `${color}8c` }}
+        />
+        <div className="flex min-h-[6.5rem] items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70">
+          {iconSrc ? (
+            <img src={iconSrc} alt={f.name || '派生圖示'} className="size-full max-h-32 object-contain p-1.5" />
+          ) : (
+            <ImageIcon className="size-7 text-zinc-700" />
+          )}
+        </div>
+        <StatTile label="派生消耗" value={f.cost} unit={resourceName} color={color} />
+        <StatTile label="衝擊等級" value={f.impact?.toString()} unit={f.impact === undefined ? '' : IMPACT_META[f.impact].label} color={color} />
+        <div className="col-span-3 rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5 lg:col-span-1">
+          <div className="text-[0.6875rem] text-zinc-500">再按一次</div>
+          <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', f.description ? 'text-zinc-100' : 'text-zinc-600')}>
+            {f.description || '—'}
+          </p>
+        </div>
       </div>
     </div>
   );

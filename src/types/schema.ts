@@ -1027,6 +1027,32 @@ export interface ClassSkill {
   /** 衝擊等級；沒有填代表尚未設定 */
   impact?: ImpactLevel;
   description: string;
+  /** 派生：施放後再按一次同一個鍵打出的第二段（目前只有決鬥家） */
+  followUp?: SkillFollowUp;
+}
+
+export interface SkillFollowUp {
+  name: string;
+  icon: string;
+  /** 消耗幾層職業核心 */
+  cost: string;
+  impact?: ImpactLevel;
+  description: string;
+}
+
+/** 技能有派生的職業：技能庫會把每一招拆成「第一次按下」與「再按一次」兩行 */
+export const FOLLOW_UP_CLASSES: ClassType[] = ['Duelist'];
+
+export function emptySkillFollowUp(): SkillFollowUp {
+  return { name: '', icon: '', cost: '1', description: '' };
+}
+
+/** 舊資料把派生寫在效果文字裡（「派生：…」另起一段），讀取時拆成獨立的一段 */
+export function splitFollowUp(skill: ClassSkill): ClassSkill {
+  if (skill.followUp) return skill;
+  const m = /^([\s\S]*?)(?:^|\n)[ \t]*派生[：:]\s*([\s\S]+)$/.exec(skill.description);
+  if (!m) return skill;
+  return { ...skill, description: m[1].trim(), followUp: { ...emptySkillFollowUp(), description: m[2].trim() } };
 }
 
 export function emptyClassSkill(): ClassSkill {
