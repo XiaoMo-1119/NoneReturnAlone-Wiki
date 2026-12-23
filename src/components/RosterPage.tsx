@@ -3,17 +3,18 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  Flag,
   GalleryHorizontalEnd,
   GripVertical,
   Image as ImageIcon,
   Pencil,
   Plus,
   Search,
+  Shield,
   Sparkles,
   Swords,
   Trash2,
   User,
-  Users,
 } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
@@ -126,7 +127,7 @@ export function RosterPage({
   onReorderCharacters: (orderedIds: string[]) => void;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
-  const [view, setView] = useState<'cards' | 'bonds'>('cards');
+  const [view, setView] = useState<'cards' | Bond['kind']>('cards');
   const [search, setSearch] = useState('');
   const [factionFilter, setFactionFilter] = useState<string>(initialFactionFilter || 'ALL');
   const [classFilter, setClassFilter] = useState<string>('ALL');
@@ -344,11 +345,12 @@ export function RosterPage({
 
       {/* 手牌／羈絆切換 */}
       {!reorderMode && (
-        <div role="tablist" aria-label="名冊內容" className="panel grid grid-cols-2 gap-1 rounded-2xl p-1.5">
+        <div role="tablist" aria-label="名冊內容" className="panel grid grid-cols-3 gap-1 rounded-2xl p-1.5">
           {(
             [
               { id: 'cards', label: '英雄手牌', count: characters.length, icon: <GalleryHorizontalEnd className="size-4" /> },
-              { id: 'bonds', label: '羈絆', count: bonds.length, icon: <Users className="size-4" /> },
+              { id: 'faction', label: '勢力羈絆', count: factions.length, icon: <Flag className="size-4" /> },
+              { id: 'class', label: '職業羈絆', count: CLASS_OPTIONS.length, icon: <Shield className="size-4" /> },
             ] as const
           ).map((t) => (
             <button
@@ -386,20 +388,13 @@ export function RosterPage({
         </div>
       )}
 
-      {view === 'bonds' && !reorderMode ? (
-        <div className="space-y-8">
-          {(['faction', 'class'] as const).map((kind) => (
-            <section key={kind} className="space-y-3">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h2 className="font-serif text-lg font-bold text-zinc-50">{kind === 'faction' ? '勢力羈絆' : '職業羈絆'}</h2>
-                <p className="text-xs text-zinc-500">
-                  {kind === 'faction' ? '同勢力的英雄湊滿 2、4、6、8 位時觸發' : '同職業的英雄湊滿 2、3、4、5 位時觸發'}
-                </p>
-              </div>
-              {bonds.filter((b) => b.kind === kind).map(bondRow)}
-            </section>
-          ))}
-        </div>
+      {view !== 'cards' && !reorderMode ? (
+        <section className="space-y-3">
+          <p className="text-xs text-zinc-500">
+            {view === 'faction' ? '同勢力的英雄湊滿 2、4、6、8 位時觸發' : '同職業的英雄湊滿 2、3、4、5 位時觸發'}
+          </p>
+          {bonds.filter((b) => b.kind === view).map(bondRow)}
+        </section>
       ) : (
         <>
       {/* Filter Bar */}
