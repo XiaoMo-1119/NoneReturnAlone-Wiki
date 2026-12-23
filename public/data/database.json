@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-23T01:29:08.972Z",
+    "updatedAt": "2026-12-23T02:53:17.005Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -445,7 +445,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/MO02-fated-mxzhtwpr.png"
+      }
     },
     {
       "id": "MO03",
@@ -511,7 +514,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/MO03-fated-mxzih0gh.png"
+      }
     },
     {
       "id": "MO04",
@@ -577,7 +583,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Predator"
+      "classType": "Predator",
+      "fatedWeapon": {
+        "image": "images/items/MO04-fated-mxzhu447.png"
+      }
     },
     {
       "id": "MO05",
@@ -682,7 +691,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Deadeye"
+      "classType": "Deadeye",
+      "fatedWeapon": {
+        "image": "images/items/MO05-fated-mxzhu80j.png"
+      }
     },
     {
       "id": "MO06",
@@ -757,7 +769,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/MO06-fated-mxzhui77.png"
+      }
     },
     {
       "id": "MO07",
@@ -856,7 +871,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Redeemer"
+      "classType": "Redeemer",
+      "fatedWeapon": {
+        "image": "images/items/MO07-fated-mxzhuo8h.png"
+      }
     },
     {
       "id": "MO08",
@@ -922,7 +940,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/MO08-fated-mxzhur0r.png"
+      }
     },
     {
       "id": "OE01",
@@ -988,7 +1009,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Guardian"
+      "classType": "Guardian",
+      "fatedWeapon": {
+        "image": "images/items/OE01-fated-mxzhuwus.png"
+      }
     },
     {
       "id": "OE02",
@@ -1054,7 +1078,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/OE02-fated-mxzj99fe.png"
+      }
     },
     {
       "id": "OE03",
@@ -1064,7 +1091,7 @@
       "factionId": "OE",
       "classTitle": "皇家決鬥代理人",
       "status": "靈感提案",
-      "defaultWeapon": "熱能刺劍",
+      "defaultWeapon": "皇家刺劍",
       "gameplaySummary": "側步避開正面攻勢，連續刺中同一處積熱，再用精準一刺貫穿防禦。",
       "gender": "Female",
       "sortOrder": 10,
@@ -1120,7 +1147,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/OE03-fated-mxzihtr1.png"
+      }
     },
     {
       "id": "OE04",
@@ -1130,7 +1160,7 @@
       "factionId": "OE",
       "classTitle": "宮廷暗殺者",
       "status": "討論中",
-      "defaultWeapon": "大型袖刃",
+      "defaultWeapon": "刺客袖刃",
       "gameplaySummary": "",
       "gender": "Female",
       "sortOrder": 11,
@@ -1186,7 +1216,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Predator"
+      "classType": "Predator",
+      "fatedWeapon": {
+        "image": "images/items/OE04-fated-mxzhvrcx.png"
+      }
     },
     {
       "id": "OE05",
@@ -1332,7 +1365,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/OE06-fated-mxzj7p0l.png"
+      }
     },
     {
       "id": "OE07",
@@ -1355,7 +1391,7 @@
         "hairAndEyes": "栗棕色蓬鬆捲髮在右肩編成粗長麻花辮並以紅繩束尾，翠綠色眼睛，戴細金圓框眼鏡與金色菱形耳墜。",
         "outfitAndColors": "象牙白金繡軍醫外套，內襯黑金立領與緋紅飾帶軍服，胸前別著黑狼盾徽。",
         "personality": "開朗健談、手腳俐落，再血腥的野戰帳篷也能被她笑著穩住軍心。但凡有人敢硬撐不報傷，會立刻被她笑咪咪地按回擔架上。",
-        "backgroundAndRelations": "帝國野戰醫療隊的核心軍醫，把軍用步槍改造成可遠距射擊藥劑彈的急救裝備。維克托與盧修斯常被她唸叨「逞英雄前先替軍醫省點藥」。",
+        "backgroundAndRelations": "帝國野戰醫療隊的核心軍醫，把軍用手槍改造成可遠距射擊藥劑彈的急救裝備。維克托與盧修斯常被她唸叨「逞英雄前先替軍醫省點藥」。",
         "quote": "「跑什麼？站在兩百步外，我一樣打得中你的肩膀。」",
         "sourceAndTodo": "依立繪推測補齊外觀，年齡、身高與背景台詞為草案。"
       },
@@ -1439,7 +1475,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Redeemer"
+      "classType": "Redeemer",
+      "fatedWeapon": {
+        "image": "images/items/OE07-fated-mxzihyxo.png"
+      }
     },
     {
       "id": "OE08",
@@ -1449,7 +1488,7 @@
       "factionId": "OE",
       "classTitle": "帝國指揮官",
       "status": "討論中",
-      "defaultWeapon": "火銃軍刀",
+      "defaultWeapon": "火銃、軍刀",
       "gameplaySummary": "",
       "gender": "Female",
       "sortOrder": 15,
@@ -1463,7 +1502,7 @@
         "outfitAndColors": "黑底金穗立領雙排扣軍禮服，右肩綴厚重金流蘇肩章，披酒紅金繡半披風並佩黑狼盾徽與金飾穗。",
         "personality": "冷靜果斷、氣場迫人，習慣把整片戰場當作棋盤推演。對無謂的犧牲極度不耐，但絕不推卸自己下達過的任何一道命令。",
         "backgroundAndRelations": "以最年輕資歷晉升的前線戰區指揮官，善用火銃信號與軍刀口令調度陣線。與盧修斯互為左右手，也常和直言敢諫的老兵維克托為了進軍時機爭得面紅耳赤。",
-        "quote": "「別替我省彈藥，替我省人命。」",
+        "quote": "「聽我號令！任何人不得後退！」",
         "sourceAndTodo": "依立繪推測補齊外觀，年齡、身高與背景台詞為草案。"
       },
       "stats": {
@@ -1571,7 +1610,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Guardian"
+      "classType": "Guardian",
+      "fatedWeapon": {
+        "image": "images/items/DI01-fated-mxzhssey.png"
+      }
     },
     {
       "id": "DI02",
@@ -1975,7 +2017,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/DI06-fated-mxzi5hx1.png"
+      }
     },
     {
       "id": "DI07",
@@ -2125,7 +2170,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/DI08-fated-mxzhtc5o.png"
+      }
     },
     {
       "id": "AG01",
@@ -2191,7 +2239,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Guardian"
+      "classType": "Guardian",
+      "fatedWeapon": {
+        "image": "images/items/AG01-fated-mxzhqxqx.png"
+      }
     },
     {
       "id": "AG02",
@@ -2266,7 +2317,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/AG02-fated-mxzhr4cs.png"
+      }
     },
     {
       "id": "AG03",
@@ -2332,7 +2386,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/AG03-fated-mxzhrb1y.png"
+      }
     },
     {
       "id": "AG04",
@@ -2398,7 +2455,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Predator"
+      "classType": "Predator",
+      "fatedWeapon": {
+        "image": "images/items/AG04-fated-mxzhrwrh.png"
+      }
     },
     {
       "id": "AG05",
@@ -2473,7 +2533,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Deadeye"
+      "classType": "Deadeye",
+      "fatedWeapon": {
+        "image": "images/items/AG05-fated-mxzhs16s.png"
+      }
     },
     {
       "id": "AG06",
@@ -2539,7 +2602,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/AG06-fated-mxzhs7hb.png"
+      }
     },
     {
       "id": "AG07",
@@ -2605,7 +2671,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Redeemer"
+      "classType": "Redeemer",
+      "fatedWeapon": {
+        "image": "images/items/AG07-fated-mxzhseoa.png"
+      }
     },
     {
       "id": "AG08",
@@ -2671,7 +2740,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/AG08-fated-mxzhsleq.png"
+      }
     },
     {
       "id": "TA01",
@@ -2737,7 +2809,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Guardian"
+      "classType": "Guardian",
+      "fatedWeapon": {
+        "image": "images/items/TA01-fated-mxzhwhlb.png"
+      }
     },
     {
       "id": "TA02",
@@ -2803,7 +2878,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/TA02-fated-mxzhwmah.png"
+      }
     },
     {
       "id": "TA03",
@@ -2869,7 +2947,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Duelist"
+      "classType": "Duelist",
+      "fatedWeapon": {
+        "image": "images/items/TA03-fated-mxzhwp21.png"
+      }
     },
     {
       "id": "TA04",
@@ -2935,7 +3016,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Predator"
+      "classType": "Predator",
+      "fatedWeapon": {
+        "image": "images/items/TA04-fated-mxzhwulw.png"
+      }
     },
     {
       "id": "TA05",
@@ -3001,7 +3085,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Deadeye"
+      "classType": "Deadeye",
+      "fatedWeapon": {
+        "image": "images/items/TA05-fated-mxzhwy9x.png"
+      }
     },
     {
       "id": "TA06",
@@ -3067,7 +3154,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/TA06-fated-mxzhx162.png"
+      }
     },
     {
       "id": "TA07",
@@ -3133,7 +3223,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Redeemer"
+      "classType": "Redeemer",
+      "fatedWeapon": {
+        "image": "images/items/TA07-fated-mxzhx4fk.png"
+      }
     },
     {
       "id": "TA08",
@@ -3199,7 +3292,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Tactician"
+      "classType": "Tactician",
+      "fatedWeapon": {
+        "image": "images/items/TA08-fated-mxzhx7gh.png"
+      }
     }
   ],
   "changelogs": [
@@ -3590,18 +3686,9 @@
       "passive": {
         "name": "戰術指揮",
         "icon": "",
-        "description": "用標記鍵標記敵人時消耗 1 格，5 秒內全隊對牠的傷害 +6%。\n\n標記地面，或沒有指令時，就是一般標記，不會花掉。"
+        "description": "用標記鍵標記敵人時消耗 1 格，10 秒內全隊對牠的傷害 +6%。\n\n標記地面，或沒有指令時，就是一般標記，不會花掉。"
       },
-      "skills": [
-        {
-          "id": "skill-mxytvain52ss",
-          "name": "鼓舞號令",
-          "icon": "",
-          "cost": "",
-          "cooldown": "18",
-          "description": "放置戰旗，持續15秒，戰旗15公尺內的隊友攻擊速度 +10%，每秒恢復 10 生命值，持續 10 秒。"
-        }
-      ]
+      "skills": []
     }
   ]
 }
