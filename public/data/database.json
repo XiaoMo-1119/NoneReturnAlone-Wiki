@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-23T02:38:01.730Z",
+    "updatedAt": "2026-12-23T02:53:17.005Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -1078,7 +1078,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Conqueror"
+      "classType": "Conqueror",
+      "fatedWeapon": {
+        "image": "images/items/OE02-fated-mxzj99fe.png"
+      }
     },
     {
       "id": "OE03",
@@ -1157,7 +1160,7 @@
       "factionId": "OE",
       "classTitle": "宮廷暗殺者",
       "status": "討論中",
-      "defaultWeapon": "大型袖刃",
+      "defaultWeapon": "刺客袖刃",
       "gameplaySummary": "",
       "gender": "Female",
       "sortOrder": 11,
@@ -1362,7 +1365,10 @@
         "right": "",
         "back": ""
       },
-      "classType": "Arcanist"
+      "classType": "Arcanist",
+      "fatedWeapon": {
+        "image": "images/items/OE06-fated-mxzj7p0l.png"
+      }
     },
     {
       "id": "OE07",
