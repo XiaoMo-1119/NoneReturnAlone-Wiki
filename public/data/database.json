@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-23T02:53:17.005Z",
+    "updatedAt": "2026-12-23T04:01:12.545Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -3492,7 +3492,7 @@
         "uniqueResource": "戰意",
         "resourceIcon": "",
         "resourceMax": "100",
-        "resourceRule": "承受傷害時，每扣 1 點血量就增加 1 點戰意，每次普攻命中時增加5點。\n\n停止交戰 4 秒後，每秒失去 10 點。",
+        "resourceRule": "攻擊命中敵人時獲得 10 點戰意，受到敵人傷害時獲得 15 點戰意，各自每秒最多觸發一次。\n\n停止交戰 4 秒後，每秒失去 10 點。",
         "critChance": "5",
         "damageReduction": "10",
         "notes": "開局為 0"
@@ -3501,7 +3501,33 @@
         "name": "百戰不屈",
         "icon": "",
         "description": "每10點戰意值，提升 2% 攻擊力、 1.5% 減傷。"
-      }
+      },
+      "skills": [
+        {
+          "id": "skill-mxzlj517ajf6",
+          "name": "戰吼",
+          "icon": "",
+          "cost": "20",
+          "cooldown": "10",
+          "description": "踉蹌周圍敵人，然後嘲諷周圍8公尺內的敵人，強制攻擊自己，持續5秒。",
+          "impact": 1,
+          "tags": [
+            "範圍"
+          ]
+        },
+        {
+          "id": "skill-mxzln6jm0izr",
+          "name": "無雙",
+          "icon": "",
+          "cost": "50",
+          "cooldown": "20",
+          "description": "踉蹌周圍敵人，獲得 20% 生命偷取和 15% 攻擊速度，持續10秒。",
+          "tags": [
+            "強化"
+          ],
+          "impact": 2
+        }
+      ]
     },
     {
       "id": "Duelist",
@@ -3531,7 +3557,17 @@
           "icon": "",
           "cost": "0",
           "cooldown": "8",
-          "description": "向前突刺 8 公尺，穿過所有敵人。\n\n派生：折返斬，沿原路刺回來。"
+          "description": "向前突刺 8 公尺，穿過所有敵人。",
+          "followUp": {
+            "name": "",
+            "icon": "",
+            "cost": "1",
+            "description": "折返斬，沿原路刺回來。"
+          },
+          "tags": [
+            "範圍",
+            "位移"
+          ]
         },
         {
           "id": "skill-mxytg0cgka8w",
@@ -3539,7 +3575,16 @@
           "icon": "",
           "cost": "0",
           "cooldown": "12",
-          "description": "旋身橫掃前方圓形範圍 3.5 公尺。\n\n派生：再轉一圈，範圍更大並踉蹌擊倒普通敵人。"
+          "description": "旋身橫掃前方圓形範圍 3.5 公尺。",
+          "followUp": {
+            "name": "",
+            "icon": "",
+            "cost": "1",
+            "description": "再轉一圈，範圍更大並踉蹌擊倒普通敵人。"
+          },
+          "tags": [
+            "範圍"
+          ]
         }
       ]
     },
@@ -3619,7 +3664,10 @@
           "icon": "",
           "cost": "",
           "cooldown": "8",
-          "description": "附魔武器1.5秒，下一發子彈會貫穿直線所有目標，每打中一個弱點都會獲得 1 格專注。"
+          "description": "附魔武器1.5秒，下一發子彈會貫穿直線所有目標，每打中一個弱點都會獲得 1 格專注。",
+          "tags": [
+            "強化"
+          ]
         }
       ]
     },
