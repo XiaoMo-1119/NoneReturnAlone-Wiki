@@ -99,7 +99,7 @@ type Drag =
 
 /** 三種版面各自的用詞與預設點數 */
 const LAYOUT_TEXT: Record<TalentTreeLayout, { budget: number; points: string; cap: string; empty: string; template: string }> = {
-  classTree: { budget: CLASS_TALENT_POINTS, points: '天賦點', cap: '點數上限', empty: '天賦樹還沒建立', template: '範本有三條路線、共 34 個節點，會自動帶入已經寫好的技能。' },
+  classTree: { budget: CLASS_TALENT_POINTS, points: '天賦點', cap: '點數上限', empty: '天賦樹還沒建立', template: '範本有三條路線、共 32 個節點，會自動帶入已經寫好的技能。' },
   starMap: { budget: 6, points: '星槽', cap: '星槽上限', empty: '星盤還沒建立', template: '範本有五個勢力、共 30 個節點。' },
   weaponTree: { budget: WEAPON_MASTERY_MAX, points: '專精點', cap: '專精上限', empty: '專精樹還沒建立', template: '範本由左往右、共 27 個節點，一排只能選一個，剛好用完 10 點。' },
 };

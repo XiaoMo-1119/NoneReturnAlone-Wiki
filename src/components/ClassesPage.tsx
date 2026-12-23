@@ -13,6 +13,7 @@ import {
   FOLLOW_UP_CLASSES,
   IMPACT_META,
   LANE_LABELS,
+  LANE_SKILL_SLOTS,
   placeSkillsInTree,
   resolveSkillNodes,
   sortByLane,
@@ -95,11 +96,11 @@ export function ClassesPage({
   const draftHasFollowUp = hasFollowUps && skillDraft?.list === 'skills';
   /** 同一線超過天賦樹放得下的數量時提醒 */
   const draftLane = skillDraft?.skill.lane;
-  const laneCapacity = skillDraft?.list === 'skills' ? 2 : 1;
+  const laneCapacity = draftLane && skillDraft ? LANE_SKILL_SLOTS[draftLane][skillDraft.list] : 0;
   const laneOthers = (skillDraft?.list === 'skills' ? skills : ultimates).filter((k) => k.lane === draftLane && k.id !== skillDraft?.skill.id);
   const laneNote =
     draftLane && laneOthers.length >= laneCapacity
-      ? `${LANE_LABELS[draftLane]}已經有 ${laneOthers.map((k) => k.name || '未命名').join('、')}，範本每線只放得下 ${laneCapacity} 招，多的不會出現在天賦樹。`
+      ? `${LANE_LABELS[draftLane]}已經有 ${laneOthers.map((k) => k.name || '未命名').join('、')}，範本這一線只放得下 ${laneCapacity} 招，多的不會出現在天賦樹。`
       : undefined;
   const talentTree = useMemo(() => resolveSkillNodes(rec.talentTree, rec), [rec.talentTree, rec.skills, rec.ultimates]);
 

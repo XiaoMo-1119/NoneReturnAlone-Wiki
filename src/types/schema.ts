@@ -648,6 +648,13 @@ export function classLevelForPoints(points: number): number {
 export type ClassSkillList = 'skills' | 'ultimates';
 export const SKILL_NODE_LIST: Partial<Record<TalentNodeKind, ClassSkillList>> = { skill: 'skills', ultimate: 'ultimates' };
 
+/** 天賦樹範本每一線放幾招：職業技能共 4 招，終極技能共 3 招 */
+export const LANE_SKILL_SLOTS: Record<SkillLane, Record<ClassSkillList, number>> = {
+  left: { skills: 1, ultimates: 1 },
+  mid: { skills: 2, ultimates: 1 },
+  right: { skills: 1, ultimates: 1 },
+};
+
 /** 依左線、中線、右線排序，還沒選路線的排最後；同一線維持原本順序 */
 export function sortByLane(items: ClassSkill[]): ClassSkill[] {
   const rank = (k: ClassSkill) => (k.lane ? SKILL_LANES.indexOf(k.lane) : SKILL_LANES.length);
@@ -692,8 +699,8 @@ export function resolveSkillNodes(tree: TalentTreeDef | undefined, rec: Pick<Cla
 }
 
 /**
- * 產生職業天賦樹骨架範本（共 34 節點、預算 12 點）：
- * 三線各自 2 招職業技能 → 終極技能（3 選 1，下掛改造）→ 通用節點 1
+ * 產生職業天賦樹骨架範本（共 32 節點、預算 12 點）：
+ * 4 招職業技能（左線 1、中線 2、右線 1）→ 終極技能（3 選 1，改造在兩側）→ 通用節點 1
  * → 團隊光環（3 選 1）→ 通用節點 2 → 5 個小強化 → 各線強化 → 核心基石（3 選 1）。
  */
 export function createClassTreeTemplate(
@@ -716,58 +723,60 @@ export function createClassTreeTemplate(
   ) =>
     nodes.push({ id: id(suffix), name, kind, x, y, group, cost: 1, maxRank: 1, prereqIds: prereqs.map(id), effect, status: '靈感提案', ...extra });
 
-  const lanes = [
+  const lanes: Array<{ key: SkillLane; label: string; x: number; ult: string; minor: string[]; aura: string; keystone: string }> = [
     { key: 'left', label: '左線', x: 200, ult: 'mountain', minor: ['shield', 'heart'], aura: 'shieldcheck', keystone: 'crown' },
     { key: 'mid', label: '中線', x: 500, ult: 'wand', minor: ['footprints', 'battery'], aura: 'users', keystone: 'gem' },
     { key: 'right', label: '右線', x: 800, ult: 'flame', minor: ['sword', 'crosshair'], aura: 'swords', keystone: 'skull' },
   ];
 
-  // 上段：任一招職業技能就能接到該線的終極技能
+  // 上段：任一招職業技能就能接到該線的終極技能；中線的兩招還會各自接到靠近的左線、右線
+  const ultimateFrom: Record<SkillLane, string[]> = { left: ['S1A', 'S2A'], mid: ['S2A', 'S2B'], right: ['S2B', 'S3A'] };
   lanes.forEach((lane, i) => {
     const n = i + 1;
-    // 還沒設定預設配置前，先用左線當 LV1 的預設
-    const preset = i === 0 ? { preset: true } : {};
-    ['A', 'B'].forEach((side, j) => {
-      const order = i * 2 + j;
-      add(`S${n}${side}`, 'skill', `職業技能 ${order + 1}`, lane.x + (j ? 70 : -70), 80, lane.key, [], '尚未對應到職業技能', {
+    // LV1 的 3 點剛好點亮中線的兩招職業技能與終極技能
+    const preset = lane.key === 'mid' ? { preset: true } : {};
+    const sides = LANE_SKILL_SLOTS[lane.key].skills === 2 ? ['A', 'B'] : ['A'];
+    sides.forEach((side, j) => {
+      const x = sides.length === 2 ? lane.x + (j ? 100 : -100) : lane.x;
+      add(`S${n}${side}`, 'skill', `${lane.label}職業技能${sides.length === 2 ? ` ${j + 1}` : ''}`, x, 80, lane.key, [], '尚未對應到職業技能', {
         ...preset,
       });
     });
-    add(`U${n}`, 'ultimate', `終極技能 ${n}`, lane.x, 225, lane.key, [`S${n}A`, `S${n}B`], '尚未對應到終極技能', {
+    add(`U${n}`, 'ultimate', `終極技能 ${n}`, lane.x, 225, lane.key, ultimateFrom[lane.key], '尚未對應到終極技能', {
       ...preset,
       icon: `glyph:${lane.ult}`,
       exclusiveGroup: 'ultimate',
     });
     ['A', 'B'].forEach((side, j) =>
-      add(`UM${n}${side}`, 'abilityMod', `大招 ${n}・改造 ${side}`, lane.x + (j ? 70 : -70), 360, lane.key, [`U${n}`], `終極技能 ${n} 專屬質變分支 ${side}`)
+      add(`UM${n}${side}`, 'abilityMod', `改造 ${side}`, lane.x + (j ? 100 : -100), 225, lane.key, [`U${n}`], `終極技能 ${n} 專屬質變分支 ${side}`)
     );
   });
 
   // 中段：三招終極技能匯入通用節點 1，再選一個光環
-  add('C1', 'minor', '通用節點 1', 500, 500, 'mid', ['U1', 'U2', 'U3'], '三線共用的基礎強化（可自由修改）', { icon: 'glyph:up' });
+  add('C1', 'minor', '通用節點 1', 500, 365, 'mid', ['U1', 'U2', 'U3'], '三線共用的基礎強化（可自由修改）', { icon: 'glyph:up' });
   lanes.forEach((lane, i) =>
-    add(`A${i + 1}`, 'aura', `團隊光環 ${i + 1}`, lane.x, 635, lane.key, ['C1'], '團隊光環（同種光環不疊加，3 選 1）', {
+    add(`A${i + 1}`, 'aura', `團隊光環 ${i + 1}`, lane.x, 500, lane.key, ['C1'], '團隊光環（同種光環不疊加，3 選 1）', {
       icon: `glyph:${lane.aura}`,
       exclusiveGroup: 'aura',
     })
   );
 
   // 下段：全部匯入通用節點 2，經過一排小強化，再分開到三個核心基石
-  add('C2', 'minor', '通用節點 2', 500, 775, 'mid', ['A1', 'A2', 'A3'], '三線共用的基礎強化（可自由修改）', { icon: 'glyph:orbit' });
+  add('C2', 'minor', '通用節點 2', 500, 640, 'mid', ['A1', 'A2', 'A3'], '三線共用的基礎強化（可自由修改）', { icon: 'glyph:orbit' });
   // 5 個小強化排在 6 個強化的間隔上方，每個連到左右相鄰的兩個強化
   const smallBoosts = ['anchor', 'leaf', 'sparkles', 'timer', 'target'];
   smallBoosts.forEach((glyph, i) =>
-    add(`M${i + 1}`, 'minor', `小強化 ${i + 1}`, 200 + i * 150, 895, ['left', 'left', 'mid', 'right', 'right'][i], ['C2'], '小幅強化（可自由修改）', { icon: `glyph:${glyph}` })
+    add(`M${i + 1}`, 'minor', `小強化 ${i + 1}`, 200 + i * 150, 760, ['left', 'left', 'mid', 'right', 'right'][i], ['C2'], '小幅強化（可自由修改）', { icon: `glyph:${glyph}` })
   );
   lanes.forEach((lane, i) => {
     ['A', 'B'].forEach((side, j) => {
       const order = i * 2 + j; // 由左到右第幾個強化（0～5）
       const above = [order, order + 1].filter((n) => n >= 1 && n <= smallBoosts.length).map((n) => `M${n}`);
-      add(`E${i + 1}${side}`, 'minor', `${lane.label}強化 ${j + 1}`, lane.x + (j ? 70 : -70), 1015, lane.key, above, '該線的強化（可自由修改）', {
+      add(`E${i + 1}${side}`, 'minor', `${lane.label}強化 ${j + 1}`, lane.x + (j ? 70 : -70), 880, lane.key, above, '該線的強化（可自由修改）', {
         icon: `glyph:${lane.minor[j]}`,
       });
     });
-    add(`K${i + 1}`, 'keystone', `核心基石 ${i + 1}`, lane.x, 1150, lane.key, [`E${i + 1}A`, `E${i + 1}B`], '流派核心循環基石（3 選 1）', {
+    add(`K${i + 1}`, 'keystone', `核心基石 ${i + 1}`, lane.x, 1015, lane.key, [`E${i + 1}A`, `E${i + 1}B`], '流派核心循環基石（3 選 1）', {
       icon: `glyph:${lane.keystone}`,
       exclusiveGroup: 'keystone',
     });
