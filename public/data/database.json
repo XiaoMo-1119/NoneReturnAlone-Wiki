@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-23T14:11:34.973Z",
+    "updatedAt": "2026-12-23T15:34:20.146Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -3503,7 +3503,8 @@
           "impact": 2,
           "tags": [
             "範圍"
-          ]
+          ],
+          "lane": "mid"
         },
         {
           "id": "skill-mxzm5rjns8r9",
@@ -3515,7 +3516,8 @@
           "tags": [
             "護盾／治療"
           ],
-          "impact": 0
+          "impact": 0,
+          "lane": "right"
         },
         {
           "id": "skill-mxzm6uzhv017",
@@ -3527,7 +3529,8 @@
           "tags": [
             "護盾／治療"
           ],
-          "impact": 0
+          "impact": 0,
+          "lane": "mid"
         },
         {
           "id": "skill-my03orc87hnr",
@@ -3540,7 +3543,8 @@
           "tags": [
             "位移",
             "護盾／治療"
-          ]
+          ],
+          "lane": "right"
         }
       ]
     },
@@ -3577,7 +3581,8 @@
           "tags": [
             "範圍",
             "位移"
-          ]
+          ],
+          "lane": "mid"
         },
         {
           "id": "skill-mxzln6jm0izr",
@@ -3587,9 +3592,11 @@
           "cooldown": "16",
           "description": "踉蹌周圍敵人，獲得 20% 生命偷取和 15% 攻擊速度，持續 8 秒。",
           "tags": [
+            "範圍",
             "強化"
           ],
-          "impact": 2
+          "impact": 2,
+          "lane": "left"
         },
         {
           "id": "skill-my065n18kb0n",
@@ -3598,7 +3605,8 @@
           "cost": "30",
           "cooldown": "14",
           "description": "猛踏震裂前方 6 公尺扇形地面，造成傷害並引發超重踉蹌。",
-          "impact": 3
+          "impact": 3,
+          "lane": "right"
         },
         {
           "id": "skill-my069l5pgzvy",
@@ -3607,7 +3615,8 @@
           "cost": "0",
           "cooldown": "16",
           "description": "立即獲得 35 點戰意，並在 4 秒內獲得 霸體 與 20% 額外減傷",
-          "impact": 0
+          "impact": 0,
+          "lane": "mid"
         }
       ]
     },
@@ -3725,7 +3734,8 @@
           "impact": 0,
           "tags": [
             "位移"
-          ]
+          ],
+          "lane": "mid"
         },
         {
           "id": "skill-mxytmysfs4wo",
@@ -3737,7 +3747,8 @@
           "impact": 0,
           "tags": [
             "強化"
-          ]
+          ],
+          "lane": "mid"
         },
         {
           "id": "skill-mxytojkc0yyx",
@@ -3749,7 +3760,8 @@
           "impact": 2,
           "tags": [
             "投射物"
-          ]
+          ],
+          "lane": "left"
         },
         {
           "id": "skill-my06kao4qsq0",
@@ -3762,7 +3774,8 @@
           "tags": [
             "範圍",
             "位移"
-          ]
+          ],
+          "lane": "right"
         }
       ]
     },
@@ -3799,7 +3812,8 @@
             "投射物",
             "強化"
           ],
-          "impact": 2
+          "impact": 2,
+          "lane": "mid"
         },
         {
           "id": "skill-my06n13g93mh",
@@ -3812,7 +3826,8 @@
             "位移",
             "強化"
           ],
-          "impact": 0
+          "impact": 0,
+          "lane": "left"
         },
         {
           "id": "skill-my06op0n09xb",
@@ -3825,7 +3840,8 @@
           "tags": [
             "投射物",
             "強化"
-          ]
+          ],
+          "lane": "mid"
         },
         {
           "id": "skill-my06u0ez0gfh",
@@ -3834,7 +3850,8 @@
           "cost": "0",
           "cooldown": "24",
           "description": "拿出照明彈手槍向天空射出，20公尺內所有敵人受到傷害增加 6 %，持續 6 秒。",
-          "impact": 0
+          "impact": 0,
+          "lane": "right"
         }
       ]
     },
@@ -3870,7 +3887,8 @@
           "impact": 1,
           "tags": [
             "投射物"
-          ]
+          ],
+          "lane": "mid"
         },
         {
           "id": "skill-my06yz05c11f",
@@ -3882,7 +3900,8 @@
           "tags": [
             "範圍"
           ],
-          "impact": 2
+          "impact": 2,
+          "lane": "mid"
         },
         {
           "id": "skill-my070afl2z4t",
@@ -3894,7 +3913,8 @@
           "impact": 2,
           "tags": [
             "範圍"
-          ]
+          ],
+          "lane": "right"
         },
         {
           "id": "skill-my070ywev6nx",
@@ -3907,7 +3927,8 @@
           "tags": [
             "位移",
             "強化"
-          ]
+          ],
+          "lane": "left"
         }
       ]
     },
@@ -3943,7 +3964,8 @@
           "tags": [
             "護盾／治療"
           ],
-          "impact": 0
+          "impact": 0,
+          "lane": "mid"
         },
         {
           "id": "skill-my04tyeggtpt",
@@ -3955,7 +3977,8 @@
           "impact": 0,
           "tags": [
             "護盾／治療"
-          ]
+          ],
+          "lane": "mid"
         },
         {
           "id": "skill-my04xhc0c929",
@@ -3967,7 +3990,8 @@
           "tags": [
             "護盾／治療"
           ],
-          "impact": 0
+          "impact": 0,
+          "lane": "left"
         },
         {
           "id": "skill-my072x4onogx",
@@ -3980,7 +4004,8 @@
             "範圍",
             "護盾／治療"
           ],
-          "impact": 1
+          "impact": 1,
+          "lane": "right"
         }
       ]
     },
