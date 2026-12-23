@@ -151,6 +151,10 @@ function getEffectiveVisualSlots(c) {
   };
 }
 
+function bondLines(bond) {
+  return [2, 3, 4, 5, 6, 8].flatMap((n) => (bond[`b${n}`] ? [`- **${n} 位**：${bond[`b${n}`]}`] : []));
+}
+
 function factionBodyLines(f, members, h, root = '..') {
   const lines = [];
   lines.push(`- **象徵**：${val(f.symbol)}`);
@@ -170,6 +174,7 @@ function factionBodyLines(f, members, h, root = '..') {
     lines.push('', `${h} 設定資料`, '');
     for (const row of details) lines.push(`- **${row.label || '設定'}**：${val(row.value)}`);
   }
+  if (f.bond) lines.push('', `${h} 勢力羈絆`, '', ...bondLines(f.bond));
   const gallery = (f.gallery || []).filter((img) => img.path);
   if (gallery.length) {
     lines.push('', `${h} 圖庫與截圖`, '');
@@ -238,6 +243,12 @@ export function renderCharacterMarkdown(c, faction) {
     }
     lines.push('');
   }
+
+  lines.push('## 星級效果（局內英雄卡）');
+  for (const [key, label] of [['s1', '1 星'], ['s2', '2 星'], ['s3', '3 星']]) {
+    lines.push(`- **${label}**：${val(c.starEffects?.[key])}`);
+  }
+  lines.push('');
 
   const p = c.profile || {};
   lines.push('## 人物設定');
@@ -308,30 +319,6 @@ export function renderCharacterMarkdown(c, faction) {
       lines.push('');
     }
   }
-
-  lines.push('## 局外天賦');
-  if (!c.talents || c.talents.length === 0) {
-    lines.push('尚無局外天賦資料。');
-  } else {
-    for (const t of c.talents) {
-      lines.push(
-        `- **${t.id}**${t.branch ? ` [${t.branch}]` : ''}${t.name ? ` ${t.name}` : ''} (${val(t.status)})：${val(t.effectAndCondition)}${t.prerequisiteId ? ` ｜ 前置：${t.prerequisiteId}` : ''}${t.maxLevel ? ` ｜ 上限：Lv.${t.maxLevel}` : ''}${t.source ? ` ｜ 來源：${t.source}` : ''}`
-      );
-    }
-  }
-  lines.push('');
-
-  lines.push('## 局內強化');
-  if (!c.upgrades || c.upgrades.length === 0) {
-    lines.push('尚無局內強化資料。');
-  } else {
-    for (const u of c.upgrades) {
-      lines.push(
-        `- **${u.id}** ${val(u.name, '（預留項目）')} (${val(u.status)})${u.linkedId ? ` [關聯 ${u.linkedId}]` : ''}：觸發 ${val(u.triggerCondition)} → ${val(u.effect)}${u.notes ? `（${u.notes}）` : ''}`
-      );
-    }
-  }
-  lines.push('');
 
   if (c.drafts && c.drafts.length > 0) {
     lines.push('## 靈感草稿（非定案）');
@@ -422,6 +409,12 @@ export function generateAllAiFiles(db) {
     );
   }
   fullLines.push('', '---', '');
+  const classBonds = (db.classes || []).filter((c) => c.bond);
+  if (classBonds.length > 0) {
+    fullLines.push('# 職業羈絆', '');
+    for (const c of classBonds) fullLines.push(`## ${CLASS_META[c.id] || c.id}`, '', ...bondLines(c.bond), '');
+    fullLines.push('---', '');
+  }
   const talentSections = [];
   if (db.factionStarMap && Array.isArray(db.factionStarMap.nodes) && db.factionStarMap.nodes.length > 0) {
     talentSections.push(...renderTalentTreeLines('五象限勢力星盤（全職業通用）', db.factionStarMap));

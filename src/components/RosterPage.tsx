@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  GalleryHorizontalEnd,
   GripVertical,
   Image as ImageIcon,
   Pencil,
@@ -12,6 +13,7 @@ import {
   Swords,
   Trash2,
   User,
+  Users,
 } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
@@ -20,6 +22,7 @@ import {
   GENDER_OPTIONS,
   CLASS_META,
   CLASS_OPTIONS,
+  cleanTiers,
   getEffectiveVisualSlots,
   normalizeGender,
   type CharacterRecord,
@@ -40,6 +43,8 @@ import {
 } from './ui';
 import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
+import { BondRow, type Bond } from './Bonds';
+import { StarFields } from './HeroStars';
 import { ClassBadge, ClassIcon, ClassPicker } from './ClassIcon';
 import { StatusFilter } from './StatusFilter';
 import { firstVacancy, heroId } from '../lib/heroIds';
@@ -96,6 +101,7 @@ function createEmptyCharacter(factionId: string, characters: CharacterRecord[]):
 export function RosterPage({
   characters,
   factions,
+  bonds,
   isEditorMode,
   initialFactionFilter,
   pendingUploads,
@@ -108,6 +114,7 @@ export function RosterPage({
 }: {
   characters: CharacterRecord[];
   factions: FactionRecord[];
+  bonds: Bond[];
   isEditorMode: boolean;
   initialFactionFilter: string;
   pendingUploads: Map<string, PendingBinaryUpload>;
@@ -119,6 +126,7 @@ export function RosterPage({
   onReorderCharacters: (orderedIds: string[]) => void;
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
+  const [view, setView] = useState<'cards' | 'bonds'>('cards');
   const [search, setSearch] = useState('');
   const [factionFilter, setFactionFilter] = useState<string>(initialFactionFilter || 'ALL');
   const [classFilter, setClassFilter] = useState<string>('ALL');
@@ -192,6 +200,17 @@ export function RosterPage({
     });
   }, [sortedAll, factionFilter, classFilter, statusFilter, search, factionMap]);
 
+  const filteredBonds = bonds.filter((b) => b.key === (b.kind === 'faction' ? factionFilter : classFilter));
+  const bondRow = (b: Bond) => (
+    <BondRow
+      key={b.key}
+      bond={b}
+      isEditorMode={isEditorMode}
+      pendingUploads={pendingUploads}
+      onSelectHero={(id) => onSelectCharacter(id, b.members.map((h) => h.id))}
+    />
+  );
+
   const moveByOffset = (charId: string, delta: number) => {
     const ids = sortedAll.map((c) => c.id);
     const idx = ids.indexOf(charId);
@@ -249,12 +268,12 @@ export function RosterPage({
   const handleModalSave = () => {
     if (!editingChar || idError) return;
     if (isCreating) {
-      const payload = { ...editingChar, id: targetId };
+      const payload = { ...editingChar, id: targetId, starEffects: cleanTiers(editingChar.starEffects) };
       onAddCharacter(payload);
       setEditingChar(null);
       onSelectCharacter(payload.id);
     } else {
-      if (!onUpdateCharacter(editingChar)) return;
+      if (!onUpdateCharacter({ ...editingChar, starEffects: cleanTiers(editingChar.starEffects) })) return;
       setEditingChar(null);
     }
   };
@@ -274,7 +293,7 @@ export function RosterPage({
         <PageHeader
           eyebrow="Hero Roster"
           title="英雄名冊"
-          description="點擊任一英雄卡片，即可查看立繪、人物設定、英雄故事、局外天賦、局內強化與草稿。"
+          description="局內的英雄就是手牌：每張卡自帶效果，重複拿到會升星，還能湊勢力與職業羈絆。"
         />
 
         {isEditorMode && (
@@ -323,6 +342,34 @@ export function RosterPage({
         )}
       </div>
 
+      {/* 手牌／羈絆切換 */}
+      {!reorderMode && (
+        <div role="tablist" aria-label="名冊內容" className="panel grid grid-cols-2 gap-1 rounded-2xl p-1.5">
+          {(
+            [
+              { id: 'cards', label: '英雄手牌', count: characters.length, icon: <GalleryHorizontalEnd className="size-4" /> },
+              { id: 'bonds', label: '羈絆', count: bonds.length, icon: <Users className="size-4" /> },
+            ] as const
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={view === t.id}
+              onClick={() => setView(t.id)}
+              className={cn(
+                'inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-colors',
+                view === t.id ? 'bg-sky-500 text-zinc-950' : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'
+              )}
+            >
+              {t.icon}
+              {t.label}
+              <span className="font-mono text-xs tabular-nums opacity-70">{t.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Reorder mode hint */}
       {isEditorMode && reorderMode && (
         <div className="flex items-center justify-between gap-3 rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs text-sky-200">
@@ -339,6 +386,22 @@ export function RosterPage({
         </div>
       )}
 
+      {view === 'bonds' && !reorderMode ? (
+        <div className="space-y-8">
+          {(['faction', 'class'] as const).map((kind) => (
+            <section key={kind} className="space-y-3">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 className="font-serif text-lg font-bold text-zinc-50">{kind === 'faction' ? '勢力羈絆' : '職業羈絆'}</h2>
+                <p className="text-xs text-zinc-500">
+                  {kind === 'faction' ? '同勢力的英雄湊滿 2、4、6、8 位時觸發' : '同職業的英雄湊滿 2、3、4、5 位時觸發'}
+                </p>
+              </div>
+              {bonds.filter((b) => b.kind === kind).map(bondRow)}
+            </section>
+          ))}
+        </div>
+      ) : (
+        <>
       {/* Filter Bar */}
       {!reorderMode && (
         <div className="panel relative z-20 space-y-3 rounded-2xl p-3 sm:p-4">
@@ -455,6 +518,9 @@ export function RosterPage({
           />
         </div>
       )}
+
+      {/* 篩到單一勢力或職業時，先看這組手牌的羈絆 */}
+      {!reorderMode && filteredBonds.length > 0 && <div className="space-y-3">{filteredBonds.map(bondRow)}</div>}
 
       {/* Character Grid */}
       {filtered.length === 0 ? (
@@ -608,6 +674,12 @@ export function RosterPage({
                   <p className={cn('truncate text-xs font-semibold tracking-wide', char.classTitle ? 'text-zinc-100' : 'text-zinc-500')}>
                     {char.classTitle || '未定稱號'}
                   </p>
+                  <p
+                    className={cn('line-clamp-2 min-h-[2lh] text-[0.6875rem] leading-normal', char.starEffects?.s1 ? 'text-zinc-300' : 'text-zinc-600')}
+                    title={char.starEffects?.s1}
+                  >
+                    {char.starEffects?.s1 || '效果尚未設計'}
+                  </p>
                   <div className="mt-auto flex items-center justify-between gap-1">
                     <ClassBadge cls={char.classType} className="gap-0.5 px-1 text-[0.625rem] [&_img]:size-4" />
                     {isEditorMode && !reorderMode && (
@@ -641,6 +713,9 @@ export function RosterPage({
         </div>
       )}
 
+        </>
+      )}
+
       {/* Add / Quick-Edit Character Modal */}
       <Modal
         open={Boolean(editingChar)}
@@ -649,7 +724,7 @@ export function RosterPage({
         subtitle={
           isCreating
             ? '建立英雄基本資訊後，將自動進入該英雄的完整單頁設計中心。'
-            : '這裡可快速修改總覽卡片與封面圖；武器、技能、天賦請點進英雄詳情頁編輯。'
+            : '這裡可快速修改卡片、星級效果與封面圖；人物設定與故事請點開英雄編輯。'
         }
         footer={
           <>
@@ -774,6 +849,8 @@ export function RosterPage({
               </div>
             </Field>
 
+            <StarFields value={editingChar.starEffects} onChange={(starEffects) => setEditingChar({ ...editingChar, starEffects })} />
+
             <div className="space-y-2">
               <span className="block text-xs font-medium text-zinc-300">英雄封面立繪</span>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -801,7 +878,7 @@ export function RosterPage({
       <ConfirmDialog
         open={Boolean(deletingChar)}
         title={`確定要刪除英雄 ${deletingChar?.id} ${deletingChar?.name || ''}？`}
-        description="這會從目前編輯草稿中移除該英雄及其武器、技能、天賦與草稿資料（按「儲存並發布」後才會正式寫入儲存庫）。"
+        description="這會從目前編輯草稿中移除該英雄的所有資料（按「儲存並發布」後才會正式寫入儲存庫）。"
         onCancel={() => setDeletingChar(null)}
         onConfirm={() => {
           if (deletingChar) onDeleteCharacter(deletingChar.id);

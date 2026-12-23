@@ -154,6 +154,8 @@ export interface FactionRecord {
   namingRule: string;
   /** 勢力標語／代表台詞，顯示在勢力卡片最下方 */
   motto?: string;
+  /** 局內勢力羈絆：同勢力英雄湊滿 2／4／6／8 位的效果 */
+  bond?: BondEffects;
   /** 勢力頁：介紹長文（以空行分段） */
   lore?: string;
   /** 勢力頁：勢力故事長文（以空行分段） */
@@ -315,6 +317,38 @@ export interface CharacterRecord {
   talents: TalentRecord[];
   upgrades: UpgradeRecord[];
   drafts: DraftRecord[];
+  /** 局內英雄卡：升到 1～3 星的效果 */
+  starEffects?: StarEffects;
+}
+
+export type StarKey = 's1' | 's2' | 's3';
+export type StarEffects = Partial<Record<StarKey, string>>;
+export const STAR_LEVELS: readonly { key: StarKey; level: number }[] = [
+  { key: 's1', level: 1 },
+  { key: 's2', level: 2 },
+  { key: 's3', level: 3 },
+];
+
+/** 羈絆門檻：b2 ＝ 湊滿 2 位不同英雄 */
+export type BondKey = 'b2' | 'b3' | 'b4' | 'b5' | 'b6' | 'b8';
+export type BondEffects = Partial<Record<BondKey, string>>;
+export const FACTION_BOND_TIERS: readonly { key: BondKey; count: number }[] = [
+  { key: 'b2', count: 2 },
+  { key: 'b4', count: 4 },
+  { key: 'b6', count: 6 },
+  { key: 'b8', count: 8 },
+];
+export const CLASS_BOND_TIERS: readonly { key: BondKey; count: number }[] = [
+  { key: 'b2', count: 2 },
+  { key: 'b3', count: 3 },
+  { key: 'b4', count: 4 },
+  { key: 'b5', count: 5 },
+];
+
+/** 拿掉沒寫的階段；全部空白就不存 */
+export function cleanTiers<K extends string>(tiers: Partial<Record<K, string>> | undefined): Partial<Record<K, string>> | undefined {
+  const kept = Object.entries<string | undefined>(tiers ?? {}).flatMap(([k, v]) => (v?.trim() ? [[k, v.trim()]] : []));
+  return kept.length ? (Object.fromEntries(kept) as Partial<Record<K, string>>) : undefined;
 }
 
 export function getEffectiveVisualSlots(c: CharacterRecord): Record<VisualSlotKey, string> {
@@ -504,6 +538,8 @@ export interface ClassRecord {
   skills?: ClassSkill[];
   /** 此職業專屬的三路交叉天賦樹 */
   talentTree?: TalentTreeDef;
+  /** 局內職業羈絆：同職業英雄湊滿 2／3／4／5 位的效果 */
+  bond?: BondEffects;
 }
 
 /** 天賦樹／勢力星盤的節點類型 */

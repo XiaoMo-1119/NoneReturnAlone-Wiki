@@ -27,7 +27,7 @@ import {
   type GitHubConfig,
   type PendingBinaryUpload,
 } from './lib/storage';
-import type { CharacterRecord, DesignDatabase, FactionRecord, GuidelineEntry } from './types/schema';
+import type { CharacterRecord, ClassRecord, DesignDatabase, FactionRecord, GuidelineEntry } from './types/schema';
 import { AuthSettingsModal } from './components/AuthSettingsModal';
 import { RosterPage } from './components/RosterPage';
 import { CharacterDetailPage } from './components/CharacterDetailPage';
@@ -40,6 +40,7 @@ import { HomePage } from './components/HomePage';
 import { CommandPalette } from './components/CommandPalette';
 import { BrandMark } from './components/ui';
 import { ConflictModal } from './components/ConflictModal';
+import { buildBonds } from './components/Bonds';
 import { ClassesPage } from './components/ClassesPage';
 import { EnemiesPage } from './components/EnemiesPage';
 import { WeaponsPage } from './components/WeaponsPage';
@@ -372,6 +373,15 @@ export default function App() {
     setDb((prev) => (prev ? { ...prev, factions: nextFactions } : prev));
   };
 
+  const updateClass = (rec: ClassRecord) => {
+    setDb((prev) => {
+      if (!prev) return prev;
+      const list = prev.classes || [];
+      const exists = list.some((c) => c.id === rec.id);
+      return { ...prev, classes: exists ? list.map((c) => (c.id === rec.id ? rec : c)) : [...list, rec] };
+    });
+  };
+
   const updatePolicy = (policy: string) => {
     setDb((prev) => (prev ? { ...prev, meta: { ...prev.meta, aiReadingPolicy: policy } } : prev));
   };
@@ -397,6 +407,16 @@ export default function App() {
   const heroIndex = activeCharacter ? heroSequence.findIndex((c) => c.id === activeCharacter.id) : -1;
   const prevHero = heroIndex > 0 ? heroSequence[heroIndex - 1] : null;
   const nextHero = heroIndex >= 0 ? heroSequence[heroIndex + 1] ?? null : null;
+
+  const bonds = db
+    ? buildBonds(
+        db.factions,
+        db.classes || [],
+        db.heroes,
+        (f) => updateFactions(db.factions.map((x) => (x.id === f.id ? f : x))),
+        updateClass
+      )
+    : [];
 
   const canEdit = localAvailable || Boolean(ghConfig.token);
 
@@ -641,6 +661,7 @@ export default function App() {
           <RosterPage
             characters={db.heroes}
             factions={db.factions}
+            bonds={bonds}
             isEditorMode={isEditorMode}
             initialFactionFilter={pageRoute.faction || 'ALL'}
             pendingUploads={pendingUploads}
@@ -664,14 +685,7 @@ export default function App() {
             onOpenWeapons={() => navigate('#/weapons')}
             onQueueUpload={queueUpload}
             isEditorMode={isEditorMode}
-            onUpdateClass={(rec) =>
-              setDb((prev) => {
-                if (!prev) return prev;
-                const list = prev.classes || [];
-                const exists = list.some((c) => c.id === rec.id);
-                return { ...prev, classes: exists ? list.map((c) => (c.id === rec.id ? rec : c)) : [...list, rec] };
-              })
-            }
+            onUpdateClass={updateClass}
             selected={pageRoute.cls}
             onSelect={(c) => {
               window.history.replaceState(null, '', `#/classes/${c}`);
@@ -893,6 +907,7 @@ export default function App() {
               key={activeCharacter.id}
               character={activeCharacter}
               factions={db.factions}
+              bonds={bonds}
               changelogs={db.changelogs}
               showAiTools={canEdit}
               isEditorMode={isEditorMode}
