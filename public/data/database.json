@@ -3504,7 +3504,8 @@
           "tags": [
             "範圍"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "60"
         },
         {
           "id": "skill-mxzm5rjns8r9",
@@ -3553,7 +3554,52 @@
         "mobility": "D",
         "control": "A",
         "support": "B"
-      }
+      },
+      "ultimates": [
+        {
+          "id": "ult-guardian-left",
+          "name": "不屈反震",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "280",
+          "impact": 3,
+          "tags": [
+            "範圍",
+            "強化"
+          ],
+          "lane": "left",
+          "description": "立刻疊滿 5 層堅毅並震出半徑 6 公尺的衝擊波，造成傷害並重踉蹌；接下來 8 秒內格擋不耗耐力，每次成功格擋會朝前方回敬一道 100% 攻擊力的衝擊波。"
+        },
+        {
+          "id": "ult-guardian-mid",
+          "name": "絕對壁壘",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "impact": 2,
+          "tags": [
+            "範圍",
+            "護盾／治療"
+          ],
+          "lane": "mid",
+          "description": "以自身為中心展開半徑 7 公尺、持續 8 秒的半球能量穹頂，阻擋一切敵方遠程彈道；展開瞬間震退並嘲諷圈內敵人，圈內友軍獲得 35% 額外減傷與持續耐力回復。"
+        },
+        {
+          "id": "ult-guardian-right",
+          "name": "決死號角",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "impact": 3,
+          "tags": [
+            "範圍",
+            "護盾／治療"
+          ],
+          "lane": "right",
+          "description": "震退周圍 8 公尺敵人，使連攜範圍內所有隊友獲得 5 秒霸體（免控免擊退）與 80 點臨時護盾；若連攜範圍內有倒地隊友，立刻將其免讀條拉起。"
+        }
+      ]
     },
     {
       "id": "Conqueror",
@@ -3589,7 +3635,8 @@
             "範圍",
             "位移"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "160"
         },
         {
           "id": "skill-mxzln6jm0izr",
@@ -3603,7 +3650,8 @@
             "強化"
           ],
           "impact": 2,
-          "lane": "left"
+          "lane": "left",
+          "damage": "80"
         },
         {
           "id": "skill-my065n18kb0n",
@@ -3613,7 +3661,8 @@
           "cooldown": "14",
           "description": "猛踏震裂前方 6 公尺扇形地面，造成傷害並引發超重踉蹌。",
           "impact": 3,
-          "lane": "right"
+          "lane": "right",
+          "damage": "220"
         },
         {
           "id": "skill-my069l5pgzvy",
@@ -3632,7 +3681,51 @@
         "mobility": "C",
         "control": "A",
         "support": "D"
-      }
+      },
+      "ultimates": [
+        {
+          "id": "ult-conqueror-left",
+          "name": "不死狂怒",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "impact": 2,
+          "tags": [
+            "強化"
+          ],
+          "lane": "left",
+          "description": "瞬間補滿 100 點戰意進入 8 秒狂戰形態：期間戰意不會流失、獲得霸體與 +30% 攻擊力，且生命最低鎖在 1 點不會倒地。"
+        },
+        {
+          "id": "ult-conqueror-mid",
+          "name": "隕星躍擊",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "360",
+          "impact": 3,
+          "tags": [
+            "位移",
+            "範圍"
+          ],
+          "lane": "mid",
+          "description": "朝準心位置（最遠 14 公尺）高躍重砸落地，引發半徑 7 公尺地震造成傷害、超重踉蹌並強制嘲諷範圍內所有敵人 6 秒。"
+        },
+        {
+          "id": "ult-conqueror-right",
+          "name": "破膽震嘯",
+          "icon": "",
+          "cost": "",
+          "charge": "90",
+          "damage": "180",
+          "impact": 3,
+          "tags": [
+            "範圍"
+          ],
+          "lane": "right",
+          "description": "朝周圍 10 公尺爆發怒吼造成傷害與超重踉蹌，使普通敵人驚慌逃竄 3 秒，精英與首領 8 秒內造成傷害 -25% 且受到傷害 +15%。"
+        }
+      ]
     },
     {
       "id": "Duelist",
@@ -3668,14 +3761,16 @@
             "icon": "",
             "cost": "1",
             "description": "突刺回原本突刺前的位置，穿過所有敵人並造成傷害。",
-            "impact": 2
+            "impact": 2,
+            "damage": "160"
           },
           "tags": [
             "範圍",
             "位移"
           ],
           "impact": 2,
-          "lane": "left"
+          "lane": "left",
+          "damage": "140"
         },
         {
           "id": "skill-mxytg0cgka8w",
@@ -3689,13 +3784,15 @@
             "icon": "",
             "cost": "1",
             "description": "化身殘影，反方向旋身橫掃前方圓形範圍 5 公尺並踉蹌擊倒敵人，耗時0.3秒，期間無法移動並無敵。",
-            "impact": 2
+            "impact": 2,
+            "damage": "180"
           },
           "tags": [
             "範圍"
           ],
           "impact": 1,
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "130"
         },
         {
           "id": "skill-my06c9upn9nx",
@@ -3703,25 +3800,27 @@
           "icon": "",
           "cost": "0",
           "cooldown": "12",
-          "description": "擺出 1.2 秒 招架架勢，期間無法移動，期間遭攻擊一次自動完美格擋並反擊武器重擊傷害 + 擊退敵人2公尺。",
+          "description": "擺出 1.2 秒招架架勢，期間無法移動，期間遭攻擊一次自動完美格擋並反擊（220% 攻擊力）+ 擊退敵人 2 公尺。",
           "impact": 3,
           "followUp": {
             "name": "追擊斬",
             "icon": "",
             "cost": "1",
-            "description": "瞬間突進目標身前，下次攻擊必定爆擊。",
-            "impact": 2
+            "description": "瞬間突進目標身前斬擊並造成傷害，下次攻擊必定爆擊。",
+            "impact": 2,
+            "damage": "120"
           },
           "tags": [
             "位移"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "220"
         },
         {
           "id": "skill-my0d11qvrbat",
           "name": "單挑死鬥",
           "icon": "",
-          "cost": "",
+          "cost": "0",
           "cooldown": "16",
           "description": "標記指定一名敵人嘲諷，強制攻擊自己，持續 8 秒，期間內自身所有攻擊對該敵人增加 20% 傷害。",
           "lane": "right",
@@ -3733,7 +3832,8 @@
             "icon": "",
             "cost": "1",
             "description": "回復滿閃避次數和耐力，並獲得 10% 生命偷取持續 5 秒。"
-          }
+          },
+          "impact": 0
         }
       ],
       "ratings": {
@@ -3742,7 +3842,51 @@
         "mobility": "A",
         "control": "C",
         "support": "F"
-      }
+      },
+      "ultimates": [
+        {
+          "id": "ult-duelist-left",
+          "name": "無雙心流",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "impact": 1,
+          "tags": [
+            "強化"
+          ],
+          "lane": "left",
+          "description": "瞬間補滿 5 層心流，接下來 8 秒內攻擊速度 +30%、武器閃避回充速度加倍，且期間施放職業小技能的心流派生完全不消耗心流。"
+        },
+        {
+          "id": "ult-duelist-mid",
+          "name": "絕影一閃",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "260",
+          "impact": 3,
+          "tags": [
+            "位移",
+            "範圍"
+          ],
+          "lane": "mid",
+          "description": "朝前方 12 公尺直線極速瞬斬（期間無敵），對路徑上所有敵人造成傷害；若路徑上僅命中 1 名敵人，傷害翻倍為 520% 攻擊力且必定爆擊。"
+        },
+        {
+          "id": "ult-duelist-right",
+          "name": "劍域斷流",
+          "icon": "",
+          "cost": "",
+          "charge": "90",
+          "damage": "80",
+          "impact": 2,
+          "tags": [
+            "範圍"
+          ],
+          "lane": "right",
+          "description": "以自身為中心展開半徑 6 公尺、持續 6 秒的劍氣領域：領域內自動斬毀所有飛入的敵方遠程投射物，敵人每次出招都會受到反制劍氣傷害並減速 30%。"
+        }
+      ]
     },
     {
       "id": "Predator",
@@ -3803,7 +3947,8 @@
           "tags": [
             "投射物"
           ],
-          "lane": "left"
+          "lane": "left",
+          "damage": "130"
         },
         {
           "id": "skill-my06kao4qsq0",
@@ -3817,7 +3962,8 @@
             "範圍",
             "位移"
           ],
-          "lane": "right"
+          "lane": "right",
+          "damage": "60"
         }
       ],
       "ratings": {
@@ -3826,7 +3972,49 @@
         "mobility": "S",
         "control": "D",
         "support": "F"
-      }
+      },
+      "ultimates": [
+        {
+          "id": "ult-predator-left",
+          "name": "血月狩獵",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "impact": 1,
+          "tags": [
+            "強化"
+          ],
+          "lane": "left",
+          "description": "進入 10 秒獵殺形態：立刻補滿 3 格獵印、移速 +25%，期間蓄力重擊消耗獵印後若造成擊殺，立即返還滿格 3 獵印並延長形態 2 秒（最多延長 2 次）。"
+        },
+        {
+          "id": "ult-predator-mid",
+          "name": "暗影絕殺",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "450",
+          "impact": 3,
+          "tags": [
+            "位移"
+          ],
+          "lane": "mid",
+          "description": "瞬移至準心 16 公尺內指定目標背後打出必爆背刺（目標生命低於 35% 時額外 +40% 斬殺傷害），命中後進入 1.5 秒隱身以便安全撤回連攜範圍。"
+        },
+        {
+          "id": "ult-predator-right",
+          "name": "永夜帷幕",
+          "icon": "",
+          "cost": "",
+          "charge": "90",
+          "impact": 1,
+          "tags": [
+            "範圍"
+          ],
+          "lane": "right",
+          "description": "在周圍放出半徑 10 公尺、持續 6 秒的大型暗影煙幕：幕內所有連攜友軍進入隱蔽狀態（敵人丟失瞄準與追擊目標，攻擊後各自顯形），幕內敵人移速 -35%。"
+        }
+      ]
     },
     {
       "id": "Deadeye",
@@ -3884,13 +4072,14 @@
           "icon": "",
           "cost": "0",
           "cooldown": "14",
-          "description": "投出手雷，1.8秒後爆炸，對半徑 4 公尺內造成傷害並使敵人燃燒和大幅緩速 3 秒",
+          "description": "投出手雷，1.8 秒後爆炸，對半徑 4 公尺內造成爆炸傷害，並使敵人燃燒（每秒 20% 攻擊力）和大幅緩速 3 秒。",
           "impact": 2,
           "tags": [
             "投射物",
             "強化"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "180"
         },
         {
           "id": "skill-my06u0ez0gfh",
@@ -3909,7 +4098,51 @@
         "mobility": "C",
         "control": "C",
         "support": "D"
-      }
+      },
+      "ultimates": [
+        {
+          "id": "ult-deadeye-left",
+          "name": "心眼連射",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "impact": 0,
+          "tags": [
+            "強化"
+          ],
+          "lane": "left",
+          "description": "持續 7 秒，武器不消耗彈藥、攻速與蓄力速度 +35%，且期間每一發遠程攻擊自動視為命中弱點。"
+        },
+        {
+          "id": "ult-deadeye-mid",
+          "name": "貫星狙擊",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "420",
+          "impact": 3,
+          "tags": [
+            "投射物"
+          ],
+          "lane": "mid",
+          "description": "短暫蓄力 0.8 秒後朝準心射出貫穿一切敵人與盾牌的超高速重擊（射程 40 公尺），造成高額傷害（命中弱點倍率照算）與超重踉蹌。"
+        },
+        {
+          "id": "ult-deadeye-right",
+          "name": "火力覆蓋",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "75",
+          "impact": 2,
+          "tags": [
+            "投射物",
+            "範圍"
+          ],
+          "lane": "right",
+          "description": "標定前方 25 公尺內半徑 7 公尺區域，持續 5 秒傾瀉密集火力覆蓋（每秒造成 75% 攻擊力傷害、持續輕踉蹌與 40% 緩速），封鎖敵軍推進路線。"
+        }
+      ]
     },
     {
       "id": "Arcanist",
@@ -3939,12 +4172,13 @@
           "icon": "",
           "cost": "15",
           "cooldown": "4",
-          "description": "朝準心連發 3 枚追蹤魔法小飛彈。",
+          "description": "朝準心連發 3 枚追蹤魔法小飛彈（每枚 50% 攻擊力，合計 150%）。",
           "impact": 1,
           "tags": [
             "投射物"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "150"
         },
         {
           "id": "skill-my06yz05c11f",
@@ -3957,7 +4191,8 @@
             "範圍"
           ],
           "impact": 2,
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "240"
         },
         {
           "id": "skill-my070afl2z4t",
@@ -3965,12 +4200,13 @@
           "icon": "",
           "cost": "30",
           "cooldown": "16",
-          "description": "在目標區域展開持續 4 秒 的法陣，，將普通敵人輕微聚向中心並持續緩速。",
+          "description": "在目標區域展開持續 4 秒的法陣，將普通敵人輕微聚向中心並持續緩速，每秒造成 30% 攻擊力傷害（合計 120%）。",
           "impact": 2,
           "tags": [
             "範圍"
           ],
-          "lane": "right"
+          "lane": "right",
+          "damage": "120"
         },
         {
           "id": "skill-my070ywev6nx",
@@ -3993,7 +4229,50 @@
         "mobility": "D",
         "control": "A",
         "support": "D"
-      }
+      },
+      "ultimates": [
+        {
+          "id": "ult-arcanist-left",
+          "name": "魔力超載",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "impact": 1,
+          "tags": [
+            "強化"
+          ],
+          "lane": "left",
+          "description": "立即回滿 100 點魔力，接下來 8 秒內魔力鎖定不消耗（全程吃滿奧術共鳴 +15% 增傷），且職業小技能冷卻縮短 50%。"
+        },
+        {
+          "id": "ult-arcanist-mid",
+          "name": "終焉星隕",
+          "icon": "",
+          "cost": "",
+          "charge": "120",
+          "damage": "520",
+          "impact": 3,
+          "tags": [
+            "範圍"
+          ],
+          "lane": "mid",
+          "description": "在準心 22 公尺內指定區域召下巨型能量隕石（1.2 秒明顯預兆後墜落），對半徑 8 公尺造成毀滅範圍傷害與超重踉蹌。"
+        },
+        {
+          "id": "ult-arcanist-right",
+          "name": "絕對禁域",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "180",
+          "impact": 3,
+          "tags": [
+            "範圍"
+          ],
+          "lane": "right",
+          "description": "在準心 18 公尺內展開半徑 7 公尺、持續 5 秒的禁制結界：將普通與特殊敵人完全凍結定身 3.5 秒（精英減速 60% 並打斷施法），結束時碎裂造成範圍傷害。"
+        }
+      ]
     },
     {
       "id": "Redeemer",
@@ -4068,10 +4347,26 @@
             "護盾／治療"
           ],
           "impact": 1,
-          "lane": "right"
+          "lane": "right",
+          "damage": "50"
         }
       ],
       "ultimates": [
+        {
+          "id": "ult-redeemer-left",
+          "name": "聖光審判",
+          "icon": "",
+          "cost": "",
+          "charge": "90",
+          "damage": "65",
+          "impact": 2,
+          "tags": [
+            "範圍",
+            "強化"
+          ],
+          "lane": "left",
+          "description": "立刻回滿 100 點恩惠，並在自身周圍展開半徑 6 公尺、持續 8 秒的聖炎光環：每秒對周圍敵人造成 65% 攻擊力傷害並為自己回復 10 點生命，期間自身攻擊力 +25%。"
+        },
         {
           "id": "skill-my0dd41l28xf",
           "name": "治癒聖火",
@@ -4079,7 +4374,27 @@
           "cost": "",
           "cooldown": "60",
           "description": "放置一團聖火，踉蹌一下半徑10內周圍敵軍，半徑10內所有友軍每秒回復 40 生命值並獲得 15%減傷，聖火持續8秒。",
-          "impact": 2
+          "impact": 2,
+          "lane": "mid",
+          "charge": "100",
+          "tags": [
+            "範圍",
+            "護盾／治療"
+          ]
+        },
+        {
+          "id": "ult-redeemer-right",
+          "name": "不滅聖域",
+          "icon": "",
+          "cost": "",
+          "charge": "120",
+          "impact": 2,
+          "tags": [
+            "範圍",
+            "護盾／治療"
+          ],
+          "lane": "right",
+          "description": "原地展開半徑 8 公尺、持續 6 秒的神聖領域：領域內所有友軍不會因致命傷害倒地（最低鎖在 1 血），且領域內的倒地隊友 2 秒後自動起身（免長按 F）。"
         }
       ],
       "ratings": {
@@ -4124,7 +4439,8 @@
             "範圍"
           ],
           "impact": 2,
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "60"
         },
         {
           "id": "skill-my03ypvemto2",
@@ -4139,7 +4455,8 @@
             "護盾／治療",
             "強化"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damage": "70"
         }
       ],
       "talentTree": {
@@ -4148,6 +4465,21 @@
         "nodes": []
       },
       "ultimates": [
+        {
+          "id": "ult-tactician-left",
+          "name": "精準砲擊",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "160",
+          "impact": 3,
+          "tags": [
+            "投射物",
+            "範圍"
+          ],
+          "lane": "left",
+          "description": "鎖定前方 25 公尺內指定區域（1 秒標記後），連續轟下 3 發高衝擊砲火（每發半徑 5 公尺、160% 攻擊力）；若範圍內有被戰術指揮標記的敵人，砲擊會自動微調追蹤該目標。"
+        },
         {
           "id": "skill-my0b1fwh70kc",
           "name": "軍團戰旗",
@@ -4162,6 +4494,20 @@
             "強化"
           ],
           "charge": "100"
+        },
+        {
+          "id": "ult-tactician-right",
+          "name": "全頻重整",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "impact": 0,
+          "tags": [
+            "範圍",
+            "強化"
+          ],
+          "lane": "right",
+          "description": "立即補滿自身 3 格先機，對連攜範圍（10 公尺）內所有友軍下達總攻號令：瞬間重置全隊的職業小技能冷卻與武器閃避次數，並使 20 公尺內所有敵人自動掛上 10 秒戰術指揮（全隊增傷 10%）。"
         }
       ],
       "ratings": {
