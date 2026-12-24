@@ -32,14 +32,13 @@ import {
 const TREE_LABELS: Record<TalentTreeLayout, { mode: string; budget: string }> = {
   classTree: { mode: '三線交叉職業天賦樹', budget: '天賦點上限' },
   starMap: { mode: '五象限勢力星盤', budget: '星槽上限' },
-  weaponTree: { mode: '橫向武器專精樹（由左往右）', budget: '專精上限' },
 };
 
-function renderTalentTreeLines(title: string, tree: TalentTreeDef | undefined, h = '##'): string[] {
+function renderTalentTreeLines(title: string, tree: TalentTreeDef | undefined): string[] {
   if (!tree || !tree.nodes || tree.nodes.length === 0) return [];
   const labels = TREE_LABELS[tree.layout];
   const lines = [
-    `${h} ${title}`,
+    `## ${title}`,
     `- **模式**：${labels.mode} ｜ **${labels.budget}**：${tree.budget} ｜ **節點數**：${tree.nodes.length}`,
     '',
     '| ID | 名稱 | 類型 | 分組 | 互斥 | 消耗 | 上限 | 前置 | 進度 | 效果 |',
@@ -314,7 +313,7 @@ export function renderWeaponsMarkdown(weapons: WeaponDef[], factions: FactionRec
       lines.push(`- **變體・${faction}｜${val(v.name)}** [${val(v.status)}]（沒列出的操作同基本版）：${changes.join(' ｜ ') || '—'}`);
     }
     if (w.notes) lines.push(`- **備註**：${w.notes}`);
-    lines.push('', ...renderTalentTreeLines(`${val(w.name)}・專精樹`, w.masteryTree, '###'));
+    lines.push('');
   }
   return lines.join('\n');
 }
@@ -382,7 +381,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     '## Core Data Endpoints',
     '- [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)',
     '- [完整結構化 JSON 資料庫](./data/database.json)',
-    ...(weaponsMd ? ['- [武器與專精樹](./weapons.md)'] : []),
+    ...(weaponsMd ? ['- [武器](./weapons.md)'] : []),
     ...(enemiesMd ? ['- [敵人](./enemies.md)'] : []),
     '',
     '## Factions',

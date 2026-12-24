@@ -52,7 +52,7 @@ export function CommandPalette({
     const pages: Item[] = [
       { key: 'p-home', group: '頁面', title: '首頁', subtitle: '手冊總覽', hash: '#/', icon: <Home className="size-4" />, haystack: '首頁 home' },
       { key: 'p-classes', group: '頁面', title: '職業', subtitle: '8 個職業與天賦樹', hash: '#/classes', icon: <Shield className="size-4" />, haystack: '職業 天賦樹 classes' },
-      { key: 'p-weapons', group: '頁面', title: '武器', subtitle: `${db.weapons?.length ?? 0} 把武器`, hash: '#/weapons', icon: <Swords className="size-4" />, haystack: '武器 專精樹 weapons' },
+      { key: 'p-weapons', group: '頁面', title: '武器', subtitle: `${db.weapons?.length ?? 0} 把武器`, hash: '#/weapons', icon: <Swords className="size-4" />, haystack: '武器 變體 weapons' },
       { key: 'p-starmap', group: '頁面', title: '星盤', subtitle: '全職業通用的勢力星盤', hash: '#/starmap', icon: <Compass className="size-4" />, haystack: '星盤 勢力 starmap' },
       { key: 'p-roster', group: '頁面', title: '英雄名冊', subtitle: `${db.heroes.length} 位英雄`, hash: '#/heroes', icon: <Users className="size-4" />, haystack: '英雄 名冊 roster' },
       { key: 'p-factions', group: '頁面', title: '勢力背景', subtitle: `${db.factions.length} 個勢力`, hash: '#/factions', icon: <Flag className="size-4" />, haystack: '勢力 factions' },

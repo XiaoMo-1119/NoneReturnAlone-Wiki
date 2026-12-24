@@ -596,8 +596,6 @@ export interface WeaponDef {
   images: string[];
   /** 各勢力的變體；沒有的代表尚未設計 */
   variants?: WeaponVariant[];
-  /** 橫向專精樹（由左往右點，滿級 10 級） */
-  masteryTree?: TalentTreeDef;
 }
 
 export function emptyWeaponDef(id: string): WeaponDef {
@@ -670,10 +668,7 @@ export type TalentNodeKind =
   | 'abilityMod'
   | 'keystone'
   | 'unlock'
-  | 'starSlot'
-  | 'mastery'
-  | 'affix'
-  | 'variant';
+  | 'starSlot';
 
 export const TALENT_NODE_KIND_META: Record<
   TalentNodeKind,
@@ -687,9 +682,6 @@ export const TALENT_NODE_KIND_META: Record<
   keystone: { label: '核心基石', short: '基石', defaultCost: 1, desc: '底層流派核心循環（同群組 3 選 1 互斥）' },
   unlock: { label: '永久解鎖', short: '解鎖', defaultCost: 0, desc: '不佔星槽的正向收藏（武器、外觀、重骰／排除／勢力信物）' },
   starSlot: { label: '星槽後勤', short: '星槽', defaultCost: 1, desc: '佔用有限星槽的遠征後勤與規則強化，出發前自由混搭' },
-  mastery: { label: '熟練', short: '熟練', defaultCost: 1, desc: '武器專精樹的起點與關卡，前後每條路線都會經過' },
-  affix: { label: '詞條', short: '詞條', defaultCost: 1, desc: '解鎖一個可裝配的詞條，改變打法、不加數值' },
-  variant: { label: '勢力變體', short: '變體', defaultCost: 1, desc: '解鎖該勢力的武器變體，另外需要在星盤點亮該勢力的變體權限' },
 };
 
 export interface TalentNodeDef {
@@ -720,8 +712,8 @@ export interface TalentNodeDef {
   preset?: boolean;
 }
 
-/** 職業樹由上往下、武器專精樹由左往右、星盤由中心往外 */
-export type TalentTreeLayout = 'classTree' | 'starMap' | 'weaponTree';
+/** 職業樹由上往下、星盤由中心往外 */
+export type TalentTreeLayout = 'classTree' | 'starMap';
 
 export interface TalentTreeDef {
   layout: TalentTreeLayout;
@@ -950,7 +942,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
         cost: 0,
         maxRank: 1,
         prereqIds: [`STAR-${sec.id}-U1`],
-        effect: `永久解鎖（不佔星槽）：所有武器都能使用${sec.name}變體（仍需武器專精達標）。`,
+        effect: `永久解鎖（不佔星槽）：遠征局內覺醒武器時，可以選擇${sec.name}變體。`,
         status: '靈感提案',
       },
       {
@@ -1002,97 +994,6 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
     layout: 'starMap',
     budget: 6,
     nodes,
-  };
-}
-
-/** 武器專精滿級；每級 1 點 */
-export const WEAPON_MASTERY_MAX = 10;
-
-/**
- * 產生橫向武器專精樹範本。一排只能選一個，十排剛好用完 10 點：
- * 基礎熟練 → 3 選 1 → 詞條 → 3 選 1 → 勢力變體 → 3 選 1 → 詞條 → 3 選 1 → 精通熟練 → 核心基石 2 選 1
- */
-export function createWeaponTreeTemplate(weaponId: string, factions: Pick<FactionRecord, 'id' | 'name' | 'sortOrder'>[]): TalentTreeDef {
-  const id = (s: string) => `${weaponId}-${s}`;
-  const n = (
-    suffix: string,
-    name: string,
-    kind: TalentNodeKind,
-    x: number,
-    y: number,
-    from: string[],
-    icon: string,
-    effect: string,
-    extra: Partial<TalentNodeDef> = {}
-  ): TalentNodeDef => ({
-    id: id(suffix),
-    name,
-    kind,
-    x,
-    y,
-    cost: 1,
-    maxRank: 1,
-    prereqIds: from.map(id),
-    effect,
-    icon: icon ? `glyph:${icon}` : undefined,
-    status: '靈感提案',
-    ...extra,
-  });
-  const sorted = [...factions].sort((a, b) => a.sortOrder - b.sortOrder).slice(0, 5);
-  const free = '（可自由修改）';
-
-  /** 一整排只能選一個；每個節點都接得到上一排的任何一個 */
-  type Option = [suffix: string, name: string, icon: string, effect: string, extra?: Partial<TalentNodeDef>];
-  const column = (group: string, kind: TalentNodeKind, x: number, gap: number, from: string[], options: Option[]) =>
-    options.map(([suffix, name, icon, effect, extra], i) =>
-      n(suffix, name, kind, x, 320 + (i - (options.length - 1) / 2) * gap, from, icon, effect, { exclusiveGroup: group, ...extra })
-    );
-  const ids = (prefix: string, count = 3) => Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`);
-
-  return {
-    layout: 'weaponTree',
-    budget: WEAPON_MASTERY_MAX,
-    nodes: [
-      n('S', '基礎熟練', 'mastery', 100, 320, [], 'sword', `專精樹的起點${free}`),
-      ...column('小節點 1', 'minor', 240, 140, ['S'], [
-        ['A1', '架勢', 'shield', `防守向小節點${free}`],
-        ['A2', '節奏', 'timer', `連段向小節點${free}`],
-        ['A3', '鋒芒', 'crosshair', `進攻向小節點${free}`],
-      ]),
-      ...column('詞條 1', 'affix', 390, 140, ids('A'), [
-        ['T1', '詞條 A', 'shieldcheck', '解鎖一個防守向詞條'],
-        ['T2', '詞條 B', 'zap', '解鎖一個連段向詞條'],
-        ['T3', '詞條 C', 'swords', '解鎖一個進攻向詞條'],
-      ]),
-      ...column('小節點 2', 'minor', 540, 140, ids('T'), [
-        ['B1', '沉穩', 'shield', `防守向小節點${free}`],
-        ['B2', '餘勁', 'timer', `連段向小節點${free}`],
-        ['B3', '追擊', 'crosshair', `進攻向小節點${free}`],
-      ]),
-      ...column('勢力變體', 'variant', 715, 130, ids('B'), sorted.map((f, i): Option =>
-        [`V${i + 1}`, f.name, '', `R：\nM4：\n（${f.name}變體，可自由修改）`, { group: f.id }]
-      )),
-      ...column('小節點 3', 'minor', 890, 140, ids('V', sorted.length), [
-        ['C1', '堅守', 'shield', `防守向小節點${free}`],
-        ['C2', '流轉', 'timer', `連段向小節點${free}`],
-        ['C3', '破勢', 'crosshair', `進攻向小節點${free}`],
-      ]),
-      ...column('詞條 2', 'affix', 1040, 140, ids('C'), [
-        ['T4', '詞條 D', 'flame', '解鎖一個進階詞條'],
-        ['T5', '詞條 E', 'orbit', '解鎖一個進階詞條'],
-        ['T6', '詞條 F', 'wind', '解鎖一個進階詞條'],
-      ]),
-      ...column('小節點 4', 'minor', 1190, 140, ['T4', 'T5', 'T6'], [
-        ['D1', '不屈', 'shield', `防守向小節點${free}`],
-        ['D2', '連貫', 'timer', `連段向小節點${free}`],
-        ['D3', '決意', 'crosshair', `進攻向小節點${free}`],
-      ]),
-      n('M', '精通熟練', 'mastery', 1335, 320, ids('D'), 'swords', `點亮後才能選核心基石${free}`),
-      ...column('keystone', 'keystone', 1490, 160, ['M'], [
-        ['K1', '基石 I', 'crown', '改變這把武器的核心打法'],
-        ['K2', '基石 II', 'gem', '改變這把武器的核心打法'],
-      ]),
-    ],
   };
 }
 

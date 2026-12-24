@@ -22,7 +22,6 @@ import {
   type TalentTreeLayout,
 } from '../../types/schema';
 import { Field, inputClass, resolveAssetUrl } from '../ui';
-import { variantEmblem } from './graph';
 import { GLYPH_PREFIX, glyphFor, NODE_GLYPHS } from './NodeGlyph';
 
 /** 會自動帶入互斥群組的類型 */
@@ -76,11 +75,8 @@ export function NodeEditor({
   }, [focusNameTick]);
 
   const isStarMap = layout === 'starMap';
-  /** 武器樹沒有左中右三線，只有勢力變體要選勢力 */
-  const showGroup = layout !== 'weaponTree' || node.kind === 'variant';
   const exclusiveChoices = Object.entries(EXCLUSIVE_LABEL).filter(([key]) => kinds.includes(key as TalentNodeKind));
   const Glyph = glyphFor(node.kind, node.icon);
-  const emblem = variantEmblem(node);
   const skillList = SKILL_NODE_LIST[node.kind];
   const skillChoices = (skillList && skillSource?.[skillList]) || [];
   /** 連到技能後，名稱、效果、圖示都在上方的技能區塊改 */
@@ -98,9 +94,7 @@ export function NodeEditor({
           className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-zinc-950 transition-colors hover:brightness-125"
           style={{ borderColor: `${color}88`, color }}
         >
-          {emblem ? (
-            <img src={emblem} alt="" className="size-3/4 object-contain" />
-          ) : Glyph ? (
+          {Glyph ? (
             <Glyph className="size-7" strokeWidth={1.7} />
           ) : (
             <img src={resolveAssetUrl(node.icon, pendingUploads)} alt="" className="size-full object-cover" />
@@ -239,8 +233,7 @@ export function NodeEditor({
         </div>
       </div>
 
-      <div className={cn('grid gap-2', showGroup ? 'grid-cols-3' : 'grid-cols-2')}>
-        {showGroup && (
+      <div className="grid grid-cols-3 gap-2">
         <Field label={layout === 'classTree' ? '路線' : '勢力'}>
           <select className={cn(inputClass, 'px-2')} value={node.group || ''} onChange={(e) => onPatch({ group: e.target.value })}>
             {groups.map((g) => (
@@ -250,7 +243,6 @@ export function NodeEditor({
             ))}
           </select>
         </Field>
-        )}
         <Field label={isStarMap ? '星槽' : '點數'}>
           <input
             type="number"
@@ -407,11 +399,11 @@ export function MultiNodeEditor({
 }
 
 /** 沒有選取節點時的操作說明 */
-export function EditCheatSheet({ layout }: { layout: TalentTreeLayout }) {
+export function EditCheatSheet() {
   const rows: Array<[string, string]> = [
     ['拖曳節點', '移動，靠近別人會自動對齊'],
     ['拖曳綠色 ＋', '拉線；放在空白處會長出新節點'],
-    ['點連線', layout === 'weaponTree' ? '先選節點，再點它的線移除' : '出現 ✕，按下就移除'],
+    ['點連線', '出現 ✕，按下就移除'],
     ['雙擊空白處', '新增節點'],
     ['雙擊節點', '改名'],
     ['Shift＋拖曳', '框選多個'],

@@ -108,9 +108,6 @@ const KIND_DEFAULT: Record<TalentNodeKind, string> = {
   keystone: 'gem',
   unlock: 'key',
   starSlot: 'star',
-  mastery: 'sword',
-  affix: 'sparkles',
-  variant: 'flag',
 };
 
 /** 節點使用的內建圖示；自訂圖片時回傳 null */
