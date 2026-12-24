@@ -3546,7 +3546,14 @@
           ],
           "lane": "right"
         }
-      ]
+      ],
+      "ratings": {
+        "damage": "D",
+        "survival": "S",
+        "mobility": "D",
+        "control": "A",
+        "support": "B"
+      }
     },
     {
       "id": "Conqueror",
@@ -3618,7 +3625,14 @@
           "impact": 0,
           "lane": "mid"
         }
-      ]
+      ],
+      "ratings": {
+        "damage": "B",
+        "survival": "A",
+        "mobility": "C",
+        "control": "S",
+        "support": "D"
+      }
     },
     {
       "id": "Duelist",
@@ -3721,7 +3735,14 @@
             "description": "回復滿閃避次數和耐力，並獲得 10% 生命偷取持續 5 秒。"
           }
         }
-      ]
+      ],
+      "ratings": {
+        "damage": "A",
+        "survival": "B",
+        "mobility": "A",
+        "control": "C",
+        "support": "F"
+      }
     },
     {
       "id": "Predator",
@@ -3798,7 +3819,14 @@
           ],
           "lane": "right"
         }
-      ]
+      ],
+      "ratings": {
+        "damage": "S",
+        "survival": "D",
+        "mobility": "S",
+        "control": "D",
+        "support": "F"
+      }
     },
     {
       "id": "Deadeye",
@@ -3874,7 +3902,14 @@
           "impact": 0,
           "lane": "right"
         }
-      ]
+      ],
+      "ratings": {
+        "damage": "A",
+        "survival": "D",
+        "mobility": "C",
+        "control": "C",
+        "support": "D"
+      }
     },
     {
       "id": "Arcanist",
@@ -3951,7 +3986,14 @@
           ],
           "lane": "left"
         }
-      ]
+      ],
+      "ratings": {
+        "damage": "S",
+        "survival": "E",
+        "mobility": "D",
+        "control": "A",
+        "support": "D"
+      }
     },
     {
       "id": "Redeemer",
@@ -4039,7 +4081,14 @@
           "description": "放置一團聖火，踉蹌一下半徑10內周圍敵軍，半徑10內所有友軍每秒回復 40 生命值並獲得 15%減傷，聖火持續8秒。",
           "impact": 2
         }
-      ]
+      ],
+      "ratings": {
+        "damage": "E",
+        "survival": "B",
+        "mobility": "D",
+        "control": "D",
+        "support": "S"
+      }
     },
     {
       "id": "Tactician",
@@ -4114,7 +4163,14 @@
           ],
           "charge": "100"
         }
-      ]
+      ],
+      "ratings": {
+        "damage": "D",
+        "survival": "C",
+        "mobility": "C",
+        "control": "B",
+        "support": "A"
+      }
     }
   ],
   "weapons": [
