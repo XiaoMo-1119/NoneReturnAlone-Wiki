@@ -4,8 +4,8 @@ import { CLASS_RATINGS, GRADES, GRADE_COLOR, type ClassRatings, type RatingKey }
 const CX = 150;
 const CY = 118;
 const R = 80;
-/** 由正上方順時針：傷害與生存在左右兩側對稱，控制在傷害下方、機動在生存下方 */
-const AXIS_ORDER: RatingKey[] = ['support', 'survival', 'mobility', 'control', 'damage'];
+/** 由正上方順時針：傷害、生存（右上）、輔助（右下）、控制（左下）、機動（左上） */
+const AXIS_ORDER: RatingKey[] = ['damage', 'survival', 'support', 'control', 'mobility'];
 const AXES = AXIS_ORDER.map((key, i) => {
   const a = -Math.PI / 2 + (i * 2 * Math.PI) / AXIS_ORDER.length;
   return { key, label: CLASS_RATINGS.find((r) => r.key === key)!.label, dx: Math.cos(a), dy: Math.sin(a) };
