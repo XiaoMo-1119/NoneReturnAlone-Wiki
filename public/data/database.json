@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-24T01:39:50.502Z",
+    "updatedAt": "2026-12-24T17:54:14.881Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -114,7 +114,7 @@
       "factionId": "MO",
       "classTitle": "守護聖騎",
       "status": "討論中",
-      "defaultWeapon": "密涅瓦神聖劍、盾",
+      "defaultWeapon": "霜誓劍盾",
       "gameplaySummary": "舉盾展開屏障，掩護身後隊友。",
       "gender": "Female",
       "sortOrder": 0,
@@ -128,7 +128,7 @@
         "outfitAndColors": "銀白鎧甲鑲淡金邊，肩甲如層疊的羽片，領口綴冰藍八芒星。白披風有淺藍梟徽。",
         "personality": "沉著寡言，認得每位隊友的腳步聲，撤離時總是最後一個走。自己受了傷，卻只肯說「還能握劍」。",
         "backgroundAndRelations": "曾在北境雪道護送旅人。她敲盾兩下，阿瑞斯便上前換防。回營時，她戴上赫斯提亞烘暖的手套，接過她手裡的燈。",
-        "quote": "「我不會拋下任何人。」",
+        "quote": "「站到我身後。剩下的，交給我。」",
         "sourceAndTodo": "修會合照左起第 3 位。外觀依原設，穿甲靴自鞋底量至髮頂為 180 cm。背景、互動與台詞為草案。"
       },
       "stats": {
@@ -389,7 +389,7 @@
       "factionId": "MO",
       "classTitle": "先鋒",
       "status": "討論中",
-      "defaultWeapon": "聖廷矛、盾",
+      "defaultWeapon": "聖廷矛盾",
       "gameplaySummary": "",
       "gender": "Male",
       "sortOrder": 1,
@@ -1743,7 +1743,7 @@
         "outfitAndColors": "素白交領劍袍，領口滾深青邊，肩袖繡有淡雅青藍水墨山巒紋，腰佩無飾長劍。",
         "personality": "外表清冷疏離，骨子裡卻藏著一股看不慣欺壓弱小的俠氣。行事磊落、從不仗勢欺人，哪怕落入下風也不願使半點陰招。",
         "backgroundAndRelations": "原是潛龍島名門世家的嫡傳少主，厭倦族中只顧自保、對島外亂象袖手旁觀的規矩，乾脆棄了家主之位佩劍闖蕩江湖。出門後才發現，昔日總替家族在暗處辦髒活的影樓刺客夜無聲，竟也悄悄脫離了暗樁——兩人理念天差地別，卻總在同一條不平路上撞個正著。",
-        "quote": "「家規管得了山門，管不了我手裡的劍。」",
+        "quote": "「劍快不快，得看對手有沒有機會看見。」",
         "sourceAndTodo": "依立繪推測補齊外觀，年齡、身高與背景台詞為草案。"
       },
       "stats": {
@@ -4344,6 +4344,40 @@
       "classes": [
         "Deadeye",
         "Tactician"
+      ],
+      "summary": "",
+      "primaryTap": "",
+      "primaryHold": "",
+      "secondaryAction": "",
+      "weaponMechanism": "",
+      "weaponSkill": "",
+      "notes": "",
+      "images": []
+    },
+    {
+      "id": "W012",
+      "name": "巨劍",
+      "status": "靈感提案",
+      "classes": [
+        "Conqueror",
+        "Guardian"
+      ],
+      "summary": "",
+      "primaryTap": "",
+      "primaryHold": "",
+      "secondaryAction": "",
+      "weaponMechanism": "",
+      "weaponSkill": "",
+      "notes": "",
+      "images": []
+    },
+    {
+      "id": "W013",
+      "name": "太刀",
+      "status": "靈感提案",
+      "classes": [
+        "Duelist",
+        "Predator"
       ],
       "summary": "",
       "primaryTap": "",
