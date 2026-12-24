@@ -1,12 +1,14 @@
 import { cn } from '../lib/cn';
-import { CLASS_RATINGS, GRADES, GRADE_COLOR, type ClassRatings } from '../types/schema';
+import { CLASS_RATINGS, GRADES, GRADE_COLOR, type ClassRatings, type RatingKey } from '../types/schema';
 
 const CX = 150;
 const CY = 118;
 const R = 80;
-const AXES = CLASS_RATINGS.map((r, i) => {
-  const a = -Math.PI / 2 + (i * 2 * Math.PI) / CLASS_RATINGS.length;
-  return { ...r, dx: Math.cos(a), dy: Math.sin(a) };
+/** 由正上方順時針：傷害與生存在左右兩側對稱，控制在傷害下方、機動在生存下方 */
+const AXIS_ORDER: RatingKey[] = ['support', 'survival', 'mobility', 'control', 'damage'];
+const AXES = AXIS_ORDER.map((key, i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / AXIS_ORDER.length;
+  return { key, label: CLASS_RATINGS.find((r) => r.key === key)!.label, dx: Math.cos(a), dy: Math.sin(a) };
 });
 const ring = (radii: number[]) => AXES.map((a, i) => `${(CX + a.dx * radii[i]).toFixed(1)},${(CY + a.dy * radii[i]).toFixed(1)}`).join(' ');
 

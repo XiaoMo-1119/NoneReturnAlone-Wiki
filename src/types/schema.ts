@@ -630,7 +630,7 @@ export const GRADE_COLOR: Record<Grade, string> = {
   F: '#64748b',
 };
 
-/** 雷達圖的五項，由正上方順時針排列 */
+/** 雷達圖的五項；圖上的位置由 ClassRadar 決定 */
 export const CLASS_RATINGS = [
   { key: 'damage', label: '傷害' },
   { key: 'survival', label: '生存' },
@@ -638,7 +638,8 @@ export const CLASS_RATINGS = [
   { key: 'control', label: '控制' },
   { key: 'support', label: '輔助' },
 ] as const;
-export type ClassRatings = Partial<Record<(typeof CLASS_RATINGS)[number]['key'], Grade>>;
+export type RatingKey = (typeof CLASS_RATINGS)[number]['key'];
+export type ClassRatings = Partial<Record<RatingKey, Grade>>;
 
 /** 一個職業的設定 */
 export interface ClassRecord {
