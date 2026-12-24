@@ -2,7 +2,9 @@ import {
   CLASS_META,
   CLASS_OPTIONS,
   ENEMY_RANGE_META,
+  formatBoost,
   IMPACT_META,
+  LANE_LABELS,
   ENEMY_TIER_META,
   formatGenderBilingual,
   getClassLabel,
@@ -15,6 +17,8 @@ import {
   type EnemyDef,
   type ImpactLevel,
   type BondEffects,
+  type ClassRecord,
+  type ClassSkill,
   type FactionRecord,
   type TalentTreeDef,
   type TalentTreeLayout,
@@ -156,6 +160,9 @@ export function renderCharacterMarkdown(
   }
 
   lines.push('## 星級效果（局內英雄卡）');
+  lines.push(
+    `- **屬性提升（1／2／3 星）**：${(c.statBoosts || []).map((b) => `${b.stat} ${[b.s1, b.s2, b.s3].map((v) => (v ? formatBoost(v) : '—')).join('／')}`).join('、') || '—'}`
+  );
   for (const [key, label] of [['s1', '1 星'], ['s2', '2 星'], ['s3', '3 星']] as const) {
     lines.push(`- **${label}**：${val(c.starEffects?.[key])}`);
   }
@@ -244,9 +251,36 @@ export function renderCharacterMarkdown(
   return lines.join('\n');
 }
 
-/** 操作後面附上的衝擊等級，沒填就不寫 */
-function impactNote(v: ImpactLevel | undefined): string {
-  return v === undefined ? '' : `（衝擊等級 ${v} ${IMPACT_META[v].label}）`;
+/** 傷害與衝擊等級，沒填的不寫 */
+function hitNotes(damage: string | undefined, impact: ImpactLevel | undefined): string[] {
+  return [
+    ...(damage ? [`傷害 ${damage}% 攻擊力`] : []),
+    ...(impact === undefined ? [] : [`衝擊等級 ${impact} ${IMPACT_META[impact].label}`]),
+  ];
+}
+function inputNote(damage: string | undefined, impact: ImpactLevel | undefined): string {
+  const notes = hitNotes(damage, impact);
+  return notes.length ? `（${notes.join('，')}）` : '';
+}
+
+/** 職業技能與終極技能一覽 */
+function classSkillLines(cls: ClassRecord): string[] {
+  const line = (title: string, k: ClassSkill) => {
+    const facts = [
+      title,
+      k.lane && LANE_LABELS[k.lane],
+      k.cost && `消耗 ${k.cost}`,
+      k.cooldown && `冷卻 ${k.cooldown} 秒`,
+      ...hitNotes(k.damage, k.impact),
+      k.tags?.length && `標籤 ${k.tags.join('、')}`,
+    ].filter(Boolean);
+    const f = k.followUp;
+    return [
+      `- **${val(k.name)}**（${facts.join('，')}）：${val(k.description).replace(/\n/g, ' ')}`,
+      ...(f ? [`  - **派生・${val(f.name)}**（${[f.cost && `消耗 ${f.cost}`, ...hitNotes(f.damage, f.impact)].filter(Boolean).join('，')}）：${val(f.description).replace(/\n/g, ' ')}`] : []),
+    ];
+  };
+  return [...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
 }
 
 /** 武器一覽（weapons.md，也收進 llms-full.txt） */
@@ -257,14 +291,16 @@ export function renderWeaponsMarkdown(weapons: WeaponDef[], factions: FactionRec
     lines.push(`## ${w.id}｜${val(w.name)} [${val(w.status)}]`, '');
     lines.push(`- **可用職業**：${(w.classes || []).map((c) => `${CLASS_META[c].zh} (${CLASS_META[c].en})`).join('、') || '—'}`);
     lines.push(`- **風格簡介**：${val(w.summary)}`);
-    lines.push(`- **主攻擊・連段（LMB）**：${val(w.primaryTap)}${impactNote(w.impact?.primaryTap)}`);
-    lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${impactNote(w.impact?.primaryHold)}`);
-    lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}${impactNote(w.impact?.secondaryAction)}`);
-    lines.push(`- **武器機制（R）**：${val(w.weaponMechanism)}${impactNote(w.impact?.weaponMechanism)}`);
-    lines.push(`- **武器技能（Mouse 4 / C）**：${val(w.weaponSkill)}${impactNote(w.impact?.weaponSkill)}`);
+    lines.push(`- **基礎攻擊力**：${val(w.attackPower)} ｜ **基礎閃避次數**：${val(w.dodgeCharges)}`);
+    lines.push(`- **主攻擊・連段（LMB）**：${val(w.primaryTap)}${inputNote(w.damage?.primaryTap, w.impact?.primaryTap)}`);
+    lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${inputNote(w.damage?.primaryHold, w.impact?.primaryHold)}`);
+    lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}${inputNote(w.damage?.secondaryAction, w.impact?.secondaryAction)}`);
+    lines.push(`- **武器機制（R）**：${val(w.weaponMechanism)}${inputNote(w.damage?.weaponMechanism, w.impact?.weaponMechanism)}`);
+    lines.push(`- **武器技能（Mouse 4 / C）**：${val(w.weaponSkill)}${inputNote(w.damage?.weaponSkill, w.impact?.weaponSkill)}`);
     for (const v of w.variants || []) {
       const input = (label: string, key: VariantInputKey) =>
-        (v[key] || v.impact?.[key] !== undefined) && `${label}：${v[key] || '同基本版'}${impactNote(v.impact?.[key])}`;
+        (v[key] || v.damage?.[key] || v.impact?.[key] !== undefined) &&
+        `${label}：${v[key] || '同基本版'}${inputNote(v.damage?.[key], v.impact?.[key])}`;
       const changes = [
         v.summary,
         input('RMB', 'secondaryAction'),
@@ -395,6 +431,15 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     for (const c of classBonds) {
       const m = CLASS_META[c.id];
       fullLines.push(`## ${m ? `${m.zh} (${m.en})` : c.id}`, '', ...bondLines(c.bond!), '');
+    }
+    fullLines.push('---', '');
+  }
+  const skillClasses = (db.classes || []).filter((c) => c.skills?.length || c.ultimates?.length);
+  if (skillClasses.length > 0) {
+    fullLines.push('# 職業技能與終極技能', '');
+    for (const c of skillClasses) {
+      const m = CLASS_META[c.id];
+      fullLines.push(`## ${m ? `${m.zh} (${m.en})` : c.id}`, '', ...classSkillLines(c), '');
     }
     fullLines.push('---', '');
   }

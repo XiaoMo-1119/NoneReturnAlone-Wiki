@@ -42,7 +42,7 @@ export function StatTile({
         )}
         {label}
       </div>
-      <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
+      <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 tabular-nums">
         <span
           className={cn(
             'font-bold',
@@ -54,7 +54,7 @@ export function StatTile({
           {value || '—'}
         </span>
         {value && unit && (
-          <span className="font-mono text-[0.6875rem] text-zinc-500" style={unitColor && num !== 0 ? { color: unitColor } : undefined}>
+          <span className="font-mono text-[0.6875rem] whitespace-nowrap text-zinc-500" style={unitColor && num !== 0 ? { color: unitColor } : undefined}>
             {unit}
           </span>
         )}

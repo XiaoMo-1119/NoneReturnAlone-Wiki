@@ -602,6 +602,9 @@ export function CharacterDetailPage({
             {/* Quick Counts Summary */}
             <div className="flex flex-wrap items-center gap-2 border-t border-white/5 pt-3 text-xs text-zinc-400 tabular-nums [&>span]:bg-zinc-950/60">
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
+                屬性提升 <strong className="text-zinc-100">{character.statBoosts?.length ?? 0} / 3</strong>
+              </span>
+              <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
                 星級效果 <strong className="text-zinc-100">{Object.keys(character.starEffects ?? {}).length} / 3</strong>
               </span>
               <span className="rounded-md bg-zinc-950 px-2.5 py-1 ring-1 ring-zinc-800">
@@ -620,7 +623,7 @@ export function CharacterDetailPage({
         id="sec-stars"
         hero={character}
         isEditorMode={isEditorMode}
-        onSave={(starEffects) => onUpdateCharacter({ ...character, starEffects })}
+        onSave={(patch) => onUpdateCharacter({ ...character, ...patch })}
       />
       <SectionBlock id="sec-bonds" icon={<Users className="size-4 text-sky-400" />} title="羈絆">
         <div className="space-y-3">

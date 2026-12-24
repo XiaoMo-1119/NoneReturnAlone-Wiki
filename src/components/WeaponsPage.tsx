@@ -1,8 +1,9 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Keyboard, Pencil, Plus, Swords, Trash2 } from 'lucide-react';
+import { Keyboard, Pencil, Plus, Sword, Swords, Trash2, Wind, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
+  ATTACK_COLOR,
   CLASS_META,
   CLASS_OPTIONS,
   createWeaponTreeTemplate,
@@ -27,8 +28,12 @@ import { FactionGlyph } from './FactionGlyph';
 import { TalentGraphCanvas } from './TalentGraphCanvas';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 import { SmoothImage } from './SmoothImage';
+import { DamageField } from './PercentInput';
+import { StatTile } from './StatTile';
 
 type ClassKey = Exclude<ClassType, ''>;
+
+const DODGE_COLOR = '#38bdf8';
 
 /** 武器層的四個操作（依設計文件的按鍵配置） */
 export const WEAPON_INPUTS: {
@@ -312,6 +317,10 @@ function WeaponCard({
         </div>
         {w.summary && <p className="mt-2 line-clamp-2 text-pretty text-sm text-zinc-300">{w.summary}</p>}
         <WeaponClassBadges classes={w.classes} />
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
+          <WeaponStat icon={Sword} label="攻擊力" value={w.attackPower} color={ATTACK_COLOR} />
+          <WeaponStat icon={Wind} label="閃避次數" value={w.dodgeCharges} color={DODGE_COLOR} />
+        </div>
         {Boolean(w.variants?.length) && (
           <div className="mt-2.5 flex items-center gap-1.5 text-xs text-zinc-500">
             變體
@@ -324,6 +333,20 @@ function WeaponCard({
         )}
       </div>
     </article>
+  );
+}
+
+/** 武器卡上的一項數值；沒填或 0 顯示為黯淡 */
+function WeaponStat({ icon: Icon, label, value, color }: { icon: LucideIcon; label: string; value?: string; color: string }) {
+  const filled = Boolean(value) && Number(value) !== 0;
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      <Icon className={cn('size-3.5', !filled && 'opacity-50')} style={{ color }} />
+      {label}
+      <span className={cn('font-mono text-sm font-bold tabular-nums', !filled && 'text-zinc-600')} style={filled ? { color } : undefined}>
+        {value || '—'}
+      </span>
+    </span>
   );
 }
 
@@ -417,6 +440,10 @@ function WeaponDetail({
               {summary || '尚無武器風格簡介'}
             </p>
             <WeaponClassBadges classes={w.classes} />
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <StatTile icon={Sword} color={ATTACK_COLOR} label="基礎攻擊力" value={w.attackPower} unit="" />
+              <StatTile icon={Wind} color={DODGE_COLOR} label="基礎閃避次數" value={w.dodgeCharges} unit="次" />
+            </div>
             {w.notes && (
               <p className="mt-4 text-pretty text-sm whitespace-pre-line text-zinc-400">
                 <span className="font-semibold text-zinc-500">備註　</span>
@@ -432,7 +459,7 @@ function WeaponDetail({
           </SectionTitle>
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
             {WEAPON_INPUTS.map((row) => {
-              const { text: val, impact, changed } = resolveWeaponInput(w, variant, row.key);
+              const { text: val, impact, damage, changed } = resolveWeaponInput(w, variant, row.key);
               return (
                 <div
                   key={row.key}
@@ -455,6 +482,18 @@ function WeaponDetail({
                   </dt>
                   <dd className={cn('mt-2 text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-300' : 'text-zinc-600')}>{val || '—'}</dd>
                   <dd className="mt-auto pt-3">
+                    <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
+                      <span className="text-zinc-500">傷害</span>
+                      {damage ? (
+                        <span className="font-semibold whitespace-nowrap" style={{ color: ATTACK_COLOR }}>
+                          <span className="mr-0.5 font-mono text-sm font-bold">{damage}</span>% 攻擊力
+                        </span>
+                      ) : (
+                        <span className="text-zinc-600">—</span>
+                      )}
+                    </span>
+                  </dd>
+                  <dd className="pt-2">
                     <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
                       <span className="text-zinc-500">衝擊等級</span>
                       {impact === undefined ? (
@@ -612,6 +651,25 @@ function WeaponEditor({
           />
         </Field>
 
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="基礎攻擊力">
+            <input
+              className={cn(inputClass, 'font-mono')}
+              value={draft.attackPower || ''}
+              onChange={(e) => onChange({ ...draft, attackPower: e.target.value })}
+              placeholder="例如：100"
+            />
+          </Field>
+          <Field label="基礎閃避次數">
+            <input
+              className={cn(inputClass, 'font-mono')}
+              value={draft.dodgeCharges || ''}
+              onChange={(e) => onChange({ ...draft, dodgeCharges: e.target.value })}
+              placeholder="例如：2"
+            />
+          </Field>
+        </div>
+
         {WEAPON_INPUTS.map((row) => (
           <div key={row.key} className="space-y-2.5 rounded-xl border border-zinc-800 bg-zinc-950/50 p-3">
             <Field label={`${row.label}（${row.keys.join(' / ')}）`} hint={row.hint}>
@@ -622,6 +680,15 @@ function WeaponEditor({
                 onChange={(e) => onChange({ ...draft, [row.key]: e.target.value })}
               />
             </Field>
+            <DamageField
+              value={draft.damage?.[row.key]}
+              onChange={(v) => {
+                const damage = { ...draft.damage };
+                if (v) damage[row.key] = v;
+                else delete damage[row.key];
+                onChange({ ...draft, damage });
+              }}
+            />
             <LevelPicker
               label="衝擊等級"
               metas={IMPACT_META}

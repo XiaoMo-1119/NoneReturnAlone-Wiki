@@ -19,7 +19,9 @@ import {
   DESIGN_STATUS_OPTIONS,
   GENDER_OPTIONS,
   CLASS_OPTIONS,
+  boostSummary,
   cleanTiers,
+  cleanStatBoosts,
   getEffectiveVisualSlots,
   normalizeGender,
   type CharacterRecord,
@@ -42,7 +44,7 @@ import { Silhouette } from './HomePage';
 import { FactionGlyph } from './FactionGlyph';
 import { BondRow, type Bond } from './Bonds';
 import { HeroFilters } from './HeroFilters';
-import { StarFields } from './HeroStars';
+import { BoostFields, StarFields } from './HeroStars';
 import { ClassBadge, ClassPicker } from './ClassIcon';
 import { StatusFilter } from './StatusFilter';
 import { SmoothImage } from './SmoothImage';
@@ -266,13 +268,14 @@ export function RosterPage({
 
   const handleModalSave = () => {
     if (!editingChar || idError) return;
+    const cards = { starEffects: cleanTiers(editingChar.starEffects), statBoosts: cleanStatBoosts(editingChar.statBoosts) };
     if (isCreating) {
-      const payload = { ...editingChar, id: targetId, starEffects: cleanTiers(editingChar.starEffects) };
+      const payload = { ...editingChar, id: targetId, ...cards };
       onAddCharacter(payload);
       setEditingChar(null);
       onSelectCharacter(payload.id);
     } else {
-      if (!onUpdateCharacter({ ...editingChar, starEffects: cleanTiers(editingChar.starEffects) })) return;
+      if (!onUpdateCharacter({ ...editingChar, ...cards })) return;
       setEditingChar(null);
     }
   };
@@ -590,6 +593,12 @@ export function RosterPage({
                     {char.classTitle || '未定稱號'}
                   </p>
                   <p
+                    className={cn('truncate text-[0.6875rem] font-medium', char.statBoosts?.length ? 'text-[#ff9166]' : 'text-zinc-600')}
+                    title={char.statBoosts?.map((b) => b.stat).join('・')}
+                  >
+                    {boostSummary(char.statBoosts) || '屬性尚未設計'}
+                  </p>
+                  <p
                     className={cn('line-clamp-2 min-h-[2lh] text-[0.6875rem] leading-normal', char.starEffects?.s1 ? 'text-zinc-300' : 'text-zinc-600')}
                     title={char.starEffects?.s1}
                   >
@@ -763,6 +772,8 @@ export function RosterPage({
                 />
               </div>
             </Field>
+
+            <BoostFields value={editingChar.statBoosts} onChange={(statBoosts) => setEditingChar({ ...editingChar, statBoosts })} />
 
             <StarFields value={editingChar.starEffects} onChange={(starEffects) => setEditingChar({ ...editingChar, starEffects })} />
 
