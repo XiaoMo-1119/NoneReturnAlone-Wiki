@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-24T17:54:14.881Z",
+    "updatedAt": "2026-12-24T18:31:49.584Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -4182,13 +4182,25 @@
         "Guardian"
       ],
       "summary": "",
-      "primaryTap": "",
-      "primaryHold": "",
+      "primaryTap": "左上往右下斜砍，再右上往左下斜砍。",
+      "primaryHold": "把盾擋在身前，抱持格檔狀態然後劍續力刺擊。",
       "secondaryAction": "",
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "22",
+      "dodgeCharges": "2",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "200",
+        "weaponSkill": "0"
+      },
+      "impact": {
+        "primaryHold": 2,
+        "primaryTap": 1,
+        "weaponSkill": 0
+      }
     },
     {
       "id": "W002",
