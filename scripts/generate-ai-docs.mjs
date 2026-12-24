@@ -135,6 +135,9 @@ function classSkillLines(cls) {
   return [`- **能力評級（S 最高、F 最低）**：${ratings}`, ...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
 }
 
+/** 武器技能：有名稱就放在描述前面 */
+const skillText = (name, text) => (name ? `【${name}】${text}` : text);
+
 /** 武器一覽（weapons.md，也收進 llms-full.txt） */
 function renderWeaponsMarkdown(weapons, factions) {
   if (weapons.length === 0) return '';
@@ -148,11 +151,11 @@ function renderWeaponsMarkdown(weapons, factions) {
     lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${inputNote(w.damage?.primaryHold, w.impact?.primaryHold)}`);
     lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}${inputNote(w.damage?.secondaryAction, w.impact?.secondaryAction)}`);
     lines.push(`- **武器機制（R）**：${val(w.weaponMechanism)}${inputNote(w.damage?.weaponMechanism, w.impact?.weaponMechanism)}`);
-    lines.push(`- **武器技能（Mouse 4 / C）**：${val(w.weaponSkill)}${inputNote(w.damage?.weaponSkill, w.impact?.weaponSkill)}`);
+    lines.push(`- **武器技能（Mouse 4 / C）**：${skillText(w.weaponSkillName, val(w.weaponSkill))}${inputNote(w.damage?.weaponSkill, w.impact?.weaponSkill)}`);
     for (const v of w.variants || []) {
       const input = (label, key) =>
-        (v[key] || v.damage?.[key] || v.impact?.[key] !== undefined) &&
-        `${label}：${v[key] || '同基本版'}${inputNote(v.damage?.[key], v.impact?.[key])}`;
+        (v[key] || (key === 'weaponSkill' && v.weaponSkillName) || v.damage?.[key] || v.impact?.[key] !== undefined) &&
+        `${label}：${skillText(key === 'weaponSkill' ? v.weaponSkillName : '', v[key] || '同基本版')}${inputNote(v.damage?.[key], v.impact?.[key])}`;
       const changes = [
         v.summary,
         input('RMB', 'secondaryAction'),

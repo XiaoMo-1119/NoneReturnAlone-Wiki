@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Swords } from 'lucide-react';
 import { cn } from '../lib/cn';
-import type { PendingBinaryUpload } from '../lib/storage';
+import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import {
   DESIGN_STATUS_OPTIONS,
   emptyWeaponVariant,
@@ -12,7 +12,7 @@ import {
   type WeaponDef,
   type WeaponVariant,
 } from '../types/schema';
-import { EditorFooter, ImageListField } from './DetailParts';
+import { EditorFooter, IconField, ImageListField } from './DetailParts';
 import { FactionGlyph } from './FactionGlyph';
 import { LevelPicker } from './ImpactLevel';
 import { DamageField } from './PercentInput';
@@ -23,6 +23,63 @@ const VARIANT_FIELDS: { key: VariantInputKey; label: string }[] = [
   { key: 'weaponMechanism', label: '武器機制（R）' },
   { key: 'weaponSkill', label: '武器技能（Mouse 4 / C）' },
 ];
+
+/** 編輯視窗裡的一個操作：標題在上，描述、傷害、衝擊等級各自一欄 */
+export function InputCard({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+  return (
+    <section className="space-y-2.5 rounded-xl border border-zinc-800 bg-zinc-950/50 p-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-b border-zinc-800/80 pb-2">
+        <h4 className="text-sm font-semibold text-zinc-100">{title}</h4>
+        {hint && <p className="text-[0.6875rem] text-zinc-500">{hint}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+type SkillIdentity = Pick<WeaponDef, 'weaponSkillName' | 'weaponSkillIcon'>;
+
+/** 武器技能獨有的圖示與名稱（基本版與變體共用） */
+export function SkillIdentityFields({
+  value,
+  slug,
+  namePlaceholder,
+  pendingUploads,
+  onQueueUpload,
+  onPatch,
+}: {
+  value: SkillIdentity;
+  /** 上傳檔名的開頭 */
+  slug: string;
+  namePlaceholder: string;
+  pendingUploads: Map<string, PendingBinaryUpload>;
+  onQueueUpload: (upload: PendingBinaryUpload) => void;
+  onPatch: (patch: SkillIdentity) => void;
+}) {
+  return (
+    <>
+      <IconField
+        label="技能圖示"
+        value={value.weaponSkillIcon || ''}
+        pendingUploads={pendingUploads}
+        onClear={() => onPatch({ weaponSkillIcon: '' })}
+        onFile={async (file) => {
+          const up = await prepareImageUpload(file, 'items', `${slug}-skill`);
+          onQueueUpload(up);
+          onPatch({ weaponSkillIcon: up.path });
+        }}
+      />
+      <Field label="技能名稱">
+        <input
+          className={inputClass}
+          value={value.weaponSkillName || ''}
+          placeholder={namePlaceholder}
+          onChange={(e) => onPatch({ weaponSkillName: e.target.value })}
+        />
+      </Field>
+    </>
+  );
+}
 
 /** 基本版與各勢力變體的分頁；還沒設計的變體變暗 */
 export function VariantTabs({
@@ -128,10 +185,20 @@ export function VariantEditor({
         {VARIANT_FIELDS.map(({ key, label }) => {
           const base = w.impact?.[key];
           return (
-            <div key={key} className="space-y-2.5 rounded-xl border border-zinc-800 bg-zinc-950/50 p-3">
-              <Field label={label}>
+            <InputCard key={key} title={label}>
+              {key === 'weaponSkill' && (
+                <SkillIdentityFields
+                  value={draft}
+                  slug={`${w.id || 'weapon'}-${faction.id}`}
+                  namePlaceholder={`同基本版：${w.weaponSkillName || '—'}`}
+                  pendingUploads={pendingUploads}
+                  onQueueUpload={onQueueUpload}
+                  onPatch={set}
+                />
+              )}
+              <Field label="描述">
                 <textarea
-                  rows={2}
+                  rows={3}
                   className={inputClass}
                   value={draft[key]}
                   placeholder={`同基本版：${w[key] || '—'}`}
@@ -161,7 +228,7 @@ export function VariantEditor({
                   set({ impact });
                 }}
               />
-            </div>
+            </InputCard>
           );
         })}
 

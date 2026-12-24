@@ -21,7 +21,7 @@ import { ClassBadge, ClassIcon } from './ClassIcon';
 import { DetailModal } from './DetailModal';
 import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, nextSerialId, SectionTitle } from './DetailParts';
 import { LevelPicker } from './ImpactLevel';
-import { VariantEditor, VariantTabs } from './WeaponVariants';
+import { InputCard, SkillIdentityFields, VariantEditor, VariantTabs } from './WeaponVariants';
 import { FactionGlyph } from './FactionGlyph';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 import { SmoothImage } from './SmoothImage';
@@ -455,7 +455,7 @@ function WeaponDetail({
           </SectionTitle>
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
             {WEAPON_INPUTS.map((row) => {
-              const { text: val, impact, damage, changed } = resolveWeaponInput(w, variant, row.key);
+              const { name: skillName, icon: skillIcon, text: val, impact, damage, changed } = resolveWeaponInput(w, variant, row.key);
               return (
                 <div
                   key={row.key}
@@ -476,6 +476,16 @@ function WeaponDetail({
                       ))}
                     </span>
                   </dt>
+                  {(skillName || skillIcon) && (
+                    <dd className="mt-2.5 flex items-center gap-2.5">
+                      {skillIcon && (
+                        <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950">
+                          <SmoothImage src={resolveAssetUrl(skillIcon, pendingUploads)} alt="" className="size-full object-contain" />
+                        </span>
+                      )}
+                      <span className={cn('min-w-0 text-sm font-semibold', skillName ? 'text-zinc-100' : 'text-zinc-600')}>{skillName || '未命名技能'}</span>
+                    </dd>
+                  )}
                   <dd className={cn('mt-2 text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-300' : 'text-zinc-600')}>{val || '—'}</dd>
                   <dd className="mt-auto pt-3">
                     <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
@@ -652,12 +662,23 @@ function WeaponEditor({
         </div>
 
         {WEAPON_INPUTS.map((row) => (
-          <div key={row.key} className="space-y-2.5 rounded-xl border border-zinc-800 bg-zinc-950/50 p-3">
-            <Field label={`${row.label}（${row.keys.join(' / ')}）`} hint={row.hint}>
+          <InputCard key={row.key} title={`${row.label}（${row.keys.join(' / ')}）`} hint={row.hint}>
+            {row.key === 'weaponSkill' && (
+              <SkillIdentityFields
+                value={draft}
+                slug={draft.id || 'weapon'}
+                namePlaceholder="這招的名字"
+                pendingUploads={pendingUploads}
+                onQueueUpload={onQueueUpload}
+                onPatch={(patch) => onChange({ ...draft, ...patch })}
+              />
+            )}
+            <Field label="描述">
               <textarea
-                rows={2}
+                rows={3}
                 className={inputClass}
                 value={draft[row.key]}
+                placeholder="按下去會做什麼、有什麼效果"
                 onChange={(e) => onChange({ ...draft, [row.key]: e.target.value })}
               />
             </Field>
@@ -681,7 +702,7 @@ function WeaponEditor({
                 onChange({ ...draft, impact });
               }}
             />
-          </div>
+          </InputCard>
         ))}
 
         <Field label="備註">
