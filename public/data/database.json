@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-24T01:09:30.803Z",
+    "updatedAt": "2026-12-24T01:39:50.502Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -3630,7 +3630,7 @@
         "damage": "B",
         "survival": "A",
         "mobility": "C",
-        "control": "S",
+        "control": "A",
         "support": "D"
       }
     },
@@ -4084,7 +4084,7 @@
       ],
       "ratings": {
         "damage": "E",
-        "survival": "B",
+        "survival": "D",
         "mobility": "D",
         "control": "D",
         "support": "S"
