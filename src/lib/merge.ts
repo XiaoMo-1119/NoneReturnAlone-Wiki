@@ -94,7 +94,6 @@ const FIELD_LABELS: Record<string, string> = {
   preset: 'LV1 預設點亮',
   talents: '局外天賦',
   talentTree: '天賦樹',
-  masteryTree: '專精樹',
   tier: '層級',
   range: '攻擊距離',
   threat: '仇恨倍率',

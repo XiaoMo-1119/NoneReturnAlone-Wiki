@@ -5,7 +5,7 @@
 ## Core Data Endpoints
 - [完整設計手冊 Markdown（一頁讀完）](./llms-full.txt)
 - [完整結構化 JSON 資料庫](./data/database.json)
-- [武器與專精樹](./weapons.md)
+- [武器](./weapons.md)
 
 ## Factions
 - [MO 密涅瓦修會 (Minerva Order)](./factions/MO.md): 「只要還有人尚未歸來，守望便不會結束。」

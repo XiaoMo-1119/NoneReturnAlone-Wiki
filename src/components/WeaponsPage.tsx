@@ -6,7 +6,6 @@ import {
   ATTACK_COLOR,
   CLASS_META,
   CLASS_OPTIONS,
-  createWeaponTreeTemplate,
   DESIGN_STATUS_OPTIONS,
   emptyWeaponDef,
   IMPACT_META,
@@ -21,11 +20,9 @@ import {
 import { ClassBadge, ClassIcon } from './ClassIcon';
 import { DetailModal } from './DetailModal';
 import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, nextSerialId, SectionTitle } from './DetailParts';
-import { buildStarSectors } from './talent/graph';
 import { LevelPicker } from './ImpactLevel';
 import { VariantEditor, VariantTabs } from './WeaponVariants';
 import { FactionGlyph } from './FactionGlyph';
-import { TalentGraphCanvas } from './TalentGraphCanvas';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 import { SmoothImage } from './SmoothImage';
 import { DamageField } from './PercentInput';
@@ -86,7 +83,7 @@ export function WeaponsPage({
       <PageHeader
         eyebrow="Weapons"
         title="武器"
-        description="每把武器有基本版與五個勢力變體，並有自己的專精樹。專精滿級 10 級，全職業共用。"
+        description="每把武器有基本版與五個勢力變體。帶基本版出發，遠征途中再覺醒成其中一個變體。"
         actions={
           isEditorMode && (
             <button
@@ -188,7 +185,7 @@ export function WeaponsPage({
   );
 }
 
-/** 武器卡片牆：武器頁與職業頁共用，點擊開啟完整內容與專精樹 */
+/** 武器卡片牆：武器頁與職業頁共用，點擊開啟完整內容 */
 export function WeaponGrid({
   weapons,
   factions,
@@ -362,7 +359,7 @@ function WeaponClassBadges({ classes }: { classes: WeaponDef['classes'] }) {
   );
 }
 
-/** 武器完整內容：基本資料、四個操作與專精樹 */
+/** 武器完整內容：基本資料、四個操作與勢力變體 */
 function WeaponDetail({
   weapon: w,
   factions,
@@ -388,7 +385,6 @@ function WeaponDetail({
   onNext?: () => void;
   onClose: () => void;
 }) {
-  const sectors = useMemo(() => buildStarSectors(factions), [factions]);
   const orderedFactions = useMemo(() => [...factions].sort((a, b) => a.sortOrder - b.sortOrder), [factions]);
   const [factionId, setFactionId] = useState('');
   const [editingVariant, setEditingVariant] = useState(false);
@@ -402,7 +398,7 @@ function WeaponDetail({
     <DetailModal
       label={`武器：${name}`}
       noun="把武器"
-      width="max-w-[92rem]"
+      width="max-w-[92rem] sm:h-auto sm:max-h-full sm:min-h-[min(39rem,100%)]"
       contentKey={w.id}
       onClose={onClose}
       onPrev={onPrev}
@@ -511,21 +507,6 @@ function WeaponDetail({
             })}
           </dl>
         </section>
-
-        <TalentGraphCanvas
-          key={w.id}
-          tree={w.masteryTree}
-          layout="weaponTree"
-          accentColor="#22d3ee"
-          title={`${name}專精樹`}
-          crestIcon={resolveAssetUrl(w.images[0], pendingUploads) || undefined}
-          isEditorMode={isEditorMode}
-          sectors={sectors}
-          pendingUploads={pendingUploads}
-          onQueueUpload={onQueueUpload}
-          onCreateTemplate={() => createWeaponTreeTemplate(w.id, factions)}
-          onChange={(masteryTree) => onUpdateWeapon({ ...w, masteryTree })}
-        />
 
         {editingVariant && faction && (
           <VariantEditor
