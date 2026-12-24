@@ -319,6 +319,8 @@ export interface CharacterRecord {
   drafts: DraftRecord[];
   /** 局內英雄卡：升到 1～3 星的效果 */
   starEffects?: StarEffects;
+  /** 局內英雄卡：1～3 種屬性百分比提升，隨星級成長 */
+  statBoosts?: StatBoost[];
   /** 命定武器：局內的高稀有卡，名稱就是 defaultWeapon */
   fatedWeapon?: FatedWeapon;
 }
@@ -347,6 +349,59 @@ export const STAR_LEVELS: readonly { key: StarKey; level: number }[] = [
   { key: 's2', level: 2 },
   { key: 's3', level: 3 },
 ];
+
+/** 英雄卡可以提升的屬性 */
+export const BOOST_STATS = [
+  '攻擊力',
+  '攻擊速度',
+  '爆擊率',
+  '爆擊傷害',
+  '冷卻縮減',
+  '充能效率',
+  '最大生命',
+  '護盾量',
+  '治療量',
+  '減傷',
+  '最大耐力',
+  '耐力恢復',
+] as const;
+export const MAX_STAT_BOOSTS = 3;
+
+/** 一種屬性提升：s1～s3 是該星級的總提升（%） */
+export interface StatBoost extends Partial<Record<StarKey, string>> {
+  id: string;
+  stat: string;
+}
+
+/** 還沒被其他列選走的第一個屬性，用來新增一列 */
+export function newStatBoost(current: StatBoost[]): StatBoost {
+  const used = new Set(current.map((b) => b.stat));
+  return { id: `boost-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, stat: BOOST_STATS.find((s) => !used.has(s)) ?? BOOST_STATS[0] };
+}
+
+/** 拿掉沒填的星級；只先決定屬性、還沒定數字的列也保留 */
+export function cleanStatBoosts(boosts: StatBoost[] | undefined): StatBoost[] | undefined {
+  if (!boosts?.length) return undefined;
+  return boosts.map(({ id, stat, ...tiers }) => ({ id, stat, ...cleanTiers<StarKey>(tiers) }));
+}
+
+const BOOST_SHORT: Record<string, string> = {
+  攻擊速度: '攻速',
+  爆擊傷害: '爆傷',
+  冷卻縮減: '冷卻',
+  最大生命: '生命',
+  最大耐力: '耐力',
+};
+
+/** 英雄卡上放不下完整名稱時用的短名 */
+export function boostSummary(boosts: StatBoost[] | undefined): string {
+  return (boosts ?? []).map((b) => BOOST_SHORT[b.stat] ?? b.stat).join('・');
+}
+
+/** 「8」顯示成「+8%」；填負數就照原樣 */
+export function formatBoost(v: string): string {
+  return `${/^[-+−]/.test(v) ? '' : '+'}${v}%`;
+}
 
 /** 羈絆門檻：b2 ＝ 湊滿 2 位不同英雄 */
 export type BondKey = 'b2' | 'b3' | 'b4' | 'b5' | 'b6' | 'b8';
@@ -461,6 +516,9 @@ export function staggerResult(impact: ImpactLevel, resist: ImpactLevel): keyof t
   return diff <= 0 ? 'none' : diff === 1 ? 'light' : 'heavy';
 }
 
+/** 攻擊力與傷害 % 共用的顏色 */
+export const ATTACK_COLOR = '#ff9166';
+
 export type WeaponInputKey = 'primaryTap' | 'primaryHold' | 'secondaryAction' | 'weaponMechanism' | 'weaponSkill';
 
 /** 變體可以改的操作；普攻連段與蓄力固定沿用基本版 */
@@ -479,6 +537,8 @@ export interface WeaponVariant {
   weaponSkill: string;
   /** 只填有改的操作 */
   impact?: Partial<Record<VariantInputKey, ImpactLevel>>;
+  /** 只填有改的操作（% 攻擊力） */
+  damage?: Partial<Record<VariantInputKey, string>>;
   images: string[];
 }
 
@@ -488,7 +548,7 @@ export function emptyWeaponVariant(factionId: string): WeaponVariant {
 
 /** 完全沒有內容的變體不需要存 */
 export function isVariantEmpty(v: WeaponVariant): boolean {
-  return ![v.name, v.summary, ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0;
+  return ![v.name, v.summary, ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0 && !cleanTiers(v.damage);
 }
 
 /** 一個操作實際生效的內容：變體有填就用變體的，否則沿用基本版 */
@@ -496,7 +556,13 @@ export function resolveWeaponInput(w: WeaponDef, variant: WeaponVariant | undefi
   const k = (VARIANT_INPUTS as readonly string[]).includes(key) ? (key as VariantInputKey) : undefined;
   const text = (k && variant?.[k]) || '';
   const impact = k && variant?.impact?.[k];
-  return { text: text || w[key], impact: impact ?? w.impact?.[key], changed: Boolean(text) || impact !== undefined };
+  const damage = (k && variant?.damage?.[k]) || '';
+  return {
+    text: text || w[key],
+    impact: impact ?? w.impact?.[key],
+    damage: damage || w.damage?.[key],
+    changed: Boolean(text) || Boolean(damage) || impact !== undefined,
+  };
 }
 
 /** 職業制武器：武器層的四個操作 */
@@ -508,6 +574,10 @@ export interface WeaponDef {
   classes: Exclude<ClassType, ''>[];
   /** 一句話描述武器風格 */
   summary: string;
+  /** 基礎攻擊力：角色的攻擊力由手上的武器決定，所有傷害 % 都以它為底 */
+  attackPower?: string;
+  /** 基礎閃避次數 */
+  dodgeCharges?: string;
   /** 主攻擊 LMB：輕點連段 */
   primaryTap: string;
   /** 主攻擊 LMB：按住蓄力 */
@@ -520,6 +590,8 @@ export interface WeaponDef {
   weaponSkill: string;
   /** 每個操作各自的衝擊等級；沒有填代表尚未設定 */
   impact?: Partial<Record<WeaponInputKey, ImpactLevel>>;
+  /** 每個操作的傷害（% 攻擊力）；沒有填代表沒有傷害或尚未設定 */
+  damage?: Partial<Record<WeaponInputKey, string>>;
   notes: string;
   images: string[];
   /** 各勢力的變體；沒有的代表尚未設計 */
@@ -1147,10 +1219,14 @@ export interface ClassSkill {
   name: string;
   icon: string;
   cost: string;
-  /** 冷卻時間（秒） */
+  /** 冷卻時間（秒）；終極技能不看冷卻，改看 charge */
   cooldown?: string;
+  /** 終極技能專用：所需充能（點），集滿才能施放 */
+  charge?: string;
   /** 衝擊等級；沒有填代表尚未設定 */
   impact?: ImpactLevel;
+  /** 傷害（% 攻擊力）；沒有填代表沒有傷害或尚未設定 */
+  damage?: string;
   /** 技能標籤：命定武器的改造效果依標籤套用 */
   tags?: SkillTag[];
   /** 放在天賦樹的哪一線；沒有填代表尚未決定 */
@@ -1166,6 +1242,8 @@ export interface SkillFollowUp {
   /** 消耗幾層職業核心 */
   cost: string;
   impact?: ImpactLevel;
+  /** 傷害（% 攻擊力） */
+  damage?: string;
   description: string;
 }
 

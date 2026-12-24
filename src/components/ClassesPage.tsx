@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, Crosshair, Droplet, Hammer, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Swords, Timer, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
+import { BookOpen, Crosshair, Droplet, Gauge, Hammer, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Sword, Swords, Timer, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
+  ATTACK_COLOR,
   CLASS_META,
   CLASS_OPTIONS,
   createClassTreeTemplate,
@@ -33,6 +34,7 @@ import { IconField } from './DetailParts';
 import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import { LevelPicker } from './ImpactLevel';
 import { LanePicker, LaneTag, TagList, TagPicker } from './SkillTags';
+import { DamageField } from './PercentInput';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
@@ -207,11 +209,16 @@ export function ClassesPage({
                   middle={
                     <>
                       {list === 'skills' && <StatTile compact icon={Droplet} label="技能消耗" value={k.cost} unit="" color={meta.color} />}
-                      <StatTile compact icon={Timer} label="冷卻時間" value={k.cooldown} unit="秒" color="#fafafa" />
+                      {list === 'skills' ? (
+                        <StatTile compact icon={Timer} label="冷卻時間" value={k.cooldown} unit="秒" color="#fafafa" />
+                      ) : (
+                        <StatTile compact icon={Gauge} label="所需充能" value={k.charge} unit="點" color={meta.color} />
+                      )}
+                      <DamageTile damage={k.damage} />
                       <ImpactTile impact={k.impact} />
                     </>
                   }
-                  tiles={list === 'skills' ? 3 : 2}
+                  tiles={list === 'skills' ? 4 : 3}
                   description={k.description}
                   descriptionLabel={k.followUp ? '第一次按下' : '效果'}
                   stretchIcon={Boolean(k.followUp)}
@@ -648,16 +655,25 @@ export function ClassesPage({
                     />
                   </Field>
                 )}
-                <Field label="冷卻時間（秒）">
+                <Field label={skillDraft.list === 'skills' ? '冷卻時間（秒）' : '所需充能（點）'}>
                   <input
                     className={cn(inputClass, 'font-mono')}
-                    value={skillDraft.skill.cooldown || ''}
-                    onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, cooldown: e.target.value } })}
-                    placeholder="例如：12"
+                    value={(skillDraft.list === 'skills' ? skillDraft.skill.cooldown : skillDraft.skill.charge) || ''}
+                    onChange={(e) =>
+                      setSkillDraft({
+                        ...skillDraft,
+                        skill: { ...skillDraft.skill, [skillDraft.list === 'skills' ? 'cooldown' : 'charge']: e.target.value },
+                      })
+                    }
+                    placeholder={skillDraft.list === 'skills' ? '例如：12' : '例如：100'}
                   />
                 </Field>
               </div>
             </div>
+            <DamageField
+              value={skillDraft.skill.damage}
+              onChange={(damage) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, damage } })}
+            />
             <LevelPicker
               label="衝擊等級"
               hint="能不能把敵人打到踉蹌"
@@ -709,6 +725,7 @@ export function ClassesPage({
                     />
                   </Field>
                 </div>
+                <DamageField value={draftFollowUp.damage} onChange={(damage) => setFollowUp({ damage })} />
                 <LevelPicker
                   label="衝擊等級"
                   hint="能不能把敵人打到踉蹌"
@@ -753,7 +770,7 @@ function AbilityRow({
   iconSrc,
   iconAlt,
   middle,
-  tiles = 3,
+  tiles = 4,
   description,
   descriptionLabel,
   stretchIcon = false,
@@ -762,7 +779,7 @@ function AbilityRow({
   iconAlt: string;
   middle?: React.ReactNode;
   /** 中間有幾格數值 */
-  tiles?: 2 | 3;
+  tiles?: 3 | 4;
   description: string;
   descriptionLabel: string;
   /** 圖示格撐滿整列高度，讓下方的派生虛線能直接接上 */
@@ -772,8 +789,10 @@ function AbilityRow({
     <div
       className={cn(
         'grid gap-3',
-        middle && tiles === 3 && 'grid-cols-3 sm:grid-cols-[6.5rem_1fr_1fr_1fr] lg:grid-cols-[6.5rem_7rem_7rem_7.5rem_1fr]',
-        middle && tiles === 2 && 'grid-cols-2 sm:grid-cols-[6.5rem_1fr_1fr] lg:grid-cols-[6.5rem_7rem_7.5rem_1fr]',
+        // 手機：第一排圖示＋效果，下面數值四格排 2×2、三格排一排
+        middle && 'max-sm:grid-cols-6',
+        middle && tiles === 4 && 'max-sm:[&>*]:col-span-3 sm:grid-cols-[6.5rem_1fr_1fr_1.35fr_1fr] lg:grid-cols-[6.5rem_7rem_7rem_8.5rem_7.5rem_1fr]',
+        middle && tiles === 3 && 'max-sm:[&>*]:col-span-2 sm:grid-cols-[6.5rem_1fr_1.35fr_1fr] lg:grid-cols-[6.5rem_7rem_8.5rem_7.5rem_1fr]',
         !middle && 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
       )}
     >
@@ -781,7 +800,7 @@ function AbilityRow({
         className={cn(
           'flex items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70',
           stretchIcon ? 'min-h-[6.5rem]' : 'aspect-square',
-          middle && 'max-sm:-order-2 sm:row-span-2 lg:row-span-1',
+          middle && 'max-sm:-order-2 max-sm:!col-span-2 sm:row-span-2 lg:row-span-1',
           middle && !stretchIcon && 'self-start'
         )}
       >
@@ -792,7 +811,7 @@ function AbilityRow({
         )}
       </div>
       {middle}
-      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'max-sm:-order-1 lg:col-span-1', middle && (tiles === 3 ? 'col-span-2 sm:col-span-3' : 'sm:col-span-2'))}>
+      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'max-sm:-order-1 max-sm:!col-span-4 lg:col-span-1', middle && (tiles === 4 ? 'sm:col-span-4' : 'sm:col-span-3'))}>
         <div className={cn('text-[0.6875rem] text-zinc-500', middle && 'flex min-h-6 items-center')}>{descriptionLabel}</div>
         <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
           {description || '—'}
@@ -800,6 +819,11 @@ function AbilityRow({
       </div>
     </div>
   );
+}
+
+/** 傷害：一律是攻擊力的百分比，沒有傷害的招式顯示為黯淡的「—」 */
+function DamageTile({ damage }: { damage: string | undefined }) {
+  return <StatTile compact icon={Sword} label="傷害" value={damage} unit="% 攻擊力" color={ATTACK_COLOR} />;
 }
 
 /** 衝擊等級：圖示、數字和名稱都用該等級的顏色 */
@@ -832,7 +856,7 @@ function FollowUpRow({
           </span>
         )}
       </div>
-      <div className="relative grid grid-cols-3 gap-3 lg:grid-cols-[7rem_7rem_7.5rem_1fr]">
+      <div className="relative grid grid-cols-2 gap-3 sm:grid-cols-[1fr_1fr_1.35fr_1fr] lg:grid-cols-[7rem_7rem_8.5rem_7.5rem_1fr]">
         {/* 2.75rem ＝ 上方間距 0.75 ＋ 名稱列 1.5 ＋ 名稱下距 0.5 */}
         <span
           aria-hidden="true"
@@ -847,8 +871,9 @@ function FollowUpRow({
           )}
         </div>
         <StatTile compact icon={Droplet} label="派生消耗" value={f.cost} unit={resourceName} color={color} />
+        <DamageTile damage={f.damage} />
         <ImpactTile impact={f.impact} />
-        <div className="col-span-3 rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5 lg:col-span-1">
+        <div className="col-span-2 rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5 sm:col-span-4 lg:col-span-1">
           <div className="flex min-h-6 items-center text-[0.6875rem] text-zinc-500">再按一次</div>
           <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', f.description ? 'text-zinc-100' : 'text-zinc-600')}>
             {f.description || '—'}

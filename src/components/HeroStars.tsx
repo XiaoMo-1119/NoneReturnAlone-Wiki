@@ -1,9 +1,22 @@
 import { useState } from 'react';
-import { Pencil, Star } from 'lucide-react';
+import { Pencil, Plus, Star, Trash2 } from 'lucide-react';
 import { cn } from '../lib/cn';
-import { cleanTiers, STAR_LEVELS, type CharacterRecord, type StarEffects } from '../types/schema';
+import {
+  ATTACK_COLOR,
+  BOOST_STATS,
+  cleanStatBoosts,
+  cleanTiers,
+  formatBoost,
+  MAX_STAT_BOOSTS,
+  newStatBoost,
+  STAR_LEVELS,
+  type CharacterRecord,
+  type StarEffects,
+  type StatBoost,
+} from '../types/schema';
 import { SectionBlock } from './CharacterDetailPage';
 import { EditorFooter } from './DetailParts';
+import { PercentInput } from './PercentInput';
 import { Field, inputClass, Modal } from './ui';
 
 const STAR_COLOR = '#facc15';
@@ -20,6 +33,63 @@ export function StarRow({ level, className = 'size-4' }: { level: number; classN
         />
       ))}
     </span>
+  );
+}
+
+/** 1～3 種屬性提升，每種各填三個星級的 %；英雄視窗與快速編輯共用 */
+export function BoostFields({ value = [], onChange }: { value?: StatBoost[]; onChange: (next: StatBoost[]) => void }) {
+  const set = (id: string, patch: Partial<StatBoost>) => onChange(value.map((b) => (b.id === id ? { ...b, ...patch } : b)));
+  return (
+    <div role="group" aria-label="屬性提升" className="space-y-2">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-xs font-medium text-zinc-300">屬性提升（1～3 種）</span>
+        <span className="text-[0.6875rem] text-zinc-500">填該星級的總提升，不是每星再加多少</span>
+      </div>
+      {value.map((b) => (
+        <div key={b.id} className="grid grid-cols-[1fr_1fr_1fr] gap-2 rounded-xl border border-zinc-800 bg-zinc-950/50 p-3 sm:grid-cols-[9rem_1fr_1fr_1fr_2.25rem]">
+          <select
+            aria-label="屬性"
+            className={cn(inputClass, 'max-sm:col-span-2')}
+            value={b.stat}
+            onChange={(e) => set(b.id, { stat: e.target.value })}
+          >
+            {!(BOOST_STATS as readonly string[]).includes(b.stat) && <option value={b.stat}>{b.stat}</option>}
+            {BOOST_STATS.map((s) => (
+              <option key={s} value={s} disabled={value.some((x) => x.id !== b.id && x.stat === s)}>
+                {s}
+              </option>
+            ))}
+          </select>
+          {STAR_LEVELS.map((s) => (
+            <PercentInput
+              key={s.key}
+              label={`${b.stat} ${s.level} 星`}
+              prefix={`${s.level} 星`}
+              value={b[s.key]}
+              onChange={(v) => set(b.id, { [s.key]: v })}
+            />
+          ))}
+          <button
+            type="button"
+            aria-label={`移除${b.stat}`}
+            onClick={() => onChange(value.filter((x) => x.id !== b.id))}
+            className="flex items-center justify-center rounded-lg text-zinc-500 hover:bg-rose-500/10 hover:text-rose-300 max-sm:col-start-3 max-sm:row-start-1"
+          >
+            <Trash2 className="size-4" />
+          </button>
+        </div>
+      ))}
+      {value.length < MAX_STAT_BOOSTS && (
+        <button
+          type="button"
+          onClick={() => onChange([...value, newStatBoost(value)])}
+          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-zinc-700 py-2 text-xs text-zinc-400 hover:border-sky-500/60 hover:text-sky-200"
+        >
+          <Plus className="size-3.5" />
+          新增屬性
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -41,7 +111,7 @@ export function StarFields({ value, onChange }: { value: StarEffects | undefined
   );
 }
 
-/** 英雄視窗：這張英雄卡升到 1～3 星各有什麼效果 */
+/** 英雄視窗：這張英雄卡升到 1～3 星各提升多少屬性、有什麼效果 */
 export function StarSection({
   id,
   hero,
@@ -51,9 +121,10 @@ export function StarSection({
   id: string;
   hero: CharacterRecord;
   isEditorMode: boolean;
-  onSave: (next: StarEffects | undefined) => boolean;
+  onSave: (patch: Pick<CharacterRecord, 'starEffects' | 'statBoosts'>) => boolean;
 }) {
-  const [draft, setDraft] = useState<StarEffects | null>(null);
+  const [draft, setDraft] = useState<{ effects: StarEffects; boosts: StatBoost[] } | null>(null);
+  const boosts = hero.statBoosts ?? [];
   return (
     <>
       <SectionBlock
@@ -64,7 +135,7 @@ export function StarSection({
           isEditorMode && (
             <button
               type="button"
-              onClick={() => setDraft({ ...hero.starEffects })}
+              onClick={() => setDraft({ effects: { ...hero.starEffects }, boosts: hero.statBoosts ?? [] })}
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60"
             >
               <Pencil className="size-3.5" />
@@ -82,7 +153,26 @@ export function StarSection({
                   <span className="text-sm font-semibold text-zinc-200">{s.level} 星</span>
                   <StarRow level={s.level} />
                 </div>
-                <p className={cn('mt-2.5 text-pretty text-sm leading-relaxed whitespace-pre-line', text ? 'text-zinc-100' : 'text-zinc-600')}>
+                <dl className="mt-3 space-y-1 border-b border-zinc-800/80 pb-3 text-sm">
+                  {boosts.map((b) => (
+                    <div key={b.id} className="flex items-baseline justify-between gap-2">
+                      <dt className="text-zinc-300">{b.stat}</dt>
+                      <dd
+                        className={cn('font-mono text-base font-bold tabular-nums', !b[s.key] && 'text-zinc-600')}
+                        style={b[s.key] ? { color: ATTACK_COLOR } : undefined}
+                      >
+                        {b[s.key] ? formatBoost(b[s.key]!) : '—'}
+                      </dd>
+                    </div>
+                  ))}
+                  {boosts.length === 0 && (
+                    <div className="flex items-baseline justify-between gap-2 text-zinc-600">
+                      <dt>屬性提升</dt>
+                      <dd className="text-base">—</dd>
+                    </div>
+                  )}
+                </dl>
+                <p className={cn('mt-3 text-pretty text-sm leading-relaxed whitespace-pre-line', text ? 'text-zinc-100' : 'text-zinc-600')}>
                   {text || '—'}
                 </p>
               </div>
@@ -101,12 +191,15 @@ export function StarSection({
               isNew={false}
               onCancel={() => setDraft(null)}
               onSave={() => {
-                if (onSave(cleanTiers(draft))) setDraft(null);
+                if (onSave({ starEffects: cleanTiers(draft.effects), statBoosts: cleanStatBoosts(draft.boosts) })) setDraft(null);
               }}
             />
           }
         >
-          <StarFields value={draft} onChange={setDraft} />
+          <div className="space-y-4">
+            <BoostFields value={draft.boosts} onChange={(boosts) => setDraft({ ...draft, boosts })} />
+            <StarFields value={draft.effects} onChange={(effects) => setDraft({ ...draft, effects })} />
+          </div>
         </Modal>
       )}
     </>

@@ -15,6 +15,7 @@ import {
 import { EditorFooter, ImageListField } from './DetailParts';
 import { FactionGlyph } from './FactionGlyph';
 import { LevelPicker } from './ImpactLevel';
+import { DamageField } from './PercentInput';
 import { Field, inputClass, Modal } from './ui';
 
 const VARIANT_FIELDS: { key: VariantInputKey; label: string }[] = [
@@ -137,6 +138,17 @@ export function VariantEditor({
                   onChange={(e) => set({ [key]: e.target.value })}
                 />
               </Field>
+              <DamageField
+                value={draft.damage?.[key]}
+                hint="留空會沿用基本版"
+                placeholder={`同基本版：${w.damage?.[key] || '—'}`}
+                onChange={(v) => {
+                  const damage = { ...draft.damage };
+                  if (v) damage[key] = v;
+                  else delete damage[key];
+                  set({ damage });
+                }}
+              />
               <LevelPicker
                 label="衝擊等級"
                 hint={base === undefined ? '同基本版：未設定' : `同基本版：${base} ${IMPACT_META[base].label}`}
