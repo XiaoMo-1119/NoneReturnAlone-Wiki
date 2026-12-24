@@ -4218,7 +4218,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "28",
+      "dodgeCharges": "3",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "210"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W003",
@@ -4234,7 +4244,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "24",
+      "dodgeCharges": "4",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "190"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W004",
@@ -4250,7 +4270,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "18",
+      "dodgeCharges": "5",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "180"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W005",
@@ -4266,7 +4296,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "30",
+      "dodgeCharges": "3",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "220"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W006",
@@ -4283,7 +4323,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "26",
+      "dodgeCharges": "3",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "200"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W007",
@@ -4299,7 +4349,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "20",
+      "dodgeCharges": "3",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "180"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W008",
@@ -4315,7 +4375,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "24",
+      "dodgeCharges": "4",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "200"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W009",
@@ -4332,7 +4402,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "25",
+      "dodgeCharges": "3",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "200"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W010",
@@ -4349,7 +4429,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "23",
+      "dodgeCharges": "4",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "190"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W011",
@@ -4366,7 +4456,17 @@
       "weaponMechanism": "",
       "weaponSkill": "",
       "notes": "",
-      "images": []
+      "images": [],
+      "attackPower": "42",
+      "dodgeCharges": "2",
+      "damage": {
+        "primaryTap": "100",
+        "primaryHold": "240"
+      },
+      "impact": {
+        "primaryTap": 2,
+        "primaryHold": 2
+      }
     },
     {
       "id": "W012",
