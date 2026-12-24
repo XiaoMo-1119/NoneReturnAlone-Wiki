@@ -35,6 +35,7 @@ import { prepareImageUpload, type PendingBinaryUpload } from '../lib/storage';
 import { LevelPicker } from './ImpactLevel';
 import { LanePicker, LaneTag, TagList, TagPicker } from './SkillTags';
 import { DamageField } from './PercentInput';
+import { ClassRadar, RatingFields } from './ClassRadar';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
@@ -302,13 +303,25 @@ export function ClassesPage({
           style={{ background: `linear-gradient(90deg, transparent, ${meta.color}, transparent)` }}
         />
 
-        <div className="relative flex flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:items-center sm:px-10 sm:py-10">
-          <ClassIcon cls={current} className="size-28 drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] sm:size-36" />
-          <div className="text-center sm:text-left">
+        <div className="relative flex flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:flex-wrap sm:px-10 sm:py-9 md:flex-nowrap">
+          <ClassIcon cls={current} className="size-28 shrink-0 drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] sm:size-36" />
+          <div className="min-w-0 text-center sm:flex-1 sm:basis-80 sm:text-left md:basis-0">
             <p className="font-display text-xs tracking-[0.35em] text-zinc-400 uppercase">{meta.en}</p>
-            <h1 className="mt-1 font-serif text-4xl font-bold tracking-wide sm:text-5xl" style={{ color: meta.color }}>
-              {meta.zh}
-            </h1>
+            <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
+              <h1 className="font-serif text-4xl font-bold tracking-wide sm:text-5xl" style={{ color: meta.color }}>
+                {meta.zh}
+              </h1>
+              {isEditorMode && (
+                <button
+                  type="button"
+                  onClick={() => setDraft({ ...rec, stats: { ...rec.stats }, passive: { ...passive } })}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60"
+                >
+                  <Pencil className="size-3.5" />
+                  編輯職業
+                </button>
+              )}
+            </div>
             <p
               className={cn(
                 'mt-3 max-w-xl text-pretty text-sm leading-relaxed whitespace-pre-line',
@@ -318,16 +331,7 @@ export function ClassesPage({
               {rec.summary || '職業定位與玩法簡介尚未填寫。'}
             </p>
           </div>
-          {isEditorMode && (
-            <button
-              type="button"
-              onClick={() => setDraft({ ...rec, stats: { ...rec.stats }, passive: { ...passive } })}
-              className="inline-flex items-center gap-1.5 self-center rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-sky-500/60 sm:absolute sm:top-6 sm:right-6"
-            >
-              <Pencil className="size-3.5" />
-              編輯職業
-            </button>
-          )}
+          <ClassRadar ratings={rec.ratings} color={meta.color} className="w-full max-w-72 shrink-0 sm:mx-auto md:mx-0 md:w-64 lg:w-80 lg:max-w-none" />
         </div>
 
         {/* 基礎數值 */}
@@ -480,6 +484,7 @@ export function ClassesPage({
                 onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
               />
             </Field>
+            <RatingFields value={draft.ratings} onChange={(ratings) => setDraft({ ...draft, ratings })} />
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {(
                 [
