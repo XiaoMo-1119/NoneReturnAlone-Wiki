@@ -534,7 +534,11 @@ export interface WeaponVariant {
   summary: string;
   secondaryAction: string;
   weaponMechanism: string;
+  /** 武器技能的描述 */
   weaponSkill: string;
+  weaponSkillName?: string;
+  /** 武器技能的圖示路徑 */
+  weaponSkillIcon?: string;
   /** 只填有改的操作 */
   impact?: Partial<Record<VariantInputKey, ImpactLevel>>;
   /** 只填有改的操作（% 攻擊力） */
@@ -548,7 +552,7 @@ export function emptyWeaponVariant(factionId: string): WeaponVariant {
 
 /** 完全沒有內容的變體不需要存 */
 export function isVariantEmpty(v: WeaponVariant): boolean {
-  return ![v.name, v.summary, ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0 && !cleanTiers(v.damage);
+  return ![v.name, v.summary, v.weaponSkillName ?? '', v.weaponSkillIcon ?? '', ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0 && !cleanTiers(v.damage);
 }
 
 /** 一個操作實際生效的內容：變體有填就用變體的，否則沿用基本版 */
@@ -557,11 +561,17 @@ export function resolveWeaponInput(w: WeaponDef, variant: WeaponVariant | undefi
   const text = (k && variant?.[k]) || '';
   const impact = k && variant?.impact?.[k];
   const damage = (k && variant?.damage?.[k]) || '';
+  /** 只有武器技能有自己的名稱與圖示 */
+  const isSkill = key === 'weaponSkill';
+  const name = (isSkill && variant?.weaponSkillName) || '';
+  const icon = (isSkill && variant?.weaponSkillIcon) || '';
   return {
+    name: name || (isSkill && w.weaponSkillName) || '',
+    icon: icon || (isSkill && w.weaponSkillIcon) || '',
     text: text || w[key],
     impact: impact ?? w.impact?.[key],
     damage: damage || w.damage?.[key],
-    changed: Boolean(text) || Boolean(damage) || impact !== undefined,
+    changed: Boolean(text) || Boolean(name) || Boolean(icon) || Boolean(damage) || impact !== undefined,
   };
 }
 
@@ -586,8 +596,11 @@ export interface WeaponDef {
   secondaryAction: string;
   /** 武器機制 R：換彈、切屏障、納刀…，可留空 */
   weaponMechanism: string;
-  /** 武器技能 Mouse4 / C */
+  /** 武器技能 Mouse4 / C 的描述 */
   weaponSkill: string;
+  weaponSkillName?: string;
+  /** 武器技能的圖示路徑 */
+  weaponSkillIcon?: string;
   /** 每個操作各自的衝擊等級；沒有填代表尚未設定 */
   impact?: Partial<Record<WeaponInputKey, ImpactLevel>>;
   /** 每個操作的傷害（% 攻擊力）；沒有填代表沒有傷害或尚未設定 */
