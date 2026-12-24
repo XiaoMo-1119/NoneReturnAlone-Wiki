@@ -357,7 +357,7 @@ export const BOOST_STATS = [
   '爆擊率',
   '爆擊傷害',
   '冷卻縮減',
-  '終極技能充能',
+  '充能效率',
   '最大生命',
   '護盾量',
   '治療量',
@@ -389,7 +389,6 @@ const BOOST_SHORT: Record<string, string> = {
   攻擊速度: '攻速',
   爆擊傷害: '爆傷',
   冷卻縮減: '冷卻',
-  終極技能充能: '大招充能',
   最大生命: '生命',
   最大耐力: '耐力',
 };
@@ -1220,8 +1219,10 @@ export interface ClassSkill {
   name: string;
   icon: string;
   cost: string;
-  /** 冷卻時間（秒） */
+  /** 冷卻時間（秒）；終極技能不看冷卻，改看 charge */
   cooldown?: string;
+  /** 終極技能專用：所需充能（點），集滿才能施放 */
+  charge?: string;
   /** 衝擊等級；沒有填代表尚未設定 */
   impact?: ImpactLevel;
   /** 傷害（% 攻擊力）；沒有填代表沒有傷害或尚未設定 */

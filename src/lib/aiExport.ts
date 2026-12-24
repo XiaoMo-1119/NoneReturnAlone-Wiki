@@ -270,7 +270,8 @@ function classSkillLines(cls: ClassRecord): string[] {
       title,
       k.lane && LANE_LABELS[k.lane],
       k.cost && `消耗 ${k.cost}`,
-      k.cooldown && `冷卻 ${k.cooldown} 秒`,
+      k.charge && `所需充能 ${k.charge} 點`,
+      title === '職業技能' && k.cooldown && `冷卻 ${k.cooldown} 秒`,
       ...hitNotes(k.damage, k.impact),
       k.tags?.length && `標籤 ${k.tags.join('、')}`,
     ].filter(Boolean);

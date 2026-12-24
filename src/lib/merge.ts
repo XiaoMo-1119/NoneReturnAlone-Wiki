@@ -54,6 +54,8 @@ const FIELD_LABELS: Record<string, string> = {
   weaponMechanism: '武器機制',
   weaponSkill: '武器技能',
   impact: '衝擊等級',
+  cooldown: '冷卻時間',
+  charge: '所需充能',
   attackPower: '基礎攻擊力',
   dodgeCharges: '基礎閃避次數',
   statBoosts: '屬性提升',

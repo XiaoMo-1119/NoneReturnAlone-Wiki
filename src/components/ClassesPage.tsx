@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, Crosshair, Droplet, Hammer, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Sword, Swords, Timer, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
+import { BookOpen, Crosshair, Droplet, Gauge, Hammer, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Sword, Swords, Timer, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
   ATTACK_COLOR,
@@ -209,7 +209,11 @@ export function ClassesPage({
                   middle={
                     <>
                       {list === 'skills' && <StatTile compact icon={Droplet} label="技能消耗" value={k.cost} unit="" color={meta.color} />}
-                      <StatTile compact icon={Timer} label="冷卻時間" value={k.cooldown} unit="秒" color="#fafafa" />
+                      {list === 'skills' ? (
+                        <StatTile compact icon={Timer} label="冷卻時間" value={k.cooldown} unit="秒" color="#fafafa" />
+                      ) : (
+                        <StatTile compact icon={Gauge} label="所需充能" value={k.charge} unit="點" color={meta.color} />
+                      )}
                       <DamageTile damage={k.damage} />
                       <ImpactTile impact={k.impact} />
                     </>
@@ -651,12 +655,17 @@ export function ClassesPage({
                     />
                   </Field>
                 )}
-                <Field label="冷卻時間（秒）">
+                <Field label={skillDraft.list === 'skills' ? '冷卻時間（秒）' : '所需充能（點）'}>
                   <input
                     className={cn(inputClass, 'font-mono')}
-                    value={skillDraft.skill.cooldown || ''}
-                    onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, cooldown: e.target.value } })}
-                    placeholder="例如：12"
+                    value={(skillDraft.list === 'skills' ? skillDraft.skill.cooldown : skillDraft.skill.charge) || ''}
+                    onChange={(e) =>
+                      setSkillDraft({
+                        ...skillDraft,
+                        skill: { ...skillDraft.skill, [skillDraft.list === 'skills' ? 'cooldown' : 'charge']: e.target.value },
+                      })
+                    }
+                    placeholder={skillDraft.list === 'skills' ? '例如：12' : '例如：100'}
                   />
                 </Field>
               </div>
