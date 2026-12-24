@@ -617,11 +617,36 @@ export function emptyWeaponDef(id: string): WeaponDef {
   };
 }
 
+/** 職業能力評級：S 最高、F 最低 */
+export const GRADES = ['S', 'A', 'B', 'C', 'D', 'E', 'F'] as const;
+export type Grade = (typeof GRADES)[number];
+export const GRADE_COLOR: Record<Grade, string> = {
+  S: '#fbbf24',
+  A: '#c084fc',
+  B: '#38bdf8',
+  C: '#4ade80',
+  D: '#cbd5e1',
+  E: '#94a3b8',
+  F: '#64748b',
+};
+
+/** 雷達圖的五項，由正上方順時針排列 */
+export const CLASS_RATINGS = [
+  { key: 'damage', label: '傷害' },
+  { key: 'survival', label: '生存' },
+  { key: 'mobility', label: '機動' },
+  { key: 'control', label: '控制' },
+  { key: 'support', label: '輔助' },
+] as const;
+export type ClassRatings = Partial<Record<(typeof CLASS_RATINGS)[number]['key'], Grade>>;
+
 /** 一個職業的設定 */
 export interface ClassRecord {
   id: Exclude<ClassType, ''>;
   /** 定位與玩法簡介 */
   summary: string;
+  /** 雷達圖的能力評級；沒有填代表尚未評 */
+  ratings?: ClassRatings;
   stats: ClassStats;
   /** 職業被動（一個） */
   passive?: ClassPassive;

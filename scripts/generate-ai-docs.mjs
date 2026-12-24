@@ -92,6 +92,13 @@ function renderTalentTreeLines(title, tree, h = '##') {
   return lines;
 }
 
+const CLASS_RATINGS = [
+  { key: 'damage', label: '傷害' },
+  { key: 'survival', label: '生存' },
+  { key: 'mobility', label: '機動' },
+  { key: 'control', label: '控制' },
+  { key: 'support', label: '輔助' },
+];
 const LANE_LABELS = { left: '左線', mid: '中線', right: '右線' };
 function formatBoost(v) {
   return `${/^[-+−]/.test(v) ? '' : '+'}${v}%`;
@@ -110,7 +117,7 @@ function inputNote(damage, impact) {
   return notes.length ? `（${notes.join('，')}）` : '';
 }
 
-/** 職業技能與終極技能一覽 */
+/** 職業的能力評級、職業技能與終極技能一覽 */
 function classSkillLines(cls) {
   const line = (title, k) => {
     const facts = [
@@ -128,7 +135,8 @@ function classSkillLines(cls) {
       ...(f ? [`  - **派生・${val(f.name)}**（${[f.cost && `消耗 ${f.cost}`, ...hitNotes(f.damage, f.impact)].filter(Boolean).join('，')}）：${val(f.description).replace(/\n/g, ' ')}`] : []),
     ];
   };
-  return [...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
+  const ratings = CLASS_RATINGS.map((r) => `${r.label} ${cls.ratings?.[r.key] ?? '—'}`).join('、');
+  return [`- **能力評級（S 最高、F 最低）**：${ratings}`, ...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
 }
 
 /** 武器一覽（weapons.md，也收進 llms-full.txt） */
@@ -468,9 +476,9 @@ export function generateAllAiFiles(db) {
     for (const c of classBonds) fullLines.push(`## ${CLASS_META[c.id] || c.id}`, '', ...bondLines(c.bond), '');
     fullLines.push('---', '');
   }
-  const skillClasses = (db.classes || []).filter((c) => c.skills?.length || c.ultimates?.length);
+  const skillClasses = (db.classes || []).filter((c) => c.ratings || c.skills?.length || c.ultimates?.length);
   if (skillClasses.length > 0) {
-    fullLines.push('# 職業技能與終極技能', '');
+    fullLines.push('# 職業：能力評級、職業技能與終極技能', '');
     for (const c of skillClasses) fullLines.push(`## ${CLASS_META[c.id] || c.id}`, '', ...classSkillLines(c), '');
     fullLines.push('---', '');
   }

@@ -1,6 +1,7 @@
 import {
   CLASS_META,
   CLASS_OPTIONS,
+  CLASS_RATINGS,
   ENEMY_RANGE_META,
   formatBoost,
   IMPACT_META,
@@ -263,7 +264,7 @@ function inputNote(damage: string | undefined, impact: ImpactLevel | undefined):
   return notes.length ? `（${notes.join('，')}）` : '';
 }
 
-/** 職業技能與終極技能一覽 */
+/** 職業的能力評級、職業技能與終極技能一覽 */
 function classSkillLines(cls: ClassRecord): string[] {
   const line = (title: string, k: ClassSkill) => {
     const facts = [
@@ -281,7 +282,8 @@ function classSkillLines(cls: ClassRecord): string[] {
       ...(f ? [`  - **派生・${val(f.name)}**（${[f.cost && `消耗 ${f.cost}`, ...hitNotes(f.damage, f.impact)].filter(Boolean).join('，')}）：${val(f.description).replace(/\n/g, ' ')}`] : []),
     ];
   };
-  return [...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
+  const ratings = CLASS_RATINGS.map((r) => `${r.label} ${cls.ratings?.[r.key] ?? '—'}`).join('、');
+  return [`- **能力評級（S 最高、F 最低）**：${ratings}`, ...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
 }
 
 /** 武器一覽（weapons.md，也收進 llms-full.txt） */
@@ -435,9 +437,9 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
     }
     fullLines.push('---', '');
   }
-  const skillClasses = (db.classes || []).filter((c) => c.skills?.length || c.ultimates?.length);
+  const skillClasses = (db.classes || []).filter((c) => c.ratings || c.skills?.length || c.ultimates?.length);
   if (skillClasses.length > 0) {
-    fullLines.push('# 職業技能與終極技能', '');
+    fullLines.push('# 職業：能力評級、職業技能與終極技能', '');
     for (const c of skillClasses) {
       const m = CLASS_META[c.id];
       fullLines.push(`## ${m ? `${m.zh} (${m.en})` : c.id}`, '', ...classSkillLines(c), '');
