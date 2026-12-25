@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-25T00:18:29.980Z",
+    "updatedAt": "2026-12-25T00:22:22.004Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -8971,24 +8971,29 @@
       "classes": [
         "Tactician"
       ],
-      "summary": "",
-      "primaryTap": "",
-      "primaryHold": "",
-      "secondaryAction": "",
-      "weaponMechanism": "",
-      "weaponSkill": "",
+      "summary": "左手軍刀，右手左輪",
+      "primaryTap": "三連斬，軍刀俐落斜劈連段",
+      "primaryHold": "突刺重劈，前踏重斬／突刺，貼身破盾與重擊打斷",
+      "secondaryAction": "按住時舉起左輪瞄準，瞄準期間按下LMB會射擊子彈（彈巢 6 發、射程 20m、可打弱點）",
+      "weaponMechanism": "轉輪換彈，補滿左輪 6 發子彈（耗時約 1.4 秒），軍刀蓄力重擊命中敵人時，自動替左輪免費裝填 2 發子彈。",
+      "weaponSkill": "左手軍刀橫掃身前敵人並順勢向後滑步 3 公尺，同時右手左輪消耗 1 發子彈朝正面補出一記高衝擊貼臉重彈（強制震開貼身雜兵）。",
       "notes": "",
       "images": [],
       "attackPower": "24",
       "dodgeCharges": "4",
       "damage": {
         "primaryTap": "100",
-        "primaryHold": "200"
+        "primaryHold": "200",
+        "secondaryAction": "120",
+        "weaponSkill": "150"
       },
       "impact": {
         "primaryTap": 1,
-        "primaryHold": 2
-      }
+        "primaryHold": 2,
+        "secondaryAction": 1,
+        "weaponSkill": 2
+      },
+      "weaponSkillName": "劍銃退步斬"
     },
     {
       "id": "W009",
