@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-25T04:32:31.994Z",
+    "updatedAt": "2026-12-25T04:36:51.014Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -8867,7 +8867,7 @@
           "status": "靈感提案",
           "summary": "暗藏短鉤與震撼詭雷的游擊盾劍，擅長拉扯反制。",
           "secondaryAction": "",
-          "weaponMechanism": "盾面預裝一枚震撼詭雷（冷卻 12 秒）；下次舉盾抵擋近戰重擊時自動引爆震退敵人。",
+          "weaponMechanism": "盾面裝設震撼詭雷：消耗 35 耐力與 0.8 秒在盾面裝填一枚震撼詭雷（同時最多 1 枚，不再展開屏障）；下次舉盾抵擋敵人攻擊時自動引爆震退周圍敵人並造成輕踉蹌。",
           "weaponSkill": "消耗 15% 耐力先以盾側短鉤將 7 公尺內單名敵人拉至身前，再以盾猛擊踉蹌。",
           "images": [],
           "weaponSkillName": "鉤鎖盾撞",
@@ -8954,7 +8954,7 @@
           "status": "靈感提案",
           "summary": "加裝火藥推進器的重型長戟，專為高速衝鋒破陣而生。",
           "secondaryAction": "",
-          "weaponMechanism": "換握法改為「推進蓄壓（冷卻 12 秒）」：下一次蓄力重劈附帶向前 2.5 公尺衝刺與重擊震波。",
+          "weaponMechanism": "換握法改為「推進蓄壓」：消耗 40 耐力替戟身火藥艙充壓（整備 0.6 秒），使下一次蓄力重劈附帶向前 2.5 公尺噴射衝刺與重擊震波。",
           "weaponSkill": "消耗 20% 耐力點燃戟尾推進器猛衝 4.5 公尺貫刺，終點引發小型震波與超重踉蹌。",
           "images": [],
           "weaponSkillName": "噴射破軍",
@@ -8972,7 +8972,7 @@
           "status": "靈感提案",
           "summary": "大開大合的龍吟內勁，換握瞬間提速並揮出氣浪。",
           "secondaryAction": "橫戟格擋；格擋成功瞬間點按 LMB 揮出一道半月龍吟氣浪（射程 4 公尺）。",
-          "weaponMechanism": "換握法升級：每次切換握法後的 3 秒內攻速 +15%，且下一擊附帶穿透氣勁。",
+          "weaponMechanism": "換握法升級：切換握法不中斷移動與連段，且切換後的第一擊會順勢揮出一道穿透氣勁；「長刺式」攻速額外 +10%。",
           "weaponSkill": "消耗 15% 耐力踏步旋身橫掃接長刺二連擊，收招俐落並回復 20 點耐力。",
           "images": [],
           "weaponSkillName": "游龍二連",
@@ -8990,7 +8990,7 @@
           "status": "靈感提案",
           "summary": "黑市改裝鉤刃重戟，專抓漏網敵人與收割殘血。",
           "secondaryAction": "",
-          "weaponMechanism": "切換鉤刃模式：重擊命中低於 40% 生命敵人時傷害 +25%（每 4 秒最多觸發一次額外回 20 耐力）。",
+          "weaponMechanism": "換握法升級為「橫掃式 ⇄ 鉤刃式」：鉤刃式攻速略降，但蓄力重擊命中低於 40% 生命的敵人時傷害 +25% 並附加 3 秒流血。",
           "weaponSkill": "消耗 15% 耐力朝前方 7 公尺甩出鉤刃，將敵人拽至身前並順勢重劈。",
           "images": [],
           "weaponSkillName": "鉤鐮拖拽",
@@ -9077,7 +9077,7 @@
           "status": "靈感提案",
           "summary": "帝國微震電熱劍刃，專以破甲連刺切穿重甲精英。",
           "secondaryAction": "",
-          "weaponMechanism": "劍式改為「高頻熱刃（冷卻 12 秒）」：6 秒內每次刺擊無視敵人 20% 減傷並附帶燃燒。",
+          "weaponMechanism": "劍式改為「常規式 ⇄ 高頻熱刃」：切換至高頻熱刃時每次攻擊額外消耗 6 點耐力，但刺擊無視敵人 20% 減傷並附帶 3 秒燃燒（耐力歸零時自動切回常規式）。",
           "weaponSkill": "向前突刺出高壓熱能一擊，無視 25% 減傷並造成重踉蹌。",
           "images": [],
           "weaponSkillName": "過熱貫穿刺",
@@ -9180,7 +9180,7 @@
           "id": "MO",
           "name": "夜霜印記刃",
           "status": "靈感提案",
-          "summary": "守夜裁決官專用袖刃，以星印標記接二段星輝追傷。",
+          "summary": "守夜裁決官專用雙匕，以星印標記接二段星輝追傷。",
           "secondaryAction": "",
           "weaponMechanism": "塗毒改為「星印淬刃」：接下來 6 次攻擊在敵人背後刻下星印，下次蓄力重擊命中星印目標額外附加 35% 星輝傷害。",
           "weaponSkill": "消耗 15% 耐力貼近交叉斬裂，若從背後命中則附帶 2.5 秒星霜緩速防止目標脫逃。",
@@ -9198,7 +9198,7 @@
           "id": "OE",
           "name": "熱切雙刃",
           "status": "靈感提案",
-          "summary": "帝國電熱切割袖刃，讓輕巧雙刃也能切穿重甲弱點。",
+          "summary": "帝國電熱切割雙匕，讓輕巧雙刃也能切穿重甲弱點。",
           "secondaryAction": "",
           "weaponMechanism": "塗毒改為「電熱升溫」：接下來 6 次攻擊無視敵人 20% 減傷並附帶燃燒。",
           "weaponSkill": "消耗 15% 耐力雙刃重剪，對燃燒或重甲敵人額外造成 25% 破甲傷害並重踉蹌。",
@@ -9232,7 +9232,7 @@
         },
         {
           "id": "AG",
-          "name": "黑市劇毒袖刃",
+          "name": "黑市劇毒雙匕",
           "status": "靈感提案",
           "summary": "強化劇毒傳染與斬殺節奏，清後排群怪最兇狠。",
           "secondaryAction": "",
@@ -9588,7 +9588,7 @@
           "status": "靈感提案",
           "summary": "柔和靈氣大幅節省引導耐力，讓救贖使更能靈活走位。",
           "secondaryAction": "引導光束的每秒耐力消耗由 15 降為 10，且引導期間自身移動速度較快。",
-          "weaponMechanism": "祝福切換升級：切換模式瞬間使自身 3 秒內移速 +15%（冷卻 8 秒），方便快速轉位救人。",
+          "weaponMechanism": "祝福切換升級：「治療光束」與「護盾光束」引導期間自身移動速度額外 +15%，且切換模式無延遲，方便高速轉位與走位救人。",
           "weaponSkill": "震開周圍 4.5 公尺敵人並清除自身緩速，使範圍內友軍 3 秒內耐力消耗 -20%。",
           "images": [],
           "weaponSkillName": "清心退敵波",
@@ -9836,7 +9836,7 @@
           "status": "靈感提案",
           "summary": "兼顧靈活切換架勢與橫掃接長刺的連貫武學。",
           "secondaryAction": "",
-          "weaponMechanism": "切換近戰式 ⇄ 擲矛式不中斷移動，且切換後 3 秒內攻速 +15%。",
+          "weaponMechanism": "架勢切換升級：切換「近戰式 ⇄ 擲矛式」不中斷移動與連段，且近戰與擲矛的蓄力速度皆提升 15%。",
           "weaponSkill": "消耗 15% 耐力先 180 度橫掃清開周圍，再順勢朝正前方補出一記長距直刺。",
           "images": [],
           "weaponSkillName": "回馬橫掃",
@@ -9924,7 +9924,7 @@
           "status": "靈感提案",
           "summary": "延長星光劍氣距離，讓單手劍擁有優雅的中距壓制力。",
           "secondaryAction": "",
-          "weaponMechanism": "劍氣蓄勢升級：接下來 3 次劍擊延伸出射程 +3 公尺的穿透星輝劍氣。",
+          "weaponMechanism": "劍氣蓄勢升級：消耗 50 耐力蓄勢後，接下來 3 次劍擊延伸出可穿透敵人的星輝劍氣（射程再 +2 公尺，共 +10 公尺）。",
           "weaponSkill": "消耗 15% 耐力跨步斜斬並釋放一道射程 6 公尺的直線星光劍波。",
           "images": [],
           "weaponSkillName": "星耀上挑斬",
@@ -9978,7 +9978,7 @@
           "status": "靈感提案",
           "summary": "靈活狠辣的黑市直劍，專攻弱點爆擊與斷筋控速。",
           "secondaryAction": "",
-          "weaponMechanism": "劍氣蓄勢改為「淬刃銳鋒」：接下來 3 次劍擊爆擊率 +20%（冷卻 10 秒）。",
+          "weaponMechanism": "劍氣蓄勢改為「淬刃銳鋒」：消耗 50 耐力整備 0.8 秒，使接下來 3 次劍擊爆擊率 +20% 且對弱點傷害 +15%（不發射劍氣，專攻貼身暴擊）。",
           "weaponSkill": "消耗 15% 耐力跨步快斬，使目標 3 秒內移速 -30% 並附加流血。",
           "images": [],
           "weaponSkillName": "斷筋斜挑",
@@ -10146,7 +10146,7 @@
       "primaryTap": "沉重大弧度左右橫劈二連（連輕擊皆帶 Impact 2，橫掃雜兵如割草）。",
       "primaryHold": "高舉巨劍蓄力重砸地面（Impact 3），連重甲精英都能直接靠蓄力砸出重踉蹌。",
       "secondaryAction": "以寬大劍身橫檔格擋（防禦減傷紮實，耐力消耗介於盾牌與長戟之間）。",
-      "weaponMechanism": "重鋒架勢（冷卻 10 秒）：啟動後使下一次 LMB 蓄力揮砍期間獲得短暫霸體（抗打斷），避免蓄力中途被雜兵戳斷。",
+      "weaponMechanism": "重鋒架勢：消耗 40 耐力穩固下盤（整備 0.5 秒），使下一次 LMB 蓄力揮砍期間獲得霸體（抗打斷），避免蓄力中途被雜兵戳斷。",
       "weaponSkill": "消耗 25% 耐力原地旋轉巨劍橫掃周圍 360 度（半徑 3.5 公尺），將貼身包圍的敵人全部震飛解圍。",
       "notes": "",
       "images": [],
@@ -10172,7 +10172,7 @@
           "status": "靈感提案",
           "summary": "只於蓄勢給小星盾、旋斬轉打大範圍星霜緩速控場，攻防平衡。",
           "secondaryAction": "",
-          "weaponMechanism": "重鋒架勢啟動時獲得 25 點星盾，下一次蓄力重砸在地面留下 3 秒星霜緩速環。",
+          "weaponMechanism": "重鋒架勢啟動時獲得 25 點星盾（不可疊加，上限 25 點），下一次蓄力重砸在地面留下 3 秒星霜緩速環。",
           "weaponSkill": "消耗 25% 耐力 360 度旋斬震飛敵人並施加 3 秒星霜緩速（不額外疊盾）。",
           "images": [],
           "weaponSkillName": "星輪冰旋斬",
@@ -10375,6 +10375,129 @@
           "weaponSkillCooldown": "8",
           "damage": {
             "weaponSkill": "175"
+          },
+          "impact": {
+            "weaponSkill": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "W014",
+      "name": "刺客袖刃",
+      "status": "靈感提案",
+      "classes": [
+        "Predator"
+      ],
+      "summary": "固定於單手前臂護腕上的伸縮長腕刃，攻速較雙匕穩重、單發穿透感強，主打機簧上鎖彈刺掛流血與割喉錯身引爆。",
+      "primaryTap": "貼步直刺、反手橫抹、迴身斜切三連刺割，收招俐落且自帶小幅前踏，比雙匕更具單下穿透力。",
+      "primaryHold": "壓低重心向前踏步 2.5 公尺的貫穿突刺（搭配追獵者滿 3 獵印蓄力減半＋增傷，為單體核心爆發）。",
+      "secondaryAction": "護腕架刃：舉起前臂護腕格擋正面攻擊（比雙匕略穩但仍不適合硬扛重擊）；成功擋下攻擊後 1.5 秒內，下一次輕擊轉為快速反刺（130% 攻擊力）。",
+      "weaponMechanism": "機簧上鎖：消耗 30 耐力並花 0.6 秒將腕刃壓回護腕彈簧卡榫上鎖（移動與潛行期間皆可操作）；下一次輕擊或蓄力重擊瞬間彈出整截長袖刃，射程 +1.5 公尺、傷害 +25% 並附加 3 秒流血（每秒 20% 攻擊力，背後命中流血傷害翻倍）。",
+      "weaponSkill": "消耗 15% 耐力向前疾刺 3.5 公尺並錯身切至目標背後（大型首領停於正面）；若命中流血中的敵人，直接引爆流血造成額外 +40% 攻擊力爆發傷害。",
+      "notes": "單手護腕長臂刃（如英雄聯盟塔龍式腕刃），與 W004 獵手雙匕（極速 5 閃連砍＋塗毒）做出明顯手感區隔。",
+      "images": [],
+      "attackPower": "22",
+      "dodgeCharges": "4",
+      "weaponSkillName": "割喉錯身",
+      "weaponSkillCooldown": "8",
+      "damage": {
+        "primaryTap": "110",
+        "primaryHold": "200",
+        "weaponSkill": "150"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "primaryHold": 2,
+        "secondaryAction": 0,
+        "weaponSkill": 2
+      },
+      "variants": [
+        {
+          "id": "MO",
+          "name": "星芒腕刃",
+          "status": "靈感提案",
+          "summary": "星霜結晶鍛造的長腕刃，以彈刺緩速鎖敵並補上二段星刃追傷。",
+          "secondaryAction": "",
+          "weaponMechanism": "機簧上鎖升級：彈刺化為星霜冰刃，額外附帶 2.5 秒 20% 緩速，且彈刺射程增至 +2 公尺。",
+          "weaponSkill": "消耗 15% 耐力錯身突刺 3.5 公尺並於路徑留下冰晶刃影，0.6 秒後收束造成 35% 二段追擊傷害；命中流血目標同樣引爆。",
+          "images": [],
+          "weaponSkillName": "霜星錯殺",
+          "weaponSkillCooldown": "8",
+          "damage": {
+            "weaponSkill": "155"
+          },
+          "impact": {
+            "weaponSkill": 2
+          }
+        },
+        {
+          "id": "OE",
+          "name": "高壓斷甲袖刃",
+          "status": "靈感提案",
+          "summary": "內藏黑曜氣壓藥囊的破甲腕刃，專鑿重裝目標與精英硬殼。",
+          "secondaryAction": "",
+          "weaponMechanism": "機簧上鎖改為「火藥氣壓上膛」：消耗 35 耐力整備 0.8 秒，彈刺與後續流血無視目標 30% 減傷。",
+          "weaponSkill": "消耗 15% 耐力正面引爆護腕推進氣壓直刺（不穿身），對目標造成強制重踉蹌；若目標正在流血則額外造成 +40% 爆發傷害。",
+          "images": [],
+          "weaponSkillName": "氣壓穿甲刺",
+          "weaponSkillCooldown": "9",
+          "damage": {
+            "weaponSkill": "165"
+          },
+          "impact": {
+            "weaponSkill": 2
+          }
+        },
+        {
+          "id": "DI",
+          "name": "驚鴻袖劍",
+          "status": "靈感提案",
+          "summary": "潛龍暗樁秘傳袖劍，主打行進間瞬間上鎖與極速錯身撤離。",
+          "secondaryAction": "",
+          "weaponMechanism": "機簧上鎖升級：內勁上鎖耗時縮短至 0.35 秒且可於衝刺或閃避中無縫上鎖，彈刺命中後 2.5 秒內移速 +15%。",
+          "weaponSkill": "消耗 15% 耐力錯身突刺距離延至 4.5 公尺；引爆流血後使下一次閃避距離 +25%。",
+          "images": [],
+          "weaponSkillName": "燕返穿喉",
+          "weaponSkillCooldown": "7",
+          "damage": {
+            "weaponSkill": "145"
+          },
+          "impact": {
+            "weaponSkill": 2
+          }
+        },
+        {
+          "id": "AG",
+          "name": "倒鉤賞金袖刃",
+          "status": "靈感提案",
+          "summary": "灰隼黑市改裝倒鉤腕刃，延長失血並大幅強化殘血斬殺爆發。",
+          "secondaryAction": "",
+          "weaponMechanism": "機簧上鎖升級：彈刺刃口附帶黑市倒鉤，流血延長至 5 秒，且對生命低於 40% 敵人的彈刺傷害額外 +25%。",
+          "weaponSkill": "消耗 15% 耐力錯身割喉，引爆流血時若目標生命低於 40%，額外爆發傷害由 40% 提升至 70%。",
+          "images": [],
+          "weaponSkillName": "賞金斷喉",
+          "weaponSkillCooldown": "8",
+          "damage": {
+            "weaponSkill": "150"
+          },
+          "impact": {
+            "weaponSkill": 2
+          }
+        },
+        {
+          "id": "TA",
+          "name": "荊棘骨刺腕刃",
+          "status": "靈感提案",
+          "summary": "以古獸骸骨與荊棘縛成的荒野腕刃，擅長小扇形掛血與貼身壓制單挑。",
+          "secondaryAction": "",
+          "weaponMechanism": "機簧上鎖升級：彈刺瞬間同步彈出獸骨棘刺，除主目標外一併替身前 2.5 公尺小錐形內的鄰近敵人掛上流血。",
+          "weaponSkill": "消耗 15% 耐力穿身突刺並引爆流血，同時使該目標 3 秒內造成的傷害 -15%，提升貼身單挑容錯。",
+          "images": [],
+          "weaponSkillName": "血誓貫心",
+          "weaponSkillCooldown": "8",
+          "damage": {
+            "weaponSkill": "155"
           },
           "impact": {
             "weaponSkill": 2
