@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-25T05:20:50.461Z",
+    "updatedAt": "2026-12-25T05:33:43.034Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -8788,7 +8788,7 @@
       "primaryTap": "左上往右下斜砍，再右上往左下斜砍。",
       "primaryHold": "把盾擋在身前，可同時保持格檔狀態然後劍續力刺擊。",
       "secondaryAction": "舉盾保持前方格檔",
-      "weaponMechanism": "切換出一個小屏障(剛好比自己寬一些而已)，在按住RMB時會展開，可以抵擋遠程攻擊，有 200 耐久",
+      "weaponMechanism": "切換出一個小屏障(剛好比自己寬一些而已)，在按住RMB時會展開，可以抵擋遠程攻擊，有 100%生命值 耐久",
       "weaponSkill": "用盾向前推一下敵人，消耗 15% 耐力",
       "notes": "",
       "images": [],
@@ -8849,7 +8849,7 @@
           "status": "靈感提案",
           "summary": "靈巧卸力反震，格擋瞬間化勁反打劍氣。",
           "secondaryAction": "舉盾格擋；開盾前 0.25 秒成功格擋時不耗耐力並反震一道近距氣勁。",
-          "weaponMechanism": "屏障改為周身護體氣勁，抵擋遠程攻擊時吸收動能並回復少量耐力。",
+          "weaponMechanism": "切換為太極卸勁幕（80%生命值的耐久）：按住 RMB 於正面展開小屏障時，不再單純抵銷遠程攻擊，而是將敵方飛射物朝準心方向反彈回去（依自身攻擊力 100% 結算傷害，反彈仍會消耗屏障耐久）。",
           "weaponSkill": "消耗 10% 耐力推開身前敵人並揮出一道穿透劍氣（射程 6 公尺）。",
           "images": [],
           "weaponSkillName": "化勁推雲",
@@ -8858,7 +8858,8 @@
             "weaponSkill": "120"
           },
           "impact": {
-            "weaponSkill": 2
+            "weaponSkill": 2,
+            "weaponMechanism": 1
           }
         },
         {
@@ -8876,7 +8877,8 @@
             "weaponSkill": "95"
           },
           "impact": {
-            "weaponSkill": 2
+            "weaponSkill": 2,
+            "weaponMechanism": 1
           }
         },
         {
@@ -8885,7 +8887,7 @@
           "status": "靈感提案",
           "summary": "以荊棘反傷與藤牆懲罰所有強攻盾牌的敵人。",
           "secondaryAction": "舉起荊棘古木盾格擋，每次成功格擋會對近戰攻擊者反彈傷害並疊加流血。",
-          "weaponMechanism": "展開古木藤牆屏障（耐久 240），遭近戰命中時在前方地面長出 3 秒緩速荊棘。",
+          "weaponMechanism": "展開古木藤牆屏障（耐久度為 120%生命值），遭近戰命中時在前方地面長出 3 秒緩速荊棘。",
           "weaponSkill": "消耗 15% 耐力以荊棘盾重推敵人，附加流血並使目標 3 秒內移速 -35%。",
           "images": [],
           "weaponSkillName": "荊棘怒推",
