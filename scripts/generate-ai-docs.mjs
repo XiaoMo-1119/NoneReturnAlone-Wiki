@@ -108,8 +108,8 @@ function hitNotes(damage, impact) {
     ...(impact === undefined ? [] : [`衝擊等級 ${impact} ${IMPACT_LABELS[impact]}`]),
   ];
 }
-function inputNote(damage, impact) {
-  const notes = hitNotes(damage, impact);
+function inputNote(damage, impact, cooldown) {
+  const notes = [...(cooldown ? [`冷卻 ${cooldown} 秒`] : []), ...hitNotes(damage, impact)];
   return notes.length ? `（${notes.join('，')}）` : '';
 }
 
@@ -151,11 +151,11 @@ function renderWeaponsMarkdown(weapons, factions) {
     lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${inputNote(w.damage?.primaryHold, w.impact?.primaryHold)}`);
     lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}${inputNote(w.damage?.secondaryAction, w.impact?.secondaryAction)}`);
     lines.push(`- **武器機制（R）**：${val(w.weaponMechanism)}${inputNote(w.damage?.weaponMechanism, w.impact?.weaponMechanism)}`);
-    lines.push(`- **武器技能（Mouse 4 / C）**：${skillText(w.weaponSkillName, val(w.weaponSkill))}${inputNote(w.damage?.weaponSkill, w.impact?.weaponSkill)}`);
+    lines.push(`- **武器技能（Mouse 4 / C）**：${skillText(w.weaponSkillName, val(w.weaponSkill))}${inputNote(w.damage?.weaponSkill, w.impact?.weaponSkill, w.weaponSkillCooldown)}`);
     for (const v of w.variants || []) {
       const input = (label, key) =>
-        (v[key] || (key === 'weaponSkill' && v.weaponSkillName) || v.damage?.[key] || v.impact?.[key] !== undefined) &&
-        `${label}：${skillText(key === 'weaponSkill' ? v.weaponSkillName : '', v[key] || '同基本版')}${inputNote(v.damage?.[key], v.impact?.[key])}`;
+        (v[key] || (key === 'weaponSkill' && (v.weaponSkillName || v.weaponSkillCooldown)) || v.damage?.[key] || v.impact?.[key] !== undefined) &&
+        `${label}：${skillText(key === 'weaponSkill' ? v.weaponSkillName : '', v[key] || '同基本版')}${inputNote(v.damage?.[key], v.impact?.[key], key === 'weaponSkill' ? v.weaponSkillCooldown : '')}`;
       const changes = [
         v.summary,
         input('RMB', 'secondaryAction'),

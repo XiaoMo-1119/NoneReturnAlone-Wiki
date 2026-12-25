@@ -21,7 +21,7 @@ import { ClassBadge, ClassIcon } from './ClassIcon';
 import { DetailModal } from './DetailModal';
 import { DetailHeader, DetailImages, EditorFooter, idProblem, ImageListField, nextSerialId, SectionTitle } from './DetailParts';
 import { LevelPicker } from './ImpactLevel';
-import { InputCard, SkillIdentityFields, VariantEditor, VariantTabs } from './WeaponVariants';
+import { CooldownField, InputCard, SkillIdentityFields, VariantEditor, VariantTabs } from './WeaponVariants';
 import { FactionGlyph } from './FactionGlyph';
 import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, StatusBadge } from './ui';
 import { SmoothImage } from './SmoothImage';
@@ -455,7 +455,7 @@ function WeaponDetail({
           </SectionTitle>
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
             {WEAPON_INPUTS.map((row) => {
-              const { name: skillName, icon: skillIcon, text: val, impact, damage, changed } = resolveWeaponInput(w, variant, row.key);
+              const { name: skillName, icon: skillIcon, cooldown, text: val, impact, damage, changed } = resolveWeaponInput(w, variant, row.key);
               return (
                 <div
                   key={row.key}
@@ -487,7 +487,21 @@ function WeaponDetail({
                     </dd>
                   )}
                   <dd className={cn('mt-2 text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-300' : 'text-zinc-600')}>{val || '—'}</dd>
-                  <dd className="mt-auto pt-3">
+                  {row.key === 'weaponSkill' && (
+                    <dd className="mt-auto pt-3">
+                      <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
+                        <span className="text-zinc-500">冷卻時間</span>
+                        {cooldown ? (
+                          <span className="font-semibold whitespace-nowrap text-zinc-100">
+                            <span className="mr-0.5 font-mono text-sm font-bold">{cooldown}</span>秒
+                          </span>
+                        ) : (
+                          <span className="text-zinc-600">—</span>
+                        )}
+                      </span>
+                    </dd>
+                  )}
+                  <dd className={row.key === 'weaponSkill' ? 'pt-2' : 'mt-auto pt-3'}>
                     <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
                       <span className="text-zinc-500">傷害</span>
                       {damage ? (
@@ -682,6 +696,12 @@ function WeaponEditor({
                 onChange={(e) => onChange({ ...draft, [row.key]: e.target.value })}
               />
             </Field>
+            {row.key === 'weaponSkill' && (
+              <CooldownField
+                value={draft.weaponSkillCooldown}
+                onChange={(weaponSkillCooldown) => onChange({ ...draft, weaponSkillCooldown })}
+              />
+            )}
             <DamageField
               value={draft.damage?.[row.key]}
               onChange={(v) => {

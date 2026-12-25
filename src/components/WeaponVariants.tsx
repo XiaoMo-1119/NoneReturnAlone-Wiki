@@ -15,7 +15,7 @@ import {
 import { EditorFooter, IconField, ImageListField } from './DetailParts';
 import { FactionGlyph } from './FactionGlyph';
 import { LevelPicker } from './ImpactLevel';
-import { DamageField } from './PercentInput';
+import { DamageField, PercentInput } from './PercentInput';
 import { Field, inputClass, Modal } from './ui';
 
 const VARIANT_FIELDS: { key: VariantInputKey; label: string }[] = [
@@ -78,6 +78,15 @@ export function SkillIdentityFields({
         />
       </Field>
     </>
+  );
+}
+
+/** 武器技能的冷卻時間，單位固定是秒 */
+export function CooldownField({ value, onChange, placeholder = '例如：8', hint }: { value?: string; onChange: (v: string) => void; placeholder?: string; hint?: string }) {
+  return (
+    <Field label="冷卻時間" hint={hint}>
+      <PercentInput value={value} onChange={onChange} unit="秒" placeholder={placeholder} />
+    </Field>
   );
 }
 
@@ -205,6 +214,14 @@ export function VariantEditor({
                   onChange={(e) => set({ [key]: e.target.value })}
                 />
               </Field>
+              {key === 'weaponSkill' && (
+                <CooldownField
+                  value={draft.weaponSkillCooldown}
+                  hint="留空會沿用基本版"
+                  placeholder={`同基本版：${w.weaponSkillCooldown || '—'}`}
+                  onChange={(weaponSkillCooldown) => set({ weaponSkillCooldown })}
+                />
+              )}
               <DamageField
                 value={draft.damage?.[key]}
                 hint="留空會沿用基本版"

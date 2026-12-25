@@ -55,6 +55,7 @@ const FIELD_LABELS: Record<string, string> = {
   weaponSkill: '武器技能描述',
   weaponSkillName: '武器技能名稱',
   weaponSkillIcon: '武器技能圖示',
+  weaponSkillCooldown: '武器技能冷卻時間',
   impact: '衝擊等級',
   cooldown: '冷卻時間',
   charge: '所需充能',
