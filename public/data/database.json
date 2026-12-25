@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-25T00:23:05.653Z",
+    "updatedAt": "2026-12-25T01:18:49.602Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -8805,7 +8805,19 @@
         "weaponSkill": 2,
         "secondaryAction": 0
       },
-      "weaponSkillName": "盾推"
+      "weaponSkillName": "盾推",
+      "variants": [
+        {
+          "id": "MO",
+          "name": "",
+          "status": "靈感提案",
+          "summary": "",
+          "secondaryAction": "",
+          "weaponMechanism": "屏障寬度擴展到可以保護身後隊友，耐久提升到 120% 生命值的數值",
+          "weaponSkill": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "W002",
