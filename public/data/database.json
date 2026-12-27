@@ -4428,7 +4428,7 @@
   "classes": [
     {
       "id": "Guardian",
-      "summary": "攻守均衡的騎士。用盾擋下正面攻勢，抓到空檔就反擊，也能掩護倒地的隊友。",
+      "summary": "攻守均衡的騎士。舉盾就能替身後的隊友擋下攻勢，擋完立刻反擊；危急時衝到隊友身邊，或張開一座光之城塞護住全隊。",
       "stats": {
         "hp": "200",
         "stamina": "200",
@@ -4437,31 +4437,52 @@
         "uniqueResource": "堅毅",
         "resourceIcon": "",
         "resourceMax": "5",
-        "resourceRule": "成功格擋攻擊、屏障吸收傷害或替隊友分擔傷害時，獲得 1 層堅毅，每 0.8 秒最多獲得 1 層。\n\n連續 5 秒未獲得堅毅後，每 2 秒失去 1 層。滿層時再次達成取得條件也會刷新計時。",
+        "resourceRule": "打出「鐵壁反戈」時獲得 1 層。屏障或圓盾替隊友擋下攻擊時也獲得 1 層，每 0.8 秒最多 1 層。\n\n每層提供 3% 額外減傷，格擋耐力消耗降低 5%。\n\n連續 5 秒未獲得堅毅後，每 2 秒失去 1 層。滿層時再次達成取得條件也會刷新計時。",
         "critChance": "2.5",
         "damageReduction": "0",
         "notes": "開局為 0。"
       },
       "passive": {
-        "name": "不滅誓言",
+        "name": "守護者之翼",
         "icon": "",
-        "description": "每層堅毅提供 3% 額外減傷與 5% 格擋耐力消耗降低。\n"
+        "description": "舉盾時，屏障往兩側展開（寬 3.6 公尺、高 1.9 公尺），擋下正面的近戰和遠程攻擊，保護身後 6 公尺內的隊友。拿任何能舉盾或橫檔的武器都有效。\n\n屏障耐久＝最大生命 100% ＋ 物理攻擊 200%。放下盾，或 3 秒沒被打，每秒回復 25%。被打破後 8 秒才能再展開。"
+      },
+      "counter": {
+        "name": "鐵壁反戈",
+        "icon": "",
+        "description": "擋下攻擊後 0.6 秒內按左鍵，打出一記重擊並獲得 1 層堅毅。不需要抓時機，擋到就能反擊。",
+        "damage": "200",
+        "damageType": "physical",
+        "impact": 2
       },
       "skills": [
         {
+          "id": "skill-my03orc87hnr",
+          "name": "誓約守護",
+          "icon": "",
+          "cost": "2",
+          "cooldown": "10",
+          "description": "按 Q 衝到瞄準的隊友身邊（10 公尺內，包含倒地的隊友），兩人各獲得 30 護盾，持續 4 秒。\n\n沒有瞄準隊友時，改為舉盾往前衝撞 5 公尺，對撞到的敵人造成傷害。",
+          "impact": 2,
+          "tags": [
+            "位移",
+            "護盾／治療"
+          ],
+          "lane": "right",
+          "damageType": "physical",
+          "damage": "120"
+        },
+        {
           "id": "skill-mxzm2twumsgd",
-          "name": "威壓",
+          "name": "審判之光",
           "icon": "",
           "cost": "0",
           "cooldown": "24",
-          "description": "踉蹌一次周圍敵人，然後嘲諷周圍 8 公尺內的敵人，強制攻擊自己，每 4 秒再嘲諷一次，持續 12 秒。",
-          "impact": 2,
+          "description": "按 E 高舉發光的武器，震退 6 公尺內的敵人，並嘲諷 8 公尺內的敵人攻擊自己，持續 12 秒。\n\n首領不會被震退，只會被嘲諷 4 秒。",
           "tags": [
             "範圍"
           ],
-          "lane": "mid",
-          "damage": "60",
-          "damageType": "physical"
+          "lane": "mid"
         },
         {
           "id": "skill-mxzm5rjns8r9",
@@ -4475,7 +4496,8 @@
           ],
           "impact": 0,
           "lane": "mid",
-          "damageType": "magic"
+          "damageType": "magic",
+          "archived": true
         },
         {
           "id": "skill-mxzm6uzhv017",
@@ -4489,22 +4511,8 @@
           ],
           "impact": 0,
           "lane": "left",
-          "damageType": "magic"
-        },
-        {
-          "id": "skill-my03orc87hnr",
-          "name": "護衛",
-          "icon": "",
-          "cost": "2",
-          "cooldown": "10",
-          "description": "位移至滑鼠瞄準的10米內的隊友身邊 (包含倒地隊友) ，並讓彼此獲得 30 護盾，持續 4 秒。\n\n(可以按住高亮預覽會作用到誰身上。)",
-          "impact": 0,
-          "tags": [
-            "位移",
-            "護盾／治療"
-          ],
-          "lane": "right",
-          "damageType": "magic"
+          "damageType": "magic",
+          "archived": true
         }
       ],
       "ratings": {
@@ -4529,22 +4537,22 @@
           ],
           "lane": "left",
           "description": "立刻疊滿 5 層堅毅並震出半徑 6 公尺的衝擊波，造成傷害並重踉蹌；接下來 8 秒內格擋不耗耐力，每次成功格擋會朝前方回敬一道 100% 攻擊力的衝擊波。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "ult-guardian-mid",
-          "name": "絕對壁壘",
+          "name": "此身為城",
           "icon": "",
           "cost": "",
           "charge": "100",
-          "impact": 2,
+          "impact": 3,
           "tags": [
             "範圍",
             "護盾／治療"
           ],
           "lane": "mid",
-          "description": "以自身為中心展開半徑 7 公尺、持續 8 秒的半球能量穹頂，阻擋一切敵方遠程彈道；展開瞬間震退並嘲諷圈內敵人，圈內友軍獲得 35% 額外減傷與持續耐力回復。",
-          "damageType": "magic"
+          "description": "「此誓不滅，此身為城。」\n\n施放 3 秒，全程無敵。把武器插進地面，推開並擊倒 7 公尺內除了首領以外的敵人，倒地 2.5 秒。\n\n隨後升起半徑 7 公尺的光盾，持續 8 秒：擋下遠程攻擊，首領以外的敵人進不來；圈內的隊友受到的傷害降低 35%，耐力回復加倍。"
         },
         {
           "id": "ult-guardian-right",
@@ -4559,7 +4567,8 @@
           ],
           "lane": "right",
           "description": "震退周圍 8 公尺敵人，使連攜範圍內所有隊友獲得 5 秒霸體（免控免擊退）與 80 點臨時護盾；若連攜範圍內有倒地隊友，立刻將其免讀條拉起。",
-          "damageType": "magic"
+          "damageType": "magic",
+          "archived": true
         }
       ],
       "talentTree": {
@@ -4578,7 +4587,8 @@
             "prereqIds": [],
             "effect": "使自身獲得 80 護盾持續 4 秒，並恢復 100 點耐力。",
             "status": "靈感提案",
-            "skillId": "skill-mxzm6uzhv017"
+            "skillId": "skill-mxzm6uzhv017",
+            "paused": true
           },
           {
             "id": "GUA-U1",
@@ -4597,7 +4607,8 @@
             "status": "靈感提案",
             "icon": "glyph:mountain",
             "exclusiveGroup": "ultimate",
-            "skillId": "ult-guardian-left"
+            "skillId": "ult-guardian-left",
+            "paused": true
           },
           {
             "id": "GUA-UM1A",
@@ -4612,7 +4623,8 @@
               "GUA-U1"
             ],
             "effect": "格擋反震的衝擊波寬度擴大，並附加 Impact 2 踉蹌判定。",
-            "status": "靈感提案"
+            "status": "靈感提案",
+            "paused": true
           },
           {
             "id": "GUA-UM1B",
@@ -4627,11 +4639,12 @@
               "GUA-U1"
             ],
             "effect": "不屈反震持續期間額外獲得 15% 生命偷取。",
-            "status": "靈感提案"
+            "status": "靈感提案",
+            "paused": true
           },
           {
             "id": "GUA-S2A",
-            "name": "威壓",
+            "name": "審判之光",
             "kind": "skill",
             "x": 400,
             "y": 80,
@@ -4639,10 +4652,11 @@
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "踉蹌一次周圍敵人，然後嘲諷周圍 8 公尺內的敵人，強制攻擊自己，每 4 秒再嘲諷一次，持續 12 秒。",
+            "effect": "按 E 高舉發光的武器，震退 6 公尺內的敵人，並嘲諷 8 公尺內的敵人攻擊自己，持續 12 秒。\n\n首領不會被震退，只會被嘲諷 4 秒。",
             "status": "靈感提案",
             "preset": true,
-            "skillId": "skill-mxzm2twumsgd"
+            "skillId": "skill-mxzm2twumsgd",
+            "paused": true
           },
           {
             "id": "GUA-S2B",
@@ -4657,11 +4671,12 @@
             "effect": "6 秒內，連攜範圍內所有隊友受到的傷害由守護者分擔 40%",
             "status": "靈感提案",
             "preset": true,
-            "skillId": "skill-mxzm5rjns8r9"
+            "skillId": "skill-mxzm5rjns8r9",
+            "paused": true
           },
           {
             "id": "GUA-U2",
-            "name": "絕對壁壘",
+            "name": "此身為城",
             "kind": "ultimate",
             "x": 500,
             "y": 225,
@@ -4672,12 +4687,13 @@
               "GUA-S2A",
               "GUA-S2B"
             ],
-            "effect": "以自身為中心展開半徑 7 公尺、持續 8 秒的半球能量穹頂，阻擋一切敵方遠程彈道；展開瞬間震退並嘲諷圈內敵人，圈內友軍獲得 35% 額外減傷與持續耐力回復。",
+            "effect": "「此誓不滅，此身為城。」\n\n施放 3 秒，全程無敵。把武器插進地面，推開並擊倒 7 公尺內除了首領以外的敵人，倒地 2.5 秒。\n\n隨後升起半徑 7 公尺的光盾，持續 8 秒：擋下遠程攻擊，首領以外的敵人進不來；圈內的隊友受到的傷害降低 35%，耐力回復加倍。",
             "status": "靈感提案",
             "preset": true,
             "icon": "glyph:wand",
             "exclusiveGroup": "ultimate",
-            "skillId": "ult-guardian-mid"
+            "skillId": "ult-guardian-mid",
+            "paused": true
           },
           {
             "id": "GUA-UM2A",
@@ -4691,7 +4707,7 @@
             "prereqIds": [
               "GUA-U2"
             ],
-            "effect": "絕對壁壘半徑增至 9 公尺，持續時間 +2 秒。",
+            "effect": "「此身為城」的光盾半徑增至 9 公尺，持續時間 +2 秒。",
             "status": "靈感提案"
           },
           {
@@ -4706,12 +4722,12 @@
             "prereqIds": [
               "GUA-U2"
             ],
-            "effect": "穹頂阻擋敵方遠程彈道時，為圈內所有友軍每秒補充 10 點臨時護盾。",
+            "effect": "光盾擋下敵方遠程攻擊時，為圈內所有友軍每秒補充 10 點臨時護盾。",
             "status": "靈感提案"
           },
           {
             "id": "GUA-S3A",
-            "name": "護衛",
+            "name": "誓約守護",
             "kind": "skill",
             "x": 800,
             "y": 80,
@@ -4719,9 +4735,10 @@
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "位移至滑鼠瞄準的10米內的隊友身邊 (包含倒地隊友) ，並讓彼此獲得 30 護盾，持續 4 秒。\n\n(可以按住高亮預覽會作用到誰身上。)",
+            "effect": "按 Q 衝到瞄準的隊友身邊（10 公尺內，包含倒地的隊友），兩人各獲得 30 護盾，持續 4 秒。\n\n沒有瞄準隊友時，改為舉盾往前衝撞 5 公尺，對撞到的敵人造成傷害。",
             "status": "靈感提案",
-            "skillId": "skill-my03orc87hnr"
+            "skillId": "skill-my03orc87hnr",
+            "paused": true
           },
           {
             "id": "GUA-U3",
@@ -4740,7 +4757,8 @@
             "status": "靈感提案",
             "icon": "glyph:flame",
             "exclusiveGroup": "ultimate",
-            "skillId": "ult-guardian-right"
+            "skillId": "ult-guardian-right",
+            "paused": true
           },
           {
             "id": "GUA-UM3A",
@@ -4755,7 +4773,8 @@
               "GUA-U3"
             ],
             "effect": "決死號角震退敵人時附帶 180% 攻擊力傷害，並使其減速 3 秒。",
-            "status": "靈感提案"
+            "status": "靈感提案",
+            "paused": true
           },
           {
             "id": "GUA-UM3B",
@@ -4770,7 +4789,8 @@
               "GUA-U3"
             ],
             "effect": "透過決死號角拉起的倒地隊友額外獲得 80 點護盾與 3 秒 30% 額外減傷。",
-            "status": "靈感提案"
+            "status": "靈感提案",
+            "paused": true
           },
           {
             "id": "GUA-C1",
@@ -5073,7 +5093,8 @@
             ],
             "effect": "替隊友分擔傷害時，該次分擔承受的傷害再減免 20%。",
             "status": "靈感提案",
-            "icon": "glyph:crosshair"
+            "icon": "glyph:crosshair",
+            "paused": true
           },
           {
             "id": "GUA-K3",
@@ -5130,7 +5151,8 @@
           "lv6": "38",
           "lv10": "55"
         }
-      }
+      },
+      "fixedKit": true
     },
     {
       "id": "Conqueror",
@@ -10123,7 +10145,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "舉盾時自動展開 4 倍寬的星盾屏障，替身後的隊友擋下遠程攻擊，耐久是最大生命的 120%。"
+          "trait": "「守護者之翼」再加寬 2.4 公尺，耐久 +20%。"
         },
         {
           "id": "OE",
@@ -10161,7 +10183,7 @@
             "weaponSkill": 2,
             "weaponMechanism": 1
           },
-          "trait": "舉盾時自動展開卸勁幕，把遠程攻擊朝準心反彈回去（100% 攻擊力），耐久是最大生命的 80%，反彈也會消耗耐久。"
+          "trait": "「守護者之翼」擋下遠程攻擊時，反彈 100% 攻擊力的傷害並回復 4 點耐力，耐久 -20%。"
         },
         {
           "id": "AG",
@@ -10199,7 +10221,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "舉盾時自動展開藤牆屏障，擋下遠程攻擊，耐久是最大生命的 120%。被近戰打中時，前方地面長出 3 秒緩速荊棘。"
+          "trait": "「守護者之翼」耐久 +20%，被近戰打中時，前方地面長出 3 秒緩速荊棘。"
         }
       ],
       "damageType": "physical",
@@ -10211,7 +10233,7 @@
         "jumpAttack": "16.5",
         "secondaryAction": "8／30"
       },
-      "trait": "舉盾時自動展開比自己寬一些的小屏障，擋下遠程攻擊，耐久是最大生命的 100%。"
+      "trait": "守護者拿著時，舉盾會展開職業被動「守護者之翼」。"
     },
     {
       "id": "W002",

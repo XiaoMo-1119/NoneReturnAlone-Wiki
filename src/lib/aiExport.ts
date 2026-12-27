@@ -50,7 +50,7 @@ function renderTalentTreeLines(title: string, tree: TalentTreeDef | undefined): 
   for (const n of tree.nodes) {
     const kindLabel = TALENT_NODE_KIND_META[n.kind]?.label || n.kind;
     lines.push(
-      `| ${n.id} | ${val(n.name)} | ${kindLabel} | ${val(n.group)} | ${val(n.exclusiveGroup)} | ${n.kind === 'unlock' ? 0 : n.cost} | ${n.maxRank} | ${n.prereqIds.length ? n.prereqIds.join(', ') : '起點'} | ${val(n.status)} | ${val(n.effect).replace(/\|/g, '｜').replace(/\n/g, ' ')} |`
+      `| ${n.id} | ${val(n.name)} | ${kindLabel} | ${val(n.group)} | ${val(n.exclusiveGroup)} | ${n.kind === 'unlock' ? 0 : n.cost} | ${n.maxRank} | ${n.prereqIds.length ? n.prereqIds.join(', ') : '起點'} | ${val(n.status)} | ${n.paused ? '（目前沒有作用）' : ''}${val(n.effect).replace(/\|/g, '｜').replace(/\n/g, ' ')} |`
     );
   }
   lines.push('');
@@ -274,6 +274,16 @@ function growthLines(cls: ClassRecord): string[] {
   });
 }
 
+/** 職業被動與格擋反擊 */
+function counterLines(cls: ClassRecord): string[] {
+  const p = cls.passive;
+  const c = cls.counter;
+  return [
+    ...(p?.name ? [`- **${val(p.name)}**（被動）：${val(p.description).replace(/\n+/g, ' ')}`] : []),
+    ...(c?.name ? [`- **${val(c.name)}**（${['格擋反擊', ...hitNotes(c.damage, c.impact)].join('，')}）：${val(c.description).replace(/\n+/g, ' ')}`] : []),
+  ];
+}
+
 /** 職業的能力評級、職業技能與終極技能一覽 */
 function classSkillLines(cls: ClassRecord): string[] {
   const line = (title: string, k: ClassSkill) => {
@@ -294,7 +304,7 @@ function classSkillLines(cls: ClassRecord): string[] {
     ];
   };
   const ratings = CLASS_RATINGS.map((r) => `${r.label} ${cls.ratings?.[r.key] ?? '—'}`).join('、');
-  return [`- **能力評級（S 最高、F 最低）**：${ratings}`, ...growthLines(cls), ...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
+  return [`- **能力評級（S 最高、F 最低）**：${ratings}`, ...growthLines(cls), ...counterLines(cls), ...(cls.skills || []).filter((k) => !k.archived).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).filter((k) => !k.archived).flatMap((k) => line('終極技能', k))];
 }
 
 /** 武器技能：有名稱就放在描述前面 */

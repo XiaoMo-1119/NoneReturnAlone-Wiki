@@ -713,6 +713,10 @@ export interface ClassRecord {
   stats: ClassStats;
   /** 職業被動（一個） */
   passive?: ClassPassive;
+  /** 擋下攻擊後的專屬反擊；沒有填代表這個職業沒有 */
+  counter?: ClassCounter;
+  /** 招式固定、不用點天賦就能用（重新設計過的職業） */
+  fixedKit?: boolean;
   /** 職業技能（Q / E 小技能池，可新增／刪除） */
   skills?: ClassSkill[];
   /** 終極技能（三線各一招，3 選 1），沒有技能消耗 */
@@ -774,6 +778,8 @@ export interface TalentNodeDef {
   skillId?: string;
   /** LV1 就預設點亮 */
   preset?: boolean;
+  /** 目前沒有作用：職業招式重新設計後，等天賦樹跟著改 */
+  paused?: boolean;
 }
 
 /** 職業樹由上往下、星盤由中心往外 */
@@ -1197,6 +1203,14 @@ export interface ClassPassive {
   description: string;
 }
 
+/** 格擋反擊：擋下攻擊後短時間內按左鍵打出的招式 */
+export interface ClassCounter extends ClassPassive {
+  /** 傷害（% 攻擊力） */
+  damage?: string;
+  damageType?: DamageType;
+  impact?: ImpactLevel;
+}
+
 export function emptyClassPassive(): ClassPassive {
   return { name: '', icon: '', description: '' };
 }
@@ -1229,6 +1243,8 @@ export interface ClassSkill {
   description: string;
   /** 派生：施放後再按一次同一個鍵打出的第二段（目前只有決鬥家） */
   followUp?: SkillFollowUp;
+  /** 先收起來：遊戲裡暫時不能用，只有編輯模式看得到 */
+  archived?: boolean;
 }
 
 export interface SkillFollowUp {
