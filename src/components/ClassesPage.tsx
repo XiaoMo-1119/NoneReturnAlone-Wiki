@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, Crosshair, Droplet, Gauge, Hammer, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Sword, Swords, Timer, Trash2, Wind, X, type LucideIcon } from 'lucide-react';
+import { BookOpen, Crosshair, Droplet, Gauge, Hammer, Image as ImageIcon, Pencil, Plus, RefreshCw, Sparkles, Sword, Swords, Timer, Trash2, Wind, X, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
   ATTACK_COLOR,
@@ -354,11 +354,10 @@ export function ClassesPage({
           <h2 className="mb-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
             基礎數值
           </h2>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <StatTile icon={RefreshCw} color="#a3e635" label="耐力恢復" value={st.staminaRegen} unit="/s" />
             <StatTile icon={Wind} color="#38bdf8" label="衝刺移速（m/s）" value={st.sprintSpeed} unit="m/s" />
             <StatTile icon={Crosshair} color="#fb923c" label="爆擊機率" value={st.critChance} unit="%" />
-            <StatTile icon={ShieldHalf} color="#a78bfa" label="基礎減傷" value={st.damageReduction} unit="%" />
           </div>
           {st.notes && <p className="mt-3 text-xs text-zinc-400">備註：{st.notes}</p>}
         </div>
@@ -507,7 +506,6 @@ export function ClassesPage({
                   ['staminaRegen', '耐力恢復（每秒）'],
                   ['sprintSpeed', '衝刺移速（m/s）'],
                   ['critChance', '爆擊機率（%）'],
-                  ['damageReduction', '基礎減傷（%）'],
                 ] as [keyof ClassStats, string][]
               ).map(([k, label]) => (
                 <Field key={k} label={label}>

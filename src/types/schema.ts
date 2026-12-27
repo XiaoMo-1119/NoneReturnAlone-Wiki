@@ -1169,7 +1169,7 @@ export interface ClassStats {
   resourceRule: string;
   /** 爆擊機率（%） */
   critChance: string;
-  /** 基礎減傷（%） */
+  /** 舊設計的基礎減傷，已拿掉，固定為 0、不再顯示 */
   damageReduction: string;
   notes: string;
 }
