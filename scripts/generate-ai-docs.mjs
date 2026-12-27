@@ -121,7 +121,25 @@ const GROWTH_ATTRS = [
   { key: 'martial', label: '武藝', stat: '物理攻擊' },
   { key: 'spirit', label: '靈性', stat: '魔法攻擊、治療、護盾' },
 ];
-const GROWTH_LEVELS = [1, 2, 6, 10].map((level) => ({ key: `lv${level}`, level }));
+const GROWTH_LEVELS = [
+  { key: 'lv1', level: 1 },
+  { key: 'lv2', level: 2 },
+  { key: 'lv6', level: 7 },
+  { key: 'lv10', level: 12 },
+];
+const RUN_LEVEL_XP = [20, 43, 67, 92, 118, 145, 174, 203, 234, 266, 300];
+const RUN_MAPS = [
+  { name: '第一張地圖', from: 1, to: 7, health: 1, damage: 1 },
+  { name: '第二張地圖', from: 7, to: 10, health: 1.6, damage: 1.5 },
+  { name: '第三張地圖', from: 10, to: 12, health: 2, damage: 1.9 },
+];
+/** 遠征等級的經驗需求與三張地圖的敵人強度（與 src/lib/aiExport.ts 相同） */
+function runLevelLines() {
+  return [
+    `- **遠征等級**：上限 ${RUN_LEVEL_XP.length + 1} 級，全隊共享經驗，每場重新開始。升級所需經驗：${RUN_LEVEL_XP.map((xp, i) => `${i + 2} 級 ${xp}`).join('、')}`,
+    `- **敵人強度**：同一張地圖內不變，只在換地圖時提升。${RUN_MAPS.map((m) => `${m.name}生命 ×${m.health}、傷害 ×${m.damage}（玩家約 ${m.from}→${m.to} 級）`).join('；')}`,
+  ];
+}
 function growthLines(cls) {
   return GROWTH_ATTRS.flatMap((a) => {
     const row = cls.growth?.[a.key];
@@ -505,7 +523,7 @@ export function generateAllAiFiles(db) {
   }
   const skillClasses = (db.classes || []).filter((c) => c.ratings || c.skills?.length || c.ultimates?.length);
   if (skillClasses.length > 0) {
-    fullLines.push('# 職業：能力評級、職業技能與終極技能', '');
+    fullLines.push('# 職業：能力評級、職業技能與終極技能', '', ...runLevelLines(), '');
     for (const c of skillClasses) fullLines.push(`## ${CLASS_META[c.id] || c.id}`, '', ...classSkillLines(c), '');
     fullLines.push('---', '');
   }

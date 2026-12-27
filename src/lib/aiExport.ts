@@ -5,6 +5,8 @@ import {
   DAMAGE_TYPE_META,
   GROWTH_ATTRS,
   GROWTH_LEVELS,
+  RUN_LEVEL_XP,
+  RUN_MAPS,
   ENEMY_RANGE_META,
   formatBoost,
   IMPACT_META,
@@ -266,7 +268,15 @@ function inputNote(damage: string | undefined, impact: ImpactLevel | undefined, 
   return notes.length ? `（${notes.join('，')}）` : '';
 }
 
-/** 四個成長屬性：評級與 1／2／6／10 級的數值 */
+/** 遠征等級的經驗需求與三張地圖的敵人強度 */
+function runLevelLines(): string[] {
+  return [
+    `- **遠征等級**：上限 ${RUN_LEVEL_XP.length + 1} 級，全隊共享經驗，每場重新開始。升級所需經驗：${RUN_LEVEL_XP.map((xp, i) => `${i + 2} 級 ${xp}`).join('、')}`,
+    `- **敵人強度**：同一張地圖內不變，只在換地圖時提升。${RUN_MAPS.map((m) => `${m.name}生命 ×${m.health}、傷害 ×${m.damage}（玩家約 ${m.from}→${m.to} 級）`).join('；')}`,
+  ];
+}
+
+/** 四個成長屬性：評級與 1／2／7／12 級的數值 */
 function growthLines(cls: ClassRecord): string[] {
   return GROWTH_ATTRS.flatMap((a) => {
     const row = cls.growth?.[a.key];
@@ -464,7 +474,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   }
   const skillClasses = (db.classes || []).filter((c) => c.ratings || c.skills?.length || c.ultimates?.length);
   if (skillClasses.length > 0) {
-    fullLines.push('# 職業：能力評級、職業技能與終極技能', '');
+    fullLines.push('# 職業：能力評級、職業技能與終極技能', '', ...runLevelLines(), '');
     for (const c of skillClasses) {
       const m = CLASS_META[c.id];
       fullLines.push(`## ${m ? `${m.zh} (${m.en})` : c.id}`, '', ...classSkillLines(c), '');

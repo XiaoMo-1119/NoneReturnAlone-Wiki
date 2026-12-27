@@ -691,12 +691,20 @@ export const GROWTH_ATTRS = [
   { key: 'spirit', label: '靈性', stat: '魔法攻擊、治療、護盾', color: '#c4a1ff' },
 ] as const;
 export type GrowthKey = (typeof GROWTH_ATTRS)[number]['key'];
-/** 表格列出的遠征等級 */
+/** 表格列出的遠征等級；key 是舊檔的欄位名（當時上限 10 級），不改名以免讀不到資料 */
 export const GROWTH_LEVELS = [
   { key: 'lv1', level: 1 },
   { key: 'lv2', level: 2 },
-  { key: 'lv6', level: 6 },
-  { key: 'lv10', level: 10 },
+  { key: 'lv6', level: 7 },
+  { key: 'lv10', level: 12 },
+] as const;
+/** 遠征等級升到 2～12 級各需要的經驗（全隊共享，每場重新開始） */
+export const RUN_LEVEL_XP = [20, 43, 67, 92, 118, 145, 174, 203, 234, 266, 300] as const;
+/** 三張地圖：一般走法結束時的等級，與敵人的強度倍率（同一張地圖內不變） */
+export const RUN_MAPS = [
+  { name: '第一張地圖', from: 1, to: 7, health: 1, damage: 1 },
+  { name: '第二張地圖', from: 7, to: 10, health: 1.6, damage: 1.5 },
+  { name: '第三張地圖', from: 10, to: 12, health: 2, damage: 1.9 },
 ] as const;
 export type GrowthRow = { grade?: Grade } & Partial<Record<(typeof GROWTH_LEVELS)[number]['key'], string>>;
 export type ClassGrowth = Partial<Record<GrowthKey, GrowthRow>>;
