@@ -93,7 +93,7 @@ export function WeaponsPage({
       <PageHeader
         eyebrow="Weapons"
         title="武器"
-        description="每把武器有基本版與五個勢力變體。帶基本版出發，遠征途中再覺醒成其中一個變體。"
+        description="每把武器有基本版與五個勢力變體。基本版永遠可用；勢力變體要先在星盤解鎖，出發前在營地選好。"
         actions={
           isEditorMode && (
             <button
