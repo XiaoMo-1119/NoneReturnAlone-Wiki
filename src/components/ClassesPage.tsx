@@ -135,15 +135,21 @@ export function ClassesPage({
     setPendingDelete(null);
   };
 
-  const renderSkillSection = (list: ClassSkillList, items: ClassSkill[]) => {
+  const renderSkillSection = (list: ClassSkillList, all: ClassSkill[]) => {
     const title = list === 'skills' ? '職業技能' : '終極技能';
+    // 收起來的招式只有編輯模式看得到，排在最後
+    const active = all.filter((k) => !k.archived);
+    const ordered = rec.fixedKit ? active : sortByLane(active);
+    const items = isEditorMode ? [...ordered, ...all.filter((k) => k.archived)] : ordered;
     return (
       <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="flex items-baseline gap-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
             {title}
-            <span className="font-mono text-xs tracking-normal text-zinc-500 tabular-nums">{items.length}</span>
-            <span className="hidden font-sans text-xs font-normal tracking-normal text-zinc-500 normal-case sm:inline">在天賦樹點亮後啟用</span>
+            <span className="font-mono text-xs tracking-normal text-zinc-500 tabular-nums">{active.length}</span>
+            <span className="hidden font-sans text-xs font-normal tracking-normal text-zinc-500 normal-case sm:inline">
+              {rec.fixedKit ? '固定招式，不用點天賦' : '在天賦樹點亮後啟用'}
+            </span>
           </h2>
           {isEditorMode && (
             <button
@@ -162,11 +168,12 @@ export function ClassesPage({
           </p>
         ) : (
           <div className="space-y-5">
-            {sortByLane(items).map((k) => (
-              <div key={k.id}>
+            {items.map((k) => (
+              <div key={k.id} className={cn(k.archived && 'opacity-50')}>
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <LaneTag lane={k.lane} color={meta.color} />
+                    {!rec.fixedKit && <LaneTag lane={k.lane} color={meta.color} />}
+                    {k.archived && <span className="rounded border border-zinc-700 px-1.5 py-px text-[0.6875rem] text-zinc-400">先收起來</span>}
                     <span
                       className={cn('text-base font-bold', k.name ? '' : 'text-zinc-600')}
                       style={k.name ? { color: meta.color } : undefined}
@@ -402,6 +409,29 @@ export function ClassesPage({
           />
         </div>
 
+        {/* 格擋反擊：擋下攻擊後的專屬招式 */}
+        {rec.counter && (
+          <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+            <div className="flex flex-wrap items-baseline gap-x-2.5">
+              <SectionHeading label="格擋反擊" name={rec.counter.name} color={meta.color} />
+              <DamageTypeTag type={rec.counter.damageType} />
+            </div>
+            <AbilityRow
+              iconSrc={resolveAssetUrl(rec.counter.icon, pendingUploads)}
+              iconAlt={rec.counter.name || '格擋反擊圖示'}
+              middle={
+                <>
+                  <DamageTile damage={rec.counter.damage} type={rec.counter.damageType} />
+                  <ImpactTile impact={rec.counter.impact} />
+                </>
+              }
+              tiles={2}
+              description={rec.counter.description}
+              descriptionLabel="效果"
+            />
+          </div>
+        )}
+
         {/* 職業技能與終極技能：放在天賦樹上方，先看每一招，再看天賦怎麼點 */}
         {renderSkillSection('skills', skills)}
         {renderSkillSection('ultimates', ultimates)}
@@ -603,6 +633,34 @@ export function ClassesPage({
                 }
               />
             </Field>
+            {draft.counter && (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_8rem]">
+                <Field label="格擋反擊名稱">
+                  <input
+                    className={inputClass}
+                    value={draft.counter.name}
+                    onChange={(e) => setDraft({ ...draft, counter: { ...draft.counter!, name: e.target.value } })}
+                  />
+                </Field>
+                <Field label="傷害（%）">
+                  <input
+                    className={cn(inputClass, 'font-mono')}
+                    value={draft.counter.damage || ''}
+                    onChange={(e) => setDraft({ ...draft, counter: { ...draft.counter!, damage: e.target.value } })}
+                  />
+                </Field>
+                <div className="sm:col-span-2">
+                  <Field label="格擋反擊效果">
+                    <textarea
+                      rows={3}
+                      className={inputClass}
+                      value={draft.counter.description}
+                      onChange={(e) => setDraft({ ...draft, counter: { ...draft.counter!, description: e.target.value } })}
+                    />
+                  </Field>
+                </div>
+              </div>
+            )}
             <Field label="備註">
               <input
                 className={inputClass}
@@ -708,6 +766,14 @@ export function ClassesPage({
               onChange={(lane) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, lane } })}
               note={laneNote}
             />
+            <label className="flex items-center gap-2 text-sm text-zinc-300">
+              <input
+                type="checkbox"
+                checked={Boolean(skillDraft.skill.archived)}
+                onChange={(e) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, archived: e.target.checked || undefined } })}
+              />
+              先收起來（遊戲裡暫時不能用，訪客看不到）
+            </label>
             <TagPicker value={skillDraft.skill.tags} onChange={(tags) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, tags } })} />
             <Field label={draftHasFollowUp ? '效果（第一次按下）' : '效果'}>
               <textarea
@@ -800,7 +866,7 @@ function AbilityRow({
   iconAlt: string;
   middle?: React.ReactNode;
   /** 中間有幾格數值 */
-  tiles?: 3 | 4;
+  tiles?: 2 | 3 | 4;
   description: string;
   descriptionLabel: string;
   /** 圖示格撐滿整列高度，讓下方的派生虛線能直接接上 */
@@ -814,6 +880,7 @@ function AbilityRow({
         middle && 'max-sm:grid-cols-6',
         middle && tiles === 4 && 'max-sm:[&>*]:col-span-3 sm:grid-cols-[6.5rem_1fr_1fr_1.35fr_1fr] lg:grid-cols-[6.5rem_7rem_7rem_8.5rem_7.5rem_1fr]',
         middle && tiles === 3 && 'max-sm:[&>*]:col-span-2 sm:grid-cols-[6.5rem_1fr_1.35fr_1fr] lg:grid-cols-[6.5rem_7rem_8.5rem_7.5rem_1fr]',
+        middle && tiles === 2 && 'max-sm:[&>*]:col-span-3 sm:grid-cols-[6.5rem_1fr_1fr] lg:grid-cols-[6.5rem_8.5rem_7.5rem_1fr]',
         !middle && 'grid-cols-[5.5rem_1fr] sm:grid-cols-[6.5rem_1fr]'
       )}
     >
@@ -832,7 +899,7 @@ function AbilityRow({
         )}
       </div>
       {middle}
-      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'max-sm:-order-1 max-sm:!col-span-4 lg:col-span-1', middle && (tiles === 4 ? 'sm:col-span-4' : 'sm:col-span-3'))}>
+      <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'max-sm:-order-1 max-sm:!col-span-4 lg:col-span-1', middle && (tiles === 4 ? 'sm:col-span-4' : tiles === 3 ? 'sm:col-span-3' : 'sm:col-span-2'))}>
         <div className={cn('text-[0.6875rem] text-zinc-500', middle && 'flex min-h-6 items-center')}>{descriptionLabel}</div>
         <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
           {description || '—'}

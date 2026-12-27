@@ -51,6 +51,7 @@ export function NodeInfo({
           </p>
         </div>
       </div>
+      {node.paused && <p className="rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-300">目前沒有作用，等天賦樹重新設計。</p>}
       <p className="text-[0.8125rem] leading-relaxed whitespace-pre-line text-zinc-300">{node.effect || '尚未填寫效果說明。'}</p>
       <p className="text-xs text-zinc-500">{facts.join('　')}</p>
     </div>
@@ -130,6 +131,7 @@ export function BuildPanel({
                       {node.name || node.id}
                       {node.maxRank > 1 && <span className="ml-1 font-mono text-xs text-sky-300">{r}/{node.maxRank}</span>}
                     </span>
+                    {node.paused && <span className="mt-0.5 block text-xs text-amber-300">目前沒有作用</span>}
                     {node.effect && <span className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-zinc-400">{node.effect}</span>}
                   </span>
                 </button>
