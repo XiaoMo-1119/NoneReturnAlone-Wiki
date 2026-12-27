@@ -542,6 +542,8 @@ export interface WeaponVariant {
   status: DesignStatus;
   summary: string;
   secondaryAction: string;
+  /** 武器特性；留空代表這個變體沒有特性，不沿用基本版 */
+  trait?: string;
   weaponMechanism: string;
   /** 武器技能的描述 */
   weaponSkill: string;
@@ -563,7 +565,7 @@ export function emptyWeaponVariant(factionId: string): WeaponVariant {
 
 /** 完全沒有內容的變體不需要存 */
 export function isVariantEmpty(v: WeaponVariant): boolean {
-  return ![v.name, v.summary, v.weaponSkillName ?? '', v.weaponSkillIcon ?? '', v.weaponSkillCooldown ?? '', ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0 && !cleanTiers(v.damage);
+  return ![v.name, v.summary, v.trait ?? '', v.weaponSkillName ?? '', v.weaponSkillIcon ?? '', v.weaponSkillCooldown ?? '', ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0 && !cleanTiers(v.damage);
 }
 
 /** 一個操作實際生效的內容：變體有填就用變體的，否則沿用基本版 */
@@ -601,11 +603,11 @@ export interface WeaponDef {
   attackPower?: string;
   /** 普攻與武器技能吃哪一種攻擊 */
   damageType?: DamageType;
-  /** 每一下普攻消耗的耐力，多段用／分開 */
-  swingCost?: string;
+  /** 每個操作消耗的耐力；格擋寫成「一般／重擊」 */
+  staminaCost?: Partial<Record<WeaponInputKey, string>>;
   /** 翻滾一次消耗的耐力 */
   rollCost?: string;
-  /** 每一下普攻的後搖（秒），多段用／分開 */
+  /** 普攻後搖（秒）：揮完要等多久才能「格擋／翻滾」 */
   recovery?: string;
   /** 舊設計的閃避次數，已改成消耗耐力，不再顯示 */
   dodgeCharges?: string;
@@ -613,12 +615,14 @@ export interface WeaponDef {
   primaryTap: string;
   /** 主攻擊 LMB：按住蓄力；只有 hasCharge 的武器能用 */
   primaryHold: string;
-  /** 可以按住蓄力（弓、步槍、法杖）；其他武器改用跳劈 */
+  /** 可以按住蓄力（弓、步槍、法杖） */
   hasCharge?: boolean;
   /** 空中 LMB：跳劈或空中射擊 */
   jumpAttack?: string;
   /** 特殊動作 RMB：格擋、招架、瞄準、引導等 */
   secondaryAction: string;
+  /** 武器特性：不用按鍵、一直生效的效果 */
+  trait?: string;
   /** 舊設計的 R 鍵機制，遊戲裡已停用；文字留著當之後武器改造的素材 */
   weaponMechanism: string;
   /** 武器技能 Mouse4 / C 的描述 */
@@ -734,7 +738,7 @@ export const TALENT_NODE_KIND_META: Record<
   TalentNodeKind,
   { label: string; short: string; defaultCost: number; desc: string }
 > = {
-  minor: { label: '小節點', short: '基礎', defaultCost: 1, desc: '基礎屬性微調（血量、耐力、爆擊、閃避延遲等）' },
+  minor: { label: '小節點', short: '基礎', defaultCost: 1, desc: '基礎屬性微調（血量、耐力、爆擊等）' },
   aura: { label: '團隊光環', short: '光環', defaultCost: 1, desc: '全隊光環效果（同群組 3 選 1 互斥）' },
   skill: { label: '職業技能', short: '技能', defaultCost: 1, desc: 'Q / E 職業技能，點亮後才能裝備' },
   ultimate: { label: '終極技能', short: '大招', defaultCost: 1, desc: 'M5 終極技能，點亮後才能使用（左／中／右三線 3 選 1 互斥）' },

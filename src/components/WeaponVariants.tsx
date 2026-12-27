@@ -191,6 +191,10 @@ export function VariantEditor({
           <input className={inputClass} value={draft.summary} onChange={(e) => set({ summary: e.target.value })} placeholder={w.summary || '一句話說明它和基本版差在哪'} />
         </Field>
 
+        <Field label="武器特性" hint="不用按鍵、一直生效；留空代表這個變體沒有特性">
+          <textarea rows={2} className={inputClass} value={draft.trait || ''} onChange={(e) => set({ trait: e.target.value })} />
+        </Field>
+
         {VARIANT_FIELDS.map(({ key, label }) => {
           const base = w.impact?.[key];
           return (
