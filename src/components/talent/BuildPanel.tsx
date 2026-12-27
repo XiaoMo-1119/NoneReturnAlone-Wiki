@@ -37,6 +37,7 @@ export function NodeInfo({
 }) {
   const facts = [
     node.kind === 'unlock' ? '不佔星槽' : `${isStarMap ? '星槽' : '點數'} ${node.cost}`,
+    node.needPoints ? `前面各層先投入 ${node.needPoints} 點` : '',
     node.maxRank > 1 ? `等級 ${rank}/${node.maxRank}` : '',
     node.exclusiveGroup ? `${EXCLUSIVE_LABEL[node.exclusiveGroup] || node.exclusiveGroup}只能選 1 個` : '',
   ].filter(Boolean);

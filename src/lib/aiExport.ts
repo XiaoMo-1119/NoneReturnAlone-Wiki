@@ -52,7 +52,7 @@ function renderTalentTreeLines(title: string, tree: TalentTreeDef | undefined): 
   for (const n of tree.nodes) {
     const kindLabel = TALENT_NODE_KIND_META[n.kind]?.label || n.kind;
     lines.push(
-      `| ${n.id} | ${val(n.name)} | ${kindLabel} | ${val(n.group)} | ${val(n.exclusiveGroup)} | ${n.kind === 'unlock' ? 0 : n.cost} | ${n.maxRank} | ${n.prereqIds.length ? n.prereqIds.join(', ') : '起點'} | ${val(n.status)} | ${n.paused ? '（目前沒有作用）' : ''}${val(n.effect).replace(/\|/g, '｜').replace(/\n/g, ' ')} |`
+      `| ${n.id} | ${val(n.name)} | ${kindLabel} | ${val(n.group)} | ${val(n.exclusiveGroup)} | ${n.kind === 'unlock' ? 0 : n.cost} | ${n.maxRank} | ${n.prereqIds.length ? n.prereqIds.join(', ') : '起點'}${n.needPoints ? `（先投入 ${n.needPoints} 點）` : ''} | ${val(n.status)} | ${n.paused ? '（目前沒有作用）' : ''}${val(n.effect).replace(/\|/g, '｜').replace(/\n/g, ' ')} |`
     );
   }
   lines.push('');

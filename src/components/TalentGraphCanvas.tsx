@@ -30,7 +30,7 @@ import {
   type TalentTreeLayout,
 } from '../types/schema';
 import { ConfirmDialog, resolveAssetUrl } from './ui';
-import { ClassTreeBackdrop, StarMapBackdrop, TierBands } from './talent/Backdrops';
+import { ClassTreeBackdrop, StarMapBackdrop, SkillPairLabels, TierBands } from './talent/Backdrops';
 import { BuildPanel, NodeInfo } from './talent/BuildPanel';
 import {
   CREST_RADIUS,
@@ -42,6 +42,7 @@ import {
   type EdgeFlow,
   getNodeRadius,
   LANE_META,
+  missingPoints,
   mixHex,
   polarToXY,
   pruneOrphanedRanks,
@@ -73,7 +74,7 @@ interface TalentGraphCanvasProps {
   onChange: (next: TalentTreeDef) => void;
 }
 
-const CLASS_TREE_KINDS: TalentNodeKind[] = ['skill', 'ultimate', 'abilityMod', 'minor', 'aura', 'keystone'];
+const CLASS_TREE_KINDS: TalentNodeKind[] = ['skill', 'ultimate', 'abilityMod', 'skillMod', 'minor', 'aura', 'keystone'];
 const STAR_MAP_KINDS: TalentNodeKind[] = ['unlock', 'starSlot'];
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 2.5;
@@ -142,6 +143,20 @@ const clampZoom = (k: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, k));
 const edgeKey = (from: string, to: string) => `${from}→${to}`;
 /** LV1 預設點亮的節點 */
 const presetRanks = (nodes: TalentNodeDef[]): Record<string, number> => Object.fromEntries(nodes.filter((n) => n.preset).map((n) => [n.id, 1]));
+/** 找出「上一層全部都能接到下一層全部」的地方（上下各 3 個以上） */
+function findMerges(nodes: TalentNodeDef[]): Array<{ from: TalentNodeDef[]; to: TalentNodeDef[] }> {
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const groups = new Map<string, TalentNodeDef[]>();
+  for (const n of nodes) {
+    const key = [...n.prereqIds].sort().join();
+    groups.set(key, [...(groups.get(key) ?? []), n]);
+  }
+  return [...groups.values()].flatMap((to) => {
+    const from = to[0].prereqIds.flatMap((id) => byId.get(id) ?? []);
+    return from.length >= 3 && to.length >= 3 ? [{ from, to }] : [];
+  });
+}
+
 /** 沒有接到任何大招的大招改造 */
 const isLooseMod = (n: TalentNodeDef) => n.kind === 'abilityMod' && n.prereqIds.length === 0;
 
@@ -169,6 +184,7 @@ export function TalentGraphCanvas({
   );
   const nodes = effectiveTree.nodes;
   const isEmpty = nodes.length === 0;
+  const startPoints = effectiveTree.startPoints ?? CLASS_START_POINTS;
   const kindChoices = isStarMap ? STAR_MAP_KINDS : CLASS_TREE_KINDS;
   /** 尚未建立時，畫面上淡淡畫出範本當預覽 */
   const ghostNodes = useMemo(() => (isEmpty ? onCreateTemplate().nodes : []), [isEmpty]);
@@ -326,6 +342,7 @@ export function TalentGraphCanvas({
       if (n.kind === 'skill') return '#60a5fa';
       if (n.kind === 'ultimate') return '#e879f9';
       if (n.kind === 'abilityMod') return '#c084fc';
+      if (n.kind === 'skillMod') return '#60a5fa';
       if (n.kind === 'aura') return '#22d3ee';
       return accentColor;
     },
@@ -352,7 +369,8 @@ export function TalentGraphCanvas({
     };
   }, [nodes, ranks]);
 
-  const isAvailable = (n: TalentNodeDef) => isRootNode(n) || n.prereqIds.some((pid) => ranks[pid] > 0);
+  const isAvailable = (n: TalentNodeDef) =>
+    (isRootNode(n) || n.prereqIds.some((pid) => ranks[pid] > 0)) && missingPoints(nodes, ranks, n) === 0;
 
   const refund = (node: TalentNodeDef) => {
     setSelectedIds([node.id]);
@@ -360,7 +378,7 @@ export function TalentGraphCanvas({
     if (cur <= 0) return;
     const { next, prunedCount } = pruneOrphanedRanks(nodes, { ...ranks, [node.id]: cur - 1 });
     setRanks(next);
-    if (prunedCount > 0) setHintMsg(`後面 ${prunedCount} 個失去前置的節點也一起退回了`);
+    if (prunedCount > 0) setHintMsg(`後面 ${prunedCount} 個條件不足的節點也一起退回了`);
   };
 
   const invest = (node: TalentNodeDef) => {
@@ -376,6 +394,11 @@ export function TalentGraphCanvas({
     if (!isAvailable(node)) {
       if (node.prereqIds.length === 0) {
         setHintMsg(`「${name}」還沒接到終極技能`);
+        return;
+      }
+      const missing = missingPoints(nodes, ranks, node);
+      if (missing > 0) {
+        setHintMsg(`前面各層再投入 ${missing} 點，才能點「${name}」`);
         return;
       }
       const names = node.prereqIds.map((id) => nodeMap.get(id)?.name || id);
@@ -964,6 +987,32 @@ export function TalentGraphCanvas({
   // 亮的線畫在上層
   edgeList.sort((a, b) => Number(a.lit) - Number(b.lit));
 
+  // 一整層都能接到下一整層時，先匯到中間一點再分出去，線才不會交錯成一團；編輯時照實畫，才能個別點選
+  const merges = editing || isStarMap ? [] : findMerges(layoutNodes);
+  const mergedIds = new Set(merges.flatMap((m) => m.to.map((n) => n.id)));
+  const plainEdges = edgeList.filter((e) => !mergedIds.has(e.to.id));
+
+  const renderMerge = ({ from, to }: { from: TalentNodeDef[]; to: TalentNodeDef[] }) => {
+    const at = { x: 500, y: (Math.max(...from.map((n) => n.y)) + Math.min(...to.map((n) => n.y))) / 2 };
+    const reached = to.some((n) => ranks[n.id] > 0);
+    const open = from.some((n) => ranks[n.id] > 0);
+    const color = colorOf(to[0]);
+    const lines = [
+      ...from.map((n) => ({ key: `${n.id}→merge`, d: edgePath(n, at, getNodeRadius(n), 0, flow), lit: reached && ranks[n.id] > 0, open: ranks[n.id] > 0 })),
+      ...to.map((n) => ({ key: `merge→${n.id}`, d: edgePath(at, n, 0, getNodeRadius(n), flow), lit: ranks[n.id] > 0, open: isAvailable(n) })),
+    ].sort((a, b) => Number(a.lit) - Number(b.lit));
+    return (
+      <g key={`merge-${to[0].id}`}>
+        {lines.map((l) => (
+          <g key={l.key}>
+            <EdgeStroke d={l.d} color={color} lit={l.lit} open={l.open} muted={!isEmpty} />
+          </g>
+        ))}
+        <polygon points="0,-7 7,0 0,7 -7,0" transform={`translate(${at.x} ${at.y})`} fill={reached ? '#ffffff' : '#0b0e18'} stroke={open ? color : '#46506a'} strokeWidth={1.8} />
+      </g>
+    );
+  };
+
   const pickedEdge = selectedEdge && editing ? edgeList.find((e) => edgeKey(e.from.id, e.to.id) === selectedEdge) : undefined;
   const linkFrom = linkDraft ? nodeMap.get(linkDraft.fromId) : undefined;
   const linkTo = linkDraft?.targetId ? nodeMap.get(linkDraft.targetId) : undefined;
@@ -983,8 +1032,8 @@ export function TalentGraphCanvas({
         <StarMapBackdrop uid={uid} sectors={sectors} />
       ) : (
         <>
-          <ClassTreeBackdrop uid={uid} color={accentColor} crest={crest} crestIcon={crestIcon} bottom={classBottom} />
-          <TierBands uid={uid} nodes={placedNodes} />
+          <ClassTreeBackdrop uid={uid} color={accentColor} crest={crest} crestIcon={crestIcon} bottom={classBottom} showLanes={!effectiveTree.tiers?.length} />
+          <TierBands uid={uid} nodes={placedNodes} tiers={effectiveTree.tiers} />
         </>
       )}
       <g opacity={isEmpty ? 0.3 : 1} pointerEvents={isEmpty ? 'none' : undefined}>
@@ -995,7 +1044,10 @@ export function TalentGraphCanvas({
         {rootEdges.map((n) =>
           renderEdge(isStarMap ? { x: 0, y: 0 } : crest, n, isStarMap ? 64 : CREST_RADIUS, null, !editing && ranks[n.id] > 0, !editing)
         )}
-        {edgeList.map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from), e.from.id, e.lit, e.open, editing && Boolean(kindLinkProblem(e.from.kind, e.to.kind))))}
+        {merges.map(renderMerge)}
+        {plainEdges.map((e) => renderEdge(posOf(e.from), e.to, getNodeRadius(e.from), e.from.id, e.lit, e.open, editing && Boolean(kindLinkProblem(e.from.kind, e.to.kind))))}
+
+        {!isStarMap && <SkillPairLabels nodes={placedNodes} tiers={effectiveTree.tiers} />}
 
         {layoutNodes.map((n) => {
           const p = posOf(n);
@@ -1143,9 +1195,9 @@ export function TalentGraphCanvas({
               {layout === 'classTree' && (
                 <span
                   className="text-xs text-zinc-400"
-                  title={`LV1 有 ${CLASS_START_POINTS} 點，每升一級多 1 點，滿等 LV${CLASS_MAX_LEVEL} 共 ${CLASS_TALENT_POINTS} 點`}
+                  title={`LV1 有 ${startPoints} 點，每升一級多 1 點，滿等 LV${CLASS_MAX_LEVEL} 共 ${startPoints + CLASS_MAX_LEVEL - 1} 點`}
                 >
-                  需要 LV{classLevelForPoints(usedBudget)}，滿等 LV{CLASS_MAX_LEVEL}
+                  需要 LV{classLevelForPoints(usedBudget, startPoints)}，滿等 LV{CLASS_MAX_LEVEL}
                 </span>
               )}
               {isStarMap && <span className="text-xs text-zinc-500">已解鎖 {unlockedCount}</span>}

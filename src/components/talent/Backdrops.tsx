@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import type { TalentNodeDef, TalentNodeKind } from '../../types/schema';
+import type { TalentNodeDef, TalentNodeKind, TalentTierDef } from '../../types/schema';
 import { factionEmblem, arcPath, bandPath, CREST_RADIUS, LANE_META, mixHex, polarToXY, taperedArc, STAR_RINGS, type StarSectorMeta } from './graph';
 
 /** 固定種子亂數，避免重繪時閃爍 */
@@ -141,6 +141,10 @@ const TIER_KINDS: Array<{ kind: TalentNodeKind; label: string; color: string }> 
   { kind: 'ultimate', label: '終極技能', color: '#e879f9' },
   { kind: 'keystone', label: '核心基石', color: '#f59e0b' },
 ];
+/** 自訂層級裡沒有專屬顏色的一般層 */
+const PLAIN_TIER_COLOR = '#94a3b8';
+const SKILL_MOD_COLOR = '#60a5fa';
+const TIER_COLORS = [...new Set([...TIER_KINDS.map((t) => t.color), PLAIN_TIER_COLOR])];
 
 /** 同類節點上下相距在這個範圍內算同一層，更遠就另成一層 */
 const TIER_GAP = 100;
@@ -210,23 +214,49 @@ function buildTiers(nodes: TalentNodeDef[]) {
   return { bands, zones };
 }
 
+/** 自訂層級：每層一條色帶，標出名稱和門檻；招式專精另外把同一招的兩個方向圍起來 */
+function buildNamedTiers(nodes: TalentNodeDef[], tiers: TalentTierDef[]): ReturnType<typeof buildTiers> {
+  const bands = tiers.flatMap((tier) => {
+    const row = nodes.filter((n) => Math.abs(n.y - tier.y) <= TIER_GAP / 2);
+    if (row.length === 0) return [];
+    const kind = row[0].kind;
+    const color = kind === 'skillMod' ? SKILL_MOD_COLOR : (TIER_KINDS.find((t) => t.kind === kind)?.color ?? PLAIN_TIER_COLOR);
+    const pad = kind === 'skillMod' ? 78 : kind === 'aura' || kind === 'keystone' ? TIER_PAD : 48;
+    const group = row[0].exclusiveGroup;
+    const pick = group && row.every((n) => n.exclusiveGroup === group) ? `${row.length} 選 1` : '';
+    const need = Math.max(...row.map((n) => n.needPoints || 0));
+    return [{ kind, label: tier.label, color, row, top: tier.y - pad, bottom: tier.y + pad, note: [need ? `投入 ${need} 點` : '', pick].filter(Boolean).join('・') }];
+  });
+  const pairs = new Map<string, TalentNodeDef[]>();
+  for (const n of nodes) {
+    if (n.kind === 'skillMod' && n.exclusiveGroup) pairs.set(n.exclusiveGroup, [...(pairs.get(n.exclusiveGroup) ?? []), n]);
+  }
+  const zones = [...pairs].map(([label, row]) => {
+    const xs = row.map((n) => n.x);
+    const ys = row.map((n) => n.y);
+    const left = Math.min(...xs) - 50;
+    return { kind: row[0].kind, label, color: SKILL_MOD_COLOR, row, top: Math.min(...ys) - 58, bottom: Math.max(...ys) + 62, left, width: Math.max(...xs) + 50 - left };
+  });
+  return { bands, zones };
+}
+
 /** 層級帶（職業技能／光環／大招／基石，改造併在大招裡），拖曳節點時即時跟著移動 */
-export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] }) {
-  const { bands, zones } = useMemo(() => buildTiers(nodes), [nodes]);
+export function TierBands({ uid, nodes, tiers }: { uid: string; nodes: TalentNodeDef[]; tiers?: TalentTierDef[] }) {
+  const { bands, zones } = useMemo(() => (tiers?.length ? buildNamedTiers(nodes, tiers) : buildTiers(nodes)), [nodes, tiers]);
   return (
     <g pointerEvents="none">
       <defs>
-        {TIER_KINDS.map((t) => (
-          <linearGradient key={t.kind} id={`${uid}-tier-${t.kind}`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor={t.color} stopOpacity="0" />
-            <stop offset="0.12" stopColor={t.color} stopOpacity="1" />
-            <stop offset="0.88" stopColor={t.color} stopOpacity="1" />
-            <stop offset="1" stopColor={t.color} stopOpacity="0" />
+        {TIER_COLORS.map((color) => (
+          <linearGradient key={color} id={`${uid}-tier-${color.slice(1)}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor={color} stopOpacity="0" />
+            <stop offset="0.12" stopColor={color} stopOpacity="1" />
+            <stop offset="0.88" stopColor={color} stopOpacity="1" />
+            <stop offset="1" stopColor={color} stopOpacity="0" />
           </linearGradient>
         ))}
       </defs>
       {bands.map((t) => {
-        const fill = `url(#${uid}-tier-${t.kind})`;
+        const fill = `url(#${uid}-tier-${t.color.slice(1)})`;
         const mid = (t.top + t.bottom) / 2;
         return (
           <g key={`${t.kind}-${t.row[0].id}`} data-tier={t.kind}>
@@ -247,10 +277,39 @@ export function TierBands({ uid, nodes }: { uid: string; nodes: TalentNodeDef[] 
       {zones.map((t) => (
         <g key={`${t.kind}-${t.left}-${t.top}`} data-tier={t.kind}>
           <rect x={t.left} y={t.top - 8} width={t.width} height={t.bottom - t.top + 8} rx={18} fill={t.color} fillOpacity={0.045} stroke={t.color} strokeOpacity={0.24} />
-          <text x={t.left + 12} y={t.top + 11} fontSize={14} fontWeight={600} letterSpacing="0.06em" fill={t.color} opacity={0.85}>
-            {t.label}
-          </text>
+          {!tiers?.length && (
+            <text x={t.left + 12} y={t.top + 11} fontSize={14} fontWeight={600} letterSpacing="0.06em" fill={t.color} opacity={0.85}>
+              {t.label}
+            </text>
+          )}
         </g>
+      ))}
+    </g>
+  );
+}
+
+/** 招式專精每一組的招式名稱；畫在連線上層並加深色描邊，才不會被線蓋住 */
+export function SkillPairLabels({ nodes, tiers }: { nodes: TalentNodeDef[]; tiers?: TalentTierDef[] }) {
+  if (!tiers?.length) return null;
+  return (
+    <g pointerEvents="none">
+      {buildNamedTiers(nodes, tiers).zones.map((t) => (
+        <text
+          key={t.label}
+          x={t.left + t.width / 2}
+          y={t.top + 11}
+          textAnchor="middle"
+          fontSize={15}
+          fontWeight={600}
+          letterSpacing="0.06em"
+          fill={mixHex(t.color, '#ffffff', 0.45)}
+          stroke="#070a13"
+          strokeWidth={6}
+          strokeLinejoin="round"
+          paintOrder="stroke"
+        >
+          {t.label}
+        </text>
       ))}
     </g>
   );
@@ -303,12 +362,15 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
   crest,
   crestIcon,
   bottom,
+  showLanes,
 }: {
   uid: string;
   color: string;
   crest: { x: number; y: number };
   crestIcon?: string;
   bottom: number;
+  /** 底部標出左線、中線、右線 */
+  showLanes: boolean;
 }) {
   const top = crest.y;
 
@@ -342,7 +404,7 @@ export const ClassTreeBackdrop = memo(function ClassTreeBackdrop({
         ))}
       </g>
 
-      {LANE_META.map((lane) => (
+      {showLanes && LANE_META.map((lane) => (
         <text key={lane.id} x={lane.x} y={bottom - 8} textAnchor="middle" fontSize={17} letterSpacing="0.5em" fill={color} opacity={0.6}>
           {lane.label}
         </text>

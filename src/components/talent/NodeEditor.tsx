@@ -331,6 +331,18 @@ export function NodeEditor({
         )}
       </div>
 
+      {!isStarMap && (
+        <Field label="門檻（前面各層要先投入幾點）">
+          <input
+            type="number"
+            min={0}
+            className={inputClass}
+            value={node.needPoints ?? 0}
+            onChange={(e) => onPatch({ needPoints: Math.max(0, Math.floor(Number(e.target.value) || 0)) || undefined })}
+          />
+        </Field>
+      )}
+
       <Field label="設計進度">
         <select className={inputClass} value={node.status || '靈感提案'} onChange={(e) => onPatch({ status: e.target.value as DesignStatus })}>
           {DESIGN_STATUS_OPTIONS.map((s) => (

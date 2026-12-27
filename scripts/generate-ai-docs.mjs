@@ -45,6 +45,7 @@ const TALENT_KIND_LABELS = {
   skill: '職業技能',
   ultimate: '終極技能',
   abilityMod: '大招改造',
+  skillMod: '招式專精',
   keystone: '核心基石',
   unlock: '永久解鎖',
   starSlot: '星槽後勤',
@@ -80,8 +81,9 @@ function renderTalentTreeLines(title, tree) {
   for (const n of tree.nodes) {
     const kindLabel = TALENT_KIND_LABELS[n.kind] || n.kind;
     const prereqs = Array.isArray(n.prereqIds) && n.prereqIds.length ? n.prereqIds.join(', ') : '起點';
+    const gate = n.needPoints ? `（先投入 ${n.needPoints} 點）` : '';
     lines.push(
-      `| ${n.id} | ${val(n.name)} | ${kindLabel} | ${val(n.group)} | ${val(n.exclusiveGroup)} | ${n.kind === 'unlock' ? 0 : n.cost} | ${n.maxRank} | ${prereqs} | ${val(n.status)} | ${n.paused ? '（目前沒有作用）' : ''}${val(n.effect).replace(/\|/g, '｜').replace(/\n/g, ' ')} |`
+      `| ${n.id} | ${val(n.name)} | ${kindLabel} | ${val(n.group)} | ${val(n.exclusiveGroup)} | ${n.kind === 'unlock' ? 0 : n.cost} | ${n.maxRank} | ${prereqs}${gate} | ${val(n.status)} | ${n.paused ? '（目前沒有作用）' : ''}${val(n.effect).replace(/\|/g, '｜').replace(/\n/g, ' ')} |`
     );
   }
   lines.push('');
