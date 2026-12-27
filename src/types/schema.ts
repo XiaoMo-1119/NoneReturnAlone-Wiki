@@ -492,7 +492,7 @@ export interface LevelMeta {
 export const IMPACT_META: Record<ImpactLevel, LevelMeta> = {
   0: { label: '無衝擊', color: '#94a3b8', example: '連射小口徑子彈、持續傷害' },
   1: { label: '輕衝擊', color: '#4ade80', example: '武器輕擊、一般步槍／弓箭' },
-  2: { label: '重衝擊', color: '#fbbf24', example: '蓄力重擊、盾推、霰彈／狙擊、多數小技能' },
+  2: { label: '重衝擊', color: '#fbbf24', example: '跳劈、蓄力重擊、盾推、霰彈／狙擊、多數小技能' },
   3: { label: '超重衝擊', color: '#f87171', example: '重武大砸、破陣技能、職業大招' },
 };
 
@@ -519,9 +519,18 @@ export function staggerResult(impact: ImpactLevel, resist: ImpactLevel): keyof t
 /** 攻擊力與傷害 % 共用的顏色 */
 export const ATTACK_COLOR = '#ff9166';
 
-export type WeaponInputKey = 'primaryTap' | 'primaryHold' | 'secondaryAction' | 'weaponMechanism' | 'weaponSkill';
+/** 傷害吃哪一種攻擊：武藝提升物理攻擊，靈性提升魔法攻擊、治療與護盾 */
+export const DAMAGE_TYPES = ['physical', 'magic', 'higher'] as const;
+export type DamageType = (typeof DAMAGE_TYPES)[number];
+export const DAMAGE_TYPE_META: Record<DamageType, { label: string; attack: string; color: string; desc: string }> = {
+  physical: { label: '物理', attack: '物理攻擊', color: '#ff9166', desc: '用物理攻擊計算，跟著武藝成長' },
+  magic: { label: '魔法', attack: '魔法攻擊', color: '#c4a1ff', desc: '用魔法攻擊計算，跟著靈性成長；治療與護盾也算這一種' },
+  higher: { label: '取較高', attack: '較高的攻擊', color: '#fde68a', desc: '物理攻擊和魔法攻擊取比較高的那個' },
+};
 
-/** 變體可以改的操作；普攻連段與蓄力固定沿用基本版 */
+export type WeaponInputKey = 'primaryTap' | 'primaryHold' | 'jumpAttack' | 'secondaryAction' | 'weaponMechanism' | 'weaponSkill';
+
+/** 變體可以改的操作；普攻連段、蓄力與跳劈固定沿用基本版 */
 export const VARIANT_INPUTS = ['secondaryAction', 'weaponMechanism', 'weaponSkill'] as const;
 export type VariantInputKey = (typeof VARIANT_INPUTS)[number];
 
@@ -572,7 +581,7 @@ export function resolveWeaponInput(w: WeaponDef, variant: WeaponVariant | undefi
     name: name || (isSkill && w.weaponSkillName) || '',
     icon: icon || (isSkill && w.weaponSkillIcon) || '',
     cooldown: cooldown || (isSkill && w.weaponSkillCooldown) || '',
-    text: text || w[key],
+    text: text || w[key] || '',
     impact: impact ?? w.impact?.[key],
     damage: damage || w.damage?.[key],
     changed: Boolean(text) || Boolean(name) || Boolean(icon) || Boolean(cooldown) || Boolean(damage) || impact !== undefined,
@@ -590,15 +599,27 @@ export interface WeaponDef {
   summary: string;
   /** 基礎攻擊力：角色的攻擊力由手上的武器決定，所有傷害 % 都以它為底 */
   attackPower?: string;
-  /** 基礎閃避次數 */
+  /** 普攻與武器技能吃哪一種攻擊 */
+  damageType?: DamageType;
+  /** 每一下普攻消耗的耐力，多段用／分開 */
+  swingCost?: string;
+  /** 翻滾一次消耗的耐力 */
+  rollCost?: string;
+  /** 每一下普攻的後搖（秒），多段用／分開 */
+  recovery?: string;
+  /** 舊設計的閃避次數，已改成消耗耐力，不再顯示 */
   dodgeCharges?: string;
   /** 主攻擊 LMB：輕點連段 */
   primaryTap: string;
-  /** 主攻擊 LMB：按住蓄力 */
+  /** 主攻擊 LMB：按住蓄力；只有 hasCharge 的武器能用 */
   primaryHold: string;
+  /** 可以按住蓄力（弓、步槍、法杖）；其他武器改用跳劈 */
+  hasCharge?: boolean;
+  /** 空中 LMB：跳劈或空中射擊 */
+  jumpAttack?: string;
   /** 特殊動作 RMB：格擋、招架、瞄準、引導等 */
   secondaryAction: string;
-  /** 武器機制 R：換彈、切屏障、納刀…，可留空 */
+  /** 舊設計的 R 鍵機制，遊戲裡已停用；文字留著當之後武器改造的素材 */
   weaponMechanism: string;
   /** 武器技能 Mouse4 / C 的描述 */
   weaponSkill: string;
@@ -658,6 +679,24 @@ export const CLASS_RATINGS = [
 export type RatingKey = (typeof CLASS_RATINGS)[number]['key'];
 export type ClassRatings = Partial<Record<RatingKey, Grade>>;
 
+/** 四個成長屬性，評級決定數值隨遠征等級成長多少 */
+export const GROWTH_ATTRS = [
+  { key: 'vitality', label: '體魄', stat: '生命', color: '#f87171' },
+  { key: 'endurance', label: '持久', stat: '耐力', color: '#facc15' },
+  { key: 'martial', label: '武藝', stat: '物理攻擊', color: '#ff9166' },
+  { key: 'spirit', label: '靈性', stat: '魔法攻擊、治療、護盾', color: '#c4a1ff' },
+] as const;
+export type GrowthKey = (typeof GROWTH_ATTRS)[number]['key'];
+/** 表格列出的遠征等級 */
+export const GROWTH_LEVELS = [
+  { key: 'lv1', level: 1 },
+  { key: 'lv2', level: 2 },
+  { key: 'lv6', level: 6 },
+  { key: 'lv10', level: 10 },
+] as const;
+export type GrowthRow = { grade?: Grade } & Partial<Record<(typeof GROWTH_LEVELS)[number]['key'], string>>;
+export type ClassGrowth = Partial<Record<GrowthKey, GrowthRow>>;
+
 /** 一個職業的設定 */
 export interface ClassRecord {
   id: Exclude<ClassType, ''>;
@@ -665,6 +704,8 @@ export interface ClassRecord {
   summary: string;
   /** 雷達圖的能力評級；沒有填代表尚未評 */
   ratings?: ClassRatings;
+  /** 四個成長屬性的評級與各遠征等級的數值 */
+  growth?: ClassGrowth;
   stats: ClassStats;
   /** 職業被動（一個） */
   passive?: ClassPassive;
@@ -1110,7 +1151,9 @@ export function emptyEnemyMechanic(): EnemyMechanic {
 
 /** 職業基礎數值 */
 export interface ClassStats {
+  /** 營地裡的生命；遠征中看 growth */
   hp: string;
+  /** 營地裡的耐力；遠征中看 growth */
   stamina: string;
   /** 耐力恢復（每秒） */
   staminaRegen: string;
@@ -1173,6 +1216,8 @@ export interface ClassSkill {
   impact?: ImpactLevel;
   /** 傷害（% 攻擊力）；沒有填代表沒有傷害或尚未設定 */
   damage?: string;
+  /** 吃物理攻擊還是魔法攻擊；治療與護盾技能算魔法 */
+  damageType?: DamageType;
   /** 技能標籤：命定武器的改造效果依標籤套用 */
   tags?: SkillTag[];
   /** 放在天賦樹的哪一線；沒有填代表尚未決定 */

@@ -20,8 +20,8 @@ import { Field, inputClass, Modal } from './ui';
 
 const VARIANT_FIELDS: { key: VariantInputKey; label: string }[] = [
   { key: 'secondaryAction', label: '特殊動作（RMB）' },
-  { key: 'weaponMechanism', label: '武器機制（R）' },
   { key: 'weaponSkill', label: '武器技能（Mouse 4 / C）' },
+  { key: 'weaponMechanism', label: '舊的 R 鍵機制（已停用，留作改造素材）' },
 ];
 
 /** 編輯視窗裡的一個操作：標題在上，描述、傷害、衝擊等級各自一欄 */
@@ -169,7 +169,7 @@ export function VariantEditor({
       onClose={onCancel}
       maxWidth="max-w-3xl"
       title={`編輯變體｜${w.name || w.id}・${faction.name}`}
-      subtitle="只填和基本版不同的部分，留空會沿用基本版。普攻連段與蓄力固定和基本版相同。"
+      subtitle="只填和基本版不同的部分，留空會沿用基本版。普攻連段、蓄力與跳劈固定和基本版相同。"
       footer={<EditorFooter isNew={false} onCancel={onCancel} onSave={() => onSave(draft)} />}
     >
       <div className="space-y-4">

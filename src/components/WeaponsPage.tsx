@@ -1,11 +1,12 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Keyboard, Pencil, Plus, Sword, Swords, Trash2, Wind, type LucideIcon } from 'lucide-react';
+import { Keyboard, Pencil, Plus, Sword, Swords, Timer, Trash2, Wind, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
   ATTACK_COLOR,
   CLASS_META,
   CLASS_OPTIONS,
+  DAMAGE_TYPE_META,
   DESIGN_STATUS_OPTIONS,
   emptyWeaponDef,
   IMPACT_META,
@@ -27,12 +28,15 @@ import { ConfirmDialog, Field, inputClass, Modal, PageHeader, resolveAssetUrl, S
 import { SmoothImage } from './SmoothImage';
 import { DamageField } from './PercentInput';
 import { StatTile } from './StatTile';
+import { DamageTypePicker, DamageTypeTag } from './DamageType';
 
 type ClassKey = Exclude<ClassType, ''>;
 
-const DODGE_COLOR = '#38bdf8';
+const ROLL_COLOR = '#38bdf8';
+const STAMINA_COLOR = '#facc15';
+const RECOVERY_COLOR = '#a3e635';
 
-/** 武器層的四個操作（依設計文件的按鍵配置） */
+/** 武器層的操作（依設計文件的按鍵配置） */
 export const WEAPON_INPUTS: {
   key: WeaponInputKey;
   label: string;
@@ -40,11 +44,16 @@ export const WEAPON_INPUTS: {
   hint: string;
 }[] = [
   { key: 'primaryTap', label: '主攻擊・連段', keys: ['LMB'], hint: '輕點（Tap）的連段' },
-  { key: 'primaryHold', label: '主攻擊・蓄力', keys: ['LMB 長按'], hint: '按住（Hold）的蓄力攻擊' },
+  { key: 'primaryHold', label: '主攻擊・蓄力', keys: ['LMB 長按'], hint: '按住（Hold）的蓄力攻擊，只有弓、步槍、法杖有' },
+  { key: 'jumpAttack', label: '跳劈', keys: ['空中 LMB'], hint: '跳起來再按左鍵，舉高往下劈' },
   { key: 'secondaryAction', label: '特殊動作', keys: ['RMB'], hint: '依武器為格擋、招架、瞄準、引導等' },
-  { key: 'weaponMechanism', label: '武器機制', keys: ['R'], hint: '換彈、切屏障、納刀、排熱、切箭矢或元素藥劑；無對應操作可留空' },
   { key: 'weaponSkill', label: '武器技能', keys: ['Mouse 4', 'C'], hint: '綁定此武器的勢力武學核心技，不可附帶跨職能效果' },
 ];
+
+/** 能蓄力的武器沒有跳劈，近戰武器沒有蓄力 */
+function weaponInputs(w: WeaponDef) {
+  return WEAPON_INPUTS.filter((row) => row.key !== (w.hasCharge ? 'jumpAttack' : 'primaryHold'));
+}
 
 export function WeaponsPage({
   weapons,
@@ -316,7 +325,8 @@ function WeaponCard({
         <WeaponClassBadges classes={w.classes} />
         <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
           <WeaponStat icon={Sword} label="攻擊力" value={w.attackPower} color={ATTACK_COLOR} />
-          <WeaponStat icon={Wind} label="閃避次數" value={w.dodgeCharges} color={DODGE_COLOR} />
+          <WeaponStat icon={Wind} label="翻滾耐力" value={w.rollCost} color={ROLL_COLOR} />
+          <DamageTypeTag type={w.damageType} />
         </div>
         {Boolean(w.variants?.length) && (
           <div className="mt-2.5 flex items-center gap-1.5 text-xs text-zinc-500">
@@ -394,6 +404,7 @@ function WeaponDetail({
   const name = w.name || '未命名武器';
   const images = variant?.images.length ? variant.images : w.images;
   const summary = variant?.summary || w.summary;
+  const retired = variant?.weaponMechanism || (variant ? '' : w.weaponMechanism);
   return (
     <DetailModal
       label={`武器：${name}`}
@@ -436,9 +447,11 @@ function WeaponDetail({
               {summary || '尚無武器風格簡介'}
             </p>
             <WeaponClassBadges classes={w.classes} />
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <StatTile icon={Sword} color={ATTACK_COLOR} label="基礎攻擊力" value={w.attackPower} unit="" />
-              <StatTile icon={Wind} color={DODGE_COLOR} label="基礎閃避次數" value={w.dodgeCharges} unit="次" />
+            <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <StatTile icon={Sword} color={ATTACK_COLOR} label="基礎攻擊力" value={w.attackPower} unit={w.damageType ? DAMAGE_TYPE_META[w.damageType].label : ''} />
+              <StatTile icon={Zap} color={STAMINA_COLOR} label="普攻耐力消耗" value={w.swingCost} unit="" />
+              <StatTile icon={Timer} color={RECOVERY_COLOR} label="普攻後搖" value={w.recovery} unit="秒" />
+              <StatTile icon={Wind} color={ROLL_COLOR} label="翻滾耐力消耗" value={w.rollCost} unit="" />
             </div>
             {w.notes && (
               <p className="mt-4 text-pretty text-sm whitespace-pre-line text-zinc-400">
@@ -453,8 +466,8 @@ function WeaponDetail({
           <SectionTitle icon={Keyboard} note={variant && '亮框是這個變體改變的操作，其餘同基本版'}>
             武器操作
           </SectionTitle>
-          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-            {WEAPON_INPUTS.map((row) => {
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {weaponInputs(w).map((row) => {
               const { name: skillName, icon: skillIcon, cooldown, text: val, impact, damage, changed } = resolveWeaponInput(w, variant, row.key);
               return (
                 <div
@@ -462,7 +475,7 @@ function WeaponDetail({
                   data-changed={changed || undefined}
                   style={changed ? { borderColor: `${accent}99`, backgroundColor: `${accent}12` } : undefined}
                   className={cn(
-                    'flex flex-col rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 sm:max-xl:last:col-span-2',
+                    'flex flex-col rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5',
                     variant && !changed && 'opacity-55'
                   )}
                 >
@@ -506,7 +519,7 @@ function WeaponDetail({
                       <span className="text-zinc-500">傷害</span>
                       {damage ? (
                         <span className="font-semibold whitespace-nowrap" style={{ color: ATTACK_COLOR }}>
-                          <span className="mr-0.5 font-mono text-sm font-bold">{damage}</span>% 攻擊力
+                          <span className="mr-0.5 font-mono text-sm font-bold">{damage}</span>% {w.damageType ? DAMAGE_TYPE_META[w.damageType].attack : '攻擊力'}
                         </span>
                       ) : (
                         <span className="text-zinc-600">—</span>
@@ -530,6 +543,12 @@ function WeaponDetail({
               );
             })}
           </dl>
+          {isEditorMode && retired && (
+            <p className="mt-3 rounded-xl border border-dashed border-zinc-800 px-3.5 py-3 text-sm text-pretty whitespace-pre-line text-zinc-500">
+              <span className="font-semibold text-zinc-400">舊的 R 鍵機制（已停用，留作改造素材，訪客看不到）　</span>
+              {retired}
+            </p>
+          )}
         </section>
 
         {editingVariant && faction && (
@@ -656,7 +675,7 @@ function WeaponEditor({
           />
         </Field>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Field label="基礎攻擊力">
             <input
               className={cn(inputClass, 'font-mono')}
@@ -665,17 +684,30 @@ function WeaponEditor({
               placeholder="例如：100"
             />
           </Field>
-          <Field label="基礎閃避次數">
-            <input
-              className={cn(inputClass, 'font-mono')}
-              value={draft.dodgeCharges || ''}
-              onChange={(e) => onChange({ ...draft, dodgeCharges: e.target.value })}
-              placeholder="例如：2"
-            />
-          </Field>
+          {(
+            [
+              ['swingCost', '普攻耐力消耗', '例如：8／8／10'],
+              ['recovery', '普攻後搖（秒）', '例如：0.2／0.3'],
+              ['rollCost', '翻滾耐力消耗', '例如：22'],
+            ] as const
+          ).map(([key, label, placeholder]) => (
+            <Field key={key} label={label}>
+              <input
+                className={cn(inputClass, 'font-mono')}
+                value={draft[key] || ''}
+                onChange={(e) => onChange({ ...draft, [key]: e.target.value })}
+                placeholder={placeholder}
+              />
+            </Field>
+          ))}
         </div>
+        <DamageTypePicker value={draft.damageType} onChange={(damageType) => onChange({ ...draft, damageType })} />
+        <label className="flex items-center gap-2 text-sm text-zinc-300">
+          <input type="checkbox" checked={Boolean(draft.hasCharge)} onChange={(e) => onChange({ ...draft, hasCharge: e.target.checked || undefined })} />
+          可以按住蓄力（弓、步槍、法杖）；沒勾的武器用跳劈
+        </label>
 
-        {WEAPON_INPUTS.map((row) => (
+        {weaponInputs(draft).map((row) => (
           <InputCard key={row.key} title={`${row.label}（${row.keys.join(' / ')}）`} hint={row.hint}>
             {row.key === 'weaponSkill' && (
               <SkillIdentityFields
@@ -691,7 +723,7 @@ function WeaponEditor({
               <textarea
                 rows={3}
                 className={inputClass}
-                value={draft[row.key]}
+                value={draft[row.key] || ''}
                 placeholder="按下去會做什麼、有什麼效果"
                 onChange={(e) => onChange({ ...draft, [row.key]: e.target.value })}
               />
@@ -724,6 +756,15 @@ function WeaponEditor({
             />
           </InputCard>
         ))}
+
+        <Field label="舊的 R 鍵機制（已停用，留作改造素材）">
+          <textarea
+            rows={2}
+            className={inputClass}
+            value={draft.weaponMechanism}
+            onChange={(e) => onChange({ ...draft, weaponMechanism: e.target.value })}
+          />
+        </Field>
 
         <Field label="備註">
           <input className={inputClass} value={draft.notes} onChange={(e) => onChange({ ...draft, notes: e.target.value })} />

@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, Crosshair, Droplet, Gauge, Hammer, Heart, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Sword, Swords, Timer, Trash2, Wind, X, Zap, type LucideIcon } from 'lucide-react';
+import { BookOpen, Crosshair, Droplet, Gauge, Hammer, Image as ImageIcon, Pencil, Plus, RefreshCw, ShieldHalf, Sparkles, Sword, Swords, Timer, Trash2, Wind, X, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import {
   ATTACK_COLOR,
   CLASS_META,
   CLASS_OPTIONS,
+  DAMAGE_TYPE_META,
   createClassTreeTemplate,
   emptyClassPassive,
   emptyClassRecord,
@@ -26,6 +27,7 @@ import {
   type ClassStats,
   type ClassRecord,
   type ClassType,
+  type DamageType,
   type FactionRecord,
   type ImpactLevel,
   type WeaponDef,
@@ -36,6 +38,8 @@ import { LevelPicker } from './ImpactLevel';
 import { LanePicker, LaneTag, TagList, TagPicker } from './SkillTags';
 import { DamageField } from './PercentInput';
 import { ClassRadar, RatingFields } from './ClassRadar';
+import { GrowthFields, GrowthTable } from './ClassGrowth';
+import { DamageTypePicker, DamageTypeTag } from './DamageType';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
@@ -169,6 +173,7 @@ export function ClassesPage({
                     >
                       {k.name || '尚未命名'}
                     </span>
+                    <DamageTypeTag type={k.damageType} />
                     <TagList tags={k.tags} className="px-1.5 py-px text-[0.6875rem]" />
                   </div>
                   {isEditorMode && (
@@ -215,7 +220,7 @@ export function ClassesPage({
                       ) : (
                         <StatTile compact icon={Gauge} label="所需充能" value={k.charge} unit="點" color={meta.color} />
                       )}
-                      <DamageTile damage={k.damage} />
+                      <DamageTile damage={k.damage} type={k.damageType} />
                       <ImpactTile impact={k.impact} />
                     </>
                   }
@@ -227,6 +232,7 @@ export function ClassesPage({
                 {k.followUp && (
                   <FollowUpRow
                     followUp={k.followUp}
+                    damageType={k.damageType}
                     resourceName={st.uniqueResource}
                     color={meta.color}
                     iconSrc={resolveAssetUrl(k.followUp.icon, pendingUploads)}
@@ -334,14 +340,21 @@ export function ClassesPage({
           <ClassRadar ratings={rec.ratings} color={meta.color} className="w-full max-w-72 shrink-0 sm:mx-auto md:mx-0 md:w-64 lg:w-80 lg:max-w-none" />
         </div>
 
+        {/* 成長屬性 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <h2 className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+            成長屬性
+            <span className="font-sans text-xs font-normal tracking-normal text-zinc-500 normal-case">隨遠征等級成長；攻擊用這個職業的預設武器計算</span>
+          </h2>
+          <GrowthTable growth={rec.growth} />
+        </div>
+
         {/* 基礎數值 */}
         <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
           <h2 className="mb-3 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
             基礎數值
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-            <StatTile icon={Heart} color="#f87171" label="基礎生命值" value={st.hp} unit="HP" />
-            <StatTile icon={Zap} color="#facc15" label="基礎耐力" value={st.stamina} unit="STA" />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <StatTile icon={RefreshCw} color="#a3e635" label="耐力恢復" value={st.staminaRegen} unit="/s" />
             <StatTile icon={Wind} color="#38bdf8" label="衝刺移速（m/s）" value={st.sprintSpeed} unit="m/s" />
             <StatTile icon={Crosshair} color="#fb923c" label="爆擊機率" value={st.critChance} unit="%" />
@@ -485,11 +498,12 @@ export function ClassesPage({
               />
             </Field>
             <RatingFields value={draft.ratings} onChange={(ratings) => setDraft({ ...draft, ratings })} />
+            <GrowthFields value={draft.growth} onChange={(growth) => setDraft({ ...draft, growth })} />
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {(
                 [
-                  ['hp', '基礎生命值'],
-                  ['stamina', '基礎耐力'],
+                  ['hp', '營地裡的生命'],
+                  ['stamina', '營地裡的耐力'],
                   ['staminaRegen', '耐力恢復（每秒）'],
                   ['sprintSpeed', '衝刺移速（m/s）'],
                   ['critChance', '爆擊機率（%）'],
@@ -679,6 +693,10 @@ export function ClassesPage({
               value={skillDraft.skill.damage}
               onChange={(damage) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, damage } })}
             />
+            <DamageTypePicker
+              value={skillDraft.skill.damageType}
+              onChange={(damageType) => setSkillDraft({ ...skillDraft, skill: { ...skillDraft.skill, damageType } })}
+            />
             <LevelPicker
               label="衝擊等級"
               hint="能不能把敵人打到踉蹌"
@@ -826,9 +844,10 @@ function AbilityRow({
   );
 }
 
-/** 傷害：一律是攻擊力的百分比，沒有傷害的招式顯示為黯淡的「—」 */
-function DamageTile({ damage }: { damage: string | undefined }) {
-  return <StatTile compact icon={Sword} label="傷害" value={damage} unit="% 攻擊力" color={ATTACK_COLOR} />;
+/** 傷害：一律是攻擊的百分比，沒有傷害的招式顯示為黯淡的「—」 */
+function DamageTile({ damage, type }: { damage: string | undefined; type?: DamageType }) {
+  const meta = type && DAMAGE_TYPE_META[type];
+  return <StatTile compact icon={Sword} label="傷害" value={damage} unit={`% ${meta?.attack ?? '攻擊力'}`} color={meta?.color ?? ATTACK_COLOR} />;
 }
 
 /** 衝擊等級：圖示、數字和名稱都用該等級的顏色 */
@@ -840,11 +859,14 @@ function ImpactTile({ impact }: { impact: ImpactLevel | undefined }) {
 /** 派生：由技能圖示下方拉一條向下再向右的虛線，接到自己的圖示；欄位和上一列對齊，少了冷卻時間 */
 function FollowUpRow({
   followUp: f,
+  damageType,
   resourceName,
   color,
   iconSrc,
 }: {
   followUp: SkillFollowUp;
+  /** 派生和第一段吃同一種攻擊 */
+  damageType?: DamageType;
   resourceName: string;
   color: string;
   iconSrc: string;
@@ -876,7 +898,7 @@ function FollowUpRow({
           )}
         </div>
         <StatTile compact icon={Droplet} label="派生消耗" value={f.cost} unit={resourceName} color={color} />
-        <DamageTile damage={f.damage} />
+        <DamageTile damage={f.damage} type={damageType} />
         <ImpactTile impact={f.impact} />
         <div className="col-span-2 rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5 sm:col-span-4 lg:col-span-1">
           <div className="flex min-h-6 items-center text-[0.6875rem] text-zinc-500">再按一次</div>

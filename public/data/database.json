@@ -4432,7 +4432,7 @@
       "stats": {
         "hp": "200",
         "stamina": "200",
-        "staminaRegen": "60",
+        "staminaRegen": "45",
         "sprintSpeed": "6.0",
         "uniqueResource": "堅毅",
         "resourceIcon": "",
@@ -4460,7 +4460,8 @@
             "範圍"
           ],
           "lane": "mid",
-          "damage": "60"
+          "damage": "60",
+          "damageType": "physical"
         },
         {
           "id": "skill-mxzm5rjns8r9",
@@ -4473,7 +4474,8 @@
             "護盾／治療"
           ],
           "impact": 0,
-          "lane": "mid"
+          "lane": "mid",
+          "damageType": "magic"
         },
         {
           "id": "skill-mxzm6uzhv017",
@@ -4486,7 +4488,8 @@
             "護盾／治療"
           ],
           "impact": 0,
-          "lane": "left"
+          "lane": "left",
+          "damageType": "magic"
         },
         {
           "id": "skill-my03orc87hnr",
@@ -4500,7 +4503,8 @@
             "位移",
             "護盾／治療"
           ],
-          "lane": "right"
+          "lane": "right",
+          "damageType": "magic"
         }
       ],
       "ratings": {
@@ -4524,7 +4528,8 @@
             "強化"
           ],
           "lane": "left",
-          "description": "立刻疊滿 5 層堅毅並震出半徑 6 公尺的衝擊波，造成傷害並重踉蹌；接下來 8 秒內格擋不耗耐力，每次成功格擋會朝前方回敬一道 100% 攻擊力的衝擊波。"
+          "description": "立刻疊滿 5 層堅毅並震出半徑 6 公尺的衝擊波，造成傷害並重踉蹌；接下來 8 秒內格擋不耗耐力，每次成功格擋會朝前方回敬一道 100% 攻擊力的衝擊波。",
+          "damageType": "physical"
         },
         {
           "id": "ult-guardian-mid",
@@ -4538,7 +4543,8 @@
             "護盾／治療"
           ],
           "lane": "mid",
-          "description": "以自身為中心展開半徑 7 公尺、持續 8 秒的半球能量穹頂，阻擋一切敵方遠程彈道；展開瞬間震退並嘲諷圈內敵人，圈內友軍獲得 35% 額外減傷與持續耐力回復。"
+          "description": "以自身為中心展開半徑 7 公尺、持續 8 秒的半球能量穹頂，阻擋一切敵方遠程彈道；展開瞬間震退並嘲諷圈內敵人，圈內友軍獲得 35% 額外減傷與持續耐力回復。",
+          "damageType": "magic"
         },
         {
           "id": "ult-guardian-right",
@@ -4552,7 +4558,8 @@
             "護盾／治療"
           ],
           "lane": "right",
-          "description": "震退周圍 8 公尺敵人，使連攜範圍內所有隊友獲得 5 秒霸體（免控免擊退）與 80 點臨時護盾；若連攜範圍內有倒地隊友，立刻將其免讀條拉起。"
+          "description": "震退周圍 8 公尺敵人，使連攜範圍內所有隊友獲得 5 秒霸體（免控免擊退）與 80 點臨時護盾；若連攜範圍內有倒地隊友，立刻將其免讀條拉起。",
+          "damageType": "magic"
         }
       ],
       "talentTree": {
@@ -5093,6 +5100,36 @@
         "b3": "自身持有任何護盾期間，額外獲得 8% 減傷。",
         "b4": "自身護盾碎裂或到期時，向周圍 3.5 公尺震出衝擊波（70% 攻擊力、Impact 2）。",
         "b5": "戰鬥中每隔 12 秒自動再補 35 點個人護盾，且所有護盾量 +20%。"
+      },
+      "growth": {
+        "vitality": {
+          "grade": "A",
+          "lv1": "80",
+          "lv2": "136",
+          "lv6": "243",
+          "lv10": "350"
+        },
+        "endurance": {
+          "grade": "A",
+          "lv1": "60",
+          "lv2": "78",
+          "lv6": "119",
+          "lv10": "160"
+        },
+        "martial": {
+          "grade": "B",
+          "lv1": "22",
+          "lv2": "31",
+          "lv6": "54",
+          "lv10": "77"
+        },
+        "spirit": {
+          "grade": "B",
+          "lv1": "15",
+          "lv2": "22",
+          "lv6": "38",
+          "lv10": "55"
+        }
       }
     },
     {
@@ -5101,7 +5138,7 @@
       "stats": {
         "hp": "200",
         "stamina": "150",
-        "staminaRegen": "50",
+        "staminaRegen": "45",
         "sprintSpeed": "6.2",
         "uniqueResource": "戰意",
         "resourceIcon": "",
@@ -5130,7 +5167,8 @@
             "位移"
           ],
           "lane": "mid",
-          "damage": "160"
+          "damage": "160",
+          "damageType": "physical"
         },
         {
           "id": "skill-mxzln6jm0izr",
@@ -5145,7 +5183,8 @@
           ],
           "impact": 2,
           "lane": "left",
-          "damage": "80"
+          "damage": "80",
+          "damageType": "physical"
         },
         {
           "id": "skill-my065n18kb0n",
@@ -5156,7 +5195,8 @@
           "description": "猛踏震裂前方 6 公尺扇形地面，造成傷害並引發超重踉蹌。",
           "impact": 3,
           "lane": "right",
-          "damage": "220"
+          "damage": "220",
+          "damageType": "physical"
         },
         {
           "id": "skill-my069l5pgzvy",
@@ -5166,7 +5206,8 @@
           "cooldown": "16",
           "description": "立即獲得 35 點戰意，並在 4 秒內獲得 霸體 與 20% 額外減傷",
           "impact": 0,
-          "lane": "mid"
+          "lane": "mid",
+          "damageType": "physical"
         }
       ],
       "ratings": {
@@ -5188,7 +5229,8 @@
             "強化"
           ],
           "lane": "left",
-          "description": "瞬間補滿 100 點戰意進入 8 秒狂戰形態：期間戰意不會流失、獲得霸體與 +30% 攻擊力，且生命最低鎖在 1 點不會倒地。"
+          "description": "瞬間補滿 100 點戰意進入 8 秒狂戰形態：期間戰意不會流失、獲得霸體與 +30% 攻擊力，且生命最低鎖在 1 點不會倒地。",
+          "damageType": "physical"
         },
         {
           "id": "ult-conqueror-mid",
@@ -5203,7 +5245,8 @@
             "範圍"
           ],
           "lane": "mid",
-          "description": "朝準心位置（最遠 14 公尺）高躍重砸落地，引發半徑 7 公尺地震造成傷害、超重踉蹌並強制嘲諷範圍內所有敵人 6 秒。"
+          "description": "朝準心位置（最遠 14 公尺）高躍重砸落地，引發半徑 7 公尺地震造成傷害、超重踉蹌並強制嘲諷範圍內所有敵人 6 秒。",
+          "damageType": "physical"
         },
         {
           "id": "ult-conqueror-right",
@@ -5217,7 +5260,8 @@
             "範圍"
           ],
           "lane": "right",
-          "description": "朝周圍 10 公尺爆發怒吼造成傷害與超重踉蹌，使普通敵人驚慌逃竄 3 秒，精英與首領 8 秒內造成傷害 -25% 且受到傷害 +15%。"
+          "description": "朝周圍 10 公尺爆發怒吼造成傷害與超重踉蹌，使普通敵人驚慌逃竄 3 秒，精英與首領 8 秒內造成傷害 -25% 且受到傷害 +15%。",
+          "damageType": "physical"
         }
       ],
       "talentTree": {
@@ -5758,6 +5802,36 @@
         "b3": "蓄力重擊與職業技能傷害 +10%。",
         "b4": "自身生命低於 60% 時，額外獲得 8% 減傷與 6% 全能吸血。",
         "b5": "每當觸發敵人重踉蹌時，獲得 4 秒抗打斷（霸體）與 +18% 攻擊力（冷卻 8 秒）。"
+      },
+      "growth": {
+        "vitality": {
+          "grade": "S",
+          "lv1": "85",
+          "lv2": "145",
+          "lv6": "268",
+          "lv10": "390"
+        },
+        "endurance": {
+          "grade": "B",
+          "lv1": "58",
+          "lv2": "74",
+          "lv6": "110",
+          "lv10": "145"
+        },
+        "martial": {
+          "grade": "A",
+          "lv1": "24",
+          "lv2": "36",
+          "lv6": "72",
+          "lv10": "108"
+        },
+        "spirit": {
+          "grade": "E",
+          "lv1": "20",
+          "lv2": "21",
+          "lv6": "22",
+          "lv10": "22"
+        }
       }
     },
     {
@@ -5766,7 +5840,7 @@
       "stats": {
         "hp": "150",
         "stamina": "150",
-        "staminaRegen": "75",
+        "staminaRegen": "45",
         "sprintSpeed": "6.2",
         "uniqueResource": "心流",
         "resourceIcon": "",
@@ -5803,7 +5877,8 @@
           ],
           "impact": 2,
           "lane": "left",
-          "damage": "140"
+          "damage": "140",
+          "damageType": "physical"
         },
         {
           "id": "skill-mxytg0cgka8w",
@@ -5825,7 +5900,8 @@
           ],
           "impact": 1,
           "lane": "mid",
-          "damage": "130"
+          "damage": "130",
+          "damageType": "physical"
         },
         {
           "id": "skill-my06c9upn9nx",
@@ -5847,7 +5923,8 @@
             "位移"
           ],
           "lane": "mid",
-          "damage": "220"
+          "damage": "220",
+          "damageType": "physical"
         },
         {
           "id": "skill-my0d11qvrbat",
@@ -5866,7 +5943,8 @@
             "cost": "1",
             "description": "回復滿閃避次數和耐力，並獲得 10% 生命偷取持續 5 秒。"
           },
-          "impact": 0
+          "impact": 0,
+          "damageType": "physical"
         }
       ],
       "ratings": {
@@ -5888,7 +5966,8 @@
             "強化"
           ],
           "lane": "left",
-          "description": "瞬間補滿 5 層心流，接下來 8 秒內攻擊速度 +30%、武器閃避回充速度加倍，且期間施放職業小技能的心流派生完全不消耗心流。"
+          "description": "瞬間補滿 5 層心流，接下來 8 秒內攻擊速度 +30%、武器閃避回充速度加倍，且期間施放職業小技能的心流派生完全不消耗心流。",
+          "damageType": "physical"
         },
         {
           "id": "ult-duelist-mid",
@@ -5903,7 +5982,8 @@
             "範圍"
           ],
           "lane": "mid",
-          "description": "化身殘影，自動鎖定前方 12 公尺內對隨機敵人直線極速瞬斬（期間無敵），對路徑上所有敵人造成傷害10次，每次隨機鎖定目標"
+          "description": "化身殘影，自動鎖定前方 12 公尺內對隨機敵人直線極速瞬斬（期間無敵），對路徑上所有敵人造成傷害10次，每次隨機鎖定目標",
+          "damageType": "physical"
         },
         {
           "id": "ult-duelist-right",
@@ -5917,7 +5997,8 @@
             "範圍"
           ],
           "lane": "right",
-          "description": "以自身為中心展開半徑 6 公尺、持續 6 秒的劍氣領域：領域內自動斬毀所有飛入的敵方遠程投射物，敵人每次出招都會受到反制劍氣傷害並減速 30%。"
+          "description": "以自身為中心展開半徑 6 公尺、持續 6 秒的劍氣領域：領域內自動斬毀所有飛入的敵方遠程投射物，敵人每次出招都會受到反制劍氣傷害並減速 30%。",
+          "damageType": "physical"
         }
       ],
       "talentTree": {
@@ -6458,6 +6539,36 @@
         "b3": "連續命中同一敵人時，每擊疊加 +3% 爆擊傷害（上限 6 層，換目標重置）。",
         "b4": "成功觸發完美閃避或完美格擋後，下一次攻擊必定爆擊。",
         "b5": "完美閃避或完美格擋成功時，額外縮短職業小技能冷卻 2 秒（冷卻 4 秒）且下一次攻擊傷害 +25%。"
+      },
+      "growth": {
+        "vitality": {
+          "grade": "B",
+          "lv1": "72",
+          "lv2": "120",
+          "lv6": "210",
+          "lv10": "300"
+        },
+        "endurance": {
+          "grade": "A",
+          "lv1": "59",
+          "lv2": "77",
+          "lv6": "116",
+          "lv10": "155"
+        },
+        "martial": {
+          "grade": "A",
+          "lv1": "17",
+          "lv2": "26",
+          "lv6": "51",
+          "lv10": "77"
+        },
+        "spirit": {
+          "grade": "D",
+          "lv1": "17",
+          "lv2": "20",
+          "lv6": "23",
+          "lv10": "26"
+        }
       }
     },
     {
@@ -6466,7 +6577,7 @@
       "stats": {
         "hp": "120",
         "stamina": "150",
-        "staminaRegen": "100",
+        "staminaRegen": "45",
         "sprintSpeed": "6.2",
         "uniqueResource": "獵印",
         "resourceIcon": "",
@@ -6493,7 +6604,8 @@
           "tags": [
             "位移"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damageType": "physical"
         },
         {
           "id": "skill-mxytmysfs4wo",
@@ -6506,7 +6618,8 @@
           "tags": [
             "強化"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damageType": "physical"
         },
         {
           "id": "skill-mxytojkc0yyx",
@@ -6520,7 +6633,8 @@
             "投射物"
           ],
           "lane": "left",
-          "damage": "130"
+          "damage": "130",
+          "damageType": "physical"
         },
         {
           "id": "skill-my06kao4qsq0",
@@ -6535,7 +6649,8 @@
             "位移"
           ],
           "lane": "right",
-          "damage": "60"
+          "damage": "60",
+          "damageType": "physical"
         }
       ],
       "ratings": {
@@ -6557,7 +6672,8 @@
             "強化"
           ],
           "lane": "left",
-          "description": "進入 10 秒獵殺形態：立刻補滿 3 格獵印、移速 +25%，期間蓄力重擊消耗獵印後若造成擊殺，立即返還滿格 3 獵印並延長形態 2 秒（最多延長 2 次）。"
+          "description": "進入 10 秒獵殺形態：立刻補滿 3 格獵印、移速 +25%，期間蓄力重擊消耗獵印後若造成擊殺，立即返還滿格 3 獵印並延長形態 2 秒（最多延長 2 次）。",
+          "damageType": "physical"
         },
         {
           "id": "ult-predator-mid",
@@ -6571,7 +6687,8 @@
             "位移"
           ],
           "lane": "mid",
-          "description": "瞬移至準心 16 公尺內指定目標背後打出必爆背刺（目標生命低於 35% 時額外 +40% 斬殺傷害），命中後進入 1.5 秒隱身以便安全撤回連攜範圍。"
+          "description": "瞬移至準心 16 公尺內指定目標背後打出必爆背刺（目標生命低於 35% 時額外 +40% 斬殺傷害），命中後進入 1.5 秒隱身以便安全撤回連攜範圍。",
+          "damageType": "physical"
         },
         {
           "id": "ult-predator-right",
@@ -6584,7 +6701,8 @@
             "範圍"
           ],
           "lane": "right",
-          "description": "在周圍放出半徑 10 公尺、持續 6 秒的大型暗影煙幕：幕內所有連攜友軍進入隱蔽狀態（敵人丟失瞄準與追擊目標，攻擊後各自顯形），幕內敵人移速 -35%。"
+          "description": "在周圍放出半徑 10 公尺、持續 6 秒的大型暗影煙幕：幕內所有連攜友軍進入隱蔽狀態（敵人丟失瞄準與追擊目標，攻擊後各自顯形），幕內敵人移速 -35%。",
+          "damageType": "physical"
         }
       ],
       "talentTree": {
@@ -7125,6 +7243,36 @@
         "b3": "側背攻擊與對生命低於 35% 敵人的傷害 +12%。",
         "b4": "擊殺敵人時立即回復 20 點耐力並推進 50% 一格閃避回充進度（冷卻 2 秒）。",
         "b5": "脫戰首擊或背後蓄力重擊附加 80% 攻擊力斬殺傷害（冷卻 6 秒），並短暫降低自身仇恨。"
+      },
+      "growth": {
+        "vitality": {
+          "grade": "C",
+          "lv1": "66",
+          "lv2": "108",
+          "lv6": "186",
+          "lv10": "265"
+        },
+        "endurance": {
+          "grade": "S",
+          "lv1": "60",
+          "lv2": "80",
+          "lv6": "125",
+          "lv10": "170"
+        },
+        "martial": {
+          "grade": "S",
+          "lv1": "13",
+          "lv2": "21",
+          "lv6": "46",
+          "lv10": "72"
+        },
+        "spirit": {
+          "grade": "E",
+          "lv1": "13",
+          "lv2": "14",
+          "lv6": "14",
+          "lv10": "14"
+        }
       }
     },
     {
@@ -7133,7 +7281,7 @@
       "stats": {
         "hp": "120",
         "stamina": "100",
-        "staminaRegen": "50",
+        "staminaRegen": "45",
         "sprintSpeed": "6.0",
         "uniqueResource": "專注",
         "resourceIcon": "",
@@ -7161,7 +7309,8 @@
             "強化"
           ],
           "impact": 2,
-          "lane": "mid"
+          "lane": "mid",
+          "damageType": "physical"
         },
         {
           "id": "skill-my06n13g93mh",
@@ -7175,7 +7324,8 @@
             "強化"
           ],
           "impact": 0,
-          "lane": "left"
+          "lane": "left",
+          "damageType": "physical"
         },
         {
           "id": "skill-my06op0n09xb",
@@ -7190,7 +7340,8 @@
             "強化"
           ],
           "lane": "mid",
-          "damage": "180"
+          "damage": "180",
+          "damageType": "higher"
         },
         {
           "id": "skill-my06u0ez0gfh",
@@ -7200,7 +7351,8 @@
           "cooldown": "24",
           "description": "拿出照明彈手槍向天空射出，20公尺內所有敵人受到傷害增加 6 %，持續 6 秒。",
           "impact": 0,
-          "lane": "right"
+          "lane": "right",
+          "damageType": "physical"
         }
       ],
       "ratings": {
@@ -7222,7 +7374,8 @@
             "強化"
           ],
           "lane": "left",
-          "description": "持續 7 秒，武器不消耗彈藥、攻速與蓄力速度 +35%，且期間每一發遠程攻擊自動視為命中弱點。"
+          "description": "持續 7 秒，武器不消耗彈藥、攻速與蓄力速度 +35%，且期間每一發遠程攻擊自動視為命中弱點。",
+          "damageType": "physical"
         },
         {
           "id": "ult-deadeye-mid",
@@ -7236,7 +7389,8 @@
             "投射物"
           ],
           "lane": "mid",
-          "description": "短暫蓄力 0.8 秒後朝準心射出貫穿一切敵人與盾牌的超高速重擊（射程 40 公尺），造成高額傷害（命中弱點倍率照算）與超重踉蹌。"
+          "description": "短暫蓄力 0.8 秒後朝準心射出貫穿一切敵人與盾牌的超高速重擊（射程 40 公尺），造成高額傷害（命中弱點倍率照算）與超重踉蹌。",
+          "damageType": "physical"
         },
         {
           "id": "ult-deadeye-right",
@@ -7251,7 +7405,8 @@
             "範圍"
           ],
           "lane": "right",
-          "description": "標定前方 25 公尺內半徑 7 公尺區域，持續 5 秒傾瀉密集火力覆蓋（每秒造成 75% 攻擊力傷害、持續輕踉蹌與 40% 緩速），封鎖敵軍推進路線。"
+          "description": "標定前方 25 公尺內半徑 7 公尺區域，持續 5 秒傾瀉密集火力覆蓋（每秒造成 75% 攻擊力傷害、持續輕踉蹌與 40% 緩速），封鎖敵軍推進路線。",
+          "damageType": "higher"
         }
       ],
       "talentTree": {
@@ -7792,6 +7947,36 @@
         "b3": "與目標距離每增加 5 公尺，傷害 +4%（最高 +16%）。",
         "b4": "連續命中弱點每層提升 +4% 爆擊率（上限 5 層，空擊減少 1 層）。",
         "b5": "距離 10 公尺以上命中弱點時，無視目標 15% 減傷並額外附帶輕踉蹌壓制。"
+      },
+      "growth": {
+        "vitality": {
+          "grade": "C",
+          "lv1": "62",
+          "lv2": "102",
+          "lv6": "176",
+          "lv10": "250"
+        },
+        "endurance": {
+          "grade": "C",
+          "lv1": "56",
+          "lv2": "70",
+          "lv6": "100",
+          "lv10": "130"
+        },
+        "martial": {
+          "grade": "S",
+          "lv1": "21",
+          "lv2": "34",
+          "lv6": "77",
+          "lv10": "120"
+        },
+        "spirit": {
+          "grade": "E",
+          "lv1": "21",
+          "lv2": "22",
+          "lv6": "23",
+          "lv10": "24"
+        }
       }
     },
     {
@@ -7800,7 +7985,7 @@
       "stats": {
         "hp": "120",
         "stamina": "50",
-        "staminaRegen": "50",
+        "staminaRegen": "45",
         "sprintSpeed": "6.0",
         "uniqueResource": "魔力",
         "resourceIcon": "",
@@ -7828,7 +8013,8 @@
             "投射物"
           ],
           "lane": "mid",
-          "damage": "150"
+          "damage": "150",
+          "damageType": "magic"
         },
         {
           "id": "skill-my06yz05c11f",
@@ -7842,7 +8028,8 @@
           ],
           "impact": 2,
           "lane": "mid",
-          "damage": "240"
+          "damage": "240",
+          "damageType": "magic"
         },
         {
           "id": "skill-my070afl2z4t",
@@ -7856,7 +8043,8 @@
             "範圍"
           ],
           "lane": "right",
-          "damage": "120"
+          "damage": "120",
+          "damageType": "magic"
         },
         {
           "id": "skill-my070ywev6nx",
@@ -7870,7 +8058,8 @@
             "位移",
             "強化"
           ],
-          "lane": "left"
+          "lane": "left",
+          "damageType": "magic"
         }
       ],
       "ratings": {
@@ -7892,7 +8081,8 @@
             "強化"
           ],
           "lane": "left",
-          "description": "立即回滿 100 點魔力，接下來 8 秒內魔力鎖定不消耗（全程吃滿奧術共鳴 +15% 增傷），且職業小技能冷卻縮短 50%。"
+          "description": "立即回滿 100 點魔力，接下來 8 秒內魔力鎖定不消耗（全程吃滿奧術共鳴 +15% 增傷），且職業小技能冷卻縮短 50%。",
+          "damageType": "magic"
         },
         {
           "id": "ult-arcanist-mid",
@@ -7906,7 +8096,8 @@
             "範圍"
           ],
           "lane": "mid",
-          "description": "在準心 22 公尺內指定區域召下巨型能量隕石（1.2 秒明顯預兆後墜落），對半徑 8 公尺造成毀滅範圍傷害與超重踉蹌。"
+          "description": "在準心 22 公尺內指定區域召下巨型能量隕石（1.2 秒明顯預兆後墜落），對半徑 8 公尺造成毀滅範圍傷害與超重踉蹌。",
+          "damageType": "magic"
         },
         {
           "id": "ult-arcanist-right",
@@ -7920,7 +8111,8 @@
             "範圍"
           ],
           "lane": "right",
-          "description": "在準心 18 公尺內展開半徑 7 公尺、持續 5 秒的禁制結界：將普通與特殊敵人完全凍結定身 3.5 秒（精英減速 60% 並打斷施法），結束時碎裂造成範圍傷害。"
+          "description": "在準心 18 公尺內展開半徑 7 公尺、持續 5 秒的禁制結界：將普通與特殊敵人完全凍結定身 3.5 秒（精英減速 60% 並打斷施法），結束時碎裂造成範圍傷害。",
+          "damageType": "magic"
         }
       ],
       "talentTree": {
@@ -8461,6 +8653,36 @@
         "b3": "職業技能傷害 +12%。",
         "b4": "施放職業小技能時，在首個命中目標處追加半徑 2.5 公尺、55% 攻擊力的奧術濺射（冷卻 3 秒）。",
         "b5": "每施放 3 次職業小技能後，下一次職業小技能傷害 +30% 且返還一半職業核心消耗。"
+      },
+      "growth": {
+        "vitality": {
+          "grade": "D",
+          "lv1": "60",
+          "lv2": "96",
+          "lv6": "160",
+          "lv10": "225"
+        },
+        "endurance": {
+          "grade": "D",
+          "lv1": "52",
+          "lv2": "62",
+          "lv6": "86",
+          "lv10": "110"
+        },
+        "martial": {
+          "grade": "E",
+          "lv1": "18",
+          "lv2": "20",
+          "lv6": "20",
+          "lv10": "21"
+        },
+        "spirit": {
+          "grade": "S",
+          "lv1": "18",
+          "lv2": "30",
+          "lv6": "67",
+          "lv10": "104"
+        }
       }
     },
     {
@@ -8469,7 +8691,7 @@
       "stats": {
         "hp": "100",
         "stamina": "100",
-        "staminaRegen": "50",
+        "staminaRegen": "45",
         "sprintSpeed": "6.0",
         "uniqueResource": "恩惠",
         "resourceIcon": "",
@@ -8496,7 +8718,8 @@
             "護盾／治療"
           ],
           "impact": 0,
-          "lane": "mid"
+          "lane": "mid",
+          "damageType": "magic"
         },
         {
           "id": "skill-my04tyeggtpt",
@@ -8509,7 +8732,8 @@
           "tags": [
             "護盾／治療"
           ],
-          "lane": "mid"
+          "lane": "mid",
+          "damageType": "magic"
         },
         {
           "id": "skill-my04xhc0c929",
@@ -8522,7 +8746,8 @@
             "護盾／治療"
           ],
           "impact": 0,
-          "lane": "left"
+          "lane": "left",
+          "damageType": "magic"
         },
         {
           "id": "skill-my072x4onogx",
@@ -8537,7 +8762,8 @@
           ],
           "impact": 1,
           "lane": "right",
-          "damage": "50"
+          "damage": "50",
+          "damageType": "magic"
         }
       ],
       "ultimates": [
@@ -8554,7 +8780,8 @@
             "強化"
           ],
           "lane": "left",
-          "description": "立刻回滿 100 點恩惠，並在自身周圍展開半徑 6 公尺、持續 8 秒的聖炎光環：每秒對周圍敵人造成 65% 攻擊力傷害並為自己回復 10 點生命，期間自身攻擊力 +25%。"
+          "description": "立刻回滿 100 點恩惠，並在自身周圍展開半徑 6 公尺、持續 8 秒的聖炎光環：每秒對周圍敵人造成 65% 攻擊力傷害並為自己回復 10 點生命，期間自身攻擊力 +25%。",
+          "damageType": "magic"
         },
         {
           "id": "skill-my0dd41l28xf",
@@ -8569,7 +8796,8 @@
           "tags": [
             "範圍",
             "護盾／治療"
-          ]
+          ],
+          "damageType": "magic"
         },
         {
           "id": "ult-redeemer-right",
@@ -8583,7 +8811,8 @@
             "護盾／治療"
           ],
           "lane": "right",
-          "description": "原地展開半徑 8 公尺、持續 6 秒的神聖領域：領域內所有友軍不會因致命傷害倒地（最低鎖在 1 血），且領域內的倒地隊友 2 秒後自動起身（免長按 F）。"
+          "description": "原地展開半徑 8 公尺、持續 6 秒的神聖領域：領域內所有友軍不會因致命傷害倒地（最低鎖在 1 血），且領域內的倒地隊友 2 秒後自動起身（免長按 F）。",
+          "damageType": "magic"
         }
       ],
       "ratings": {
@@ -9131,6 +9360,36 @@
         "b3": "自身獲得治療溢出最大生命時，溢出量的 50% 轉為持續 5 秒的臨時護盾。",
         "b4": "連攜範圍內有友軍時，自身每 8 秒自動回復 4% 已損生命。",
         "b5": "成功救起倒地隊友時，雙方立刻獲得 60 點臨時護盾與 5 秒 20% 額外減傷。"
+      },
+      "growth": {
+        "vitality": {
+          "grade": "D",
+          "lv1": "62",
+          "lv2": "100",
+          "lv6": "168",
+          "lv10": "235"
+        },
+        "endurance": {
+          "grade": "D",
+          "lv1": "54",
+          "lv2": "66",
+          "lv6": "90",
+          "lv10": "115"
+        },
+        "martial": {
+          "grade": "E",
+          "lv1": "14",
+          "lv2": "15",
+          "lv6": "16",
+          "lv10": "16"
+        },
+        "spirit": {
+          "grade": "S",
+          "lv1": "14",
+          "lv2": "23",
+          "lv6": "52",
+          "lv10": "80"
+        }
       }
     },
     {
@@ -9139,7 +9398,7 @@
       "stats": {
         "hp": "150",
         "stamina": "100",
-        "staminaRegen": "50",
+        "staminaRegen": "45",
         "sprintSpeed": "6.2",
         "uniqueResource": "先機",
         "resourceIcon": "",
@@ -9168,7 +9427,8 @@
           ],
           "impact": 2,
           "lane": "mid",
-          "damage": "60"
+          "damage": "60",
+          "damageType": "magic"
         },
         {
           "id": "skill-my03ypvemto2",
@@ -9184,7 +9444,8 @@
             "強化"
           ],
           "lane": "mid",
-          "damage": "70"
+          "damage": "70",
+          "damageType": "magic"
         }
       ],
       "talentTree": {
@@ -9732,7 +9993,8 @@
             "範圍"
           ],
           "lane": "left",
-          "description": "鎖定前方 25 公尺內指定區域（1 秒標記後），連續轟下 3 發高衝擊砲火（每發半徑 5 公尺、160% 攻擊力）；若範圍內有被戰術指揮標記的敵人，砲擊會自動微調追蹤該目標。"
+          "description": "鎖定前方 25 公尺內指定區域（1 秒標記後），連續轟下 3 發高衝擊砲火（每發半徑 5 公尺、160% 攻擊力）；若範圍內有被戰術指揮標記的敵人，砲擊會自動微調追蹤該目標。",
+          "damageType": "higher"
         },
         {
           "id": "skill-my0b1fwh70kc",
@@ -9747,7 +10009,8 @@
             "護盾／治療",
             "強化"
           ],
-          "charge": "100"
+          "charge": "100",
+          "damageType": "magic"
         },
         {
           "id": "ult-tactician-right",
@@ -9761,7 +10024,8 @@
             "強化"
           ],
           "lane": "right",
-          "description": "立即補滿自身 3 格先機，對連攜範圍（10 公尺）內所有友軍下達總攻號令：瞬間重置全隊的職業小技能冷卻與武器閃避次數，並使 20 公尺內所有敵人自動掛上 10 秒戰術指揮（全隊增傷 10%）。"
+          "description": "立即補滿自身 3 格先機，對連攜範圍（10 公尺）內所有友軍下達總攻號令：瞬間重置全隊的職業小技能冷卻與武器閃避次數，並使 20 公尺內所有敵人自動掛上 10 秒戰術指揮（全隊增傷 10%）。",
+          "damageType": "magic"
         }
       ],
       "ratings": {
@@ -9776,6 +10040,36 @@
         "b3": "自身連攜有效半徑擴大 +2 公尺，連攜內耐力回復速度 +15%。",
         "b4": "施放職業技能時，為連攜內所有友軍提供 4 秒 +10% 移速與 +10% 攻速（冷卻 10 秒）。",
         "b5": "連攜範圍內每有 1 名友軍，自身攻擊力 +5%、大招充能效率 +6%。"
+      },
+      "growth": {
+        "vitality": {
+          "grade": "C",
+          "lv1": "64",
+          "lv2": "106",
+          "lv6": "183",
+          "lv10": "260"
+        },
+        "endurance": {
+          "grade": "C",
+          "lv1": "55",
+          "lv2": "68",
+          "lv6": "96",
+          "lv10": "125"
+        },
+        "martial": {
+          "grade": "B",
+          "lv1": "22",
+          "lv2": "31",
+          "lv6": "55",
+          "lv10": "78"
+        },
+        "spirit": {
+          "grade": "A",
+          "lv1": "17",
+          "lv2": "26",
+          "lv6": "51",
+          "lv10": "77"
+        }
       }
     }
   ],
@@ -9902,7 +10196,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W002",
@@ -10025,7 +10320,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W003",
@@ -10148,7 +10444,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W004",
@@ -10271,7 +10568,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W005",
@@ -10394,7 +10692,9 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical",
+      "hasCharge": true
     },
     {
       "id": "W006",
@@ -10518,7 +10818,9 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "magic",
+      "hasCharge": true
     },
     {
       "id": "W007",
@@ -10641,7 +10943,9 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "magic",
+      "hasCharge": true
     },
     {
       "id": "W008",
@@ -10765,7 +11069,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W009",
@@ -10889,7 +11194,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W010",
@@ -11013,7 +11319,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W011",
@@ -11137,7 +11444,9 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical",
+      "hasCharge": true
     },
     {
       "id": "W012",
@@ -11261,7 +11570,8 @@
             "weaponSkill": 3
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W013",
@@ -11385,7 +11695,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     },
     {
       "id": "W014",
@@ -11508,7 +11819,8 @@
             "weaponSkill": 2
           }
         }
-      ]
+      ],
+      "damageType": "physical"
     }
   ]
 }

@@ -113,6 +113,22 @@ function inputNote(damage, impact, cooldown) {
   return notes.length ? `（${notes.join('，')}）` : '';
 }
 
+/** 傷害吃哪一種攻擊、四個成長屬性：與 src/types/schema.ts 一致 */
+const DAMAGE_TYPE_META = { physical: { attack: '物理攻擊' }, magic: { attack: '魔法攻擊' }, higher: { attack: '較高的攻擊' } };
+const GROWTH_ATTRS = [
+  { key: 'vitality', label: '體魄', stat: '生命' },
+  { key: 'endurance', label: '持久', stat: '耐力' },
+  { key: 'martial', label: '武藝', stat: '物理攻擊' },
+  { key: 'spirit', label: '靈性', stat: '魔法攻擊、治療、護盾' },
+];
+const GROWTH_LEVELS = [1, 2, 6, 10].map((level) => ({ key: `lv${level}`, level }));
+function growthLines(cls) {
+  return GROWTH_ATTRS.flatMap((a) => {
+    const row = cls.growth?.[a.key];
+    return row ? [`- **${a.label}（${a.stat}）**：評級 ${row.grade ?? '—'}，${GROWTH_LEVELS.map((l) => `${l.level} 級 ${val(row[l.key])}`).join('、')}`] : [];
+  });
+}
+
 /** 職業的能力評級、職業技能與終極技能一覽 */
 function classSkillLines(cls) {
   const line = (title, k) => {
@@ -122,6 +138,7 @@ function classSkillLines(cls) {
       k.cost && `消耗 ${k.cost}`,
       k.charge && `所需充能 ${k.charge} 點`,
       title === '職業技能' && k.cooldown && `冷卻 ${k.cooldown} 秒`,
+      k.damageType && `吃${DAMAGE_TYPE_META[k.damageType].attack}`,
       ...hitNotes(k.damage, k.impact),
       k.tags?.length && `標籤 ${k.tags.join('、')}`,
     ].filter(Boolean);
@@ -132,7 +149,7 @@ function classSkillLines(cls) {
     ];
   };
   const ratings = CLASS_RATINGS.map((r) => `${r.label} ${cls.ratings?.[r.key] ?? '—'}`).join('、');
-  return [`- **能力評級（S 最高、F 最低）**：${ratings}`, ...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
+  return [`- **能力評級（S 最高、F 最低）**：${ratings}`, ...growthLines(cls), ...(cls.skills || []).flatMap((k) => line('職業技能', k)), ...(cls.ultimates || []).flatMap((k) => line('終極技能', k))];
 }
 
 /** 武器技能：有名稱就放在描述前面 */
@@ -146,11 +163,11 @@ function renderWeaponsMarkdown(weapons, factions) {
     lines.push(`## ${w.id}｜${val(w.name)} [${val(w.status)}]`, '');
     lines.push(`- **可用職業**：${(w.classes || []).map((c) => CLASS_META[c] || c).join('、') || '—'}`);
     lines.push(`- **風格簡介**：${val(w.summary)}`);
-    lines.push(`- **基礎攻擊力**：${val(w.attackPower)} ｜ **基礎閃避次數**：${val(w.dodgeCharges)}`);
+    lines.push(`- **基礎攻擊力**：${val(w.attackPower)}（${w.damageType ? DAMAGE_TYPE_META[w.damageType].attack : '—'}） ｜ **普攻耐力消耗**：${val(w.swingCost)} ｜ **普攻後搖（秒）**：${val(w.recovery)} ｜ **翻滾耐力消耗**：${val(w.rollCost)}`);
     lines.push(`- **主攻擊・連段（LMB）**：${val(w.primaryTap)}${inputNote(w.damage?.primaryTap, w.impact?.primaryTap)}`);
-    lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${inputNote(w.damage?.primaryHold, w.impact?.primaryHold)}`);
+    if (w.hasCharge) lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${inputNote(w.damage?.primaryHold, w.impact?.primaryHold)}`);
+    else lines.push(`- **跳劈（空中 LMB）**：${val(w.jumpAttack)}${inputNote(w.damage?.jumpAttack, w.impact?.jumpAttack)}`);
     lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}${inputNote(w.damage?.secondaryAction, w.impact?.secondaryAction)}`);
-    lines.push(`- **武器機制（R）**：${val(w.weaponMechanism)}${inputNote(w.damage?.weaponMechanism, w.impact?.weaponMechanism)}`);
     lines.push(`- **武器技能（Mouse 4 / C）**：${skillText(w.weaponSkillName, val(w.weaponSkill))}${inputNote(w.damage?.weaponSkill, w.impact?.weaponSkill, w.weaponSkillCooldown)}`);
     for (const v of w.variants || []) {
       const input = (label, key) =>
@@ -159,7 +176,6 @@ function renderWeaponsMarkdown(weapons, factions) {
       const changes = [
         v.summary,
         input('RMB', 'secondaryAction'),
-        input('R', 'weaponMechanism'),
         input('Mouse 4 / C', 'weaponSkill'),
       ].filter(Boolean);
       const faction = factions.find((f) => f.id === v.id)?.name || v.id;

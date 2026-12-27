@@ -40,15 +40,17 @@ export function DamageField({
   onChange,
   placeholder = '例如：120',
   hint = '多段寫成 60×3；沒有傷害就留空',
+  unit = '% 攻擊力',
 }: {
   value: string | undefined;
   onChange: (v: string) => void;
   placeholder?: string;
   hint?: string;
+  unit?: string;
 }) {
   return (
     <Field label="傷害" hint={hint}>
-      <PercentInput value={value} onChange={onChange} unit="% 攻擊力" placeholder={placeholder} />
+      <PercentInput value={value} onChange={onChange} unit={unit} placeholder={placeholder} />
     </Field>
   );
 }
