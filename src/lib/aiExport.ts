@@ -329,6 +329,7 @@ export function renderWeaponsMarkdown(weapons: WeaponDef[], factions: FactionRec
     lines.push(`- **可用職業**：${(w.classes || []).map((c) => `${CLASS_META[c].zh} (${CLASS_META[c].en})`).join('、') || '—'}`);
     lines.push(`- **風格簡介**：${val(w.summary)}`);
     lines.push(`- **基礎攻擊力**：${val(w.attackPower)}（${w.damageType ? DAMAGE_TYPE_META[w.damageType].attack : '—'}） ｜ **普攻後搖（秒，格擋／翻滾）**：${val(w.recovery)} ｜ **翻滾耐力消耗**：${val(w.rollCost)}`);
+    lines.push(`- **防禦性能**：${w.guard ? `${w.guard.rating} ｜ **格擋擋掉的傷害**：${w.guard.block}%` : '不能格擋'} ｜ **每下失衡**：${Object.entries({ 普攻: w.stance?.primaryTap, 蓄滿: w.stance?.primaryHold, 空中攻擊: w.stance?.jumpAttack }).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join('、') || '—'}`);
     if (w.trait) lines.push(`- **武器特性**：${w.trait}`);
     lines.push(`- **主攻擊・連段（LMB）**：${val(w.primaryTap)}${inputNote(w.damage?.primaryTap, w.impact?.primaryTap, '', w.staminaCost?.primaryTap)}`);
     if (w.hasCharge) lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${inputNote(w.damage?.primaryHold, w.impact?.primaryHold, '', w.staminaCost?.primaryHold)}`);
@@ -357,7 +358,7 @@ export function renderWeaponsMarkdown(weapons: WeaponDef[], factions: FactionRec
 /** 敵人一覽（enemies.md，也收進 llms-full.txt） */
 export function renderEnemiesMarkdown(enemies: EnemyDef[]): string {
   if (enemies.length === 0) return '';
-  const lines: string[] = ['# 敵人（Enemies）', '', '數值以難度 II 為基準；仇恨倍率沒列出的職業為 1。', ''];
+  const lines: string[] = ['# 敵人（Enemies）', '', '數值以難度 II 為基準；仇恨倍率沒列出的職業為 1。', '', '剩下的衝擊 = 招式衝擊力 ×（1 − 武器防禦性能%），沒格擋時防禦性能為 0。未滿 20 站穩；20 起後退（沒格擋是小踉蹌）；45 起防守打開（沒格擋是大踉蹌）；80 起打飛。格擋扣的耐力等於剩下的衝擊。', ''];
   for (const e of enemies) {
     const threat = CLASS_OPTIONS.filter((c) => (e.threat[c] ?? 1) !== 1).map((c) => `${CLASS_META[c].zh} (${CLASS_META[c].en}) ${e.threat[c]}`).join('、');
     lines.push(`## ${e.id}｜${val(e.name)} [${val(e.status)}]`, '');
@@ -366,6 +367,8 @@ export function renderEnemiesMarkdown(enemies: EnemyDef[]): string {
     lines.push(`- **生命**：${val(e.hp)} ｜ **傷害**：${val(e.damage)} ｜ **移動速度(m/s)**：${val(e.moveSpeed)} ｜ **弱點倍率**：${val(e.weakPointMultiplier)}`);
     lines.push(`- **弱點**：${val(e.weakPoint)}`);
     lines.push(`- **抗衝擊等級**：${val(e.staggerResist?.toString())} ｜ **踉蹌保護冷卻(秒)**：${val(e.staggerImmune)}`);
+    if (e.stanceMax) lines.push(`- **失衡上限（單人）**：${e.stanceMax}`);
+    if (e.moves?.length) lines.push(`- **招式衝擊力**：${e.moves.map((m) => `${val(m.name)} ${val(m.impact)}${m.unblockable ? '（擋不住）' : ''}`).join('、')}`);
     lines.push(`- **仇恨倍率**：${threat || '全職業 1'}`);
     for (const m of e.mechanics || []) {
       lines.push(`- **機制・${val(m.name)}**（可應對：${m.counters.join('、') || '無'}）：${val(m.description)}`);
