@@ -69,8 +69,34 @@ export function nearestUltimate(nodes: TalentNodeDef[], at: Point, forId?: strin
     .sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y))[0];
 }
 
-/** 給定已配點 ranks，清除所有失去根節點連通的孤立節點 */
+/** 還要在前面各層投入幾點，才達到這個節點的門檻 */
+export function missingPoints(nodes: TalentNodeDef[], ranks: Record<string, number>, node: TalentNodeDef): number {
+  const need = node.needPoints || 0;
+  if (!need) return 0;
+  const spent = nodes.reduce((sum, n) => ((n.needPoints || 0) < need ? sum + (n.cost ?? 1) * (ranks[n.id] || 0) : sum), 0);
+  return Math.max(0, need - spent);
+}
+
+/** 清除失去前置、或前面各層點數不夠的節點 */
 export function pruneOrphanedRanks(
+  nodes: TalentNodeDef[],
+  ranks: Record<string, number>
+): { next: Record<string, number>; prunedCount: number } {
+  let { next, prunedCount } = pruneDisconnected(nodes, ranks);
+  // 門檻低的先檢查：前面的節點退回後，後面的門檻和連線都要重算
+  const gated = nodes.filter((n) => n.needPoints).sort((a, b) => a.needPoints! - b.needPoints!);
+  for (const n of gated) {
+    if (!next[n.id] || missingPoints(nodes, next, n) === 0) continue;
+    const { [n.id]: _removed, ...rest } = next;
+    const result = pruneDisconnected(nodes, rest);
+    next = result.next;
+    prunedCount += 1 + result.prunedCount;
+  }
+  return { next, prunedCount };
+}
+
+/** 給定已配點 ranks，清除所有失去根節點連通的孤立節點 */
+function pruneDisconnected(
   nodes: TalentNodeDef[],
   ranks: Record<string, number>
 ): { next: Record<string, number>; prunedCount: number } {
@@ -117,6 +143,7 @@ export const RADIUS: Record<TalentNodeKind, number> = {
   skill: 35,
   ultimate: 43,
   abilityMod: 28,
+  skillMod: 30,
   keystone: 47,
   unlock: 33,
   starSlot: 30,

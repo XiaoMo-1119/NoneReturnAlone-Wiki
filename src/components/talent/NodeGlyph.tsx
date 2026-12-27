@@ -105,6 +105,7 @@ const KIND_DEFAULT: Record<TalentNodeKind, string> = {
   skill: 'wand',
   ultimate: 'flame',
   abilityMod: 'zap',
+  skillMod: 'up',
   keystone: 'gem',
   unlock: 'key',
   starSlot: 'star',

@@ -742,6 +742,7 @@ export type TalentNodeKind =
   | 'skill'
   | 'ultimate'
   | 'abilityMod'
+  | 'skillMod'
   | 'keystone'
   | 'unlock'
   | 'starSlot';
@@ -755,6 +756,7 @@ export const TALENT_NODE_KIND_META: Record<
   skill: { label: '職業技能', short: '技能', defaultCost: 1, desc: 'Q / E 職業技能，點亮後才能裝備' },
   ultimate: { label: '終極技能', short: '大招', defaultCost: 1, desc: 'M5 終極技能，點亮後才能使用（左／中／右三線 3 選 1 互斥）' },
   abilityMod: { label: '大招改造', short: '改造', defaultCost: 1, desc: '掛在終極技能下方的專屬質變分支，只能接在大招或另一個大招改造後面' },
+  skillMod: { label: '招式專精', short: '專精', defaultCost: 1, desc: '調整一招固定招式的手感，同一招的兩個方向只能選 1 個' },
   keystone: { label: '核心基石', short: '基石', defaultCost: 1, desc: '底層流派核心循環（同群組 3 選 1 互斥）' },
   unlock: { label: '永久解鎖', short: '解鎖', defaultCost: 0, desc: '不佔星槽的正向收藏（武器、外觀、重骰／排除／勢力信物）' },
   starSlot: { label: '星槽後勤', short: '星槽', defaultCost: 1, desc: '佔用有限星槽的遠征後勤與規則強化，出發前自由混搭' },
@@ -777,6 +779,8 @@ export interface TalentNodeDef {
   maxRank: number;
   /** 前置節點 ID（空陣列表示起點；任一前置點亮即可解鎖，支援交叉匯聚） */
   prereqIds: string[];
+  /** 前面各層（門檻比這個節點低的）合計要先投入幾點才能解鎖 */
+  needPoints?: number;
   effect: string;
   /** 圖示：`glyph:<內建圖示>` 或圖片路徑；留空用該類型的預設圖示 */
   icon?: string;
@@ -797,7 +801,16 @@ export interface TalentTreeDef {
   layout: TalentTreeLayout;
   /** 試點模擬點數／星槽上限 */
   budget: number;
+  /** 職業樹 LV1 就有的點數，沒填時用 CLASS_START_POINTS */
+  startPoints?: number;
+  /** 每一層的名稱與高度，填了就取代依節點類型自動標的層級帶 */
+  tiers?: TalentTierDef[];
   nodes: TalentNodeDef[];
+}
+
+export interface TalentTierDef {
+  label: string;
+  y: number;
 }
 
 /** 職業等級上限 */
@@ -808,8 +821,8 @@ export const CLASS_START_POINTS = 3;
 export const CLASS_TALENT_POINTS = CLASS_START_POINTS + CLASS_MAX_LEVEL - 1;
 
 /** 花掉這些天賦點至少要幾級 */
-export function classLevelForPoints(points: number): number {
-  return Math.max(1, points - CLASS_START_POINTS + 1);
+export function classLevelForPoints(points: number, startPoints = CLASS_START_POINTS): number {
+  return Math.max(1, points - startPoints + 1);
 }
 
 /** 節點類型對應到職業的哪一份技能清單 */
