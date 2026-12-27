@@ -1033,7 +1033,7 @@ export function createStarMapTemplate(factions: FactionRecord[]): TalentTreeDef 
         cost: 0,
         maxRank: 1,
         prereqIds: [`STAR-${sec.id}-U1`],
-        effect: `永久解鎖（不佔星槽）：遠征局內覺醒武器時，可以選擇${sec.name}變體。`,
+        effect: `永久解鎖（不佔星槽）：所有武器都能在營地選擇${sec.name}變體。`,
         status: '靈感提案',
       },
       {
