@@ -4444,12 +4444,12 @@
       },
       "passive": {
         "name": "守護者之翼",
-        "icon": "",
+        "icon": "images/items/guardian-wings.png",
         "description": "舉盾時，屏障往兩側展開（寬 3.6 公尺、高 1.9 公尺），擋下正面的近戰和遠程攻擊，保護身後 6 公尺內的隊友。拿任何能舉盾或橫檔的武器都有效。\n\n屏障耐久＝最大生命 100% ＋ 物理攻擊 200%。放下盾，或 3 秒沒被打，每秒回復 25%。被打破後 8 秒才能再展開。"
       },
       "counter": {
         "name": "鐵壁反戈",
-        "icon": "",
+        "icon": "images/items/guardian-counter.png",
         "description": "擋下攻擊後 0.6 秒內按左鍵，打出一記重擊並獲得 1 層堅毅。不需要抓時機，擋到就能反擊。",
         "damage": "200",
         "damageType": "physical",
@@ -4459,7 +4459,7 @@
         {
           "id": "skill-my03orc87hnr",
           "name": "誓約守護",
-          "icon": "",
+          "icon": "images/items/guardian-oath.png",
           "cost": "2",
           "cooldown": "10",
           "description": "按 Q 衝到瞄準的隊友身邊（10 公尺內，包含倒地的隊友），兩人各獲得 30 護盾，持續 4 秒。\n\n沒有瞄準隊友時，改為舉盾往前衝撞 5 公尺，對撞到的敵人造成傷害。",
@@ -4475,7 +4475,7 @@
         {
           "id": "skill-mxzm2twumsgd",
           "name": "審判之光",
-          "icon": "",
+          "icon": "images/items/guardian-judgement.png",
           "cost": "0",
           "cooldown": "24",
           "description": "按 E 高舉發光的武器，震退 6 公尺內的敵人，並嘲諷 8 公尺內的敵人攻擊自己，持續 12 秒。\n\n首領不會被震退，只會被嘲諷 4 秒。",
@@ -4543,7 +4543,7 @@
         {
           "id": "ult-guardian-mid",
           "name": "此身為城",
-          "icon": "",
+          "icon": "images/items/guardian-ultimate.png",
           "cost": "",
           "charge": "100",
           "impact": 3,
