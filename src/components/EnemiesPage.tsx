@@ -3,6 +3,7 @@ import {
   BowArrow,
   Crosshair,
   Footprints,
+  Gauge,
   Heart,
   Pencil,
   Plus,
@@ -20,28 +21,35 @@ import {
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
+  BARRIER_GUARD_BONUS,
   CLASS_META,
   CLASS_OPTIONS,
   DESIGN_STATUS_OPTIONS,
   DIFFICULTY_LABELS,
   emptyEnemyDef,
   emptyEnemyMechanic,
+  emptyEnemyMove,
   ENEMY_COUNTERS,
   ENEMY_RANGE_META,
   ENEMY_RANGES,
   ENEMY_TIER_META,
   ENEMY_TIER_RESIST,
   ENEMY_TIERS,
+  HIT_OUTCOMES,
+  hitOutcome,
   IMPACT_LEVELS,
   IMPACT_META,
   STAGGER_RESIST_META,
   STAGGER_RESULT_META,
+  STANCE_COLOR,
   staggerResult,
   type DesignStatus,
   type EnemyDef,
   type EnemyMechanic,
+  type EnemyMove,
   type EnemyRange,
   type EnemyTier,
+  type WeaponDef,
 } from '../types/schema';
 import { ClassIcon } from './ClassIcon';
 import { DetailModal } from './DetailModal';
@@ -55,9 +63,23 @@ const RANGE_ICON = { melee: Sword, ranged: BowArrow } as const;
 
 const threatOf = (enemy: EnemyDef, cls: (typeof CLASS_OPTIONS)[number]) => enemy.threat[cls] ?? 1;
 
+/** 招式表拿來對照的防守方式，數字直接讀武器資料 */
+function guardColumns(weapons: WeaponDef[]): { label: string; guard?: number }[] {
+  const rating = (id: string) => Number(weapons.find((w) => w.id === id)?.guard?.rating) || 0;
+  const shield = rating('W001');
+  return [
+    { label: '守護者站定', guard: shield + BARRIER_GUARD_BONUS },
+    { label: '守護劍盾', guard: shield },
+    { label: '巨劍', guard: rating('W012') },
+    { label: '獵手雙匕', guard: rating('W004') },
+    { label: '沒格擋' },
+  ];
+}
+
 /** 敵人圖鑑：依層級篩選，點開看數值、仇恨倍率與機制 */
 export function EnemiesPage({
   enemies,
+  weapons,
   banner,
   isEditorMode,
   pendingUploads,
@@ -65,6 +87,7 @@ export function EnemiesPage({
   onQueueUpload,
 }: {
   enemies: EnemyDef[];
+  weapons: WeaponDef[];
   /** 敵人彈窗底部的未儲存提示 */
   banner?: ReactNode;
   isEditorMode: boolean;
@@ -114,6 +137,8 @@ export function EnemiesPage({
           )
         }
       />
+
+      <HitRules />
 
       {/* 層級篩選 */}
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -171,6 +196,7 @@ export function EnemiesPage({
       {current && (
         <EnemyDetail
           enemy={current}
+          weapons={weapons}
           banner={banner}
           pendingUploads={pendingUploads}
           onEdit={isEditorMode ? () => edit(current) : undefined}
@@ -203,6 +229,76 @@ export function EnemiesPage({
           setConfirmDelete(null);
         }}
       />
+    </div>
+  );
+}
+
+/** 衝擊力怎麼變成結果 */
+function HitRules() {
+  return (
+    <section className="panel rounded-2xl p-4 sm:p-5">
+      <h2 className="text-sm font-semibold text-zinc-100">被打的時候</h2>
+      <p className="mt-1 text-pretty text-sm text-zinc-400">
+        剩下的衝擊 = 招式的衝擊力 ×（100% − 武器的防禦性能）。格擋扣的耐力也是這個數字。
+      </p>
+      <ol className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {HIT_OUTCOMES.map((o, i) => {
+          const next = HIT_OUTCOMES[i + 1];
+          return (
+            <li key={o.from} className="rounded-xl border bg-zinc-950/60 px-3.5 py-3" style={{ borderColor: `${o.color}55` }}>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-semibold" style={{ color: o.color }}>
+                  {o.guarded}
+                  {o.open !== o.guarded && <span className="text-xs font-medium text-zinc-400">　沒格擋：{o.open}</span>}
+                </span>
+                <span className="font-mono text-xs whitespace-nowrap text-zinc-400">{next ? `${o.from}～${next.from - 1}` : `${o.from} 以上`}</span>
+              </div>
+              <p className="mt-1 text-pretty text-xs text-zinc-500">{o.guardedDesc}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function MoveTable({ moves, weapons }: { moves: EnemyMove[]; weapons: WeaponDef[] }) {
+  const columns = guardColumns(weapons);
+  return (
+    <div className="overflow-x-auto rounded-xl border border-zinc-800">
+      <table className="w-full min-w-[42rem] text-sm">
+        <thead>
+          <tr className="border-b border-zinc-800 bg-zinc-900/60 text-xs whitespace-nowrap text-zinc-400">
+            <th className="px-3.5 py-2.5 text-left font-medium">招式</th>
+            <th className="px-3 py-2.5 text-right font-medium">衝擊力</th>
+            {columns.map((c) => (
+              <th key={c.label} className="px-3 py-2.5 text-left font-medium">
+                {c.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {moves.map((m) => (
+            <tr key={m.id} className="border-b border-zinc-800/70 last:border-0">
+              <td className="px-3.5 py-2.5 text-zinc-100">
+                {m.name || '未命名招式'}
+                {m.unblockable && <span className="ml-2 rounded border border-rose-500/50 bg-rose-500/10 px-1.5 py-px text-xs whitespace-nowrap text-rose-300">擋不住</span>}
+              </td>
+              <td className="px-3 py-2.5 text-right font-mono font-bold tabular-nums text-zinc-100">{m.impact || '—'}</td>
+              {columns.map((c) => {
+                const r = m.impact ? hitOutcome(m, c.guard) : undefined;
+                return (
+                  <td key={c.label} className="px-3 py-2.5 whitespace-nowrap" style={{ color: r?.color }}>
+                    {r ? r.label : '—'}
+                    {r && c.guard !== undefined && !m.unblockable && <span className="ml-1.5 font-mono text-xs text-zinc-500">{r.left}</span>}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -299,6 +395,7 @@ function EnemyCard({
 
 function EnemyDetail({
   enemy: e,
+  weapons,
   banner,
   pendingUploads,
   onEdit,
@@ -307,6 +404,7 @@ function EnemyDetail({
   onClose,
 }: {
   enemy: EnemyDef;
+  weapons: WeaponDef[];
   banner?: ReactNode;
   pendingUploads: Map<string, PendingBinaryUpload>;
   onEdit?: () => void;
@@ -353,11 +451,20 @@ function EnemyDetail({
           </div>
         </section>
 
+        {Boolean(e.moves?.length) && (
+          <section>
+            <SectionTitle icon={Swords} note="結果後面的數字是格擋會扣的耐力">
+              每一招的衝擊力
+            </SectionTitle>
+            <MoveTable moves={e.moves ?? []} weapons={weapons} />
+          </section>
+        )}
+
         <section>
           <SectionTitle icon={ShieldHalf} note="衝擊等級比抗衝擊高才會踉蹌">
             受擊反應
           </SectionTitle>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-[1fr_1fr_3fr]">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-[1fr_1fr_1fr_3fr]">
             <StatTile
               label="抗衝擊等級"
               value={e.staggerResist?.toString()}
@@ -366,6 +473,9 @@ function EnemyDetail({
               color="#a78bfa"
             />
             <StatTile label="踉蹌保護冷卻" value={e.staggerImmune} unit="秒" icon={Timer} color="#38bdf8" />
+            <div className="col-span-2 lg:col-span-1 [&>div]:h-full">
+              <StatTile label="失衡上限（單人）" value={e.stanceMax || '沒有失衡'} text={!e.stanceMax} unit="" icon={Gauge} color={STANCE_COLOR} />
+            </div>
             <dl className="col-span-2 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-800 bg-zinc-800/70 sm:grid-cols-4 lg:col-span-1">
               {IMPACT_LEVELS.map((lv) => {
                 const result = e.staggerResist === undefined ? undefined : STAGGER_RESULT_META[staggerResult(lv, e.staggerResist)];
@@ -495,6 +605,8 @@ function EnemyEditor({
   };
   const setMechanic = (id: string, patch: Partial<EnemyMechanic>) =>
     set({ mechanics: draft.mechanics.map((m) => (m.id === id ? { ...m, ...patch } : m)) });
+
+  const setMove = (id: string, patch: Partial<EnemyMove>) => set({ moves: draft.moves?.map((m) => (m.id === id ? { ...m, ...patch } : m)) });
 
   // 沒有手動改過抗衝擊等級時，換層級會一起帶入預設值
   const setTier = (tier: EnemyTier) => {
@@ -629,6 +741,54 @@ function EnemyEditor({
           <Field label="踉蹌保護冷卻（秒）" className="flex flex-col">
             <input className={cn(inputClass, 'flex-1')} value={draft.staggerImmune || ''} placeholder="例如 3" onChange={(e) => set({ staggerImmune: e.target.value })} />
           </Field>
+        </div>
+
+        <Field label="失衡上限（單人）" hint="滿了會跪倒 5 秒，雜兵留空">
+          <input className={inputClass} value={draft.stanceMax || ''} placeholder="例如 80" onChange={(e) => set({ stanceMax: e.target.value || undefined })} />
+        </Field>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-zinc-300">每一招的衝擊力</span>
+            <button
+              type="button"
+              onClick={() => set({ moves: [...(draft.moves ?? []), emptyEnemyMove()] })}
+              className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-2.5 py-1 text-xs text-zinc-200 hover:border-sky-500/60 hover:text-sky-200"
+            >
+              <Plus className="size-3.5" />
+              新增招式
+            </button>
+          </div>
+          {draft.moves?.map((m) => (
+            <div key={m.id} className="flex flex-wrap items-center gap-2">
+              <input
+                className={cn(inputClass, 'min-w-40 flex-1')}
+                value={m.name}
+                aria-label="招式名稱"
+                placeholder="招式名稱"
+                onChange={(e) => setMove(m.id, { name: e.target.value })}
+              />
+              <input
+                className={cn(inputClass, 'w-24 font-mono')}
+                value={m.impact}
+                aria-label="衝擊力"
+                placeholder="衝擊力"
+                onChange={(e) => setMove(m.id, { impact: e.target.value })}
+              />
+              <label className="flex items-center gap-1.5 text-xs text-zinc-300">
+                <input type="checkbox" checked={Boolean(m.unblockable)} onChange={(e) => setMove(m.id, { unblockable: e.target.checked || undefined })} />
+                擋不住
+              </label>
+              <button
+                type="button"
+                aria-label="刪除招式"
+                onClick={() => set({ moves: draft.moves?.filter((x) => x.id !== m.id) })}
+                className="rounded-md p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+          ))}
         </div>
 
         <Field label="弱點" hint="部位、怎麼打得到、打中會怎樣">

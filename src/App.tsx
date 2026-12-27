@@ -742,6 +742,7 @@ export default function App() {
         ) : pageRoute.view === 'enemies' ? (
           <EnemiesPage
             enemies={db.enemies || []}
+            weapons={db.weapons || []}
             banner={modalBanner}
             isEditorMode={isEditorMode}
             pendingUploads={pendingUploads}

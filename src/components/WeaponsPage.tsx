@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Keyboard, Pencil, Plus, Sword, Swords, Sparkles, Timer, Trash2, Wind, Zap, type LucideIcon } from 'lucide-react';
+import { Keyboard, Pencil, Plus, Shield, ShieldHalf, Sword, Swords, Sparkles, Timer, Trash2, Wind, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
@@ -9,9 +9,11 @@ import {
   DAMAGE_TYPE_META,
   DESIGN_STATUS_OPTIONS,
   emptyWeaponDef,
+  GUARD_COLOR,
   IMPACT_META,
   isVariantEmpty,
   resolveWeaponInput,
+  STANCE_COLOR,
   type ClassType,
   type DesignStatus,
   type FactionRecord,
@@ -327,6 +329,7 @@ function WeaponCard({
         <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
           <WeaponStat icon={Sword} label="攻擊力" value={w.attackPower} color={ATTACK_COLOR} />
           <WeaponStat icon={Zap} label="普攻耐力" value={w.staminaCost?.primaryTap} color={STAMINA_COLOR} />
+          {w.guard && <WeaponStat icon={ShieldHalf} label="防禦性能" value={w.guard.rating} color={GUARD_COLOR} />}
           <DamageTypeTag type={w.damageType} />
         </div>
         {Boolean(w.variants?.length) && (
@@ -453,6 +456,8 @@ function WeaponDetail({
               <StatTile icon={Sword} color={ATTACK_COLOR} label="基礎攻擊力" value={w.attackPower} unit={w.damageType ? DAMAGE_TYPE_META[w.damageType].label : ''} />
               <StatTile icon={Timer} color={RECOVERY_COLOR} label="普攻後搖（格擋／翻滾）" value={w.recovery} unit="秒" />
               <StatTile icon={Wind} color={ROLL_COLOR} label="翻滾耐力消耗" value={w.rollCost} unit="" />
+              <StatTile icon={ShieldHalf} color={GUARD_COLOR} label="防禦性能" value={w.guard?.rating || '不能格擋'} text={!w.guard?.rating} unit="" />
+              {w.guard && <StatTile icon={Shield} color={GUARD_COLOR} label="格擋擋掉的傷害" value={w.guard.block} unit="%" />}
             </div>
             {w.notes && (
               <p className="mt-4 text-pretty text-sm whitespace-pre-line text-zinc-400">
@@ -543,8 +548,22 @@ function WeaponDetail({
                   </dd>
                   <dd className="pt-2">
                     <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
-                      <span className="text-zinc-500">{w.staminaCost?.[row.key]?.includes('／') ? '耐力（一般／重擊）' : '耐力消耗'}</span>
-                      {w.staminaCost?.[row.key] ? (
+                      <span className="text-zinc-500">失衡</span>
+                      {w.stance?.[row.key] ? (
+                        <span className="font-mono text-sm font-bold whitespace-nowrap" style={{ color: STANCE_COLOR }}>
+                          {w.stance[row.key]}
+                        </span>
+                      ) : (
+                        <span className="text-zinc-600">—</span>
+                      )}
+                    </span>
+                  </dd>
+                  <dd className="pt-2">
+                    <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
+                      <span className="text-zinc-500">耐力消耗</span>
+                      {row.key === 'secondaryAction' && w.guard ? (
+                        <span className="whitespace-nowrap text-zinc-300">等於剩下的衝擊</span>
+                      ) : w.staminaCost?.[row.key] ? (
                         <span className="font-mono text-sm font-bold whitespace-nowrap" style={{ color: STAMINA_COLOR }}>
                           {w.staminaCost[row.key]}
                         </span>
@@ -727,6 +746,25 @@ function WeaponEditor({
             </Field>
           ))}
         </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {(
+            [
+              ['rating', '防禦性能（%）', '不能格擋就兩格都留空'],
+              ['block', '格擋擋掉的傷害（%）', '盾牌是 100'],
+            ] as const
+          ).map(([key, label, hint]) => (
+            <Field key={key} label={label} hint={hint}>
+              <input
+                className={cn(inputClass, 'font-mono')}
+                value={draft.guard?.[key] || ''}
+                onChange={(e) => {
+                  const guard = { rating: '', block: '', ...draft.guard, [key]: e.target.value };
+                  onChange({ ...draft, guard: guard.rating || guard.block ? guard : undefined });
+                }}
+              />
+            </Field>
+          ))}
+        </div>
         <DamageTypePicker value={draft.damageType} onChange={(damageType) => onChange({ ...draft, damageType })} />
         <label className="flex items-center gap-2 text-sm text-zinc-300">
           <input type="checkbox" checked={Boolean(draft.hasCharge)} onChange={(e) => onChange({ ...draft, hasCharge: e.target.checked || undefined })} />
@@ -778,7 +816,19 @@ function WeaponEditor({
                 onChange({ ...draft, damage });
               }}
             />
-            <Field label="耐力消耗" hint={row.key === 'secondaryAction' ? '格擋寫成「一般／重擊」' : undefined}>
+            <Field label="失衡（命中一下）">
+              <input
+                className={cn(inputClass, 'font-mono')}
+                value={draft.stance?.[row.key] || ''}
+                onChange={(e) => {
+                  const stance = { ...draft.stance };
+                  if (e.target.value) stance[row.key] = e.target.value;
+                  else delete stance[row.key];
+                  onChange({ ...draft, stance });
+                }}
+              />
+            </Field>
+            <Field label="耐力消耗" hint={row.key === 'secondaryAction' ? '格擋不用填，扣的耐力等於剩下的衝擊' : undefined}>
               <input
                 className={cn(inputClass, 'font-mono')}
                 value={draft.staminaCost?.[row.key] || ''}

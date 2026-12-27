@@ -516,6 +516,31 @@ export function staggerResult(impact: ImpactLevel, resist: ImpactLevel): keyof t
   return diff <= 0 ? 'none' : diff === 1 ? 'light' : 'heavy';
 }
 
+/** 守護者站定展開完整屏障時，額外增加的防禦性能 */
+export const BARRIER_GUARD_BONUS = 15;
+/** 防禦性能加上卡片與天賦後的上限 */
+export const GUARD_RATING_CAP = 85;
+
+/** 剩下的衝擊 = 招式衝擊力 ×（1 − 防禦性能%），落在哪一格就是什麼結果 */
+export const HIT_OUTCOMES = [
+  { from: 0, guarded: '站穩', open: '站穩', color: '#4ade80', guardedDesc: '可以馬上反擊' },
+  { from: 20, guarded: '後退', open: '小踉蹌', color: '#fbbf24', guardedDesc: '往後滑約 1 公尺，還是可以反擊' },
+  { from: 45, guarded: '防守打開', open: '大踉蹌', color: '#fb923c', guardedDesc: '0.8 秒不能動，退約 2 公尺' },
+  { from: 80, guarded: '打飛', open: '打飛', color: '#f87171', guardedDesc: '飛出約 4 公尺倒地' },
+] as const;
+
+/** guard 沒填代表沒有格擋 */
+export function hitOutcome(move: Pick<EnemyMove, 'impact' | 'unblockable'>, guard?: number) {
+  const left = Number(move.impact) * (1 - (move.unblockable ? 0 : guard ?? 0) / 100);
+  const row = [...HIT_OUTCOMES].reverse().find((o) => left >= o.from) ?? HIT_OUTCOMES[0];
+  return { left: Math.round(left), label: guard === undefined ? row.open : row.guarded, color: row.color };
+}
+
+/** 失衡（敵人累積滿了會跪倒）共用的顏色 */
+export const STANCE_COLOR = '#facc15';
+/** 防禦性能共用的顏色 */
+export const GUARD_COLOR = '#60a5fa';
+
 /** 攻擊力與傷害 % 共用的顏色 */
 export const ATTACK_COLOR = '#ff9166';
 
@@ -603,7 +628,16 @@ export interface WeaponDef {
   attackPower?: string;
   /** 普攻與武器技能吃哪一種攻擊 */
   damageType?: DamageType;
-  /** 每個操作消耗的耐力；格擋寫成「一般／重擊」 */
+  /** 格擋能力；沒有的代表不能格擋 */
+  guard?: {
+    /** 防禦性能（%）：抵掉招式衝擊力的比例 */
+    rating: string;
+    /** 格擋時擋掉的傷害（%） */
+    block: string;
+  };
+  /** 每個操作命中一下累積的失衡 */
+  stance?: Partial<Record<WeaponInputKey, string>>;
+  /** 每個操作消耗的耐力；格擋扣的耐力等於剩下的衝擊，不填在這裡 */
   staminaCost?: Partial<Record<WeaponInputKey, string>>;
   /** 翻滾一次消耗的耐力 */
   rollCost?: string;
@@ -1113,6 +1147,16 @@ export const ENEMY_RANGES = Object.keys(ENEMY_RANGE_META) as EnemyRange[];
 export const ENEMY_COUNTERS = ['格擋', '閃避', '打斷'] as const;
 export type EnemyCounter = (typeof ENEMY_COUNTERS)[number];
 
+/** 敵人的一招有多重；結果由玩家武器的防禦性能算出來 */
+export interface EnemyMove {
+  id: string;
+  name: string;
+  /** 衝擊力 */
+  impact: string;
+  /** 閃紅光、無視格擋的招式 */
+  unblockable?: boolean;
+}
+
 /** 敵人的一個機制或招式 */
 export interface EnemyMechanic {
   id: string;
@@ -1144,6 +1188,10 @@ export interface EnemyDef {
   staggerResist?: ImpactLevel;
   /** 每次踉蹌結束後的免疫時間（秒） */
   staggerImmune?: string;
+  /** 單人時的失衡上限，滿了會跪倒 5 秒；沒有的代表沒有失衡 */
+  stanceMax?: string;
+  /** 每一招的衝擊力 */
+  moves?: EnemyMove[];
   /** 最早出現的難度 1～5 */
   firstDifficulty: number;
   /** 對各職業的仇恨倍率；沒有填的職業為 1 */
@@ -1174,6 +1222,10 @@ export function emptyEnemyDef(id: string): EnemyDef {
     notes: '',
     images: [],
   };
+}
+
+export function emptyEnemyMove(): EnemyMove {
+  return { id: `move-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name: '', impact: '' };
 }
 
 export function emptyEnemyMechanic(): EnemyMechanic {

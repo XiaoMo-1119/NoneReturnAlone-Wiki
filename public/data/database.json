@@ -10184,10 +10184,17 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "11",
-        "jumpAttack": "16.5",
-        "secondaryAction": "8／30"
+        "jumpAttack": "16.5"
       },
-      "trait": "守護者拿著時，舉盾會展開職業被動「守護者之翼」。"
+      "trait": "舉盾衝鋒：奔跑時盾牌自動擋在身前，持續格擋正面 120 度。\n守護者拿著時，站定舉盾會展開職業被動「守護者之翼」，防禦性能 +15；衝鋒時只展開護住自己的小屏障。",
+      "guard": {
+        "rating": "60",
+        "block": "100"
+      },
+      "stance": {
+        "primaryTap": "5",
+        "jumpAttack": "20"
+      }
     },
     {
       "id": "W002",
@@ -10323,10 +10330,17 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "16",
-        "jumpAttack": "24",
-        "secondaryAction": "10／36"
+        "jumpAttack": "24"
       },
-      "trait": "固定使用橫掃式：揮砍弧面更寬。"
+      "trait": "固定使用橫掃式：揮砍弧面更寬。",
+      "guard": {
+        "rating": "40",
+        "block": "70"
+      },
+      "stance": {
+        "primaryTap": "8",
+        "jumpAttack": "24"
+      }
     },
     {
       "id": "W003",
@@ -10463,10 +10477,17 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "9",
-        "jumpAttack": "13.5",
-        "secondaryAction": "10／36"
+        "jumpAttack": "13.5"
       },
-      "trait": "固定使用連刺式：攻速 +12%。"
+      "trait": "固定使用連刺式：攻速 +12%。",
+      "guard": {
+        "rating": "30",
+        "block": "60"
+      },
+      "stance": {
+        "primaryTap": "4",
+        "jumpAttack": "16"
+      }
     },
     {
       "id": "W004",
@@ -10598,8 +10619,15 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "6",
-        "jumpAttack": "9",
-        "secondaryAction": "13／45"
+        "jumpAttack": "9"
+      },
+      "guard": {
+        "rating": "15",
+        "block": "45"
+      },
+      "stance": {
+        "primaryTap": "3",
+        "jumpAttack": "12"
       }
     },
     {
@@ -10741,7 +10769,12 @@
         "jumpAttack": "8",
         "primaryHold": "每秒 14"
       },
-      "trait": "固定使用破甲重箭：彈速快，無視 15% 減傷。"
+      "trait": "固定使用破甲重箭：彈速快，無視 15% 減傷。",
+      "stance": {
+        "primaryTap": "3",
+        "primaryHold": "12",
+        "jumpAttack": "3"
+      }
     },
     {
       "id": "W006",
@@ -10881,10 +10914,18 @@
       "staminaCost": {
         "primaryTap": "5",
         "jumpAttack": "5",
-        "primaryHold": "每秒 12",
-        "secondaryAction": "10／36"
+        "primaryHold": "每秒 12"
       },
-      "trait": "固定使用單體星彈：彈速快，可以精準命中弱點。"
+      "trait": "固定使用單體星彈：彈速快，可以精準命中弱點。\n小魔法盾擋下遠程攻擊時不會漏傷害。",
+      "guard": {
+        "rating": "35",
+        "block": "70"
+      },
+      "stance": {
+        "primaryTap": "3",
+        "primaryHold": "12",
+        "jumpAttack": "3"
+      }
     },
     {
       "id": "W007",
@@ -11025,7 +11066,12 @@
         "jumpAttack": "5",
         "primaryHold": "每秒 12"
       },
-      "trait": "右鍵固定是治療光束。"
+      "trait": "右鍵固定是治療光束。",
+      "stance": {
+        "primaryTap": "3",
+        "primaryHold": "12",
+        "jumpAttack": "3"
+      }
     },
     {
       "id": "W008",
@@ -11163,6 +11209,11 @@
         "primaryTap": "10",
         "jumpAttack": "15",
         "secondaryAction": "開槍 6"
+      },
+      "stance": {
+        "primaryTap": "5",
+        "jumpAttack": "20",
+        "secondaryAction": "3"
       }
     },
     {
@@ -11296,9 +11347,17 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "12",
-        "jumpAttack": "18",
-        "secondaryAction": "9／32"
-      }
+        "jumpAttack": "18"
+      },
+      "guard": {
+        "rating": "55",
+        "block": "100"
+      },
+      "stance": {
+        "primaryTap": "5",
+        "jumpAttack": "20"
+      },
+      "trait": "舉盾衝鋒：奔跑時盾牌自動擋在身前，持續格擋正面 120 度。\n守護者拿著時，站定舉盾會展開職業被動「守護者之翼」，防禦性能 +15；衝鋒時只展開護住自己的小屏障。"
     },
     {
       "id": "W010",
@@ -11432,8 +11491,15 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "10",
-        "jumpAttack": "15",
-        "secondaryAction": "9／33"
+        "jumpAttack": "15"
+      },
+      "guard": {
+        "rating": "35",
+        "block": "65"
+      },
+      "stance": {
+        "primaryTap": "5",
+        "jumpAttack": "20"
       }
     },
     {
@@ -11570,6 +11636,11 @@
         "primaryTap": "14",
         "jumpAttack": "14",
         "primaryHold": "每秒 18"
+      },
+      "stance": {
+        "primaryTap": "6",
+        "primaryHold": "12",
+        "jumpAttack": "6"
       }
     },
     {
@@ -11703,9 +11774,17 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "24",
-        "jumpAttack": "36",
-        "secondaryAction": "9／33"
-      }
+        "jumpAttack": "36"
+      },
+      "guard": {
+        "rating": "45",
+        "block": "80"
+      },
+      "stance": {
+        "primaryTap": "12",
+        "jumpAttack": "28"
+      },
+      "trait": "守護者拿著時，站定格擋會展開職業被動「守護者之翼」，防禦性能 +15，並擋掉全部傷害。"
     },
     {
       "id": "W013",
@@ -11839,8 +11918,15 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "13",
-        "jumpAttack": "19.5",
-        "secondaryAction": "10／36"
+        "jumpAttack": "19.5"
+      },
+      "guard": {
+        "rating": "30",
+        "block": "65"
+      },
+      "stance": {
+        "primaryTap": "5",
+        "jumpAttack": "20"
       }
     },
     {
@@ -11973,9 +12059,481 @@
       "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
       "staminaCost": {
         "primaryTap": "8",
-        "jumpAttack": "12",
-        "secondaryAction": "11／40"
+        "jumpAttack": "12"
+      },
+      "guard": {
+        "rating": "20",
+        "block": "50"
+      },
+      "stance": {
+        "primaryTap": "4",
+        "jumpAttack": "14"
       }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "E001",
+      "name": "魔裔雜兵",
+      "status": "討論中",
+      "tier": "minion",
+      "range": "melee",
+      "summary": "繞著你找空檔，連砍一到三刀，偶爾突刺或跳劈。",
+      "hp": "70",
+      "damage": "29.3",
+      "moveSpeed": "3.3",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 0,
+      "staggerImmune": "",
+      "moves": [
+        {
+          "id": "E001-1",
+          "name": "輕砍",
+          "impact": "25"
+        },
+        {
+          "id": "E001-2",
+          "name": "衝刺連砍第一下",
+          "impact": "35"
+        },
+        {
+          "id": "E001-3",
+          "name": "重砍",
+          "impact": "50"
+        },
+        {
+          "id": "E001-4",
+          "name": "單次突刺",
+          "impact": "50"
+        },
+        {
+          "id": "E001-5",
+          "name": "跳劈",
+          "impact": "60"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "哨站營地的生命是 70，開場回血點 44，其他地點 53。重砍傷害 52.3。",
+      "images": []
+    },
+    {
+      "id": "E002",
+      "name": "魔裔步兵",
+      "status": "討論中",
+      "tier": "minion",
+      "range": "melee",
+      "summary": "打法和雜兵相同，比較耐打。",
+      "hp": "73",
+      "damage": "29.3",
+      "moveSpeed": "3.3",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 1,
+      "staggerImmune": "",
+      "moves": [
+        {
+          "id": "E002-1",
+          "name": "輕砍",
+          "impact": "25"
+        },
+        {
+          "id": "E002-2",
+          "name": "衝刺連砍第一下",
+          "impact": "35"
+        },
+        {
+          "id": "E002-3",
+          "name": "重砍",
+          "impact": "50"
+        },
+        {
+          "id": "E002-4",
+          "name": "單次突刺",
+          "impact": "50"
+        },
+        {
+          "id": "E002-5",
+          "name": "跳劈",
+          "impact": "60"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "另外減傷 10%。重砍傷害 52.3。",
+      "images": []
+    },
+    {
+      "id": "E003",
+      "name": "魔裔術士",
+      "status": "討論中",
+      "tier": "special",
+      "range": "ranged",
+      "summary": "在遠處射魔彈和扇形彈，還會在你腳下引爆。",
+      "hp": "46",
+      "damage": "12.8",
+      "moveSpeed": "2.5",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 0,
+      "staggerImmune": "",
+      "moves": [
+        {
+          "id": "E003-1",
+          "name": "魔彈（每發）",
+          "impact": "20"
+        },
+        {
+          "id": "E003-2",
+          "name": "腳下引爆",
+          "impact": "40"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "",
+      "images": []
+    },
+    {
+      "id": "E004",
+      "name": "魔裔盾兵",
+      "status": "討論中",
+      "tier": "special",
+      "range": "melee",
+      "summary": "舉盾擋住正面，要繞到側面或打破盾牌。",
+      "hp": "183",
+      "damage": "38.3",
+      "moveSpeed": "2.2",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 1,
+      "staggerImmune": "",
+      "moves": [
+        {
+          "id": "E004-1",
+          "name": "長矛突刺",
+          "impact": "35"
+        },
+        {
+          "id": "E004-2",
+          "name": "舉盾衝撞",
+          "impact": "55"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "另外減傷 10%，盾牌耐久約 211。",
+      "images": []
+    },
+    {
+      "id": "E005",
+      "name": "魔裔刺客",
+      "status": "討論中",
+      "tier": "special",
+      "range": "melee",
+      "summary": "繞到側面或背後突進，砍完就退開。",
+      "hp": "197",
+      "damage": "45.9",
+      "moveSpeed": "4.6",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 1,
+      "staggerImmune": "",
+      "moves": [
+        {
+          "id": "E005-1",
+          "name": "揮砍",
+          "impact": "25"
+        },
+        {
+          "id": "E005-2",
+          "name": "突刺",
+          "impact": "40"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "突刺傷害 61.2。",
+      "images": []
+    },
+    {
+      "id": "E006",
+      "name": "魔裔狙擊手",
+      "status": "討論中",
+      "tier": "special",
+      "range": "ranged",
+      "summary": "紅線瞄準後開一槍，躲到掩護後面會中斷。",
+      "hp": "197",
+      "damage": "61.2",
+      "moveSpeed": "2.7",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 1,
+      "staggerImmune": "",
+      "moves": [
+        {
+          "id": "E006-1",
+          "name": "近身揮砍",
+          "impact": "25"
+        },
+        {
+          "id": "E006-2",
+          "name": "狙擊",
+          "impact": "60"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "近身揮砍傷害 23。",
+      "images": []
+    },
+    {
+      "id": "E007",
+      "name": "魔裔巨漢",
+      "status": "討論中",
+      "tier": "elite",
+      "range": "melee",
+      "summary": "大範圍揮擊、衝撞和重砸，硬擋很傷。",
+      "hp": "732",
+      "damage": "40.8",
+      "moveSpeed": "2.4",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 2,
+      "staggerImmune": "1",
+      "stanceMax": "50",
+      "moves": [
+        {
+          "id": "E007-1",
+          "name": "揮擊",
+          "impact": "45"
+        },
+        {
+          "id": "E007-2",
+          "name": "衝撞",
+          "impact": "75"
+        },
+        {
+          "id": "E007-3",
+          "name": "重砸",
+          "impact": "85"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "另外減傷 10%。",
+      "images": []
+    },
+    {
+      "id": "E008",
+      "name": "哨站敵將",
+      "status": "討論中",
+      "tier": "invader",
+      "range": "melee",
+      "summary": "連砍四刀，搭配紅圈的扇形、衝鋒、大圓和跳砸。",
+      "hp": "1830",
+      "damage": "35.7",
+      "moveSpeed": "3.0",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 3,
+      "staggerImmune": "",
+      "stanceMax": "80",
+      "moves": [
+        {
+          "id": "E008-1",
+          "name": "連砍",
+          "impact": "45"
+        },
+        {
+          "id": "E008-2",
+          "name": "衝刺連砍",
+          "impact": "45"
+        },
+        {
+          "id": "E008-3",
+          "name": "扇形",
+          "impact": "75"
+        },
+        {
+          "id": "E008-4",
+          "name": "直線衝鋒",
+          "impact": "75"
+        },
+        {
+          "id": "E008-5",
+          "name": "大圓",
+          "impact": "85"
+        },
+        {
+          "id": "E008-6",
+          "name": "跳砸",
+          "impact": "85"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "另外減傷 10%。",
+      "images": []
+    },
+    {
+      "id": "E009",
+      "name": "野外首領",
+      "status": "討論中",
+      "tier": "boss",
+      "range": "melee",
+      "summary": "揮砍加上紅圈的扇形、衝鋒、大圓和跳砸。",
+      "hp": "2394",
+      "damage": "30.6",
+      "moveSpeed": "3.2",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 3,
+      "staggerImmune": "",
+      "stanceMax": "80",
+      "moves": [
+        {
+          "id": "E009-1",
+          "name": "揮砍",
+          "impact": "50"
+        },
+        {
+          "id": "E009-2",
+          "name": "扇形",
+          "impact": "75"
+        },
+        {
+          "id": "E009-3",
+          "name": "直線衝鋒",
+          "impact": "80"
+        },
+        {
+          "id": "E009-4",
+          "name": "大圓",
+          "impact": "95"
+        },
+        {
+          "id": "E009-5",
+          "name": "跳砸",
+          "impact": "95"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "名稱暫定，另外減傷 10%。目前地牢首領也是牠，生命 4069，傷害 ×1.25。",
+      "images": []
+    },
+    {
+      "id": "E010",
+      "name": "破城巨魔",
+      "status": "討論中",
+      "tier": "boss",
+      "range": "melee",
+      "summary": "副首領。引牠撞上石柱會暈倒，生命剩一半時發怒。",
+      "hp": "9610",
+      "damage": "35.7",
+      "moveSpeed": "3.4",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 3,
+      "staggerImmune": "",
+      "stanceMax": "100",
+      "moves": [
+        {
+          "id": "E010-1",
+          "name": "揮擊",
+          "impact": "65"
+        },
+        {
+          "id": "E010-2",
+          "name": "發怒後的震波",
+          "impact": "70"
+        },
+        {
+          "id": "E010-3",
+          "name": "扇形",
+          "impact": "90"
+        },
+        {
+          "id": "E010-4",
+          "name": "丟石頭",
+          "impact": "100"
+        },
+        {
+          "id": "E010-5",
+          "name": "衝鋒",
+          "impact": "120"
+        },
+        {
+          "id": "E010-6",
+          "name": "砸地",
+          "impact": "140"
+        },
+        {
+          "id": "E010-7",
+          "name": "破盾重擊",
+          "impact": "200",
+          "unblockable": true
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "數值是第一張地圖的；第二張地圖生命 15375、傷害 53.6。另外減傷 10%。",
+      "images": []
+    },
+    {
+      "id": "E011",
+      "name": "萬旗之主",
+      "status": "討論中",
+      "tier": "boss",
+      "range": "melee",
+      "summary": "最終首領，在第三張地圖。旗槍揮擊、衝撞、重砸和彈幕，血少後會叫援軍。",
+      "hp": "16632",
+      "damage": "72.7",
+      "moveSpeed": "2.6",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部",
+      "staggerResist": 3,
+      "staggerImmune": "",
+      "stanceMax": "120",
+      "moves": [
+        {
+          "id": "E011-1",
+          "name": "扇形彈、環狀彈（每發）",
+          "impact": "30"
+        },
+        {
+          "id": "E011-2",
+          "name": "揮擊",
+          "impact": "70"
+        },
+        {
+          "id": "E011-3",
+          "name": "衝撞",
+          "impact": "90"
+        },
+        {
+          "id": "E011-4",
+          "name": "重砸",
+          "impact": "120"
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [],
+      "notes": "另外減傷 10%。",
+      "images": []
     }
   ]
 }
