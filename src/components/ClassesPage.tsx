@@ -38,7 +38,7 @@ import { LevelPicker } from './ImpactLevel';
 import { LanePicker, LaneTag, TagList, TagPicker } from './SkillTags';
 import { DamageField } from './PercentInput';
 import { ClassRadar, RatingFields } from './ClassRadar';
-import { GrowthFields, GrowthTable } from './ClassGrowth';
+import { GrowthFields, GrowthTable, RunLevels } from './ClassGrowth';
 import { DamageTypePicker, DamageTypeTag } from './DamageType';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
@@ -354,6 +354,7 @@ export function ClassesPage({
             <span className="font-sans text-xs font-normal tracking-normal text-zinc-500 normal-case">隨遠征等級成長；攻擊用這個職業的預設武器計算</span>
           </h2>
           <GrowthTable growth={rec.growth} />
+          <RunLevels />
         </div>
 
         {/* 基礎數值 */}
