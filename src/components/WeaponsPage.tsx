@@ -410,6 +410,7 @@ function WeaponDetail({
   const images = variant?.images.length ? variant.images : w.images;
   const summary = variant?.summary || w.summary;
   const trait = variant ? variant.trait : w.trait;
+  const sharedTrait = variant && w.traitShared ? w.trait : '';
   const guardRating = variant?.guardRating || w.guard?.rating;
   const retired = variant?.weaponMechanism || (variant ? '' : w.weaponMechanism);
   return (
@@ -471,17 +472,25 @@ function WeaponDetail({
           </div>
         </div>
 
-        {trait && (
+        {(trait || sharedTrait) && (
           <section>
             <SectionTitle icon={Sparkles} note="不用按鍵，一直生效">
               武器特性
             </SectionTitle>
-            <p
-              className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 text-sm text-pretty whitespace-pre-line text-zinc-200"
-              style={variant ? { borderColor: `${accent}99`, backgroundColor: `${accent}12` } : undefined}
-            >
-              {trait}
-            </p>
+            {trait && (
+              <p
+                className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 text-sm text-pretty whitespace-pre-line text-zinc-200"
+                style={variant ? { borderColor: `${accent}99`, backgroundColor: `${accent}12` } : undefined}
+              >
+                {trait}
+              </p>
+            )}
+            {sharedTrait && (
+              <p className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 text-sm text-pretty whitespace-pre-line text-zinc-400">
+                <span className="mb-1 block text-xs text-zinc-500">同基本版</span>
+                {sharedTrait}
+              </p>
+            )}
           </section>
         )}
 

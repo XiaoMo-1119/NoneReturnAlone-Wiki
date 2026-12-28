@@ -661,6 +661,8 @@ export interface WeaponDef {
   secondaryAction: string;
   /** 武器特性：不用按鍵、一直生效的效果 */
   trait?: string;
+  /** 勢力變體也保留基本版的特性，變體自己的特性另外加上去 */
+  traitShared?: boolean;
   /** 舊設計的 R 鍵機制，遊戲裡已停用；文字留著當之後武器改造的素材 */
   weaponMechanism: string;
   /** 武器技能 Mouse4 / C 的描述 */

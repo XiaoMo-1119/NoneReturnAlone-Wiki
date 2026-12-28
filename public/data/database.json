@@ -4448,7 +4448,7 @@
       "passive": {
         "name": "守護者之翼",
         "icon": "images/items/guardian-wings.png",
-        "description": "舉盾時，屏障往兩側展開（寬 3.6 公尺、高 1.9 公尺），擋下正面的近戰和遠程攻擊，保護身後 6 公尺內的隊友。拿任何能舉盾或橫檔的武器都有效。\n\n屏障耐久＝最大生命 100% ＋ 魔法攻擊 300%。放下盾，或 3 秒沒被打，每秒回復 25%。被打破後 8 秒才能再展開。"
+        "description": "左手的屏障裝置不管拿什麼武器都在。格擋時左手舉起裝置，屏障往兩側展開（寬 3.6 公尺、高 1.9 公尺），擋下正面的近戰和遠程攻擊，保護身後 6 公尺內的隊友。拿任何能舉盾或橫檔的武器都有效。\n\n屏障耐久＝最大生命 100% ＋ 魔法攻擊 300%。放下盾，或 3 秒沒被打，每秒回復 25%。被打破後 8 秒才能再展開。"
       },
       "counter": {
         "name": "鐵壁反戈",
@@ -10197,7 +10197,8 @@
         "jumpAttack": "20"
       },
       "weaponSkillCooldown": "2.8",
-      "reach": "2.6／2.9"
+      "reach": "2.6／2.9",
+      "traitShared": true
     },
     {
       "id": "W002",
@@ -11371,7 +11372,8 @@
         "jumpAttack": "20"
       },
       "trait": "舉盾衝鋒：奔跑時盾牌自動擋在身前，持續格擋正面 120 度。\n守護者拿著時，站定舉盾會展開職業被動「守護者之翼」，防禦性能 +15；衝鋒時只展開護住自己的小屏障。",
-      "reach": "3.9"
+      "reach": "3.9",
+      "traitShared": true
     },
     {
       "id": "W010",
@@ -11805,7 +11807,8 @@
         "jumpAttack": "28"
       },
       "trait": "守護者拿著時，站定格擋會展開職業被動「守護者之翼」，防禦性能 +15，並擋掉全部傷害。",
-      "reach": "3.1"
+      "reach": "3.1",
+      "traitShared": true
     },
     {
       "id": "W013",
@@ -12123,7 +12126,104 @@
         "weaponSkill": 2,
         "jumpAttack": 2
       },
-      "variants": [],
+      "variants": [
+        {
+          "id": "MO",
+          "name": "星霜長河陌刀",
+          "status": "靈感提案",
+          "summary": "跑過的路結成霜，再整條引爆。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "刀往地上一劃，冰刺沿著整條霜痕炸開，造成 140% 傷害、失衡 15。沒有霜痕時，只會打到身前 4 公尺。\n\n消耗 15% 耐力。",
+          "images": [],
+          "weaponSkillName": "霜河",
+          "weaponSkillCooldown": "12",
+          "damage": {
+            "weaponSkill": "140"
+          },
+          "impact": {
+            "weaponSkill": 2
+          },
+          "trait": "拖刀奔跑時，身後會留下最長 12 公尺的霜痕，持續 6 秒。小兵踩到減速 30%，精英 15%。自己和隊友在上面奔跑不耗耐力。\n\n代價：拖刀斬最高只有 130%。"
+        },
+        {
+          "id": "OE",
+          "name": "黑曜旋爐陌刀",
+          "status": "靈感提案",
+          "summary": "按住不放，越轉越快。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "按住持續旋轉，最多 3 秒，每 0.4 秒對周圍 4 公尺造成 45% 傷害、失衡 5，還能慢慢移動。\n\n轉滿 3 秒會補一記重擊，造成 150% 傷害、失衡 15。\n\n每秒消耗 10% 耐力，冷卻從停下後開始算。",
+          "images": [],
+          "weaponSkillName": "旋爐斬",
+          "weaponSkillCooldown": "12",
+          "damage": {
+            "weaponSkill": "45"
+          },
+          "impact": {
+            "weaponSkill": 1
+          },
+          "trait": "代價：停下後 1 秒不能動，轉不到 1 秒則是 0.4 秒。"
+        },
+        {
+          "id": "DI",
+          "name": "潛龍穿陣陌刀",
+          "status": "靈感提案",
+          "summary": "一路斬穿敵人，再接最重的一刀。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "往準心方向衝 8 公尺，穿過敵人並各斬一刀，造成 130% 傷害、失衡 10。\n\n2 秒內的下一次普攻，直接變成 200% 的拖刀斬。\n\n消耗 15% 耐力。",
+          "images": [],
+          "weaponSkillName": "遊龍穿陣",
+          "weaponSkillCooldown": "8",
+          "damage": {
+            "weaponSkill": "130"
+          },
+          "impact": {
+            "weaponSkill": 2
+          },
+          "trait": "代價：防禦性能降為 25。",
+          "guardRating": "25"
+        },
+        {
+          "id": "AG",
+          "name": "灰隼拖獵陌刀",
+          "status": "靈感提案",
+          "summary": "鉤住敵人拖著跑，再甩出去砸人。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "用刀背的倒鉤鉤住 5 公尺內的敵人，造成 60% 傷害並拖著跑。小兵最多拖 4 秒，精英 2 秒。\n\n再按一次把敵人甩出 8 公尺，拖了 0／4／8 公尺，傷害是 140%／180%／220%。撞到的敵人受到 100% 傷害。\n\n首領拖不動，改成盪到牠背後砍一刀，造成 160% 傷害。\n\n消耗 15% 耐力，冷卻從甩出後開始算。沒鉤到時冷卻減半。",
+          "images": [],
+          "weaponSkillName": "拖獵",
+          "weaponSkillCooldown": "10",
+          "damage": {
+            "weaponSkill": "60＋140"
+          },
+          "impact": {
+            "weaponSkill": 2
+          },
+          "trait": "代價：拖著敵人時不能普攻和格擋。短按翻滾會鬆手，按住可以繼續跑。"
+        },
+        {
+          "id": "TA",
+          "name": "古木荊棘陌刀",
+          "status": "靈感提案",
+          "summary": "在敵人身上種荊棘，一次收割。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "收割周圍 5 公尺，造成 60% 傷害，敵人身上每有 1 根荊棘就再加 40%。失衡 10，每根再加 3。\n\n每根荊棘拿回 2% 灰色血。每收割掉一個敵人，8 公尺內的隊友和自己回復 3% 生命，一次最多 9%。\n\n消耗 20% 耐力。",
+          "images": [],
+          "weaponSkillName": "荊棘收割",
+          "weaponSkillCooldown": "9",
+          "damage": {
+            "weaponSkill": "60"
+          },
+          "impact": {
+            "weaponSkill": 2
+          },
+          "trait": "普攻、拖刀斬和反擊每次打中，會種下 1 根荊棘，每個敵人最多 5 根，10 秒沒有新的就消失。\n\n代價：沒有荊棘時，收割只有 60% 傷害。"
+        }
+      ],
       "damageType": "physical",
       "rollCost": "16",
       "recovery": "0.58／0.63",
@@ -12141,7 +12241,8 @@
         "jumpAttack": "24"
       },
       "trait": "拖刀：奔跑時刀尖拖在地上，連續跑 4／8／12 公尺後，第一下普攻變成 130%／170%／200% 的拖刀斬，失衡 12／18／26。翻滾不會中斷，停下超過 1 秒就重算。\n\n守護者拿著時，站定格擋會展開職業被動「守護者之翼」，防禦性能 +15，並擋掉全部傷害。",
-      "reach": "3.4"
+      "reach": "3.4",
+      "traitShared": true
     }
   ],
   "enemies": [
