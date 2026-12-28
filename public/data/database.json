@@ -4453,7 +4453,7 @@
       "counter": {
         "name": "鐵壁反戈",
         "icon": "images/items/guardian-counter.png",
-        "description": "擋下攻擊、硬直結束後 0.6 秒內按左鍵，打出一記橫劈；再按一次接上第二下重擊。\n\n第一下 80% 物理攻擊，第二下 140%。第二下打中時獲得 1 層凜然，只打第一下可以馬上收招舉盾。\n\n守護劍盾和矛盾是橫劈接突刺，巨劍從左掃到右，順勢拉到身後往下劈。起手比普攻慢，期間不會被輕攻擊打斷。",
+        "description": "擋下攻擊、硬直結束後 0.6 秒內按一次左鍵，自動連出兩下：先橫劈，再接一記重擊。\n\n第一下 80% 物理攻擊，第二下 140%。第二下打中時獲得 1 層凜然。出手後要整套打完，中間不能翻滾、格擋或用技能取消。\n\n守護劍盾和矛盾是橫劈接突刺，巨劍從左掃到右，順勢拉到身後往下劈。起手比普攻慢，期間不會被輕攻擊打斷。",
         "damage": "80＋140",
         "damageType": "physical",
         "impact": 2
@@ -11662,14 +11662,14 @@
       "primaryTap": "劍拉到右肩後，用全身拖著往左下斜劈；接著身體先轉、劍再跟上，大幅橫掃到右邊。",
       "primaryHold": "高舉巨劍蓄力重砸地面（Impact 3），連重甲精英都能直接靠蓄力砸出重踉蹌。",
       "secondaryAction": "以寬大劍身橫檔格擋（防禦減傷紮實，耐力消耗介於盾牌與長戟之間）。",
-      "weaponMechanism": "重鋒架勢：消耗 40 耐力穩固下盤（整備 0.5 秒），使下一次跳劈期間獲得霸體（抗打斷）。",
+      "weaponMechanism": "",
       "weaponSkill": "消耗 25% 耐力原地旋轉巨劍橫掃周圍 360 度（半徑 3.5 公尺），將貼身包圍的敵人全部震飛解圍。",
       "notes": "",
       "images": [],
       "attackPower": "34",
       "dodgeCharges": "2",
       "weaponSkillName": "巨刃旋斬",
-      "weaponSkillCooldown": "10",
+      "weaponSkillCooldown": "14",
       "damage": {
         "primaryTap": "100",
         "primaryHold": "230",
@@ -11688,97 +11688,102 @@
           "id": "MO",
           "name": "星霜聖裁巨劍",
           "status": "靈感提案",
-          "summary": "只於蓄勢給小星盾、旋斬轉打大範圍星霜緩速控場，攻防平衡。",
+          "summary": "升起冰牆，把戰場隔開。",
           "secondaryAction": "",
-          "weaponMechanism": "重鋒架勢啟動時獲得 25 點星盾（不可疊加，上限 25 點），下一次跳劈在地面留下 3 秒星霜緩速環。",
-          "weaponSkill": "消耗 25% 耐力 360 度旋斬震飛敵人並施加 3 秒星霜緩速（不額外疊盾）。",
+          "weaponMechanism": "",
+          "weaponSkill": "往上撩起，對身前 3 公尺的敵人造成 130% 傷害、失衡 12，並升起一道 6 公尺寬的冰牆，持續 6 秒。\n\n小兵和精英要繞路或打破它，隊友和投射物可以穿過。冰牆的耐久等於自己的最大生命，首領一碰就碎。\n\n消耗 25% 耐力。",
           "images": [],
-          "weaponSkillName": "星輪冰旋斬",
-          "weaponSkillCooldown": "10",
+          "weaponSkillName": "霜脊",
+          "weaponSkillCooldown": "14",
           "damage": {
-            "weaponSkill": "175"
+            "weaponSkill": "130"
           },
           "impact": {
             "weaponSkill": 3
-          }
+          },
+          "trait": "代價：普攻、跳劈和反擊的傷害 -10%。"
         },
         {
           "id": "OE",
           "name": "黑曜噴射巨劍",
           "status": "靈感提案",
-          "summary": "劍背加裝火藥推進器，以高衝擊炎輪震碎怪潮。",
+          "summary": "邊噴射邊連斬三次。",
           "secondaryAction": "",
-          "weaponMechanism": "重鋒架勢升級：下一次跳劈附帶火藥爆破，判定範圍擴大 25% 並點燃敵人 3 秒。",
-          "weaponSkill": "消耗 25% 耐力點燃推進器猛力 360 度重旋，造成高額灼燒傷害與超重震飛。",
+          "weaponMechanism": "",
+          "weaponSkill": "劍背噴火往前衝 3 公尺，轉身斬擊周圍 2.8 公尺。0.5 秒內可以再按，最多三斬，傷害依序是 110%、140%、190%，失衡 10、12、20。\n\n每一斬消耗 15% 耐力，冷卻從最後一斬後開始算。",
           "images": [],
-          "weaponSkillName": "噴射炎輪斬",
+          "weaponSkillName": "噴射連斬",
           "weaponSkillCooldown": "11",
           "damage": {
-            "weaponSkill": "200"
+            "weaponSkill": "110＋140＋190"
           },
           "impact": {
             "weaponSkill": 3
-          }
+          },
+          "trait": "代價：三斬全部用完後，1.2 秒不能移動。"
         },
         {
           "id": "DI",
           "name": "潛龍玄鐵重劍",
           "status": "靈感提案",
-          "summary": "重劍無鋒、大巧不工，化沉重為綿長劍氣橫推前方。",
+          "summary": "取消收招，接著再砍。",
           "secondaryAction": "",
-          "weaponMechanism": "重鋒架勢期間移動速度不減，下一次跳劈朝正前方延伸出一道 6 公尺重劍氣浪。",
-          "weaponSkill": "消耗 20% 耐力 360 度旋斬震開敵人，劍氣半徑擴大至 4.5 公尺且收招更俐落。",
+          "weaponMechanism": "",
+          "weaponSkill": "普攻、跳劈或反擊第二下揮出後 0.6 秒內按下，會取消收招，滑步 2 公尺接一記大範圍斬擊，造成 130% 傷害、失衡 12。\n\n接著 1.4 秒內的普攻會從第二下開始。\n\n消耗 12% 耐力。",
           "images": [],
-          "weaponSkillName": "驚濤旋風斬",
-          "weaponSkillCooldown": "9",
+          "weaponSkillName": "順勢流斬",
+          "weaponSkillCooldown": "2.5",
           "damage": {
-            "weaponSkill": "185"
+            "weaponSkill": "130"
           },
           "impact": {
-            "weaponSkill": 3
-          }
+            "weaponSkill": 2
+          },
+          "trait": "代價：沒有接在攻擊後使用時，出手變慢，傷害只有 80%。"
         },
         {
           "id": "AG",
           "name": "灰隼斬首巨刃",
           "status": "靈感提案",
-          "summary": "鋸齒重刃專碾殘血怪潮，冷卻縮減設上限絕不變無限陀螺。",
+          "summary": "把劍丟出去，再衝過去拔。",
           "secondaryAction": "",
-          "weaponMechanism": "重鋒架勢啟動後，下一次跳劈對生命低於 40% 的敵人傷害 +25%。",
-          "weaponSkill": "消耗 25% 耐力原地旋斬撕裂敵人並附流血；每擊殺 1 名敵人縮短本技冷卻 1 秒（單次最多縮短 3 秒）。",
+          "weaponMechanism": "",
+          "weaponSkill": "把巨劍甩出 10 公尺，沿路造成 140% 傷害、失衡 12，插在落點最多 5 秒。\n\n再按一次衝到劍旁拔起，橫掃周圍 3 公尺，造成 150% 傷害、失衡 18。\n\n消耗 20% 耐力。",
           "images": [],
-          "weaponSkillName": "血腥旋裂",
+          "weaponSkillName": "隼落巨刃",
           "weaponSkillCooldown": "10",
           "damage": {
-            "weaponSkill": "180"
+            "weaponSkill": "140＋150"
           },
           "impact": {
-            "weaponSkill": 3
-          }
+            "weaponSkill": 2
+          },
+          "trait": "代價：劍不在手上時，不能攻擊、格擋或展開屏障。仍可以翻滾和使用職業技能。"
         },
         {
           "id": "TA",
           "name": "古樹血誓巨劍",
           "status": "靈感提案",
-          "summary": "以藤蔓封鎖與血誓重砸壓制正面戰場。",
+          "summary": "用生命換最重的一劈。",
           "secondaryAction": "",
-          "weaponMechanism": "重鋒架勢啟動期間霸體外加 15% 額外減傷；自身已損生命越高，下一次跳劈越痛（最高 +25%）。",
-          "weaponSkill": "消耗 25% 耐力 360 度重旋震飛敵人，在周圍留下一圈 3 秒緩速荊棘地帶。",
+          "weaponMechanism": "",
+          "weaponSkill": "付出 15% 最大生命，蓄勢 0.8 秒後往前重劈，造成 320% 傷害、失衡 45，半徑 3.5 公尺。\n\n付出的生命會變成灰色血，攻擊打中敵人可以拿回來。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "荊棘震地旋",
-          "weaponSkillCooldown": "10",
+          "weaponSkillName": "血誓重劈",
+          "weaponSkillCooldown": "9",
           "damage": {
-            "weaponSkill": "175"
+            "weaponSkill": "320"
           },
           "impact": {
             "weaponSkill": 3
-          }
+          },
+          "trait": "這把劍打中敵人時，拿回的灰色血 +50%。\n\n代價：沒打中敵人，付出的生命就拿不回來。"
         }
       ],
       "damageType": "physical",
       "rollCost": "16",
       "recovery": "0.65／0.65",
-      "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
+      "jumpAttack": "跳起來在空中往前翻一圈，落下時往正前方重劈。",
       "staminaCost": {
         "primaryTap": "24",
         "jumpAttack": "36"
