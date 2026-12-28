@@ -208,11 +208,12 @@ function renderWeaponsMarkdown(weapons, factions) {
       const changes = [
         v.summary,
         v.trait && `特性：${v.trait}`,
+        v.guardRating && `防禦性能：${v.guardRating}`,
         input('RMB', 'secondaryAction'),
         input('Mouse 4 / C', 'weaponSkill'),
       ].filter(Boolean);
       const faction = factions.find((f) => f.id === v.id)?.name || v.id;
-      lines.push(`- **變體・${faction}｜${val(v.name)}** [${val(v.status)}]（沒列出的操作同基本版）：${changes.join(' ｜ ') || '—'}`);
+      lines.push(`- **變體・${faction}｜${val(v.name)}** [${val(v.status)}]（沒列出的操作同基本版）：${changes.join(' ｜ ').replace(/\n+/g, ' ') || '—'}`);
     }
     if (w.notes) lines.push(`- **備註**：${w.notes}`);
     lines.push('');
