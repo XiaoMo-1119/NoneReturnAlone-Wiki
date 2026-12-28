@@ -4453,7 +4453,7 @@
       "counter": {
         "name": "鐵壁反戈",
         "icon": "images/items/guardian-counter.png",
-        "description": "擋下攻擊、硬直結束後 0.6 秒內按一次左鍵，自動連出兩下：先橫劈，再接一記重擊。\n\n第一下 80% 物理攻擊，第二下 140%。第二下打中時獲得 1 層凜然。出手後要整套打完，中間不能翻滾、格擋或用技能取消。\n\n守護劍盾和矛盾是橫劈接突刺，巨劍從左掃到右，順勢拉到身後往下劈。起手比普攻慢，期間不會被輕攻擊打斷。",
+        "description": "擋下攻擊、硬直結束後 0.6 秒內按一次左鍵，自動連出兩下：先橫劈，再接一記重擊。\n\n第一下 80% 物理攻擊，第二下 140%。第二下打中時獲得 1 層凜然。出手後要整套打完，中間不能翻滾、格擋或用技能取消。\n\n守護劍盾和矛盾是橫劈接突刺，巨劍從左掃到右，順勢拉到身後往下劈。陌刀從身後往上撩，繞過頭頂再重劈。起手比普攻慢，期間不會被輕攻擊打斷。",
         "damage": "80＋140",
         "damageType": "physical",
         "impact": 2
@@ -12081,6 +12081,55 @@
         "primaryTap": "4",
         "jumpAttack": "14"
       }
+    },
+    {
+      "id": "W015",
+      "name": "陌刀",
+      "status": "靈感提案",
+      "classes": [
+        "Conqueror",
+        "Guardian"
+      ],
+      "summary": "比人還高的長柄大刀，拖著刀跑得越遠，第一刀越重。",
+      "primaryTap": "刀從身後貼地往上撩，順勢轉身大幅橫掃，再高舉過頭往前重劈。三下連著轉不停，第三下的失衡更高。",
+      "primaryHold": "",
+      "secondaryAction": "刀尖抵地，長柄斜擋在身前格擋。",
+      "weaponMechanism": "",
+      "weaponSkill": "蹲低橫掃一整圈，打中周圍 4 公尺的敵人，造成 120% 傷害、失衡 15，小兵會倒地 1.5 秒。\n\n消耗 20% 耐力。",
+      "notes": "",
+      "images": [],
+      "attackPower": "30",
+      "weaponSkillName": "斷馬",
+      "weaponSkillCooldown": "9",
+      "damage": {
+        "primaryTap": "100",
+        "weaponSkill": "120",
+        "jumpAttack": "150"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "secondaryAction": 0,
+        "weaponSkill": 2,
+        "jumpAttack": 2
+      },
+      "variants": [],
+      "damageType": "physical",
+      "rollCost": "16",
+      "recovery": "0.50／0.55",
+      "jumpAttack": "在空中把刀帶到身後，隨身體前轉往下劈出一道大弧線。",
+      "staminaCost": {
+        "primaryTap": "18",
+        "jumpAttack": "27"
+      },
+      "guard": {
+        "rating": "35",
+        "block": "65"
+      },
+      "stance": {
+        "primaryTap": "9",
+        "jumpAttack": "24"
+      },
+      "trait": "拖刀：奔跑時刀尖拖在地上，連續跑 4／8／12 公尺後，第一下普攻變成 130%／170%／200% 的拖刀斬，失衡 12／18／26。翻滾不會中斷，停下超過 1 秒就重算。\n\n守護者拿著時，站定格擋會展開職業被動「守護者之翼」，防禦性能 +15，並擋掉全部傷害。"
     }
   ],
   "enemies": [
