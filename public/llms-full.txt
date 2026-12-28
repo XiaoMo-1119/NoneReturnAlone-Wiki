@@ -435,7 +435,7 @@
 | GUA-P3B | 同袍 | 招式專精 | mid | 誓約守護 | 1 | 1 | GUA-AU1, GUA-AU2, GUA-AU3（先投入 5 點） | 靈感提案 | 「誓約守護」雙方護盾的持續時間由 4 秒延長至 6 秒。 |
 | GUA-P4A | 威儀 | 招式專精 | right | 審判之光 | 1 | 1 | GUA-AU1, GUA-AU2, GUA-AU3（先投入 5 點） | 靈感提案 | 「審判之光」嘲諷範圍由 8 公尺擴大至 11 公尺。 |
 | GUA-P4B | 迎敵 | 招式專精 | right | 審判之光 | 1 | 1 | GUA-AU1, GUA-AU2, GUA-AU3（先投入 5 點） | 靈感提案 | 「審判之光」每嘲諷 1 名敵人恢復 6 點耐力，最多 30 點。 |
-| GUA-KS1 | 以守為攻 | 核心基石 | left | keystone | 1 | 1 | GUA-P1A, GUA-P1B, GUA-P2A, GUA-P2B, GUA-P3A, GUA-P3B, GUA-P4A, GUA-P4B（先投入 7 點） | 靈感提案 | 凜然滿 5 層時，下一次「鐵壁反戈」的第二下會消耗 3 層，傷害由 140% 提升至 350%，衝擊等級提升至 3。 |
+| GUA-KS1 | 轉守為攻 | 核心基石 | left | keystone | 1 | 1 | GUA-P1A, GUA-P1B, GUA-P2A, GUA-P2B, GUA-P3A, GUA-P3B, GUA-P4A, GUA-P4B（先投入 7 點） | 靈感提案 | 凜然滿 5 層時，下一次「鐵壁反戈」的第二下會消耗 3 層，傷害由 140% 提升至 350%，衝擊等級提升至 3。 |
 | GUA-KS2 | 不動如山 | 核心基石 | mid | keystone | 1 | 1 | GUA-P1A, GUA-P1B, GUA-P2A, GUA-P2B, GUA-P3A, GUA-P3B, GUA-P4A, GUA-P4B（先投入 7 點） | 靈感提案 | 凜然至少 3 層時，舉盾不會被普通攻擊打出踉蹌。  滿 5 層時，成功格擋會恢復屏障耐久上限的 5%，每秒最多 1 次。 |
 | GUA-KS3 | 誓約之盾 | 核心基石 | right | keystone | 1 | 1 | GUA-P1A, GUA-P1B, GUA-P2A, GUA-P2B, GUA-P3A, GUA-P3B, GUA-P4A, GUA-P4B（先投入 7 點） | 靈感提案 | 自己獲得護盾時，連攜範圍（10 公尺）內生命比例最低的隊友獲得該次 50% 的護盾，每層凜然再 +5%。  附近沒有隊友時，改為自己的護盾 +15%。 |
 
