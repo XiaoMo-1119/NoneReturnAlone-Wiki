@@ -11229,7 +11229,7 @@
       "primaryTap": "長矛三連刺：先平刺，再從肩旁往上挑刺，最後壓低身體跨步深刺。攻擊距離比劍盾長。",
       "primaryHold": "持盾架矛蓄力向前衝刺 3 公尺猛戳，直接頂退前方敵人。",
       "secondaryAction": "舉圓盾格擋；舉盾期間點按 LMB 可從盾牌縫隙戳出安全輕刺（70% 攻擊力，盾不放下）。",
-      "weaponMechanism": "架勢切換：切換「近戰式」⇄「擲矛式（空中左鍵改為朝 16 公尺投出光影長矛，造成 180% 攻擊力傷害與 Impact 2，補中距打斷手段）」。",
+      "weaponMechanism": "",
       "weaponSkill": "消耗 15% 耐力收盾雙手持矛向身前 180 度大幅橫掃，清場並擊退貼身敵人。",
       "notes": "",
       "images": [],
@@ -11255,97 +11255,103 @@
           "id": "MO",
           "name": "星穹光矛盾",
           "status": "靈感提案",
-          "summary": "盾戳同時凝聚星光護膜，擲矛化作貫穿星光長槍。",
-          "secondaryAction": "舉盾格擋；盾戳命中敵人時為自身補充 20 點星盾（冷卻 6 秒）。",
-          "weaponMechanism": "擲矛式投出的光影長矛升級為「穿透星槍」，貫穿直線所有敵人並附帶微緩速。",
-          "weaponSkill": "消耗 15% 耐力收盾橫掃 180 度並揮出星光氣浪，擴大清場半徑。",
+          "summary": "幫隊友標出目標。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "往前刺出一道 8 公尺長的光，穿透路上的敵人，造成 100% 傷害並留下「星印」，持續 6 秒。\n\n隊伍裡任何人打中有星印的敵人，都會回復 3 點耐力，每人每 0.5 秒最多一次。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "星弧橫掃",
-          "weaponSkillCooldown": "8",
+          "weaponSkillName": "星芒長刺",
+          "weaponSkillCooldown": "10",
           "damage": {
-            "weaponSkill": "140"
+            "weaponSkill": "100"
           },
           "impact": {
-            "weaponSkill": 2
-          }
+            "weaponSkill": 1
+          },
+          "trait": "盾後戳刺也會留下「星印」。\n\n代價：普攻、跳劈和反擊的傷害 -10%。"
         },
         {
           "id": "OE",
           "name": "熱能突擊矛盾",
           "status": "靈感提案",
-          "summary": "帝國重裝矛兵規格，強化破陣推撞與爆裂擲矛。",
-          "secondaryAction": "舉盾格擋；盾戳倍率由 70% 提升至 85% 並無視敵人 15% 減傷。",
-          "weaponMechanism": "擲矛式改投「爆裂長矛」，命中首名目標炸開 2.5 公尺火藥範圍傷害。",
-          "weaponSkill": "消耗 20% 耐力猛力橫掃 180 度，引發超重踉蹌（Impact 3）強行劈開盾陣。",
+          "summary": "舉著盾蓄砲。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "舉著盾蓄力 1.2 秒，從矛尖往前方 4 公尺轟出一砲，造成 260% 傷害、失衡 35，自己會往後退 2 公尺。\n\n蓄力時照樣格擋，也可以慢慢走。防守被打開會中斷，冷卻退回一半。\n\n消耗 25% 耐力。",
           "images": [],
-          "weaponSkillName": "重鐵橫掃",
-          "weaponSkillCooldown": "9",
+          "weaponSkillName": "攻城砲擊",
+          "weaponSkillCooldown": "12",
           "damage": {
-            "weaponSkill": "155"
+            "weaponSkill": "260"
           },
           "impact": {
             "weaponSkill": 3
-          }
+          },
+          "trait": "代價：轟完後 0.9 秒不能動。"
         },
         {
           "id": "DI",
           "name": "墨家連環矛盾",
           "status": "靈感提案",
-          "summary": "兼顧靈活切換架勢與橫掃接長刺的連貫武學。",
+          "summary": "退一步，再刺回去。",
           "secondaryAction": "",
-          "weaponMechanism": "架勢切換升級：切換「近戰式 ⇄ 擲矛式」不中斷移動與連段（蓄力加速暫時停用）。",
-          "weaponSkill": "消耗 15% 耐力先 180 度橫掃清開周圍，再順勢朝正前方補出一記長距直刺。",
+          "weaponMechanism": "",
+          "weaponSkill": "往後跳開 4 公尺，起跳瞬間無敵。\n\n1 秒內再按一次，往準心方向衝刺 7 公尺，造成 160% 傷害、失衡 15。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "回馬橫掃",
-          "weaponSkillCooldown": "8",
+          "weaponSkillName": "回馬槍",
+          "weaponSkillCooldown": "7",
           "damage": {
             "weaponSkill": "160"
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "trait": "盾後戳刺可以直接接「回馬槍」。\n\n代價：防禦性能降為 45。",
+          "guardRating": "45"
         },
         {
           "id": "AG",
           "name": "鎖鏈獵矛盾",
           "status": "靈感提案",
-          "summary": "把擲矛改為帶鏈條的拉人短矛，專抓遠程法師與弓手。",
+          "summary": "從天上往下刺。",
           "secondaryAction": "",
-          "weaponMechanism": "擲矛式改投「鎖鏈短矛（射程 12 公尺）」，命中普通或特殊敵人時將其拉近 5 公尺。",
-          "weaponSkill": "消耗 15% 耐力橫掃敵人，每命中 1 名敵人回復 5 點耐力（單次最多回復 20 點）。",
+          "weaponMechanism": "",
+          "weaponSkill": "撐著矛躍起，往準心方向最遠 8 公尺俯衝下刺，造成 180% 傷害、失衡 25，落點周圍 2 公尺受到 60% 傷害。\n\n打中後馬上按跳躍，可以從敵人身上往後翻開。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "裂地橫掃",
-          "weaponSkillCooldown": "8",
+          "weaponSkillName": "獵鷹俯衝",
+          "weaponSkillCooldown": "9",
           "damage": {
-            "weaponSkill": "140"
+            "weaponSkill": "180"
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "trait": "代價：在空中不能格擋。"
         },
         {
           "id": "TA",
           "name": "古木棘矛盾",
           "status": "靈感提案",
-          "summary": "盾面長滿棘刺、矛尖帶倒鉤，讓近戰敵人進退兩難。",
-          "secondaryAction": "舉盾格擋反彈少量荊棘傷害；盾戳命中敵人時附加流血。",
-          "weaponMechanism": "擲矛式投出「荊棘長矛」，命中處長出 3 秒小型緩速藤蔓叢。",
-          "weaponSkill": "消耗 15% 耐力大幅橫掃 180 度，附加流血並對流血敵人額外造成 +20% 傷害。",
+          "summary": "把敵人釘在原地。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "往前刺 4 公尺，造成 80% 傷害，用樹根把小兵或精英釘在原地 4 秒；首領只會減速 20%。\n\n再按一次拔回長矛，造成 120% 傷害、失衡 15。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "棘浪橫掃",
-          "weaponSkillCooldown": "8",
+          "weaponSkillName": "釘根長矛",
+          "weaponSkillCooldown": "10",
           "damage": {
-            "weaponSkill": "145"
+            "weaponSkill": "80＋120"
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "trait": "長矛不在手上時，格擋的耐力消耗 -20%。\n\n代價：這段時間手上只剩盾，左鍵變成盾撞。"
         }
       ],
       "damageType": "physical",
       "rollCost": "16",
       "recovery": "0.40／0.45",
-      "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
+      "jumpAttack": "雙手把矛舉過頭，落下時矛尖往下直刺。",
       "staminaCost": {
         "primaryTap": "12",
         "jumpAttack": "18"
