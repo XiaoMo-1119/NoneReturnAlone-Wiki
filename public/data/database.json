@@ -10195,7 +10195,8 @@
       "stance": {
         "primaryTap": "5",
         "jumpAttack": "20"
-      }
+      },
+      "weaponSkillCooldown": "2.8"
     },
     {
       "id": "W002",
@@ -10228,7 +10229,7 @@
         "jumpAttack": 2
       },
       "weaponSkillName": "破軍突刺",
-      "weaponSkillCooldown": "8",
+      "weaponSkillCooldown": "11.2",
       "variants": [
         {
           "id": "MO",
@@ -10240,7 +10241,7 @@
           "weaponSkill": "消耗 15% 耐力向前揮出射程 8 公尺的直線星光戟波，貫穿整排敵人並造成重踉蹌。",
           "images": [],
           "weaponSkillName": "星虹貫陣",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "155"
           },
@@ -10259,7 +10260,7 @@
           "weaponSkill": "消耗 20% 耐力點燃戟尾推進器猛衝 4.5 公尺貫刺，終點引發小型震波與超重踉蹌。",
           "images": [],
           "weaponSkillName": "噴射破軍",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "175"
           },
@@ -10277,7 +10278,7 @@
           "weaponSkill": "消耗 15% 耐力踏步旋身橫掃接長刺二連擊，收招俐落並回復 20 點耐力。",
           "images": [],
           "weaponSkillName": "游龍二連",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "165"
           },
@@ -10296,7 +10297,7 @@
           "weaponSkill": "消耗 15% 耐力朝前方 7 公尺甩出鉤刃，將敵人拽至身前並順勢重劈。",
           "images": [],
           "weaponSkillName": "鉤鐮拖拽",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "150"
           },
@@ -10315,7 +10316,7 @@
           "weaponSkill": "消耗 15% 耐力大弧度橫掃前方，擴大命中範圍並使所有目標陷入 4 秒深層流血。",
           "images": [],
           "weaponSkillName": "血棘橫壓",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "165"
           },
@@ -10374,7 +10375,7 @@
         "jumpAttack": 2
       },
       "weaponSkillName": "迅影三連刺",
-      "weaponSkillCooldown": "7",
+      "weaponSkillCooldown": "9.8",
       "variants": [
         {
           "id": "MO",
@@ -10386,7 +10387,7 @@
           "weaponSkill": "在 0.5 秒內刺出 3 道延伸至 5 公尺的星光劍芒，每道獨立判定弱點與連擊次數。",
           "images": [],
           "weaponSkillName": "星辰三連突",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "190"
           },
@@ -10405,7 +10406,7 @@
           "weaponSkill": "向前突刺出高壓熱能一擊，無視 25% 減傷並造成重踉蹌。",
           "images": [],
           "weaponSkillName": "過熱貫穿刺",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "195"
           },
@@ -10424,7 +10425,7 @@
           "weaponSkill": "高速刺出 3 劍並順勢向側方滑步 2.5 公尺，靈活閃避反擊同時維持連擊。",
           "images": [],
           "weaponSkillName": "流雲點星刺",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "185"
           },
@@ -10443,7 +10444,7 @@
           "weaponSkill": "極速連刺 3 劍專攻要害；若直接擊殺目標，本次技能冷卻縮短 50%（每輪冷卻最多觸發 1 次）。",
           "images": [],
           "weaponSkillName": "致命穿心",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "190"
           },
@@ -10462,7 +10463,7 @@
           "weaponSkill": "極速刺出 3 劍皆附帶流血，若目標已帶荊棘刺則額外延長流血並加深傷害。",
           "images": [],
           "weaponSkillName": "薔薇穿刺舞",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "190"
           },
@@ -10521,7 +10522,7 @@
         "jumpAttack": 2
       },
       "weaponSkillName": "絞喉突襲",
-      "weaponSkillCooldown": "7",
+      "weaponSkillCooldown": "9.8",
       "variants": [
         {
           "id": "MO",
@@ -10533,7 +10534,7 @@
           "weaponSkill": "消耗 15% 耐力貼近交叉斬裂，若從背後命中則附帶 2.5 秒星霜緩速防止目標脫逃。",
           "images": [],
           "weaponSkillName": "星裁切喉",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "145"
           },
@@ -10551,7 +10552,7 @@
           "weaponSkill": "消耗 15% 耐力雙刃重剪，對燃燒或重甲敵人額外造成 25% 破甲傷害並重踉蹌。",
           "images": [],
           "weaponSkillName": "過熱剪擊",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "155"
           },
@@ -10569,7 +10570,7 @@
           "weaponSkill": "消耗 15% 耐力突進斬裂後立即繞至目標側後方，順勢銜接背擊跳劈。",
           "images": [],
           "weaponSkillName": "雙影繞殺",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "140"
           },
@@ -10587,7 +10588,7 @@
           "weaponSkill": "消耗 15% 耐力貼進割裂，對中毒目標傷害 +25%；若擊殺目標返還本次技能 50% 冷卻（每輪限 1 次）。",
           "images": [],
           "weaponSkillName": "毒刃收割",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "145"
           },
@@ -10605,7 +10606,7 @@
           "weaponSkill": "消耗 15% 耐力貼身交叉撕裂，對流血中的敵人額外造成 +30% 傷害並強制重踉蹌。",
           "images": [],
           "weaponSkillName": "鴉襲撕裂",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "150"
           },
@@ -10662,7 +10663,7 @@
         "jumpAttack": 1
       },
       "weaponSkillName": "扇形三連矢",
-      "weaponSkillCooldown": "8",
+      "weaponSkillCooldown": "11.2",
       "variants": [
         {
           "id": "MO",
@@ -10674,7 +10675,7 @@
           "weaponSkill": "橫向扇形射出 3 支星霜箭（每支 65%），對已緩速目標額外造成 +20% 傷害。",
           "images": [],
           "weaponSkillName": "極光齊射",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "195"
           },
@@ -10693,7 +10694,7 @@
           "weaponSkill": "扇形射出 3 支微型爆裂箭，命中立即炸開造成灼燒與重踉蹌。",
           "images": [],
           "weaponSkillName": "高爆三連矢",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "200"
           },
@@ -10712,7 +10713,7 @@
           "weaponSkill": "朝準心直線極速連發 5 支輕箭（每支 38%，合計 190%），專攻單體疊專注與收殘血。",
           "images": [],
           "weaponSkillName": "連珠五箭",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "190"
           },
@@ -10731,7 +10732,7 @@
           "weaponSkill": "向後輕躍 2.5 公尺同時扇形射出 3 支毒箭，拉開貼臉距離兼反打。",
           "images": [],
           "weaponSkillName": "後躍散射",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "165"
           },
@@ -10750,7 +10751,7 @@
           "weaponSkill": "扇形射出 3 支藤箭，命中處留下 3 秒緩速藤蔓地帶牽制追兵。",
           "images": [],
           "weaponSkillName": "棘藤齊發",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "180"
           },
@@ -10809,7 +10810,7 @@
         "jumpAttack": 1
       },
       "weaponSkillName": "秘法震退波",
-      "weaponSkillCooldown": "8",
+      "weaponSkillCooldown": "11.2",
       "variants": [
         {
           "id": "MO",
@@ -10821,7 +10822,7 @@
           "weaponSkill": "消耗 20% 耐力推開前方 5 公尺敵人並凍結緩速 3 秒，安全拉開施法距離。",
           "images": [],
           "weaponSkillName": "星環冰震",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "120"
           },
@@ -10840,7 +10841,7 @@
           "weaponSkill": "消耗 20% 耐力朝前方 6 公尺轟出高壓熱浪，強勢震退貼臉敵人（Impact 3）並點燃 3 秒。",
           "images": [],
           "weaponSkillName": "熱壓衝擊砲",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "140"
           },
@@ -10859,7 +10860,7 @@
           "weaponSkill": "消耗 15% 耐力在身前掃出半月劍氣震開近敵，並順勢向後飄退 2.5 公尺。",
           "images": [],
           "weaponSkillName": "劍氣飄退",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "125"
           },
@@ -10878,7 +10879,7 @@
           "weaponSkill": "消耗 20% 耐力震開前方敵人，並對命中目標施加 4 秒 10% 易傷詛咒。",
           "images": [],
           "weaponSkillName": "禁忌斥力",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "125"
           },
@@ -10897,7 +10898,7 @@
           "weaponSkill": "消耗 20% 耐力從前方 5 公尺地面竄出樹根震退敵人，並使其移速 -40% 持續 2.5 秒。",
           "images": [],
           "weaponSkillName": "古根震地",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "120"
           },
@@ -10959,7 +10960,7 @@
         "jumpAttack": 1
       },
       "weaponSkillName": "聖輝脈衝",
-      "weaponSkillCooldown": "9",
+      "weaponSkillCooldown": "12.6",
       "variants": [
         {
           "id": "MO",
@@ -10971,7 +10972,7 @@
           "weaponSkill": "向周圍 5 公尺震退貼身雜兵並附星霜緩速 2.5 秒，同時替範圍內友軍賦予 25 點護盾。",
           "images": [],
           "weaponSkillName": "星輝祝聖環",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "90"
           },
@@ -10990,7 +10991,7 @@
           "weaponSkill": "震退周圍 5 公尺貼身敵人，並為範圍內友軍回復 25 點耐力（利於前排穩住格擋）。",
           "images": [],
           "weaponSkillName": "震撼急救波",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "100"
           },
@@ -11009,7 +11010,7 @@
           "weaponSkill": "震開周圍 4.5 公尺敵人並清除自身緩速，使範圍內友軍 3 秒內耐力消耗 -20%。",
           "images": [],
           "weaponSkillName": "清心退敵波",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "90"
           },
@@ -11028,7 +11029,7 @@
           "weaponSkill": "腳下炸開藥霧震開貼身雜兵，使範圍內友軍獲得 20 點護盾並 3 秒內移速 +15%。",
           "images": [],
           "weaponSkillName": "鍊金閃避霧",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "95"
           },
@@ -11047,7 +11048,7 @@
           "weaponSkill": "向周圍 5 公尺震退敵人並使其纏足緩速 2.5 秒，為範圍內友軍賦予 20 點臨時護盾。",
           "images": [],
           "weaponSkillName": "藤蔓震波",
-          "weaponSkillCooldown": "10",
+          "weaponSkillCooldown": "14",
           "damage": {
             "weaponSkill": "90"
           },
@@ -11106,7 +11107,7 @@
         "jumpAttack": 2
       },
       "weaponSkillName": "劍銃退步斬",
-      "weaponSkillCooldown": "8",
+      "weaponSkillCooldown": "11.2",
       "variants": [
         {
           "id": "MO",
@@ -11118,7 +11119,7 @@
           "weaponSkill": "軍刀橫掃後滑 3 公尺，左輪補出一發貫穿星光重彈（可穿透最多 2 名敵人）。",
           "images": [],
           "weaponSkillName": "星輝退步斬",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "155"
           },
@@ -11137,7 +11138,7 @@
           "weaponSkill": "軍刀橫掃後滑 3 公尺，左輪補出一發高壓火藥重彈強勢震退貼身重甲（Impact 3）。",
           "images": [],
           "weaponSkillName": "爆裂退步斬",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "170"
           },
@@ -11156,7 +11157,7 @@
           "weaponSkill": "軍刀橫掃並大幅後滑 4 公尺同時開槍震敵，順手回復 15 點耐力。",
           "images": [],
           "weaponSkillName": "飛燕退步斬",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "150"
           },
@@ -11174,7 +11175,7 @@
           "weaponSkill": "軍刀橫掃後滑 3 公尺並擊發左輪。",
           "images": [],
           "weaponSkillName": "王牌退步斬",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "160"
           },
@@ -11192,7 +11193,7 @@
           "weaponSkill": "軍刀橫掃對路徑敵人掛流血並後滑 3 公尺，左輪重彈使目標 2 秒內移速 -30%。",
           "images": [],
           "weaponSkillName": "荊棘退步斬",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "155"
           },
@@ -11249,7 +11250,7 @@
         "jumpAttack": 2
       },
       "weaponSkillName": "長矛橫掃",
-      "weaponSkillCooldown": "8",
+      "weaponSkillCooldown": "11.2",
       "variants": [
         {
           "id": "MO",
@@ -11398,7 +11399,7 @@
         "jumpAttack": 2
       },
       "weaponSkillName": "跨步上挑斬",
-      "weaponSkillCooldown": "7",
+      "weaponSkillCooldown": "9.8",
       "variants": [
         {
           "id": "MO",
@@ -11410,7 +11411,7 @@
           "weaponSkill": "消耗 15% 耐力跨步斜斬並釋放一道射程 6 公尺的直線星光劍波。",
           "images": [],
           "weaponSkillName": "星耀上挑斬",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "165"
           },
@@ -11428,7 +11429,7 @@
           "weaponSkill": "消耗 15% 耐力跨步重斬引發灼熱火花，造成重踉蹌並點燃目標 3 秒。",
           "images": [],
           "weaponSkillName": "熔刃重挑",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "170"
           },
@@ -11446,7 +11447,7 @@
           "weaponSkill": "消耗 15% 耐力跨步斜斬接回身反挑二連擊，弧面寬廣且收招極快。",
           "images": [],
           "weaponSkillName": "燕返連挑",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "170"
           },
@@ -11465,7 +11466,7 @@
           "weaponSkill": "消耗 15% 耐力跨步快斬，使目標 3 秒內移速 -30% 並附加流血。",
           "images": [],
           "weaponSkillName": "斷筋斜挑",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "155"
           },
@@ -11483,7 +11484,7 @@
           "weaponSkill": "消耗 15% 耐力跨步重挑，對流血目標傷害 +25% 並強制重踉蹌。",
           "images": [],
           "weaponSkillName": "裂棘上挑",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "160"
           },
@@ -11541,7 +11542,7 @@
         "jumpAttack": 2
       },
       "weaponSkillName": "槍托重擊",
-      "weaponSkillCooldown": "7",
+      "weaponSkillCooldown": "9.8",
       "variants": [
         {
           "id": "MO",
@@ -11553,7 +11554,7 @@
           "weaponSkill": "消耗 15% 耐力以槍托震退貼臉敵人並於身前炸出寒霧，使其減速 3 秒。",
           "images": [],
           "weaponSkillName": "寒星震退擊",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "100"
           },
@@ -11571,7 +11572,7 @@
           "weaponSkill": "消耗 15% 耐力貼臉擊發高壓氣爆，強勢震退 3.5 公尺內貼臉怪（Impact 3）。",
           "images": [],
           "weaponSkillName": "槍口爆壓擊",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "115"
           },
@@ -11589,7 +11590,7 @@
           "weaponSkill": "消耗 15% 耐力槍托震開敵人同時自身向後滑步 2.5 公尺，大幅提升生存力。",
           "images": [],
           "weaponSkillName": "機巧後撤擊",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "95"
           },
@@ -11607,7 +11608,7 @@
           "weaponSkill": "消耗 15% 耐力重砸震退貼臉敵人並使其緩速 2.5 秒，暴露頭部弱點方便近距補槍。",
           "images": [],
           "weaponSkillName": "震撼槍托",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "105"
           },
@@ -11625,7 +11626,7 @@
           "weaponSkill": "消耗 15% 耐力砸退敵人並在原地種下 2.5 秒纏足藤蔓，不讓貼臉怪再追上來。",
           "images": [],
           "weaponSkillName": "荊棘重托",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "100"
           },
@@ -11817,7 +11818,7 @@
       "attackPower": "25",
       "dodgeCharges": "4",
       "weaponSkillName": "一文字拔刀",
-      "weaponSkillCooldown": "8",
+      "weaponSkillCooldown": "11.2",
       "damage": {
         "primaryTap": "100",
         "primaryHold": "210",
@@ -11842,7 +11843,7 @@
           "weaponSkill": "消耗 15% 耐力斬出射程 7 公尺的星月直線刀光，穿透整排敵人。",
           "images": [],
           "weaponSkillName": "星月一文字",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "175"
           },
@@ -11860,7 +11861,7 @@
           "weaponSkill": "消耗 15% 耐力斬出高溫電弧刀光（射程 5.5 公尺），無視 20% 減傷並造成重踉蹌。",
           "images": [],
           "weaponSkillName": "灼熱居合閃",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "185"
           },
@@ -11878,7 +11879,7 @@
           "weaponSkill": "消耗 15% 耐力極速斬出兩道交叉直線劍氣（合計 185%），收招俐落。",
           "images": [],
           "weaponSkillName": "雙燕一文字",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "185"
           },
@@ -11897,7 +11898,7 @@
           "weaponSkill": "消耗 15% 耐力斬出直線刀光並向側方閃身 2.5 公尺；擊殺敵人返還 50% 冷卻（每輪限 1 次）。",
           "images": [],
           "weaponSkillName": "殘影一文字",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "170"
           },
@@ -11915,7 +11916,7 @@
           "weaponSkill": "消耗 15% 耐力斬出寬幅血色刀光，對所有命中敵人施加 4 秒深層流血。",
           "images": [],
           "weaponSkillName": "血櫻一文字",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "175"
           },
@@ -11959,7 +11960,7 @@
       "attackPower": "22",
       "dodgeCharges": "4",
       "weaponSkillName": "割喉錯身",
-      "weaponSkillCooldown": "8",
+      "weaponSkillCooldown": "11.2",
       "damage": {
         "primaryTap": "110",
         "primaryHold": "200",
@@ -11984,7 +11985,7 @@
           "weaponSkill": "消耗 15% 耐力錯身突刺 3.5 公尺並於路徑留下冰晶刃影，0.6 秒後收束造成 35% 二段追擊傷害；命中流血目標同樣引爆。",
           "images": [],
           "weaponSkillName": "霜星錯殺",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "155"
           },
@@ -12002,7 +12003,7 @@
           "weaponSkill": "消耗 15% 耐力正面引爆護腕推進氣壓直刺（不穿身），對目標造成強制重踉蹌；若目標正在流血則額外造成 +40% 爆發傷害。",
           "images": [],
           "weaponSkillName": "氣壓穿甲刺",
-          "weaponSkillCooldown": "9",
+          "weaponSkillCooldown": "12.6",
           "damage": {
             "weaponSkill": "165"
           },
@@ -12020,7 +12021,7 @@
           "weaponSkill": "消耗 15% 耐力錯身突刺距離延至 4.5 公尺；引爆流血後使下一次閃避距離 +25%。",
           "images": [],
           "weaponSkillName": "燕返穿喉",
-          "weaponSkillCooldown": "7",
+          "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "145"
           },
@@ -12038,7 +12039,7 @@
           "weaponSkill": "消耗 15% 耐力錯身割喉，引爆流血時若目標生命低於 40%，額外爆發傷害由 40% 提升至 70%。",
           "images": [],
           "weaponSkillName": "賞金斷喉",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "150"
           },
@@ -12056,7 +12057,7 @@
           "weaponSkill": "消耗 15% 耐力穿身突刺並引爆流血，同時使該目標 3 秒內造成的傷害 -15%，提升貼身單挑容錯。",
           "images": [],
           "weaponSkillName": "血誓貫心",
-          "weaponSkillCooldown": "8",
+          "weaponSkillCooldown": "11.2",
           "damage": {
             "weaponSkill": "155"
           },
