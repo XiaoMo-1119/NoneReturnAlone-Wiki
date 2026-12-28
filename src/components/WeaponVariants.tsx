@@ -195,6 +195,12 @@ export function VariantEditor({
           <textarea rows={2} className={inputClass} value={draft.trait || ''} onChange={(e) => set({ trait: e.target.value })} />
         </Field>
 
+        {w.guard && (
+          <Field label="防禦性能" hint="留空會沿用基本版">
+            <input className={inputClass} value={draft.guardRating || ''} onChange={(e) => set({ guardRating: e.target.value })} placeholder={w.guard.rating} />
+          </Field>
+        )}
+
         {VARIANT_FIELDS.map(({ key, label }) => {
           const base = w.impact?.[key];
           return (

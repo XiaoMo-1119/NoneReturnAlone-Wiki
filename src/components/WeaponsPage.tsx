@@ -409,6 +409,7 @@ function WeaponDetail({
   const images = variant?.images.length ? variant.images : w.images;
   const summary = variant?.summary || w.summary;
   const trait = variant ? variant.trait : w.trait;
+  const guardRating = variant?.guardRating || w.guard?.rating;
   const retired = variant?.weaponMechanism || (variant ? '' : w.weaponMechanism);
   return (
     <DetailModal
@@ -456,7 +457,7 @@ function WeaponDetail({
               <StatTile icon={Sword} color={ATTACK_COLOR} label="基礎攻擊力" value={w.attackPower} unit={w.damageType ? DAMAGE_TYPE_META[w.damageType].label : ''} />
               <StatTile icon={Timer} color={RECOVERY_COLOR} label="普攻後搖（格擋／翻滾）" value={w.recovery} unit="秒" />
               <StatTile icon={Wind} color={ROLL_COLOR} label="翻滾耐力消耗" value={w.rollCost} unit="" />
-              <StatTile icon={ShieldHalf} color={GUARD_COLOR} label="防禦性能" value={w.guard?.rating || '不能格擋'} text={!w.guard?.rating} unit="" />
+              <StatTile icon={ShieldHalf} color={GUARD_COLOR} label="防禦性能" value={guardRating || '不能格擋'} text={!guardRating} unit="" />
               {w.guard && <StatTile icon={Shield} color={GUARD_COLOR} label="格擋擋掉的傷害" value={w.guard.block} unit="%" />}
             </div>
             {w.notes && (

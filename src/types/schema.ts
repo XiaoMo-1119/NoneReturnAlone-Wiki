@@ -569,6 +569,8 @@ export interface WeaponVariant {
   secondaryAction: string;
   /** 武器特性；留空代表這個變體沒有特性，不沿用基本版 */
   trait?: string;
+  /** 防禦性能（%）；留空代表同基本版 */
+  guardRating?: string;
   weaponMechanism: string;
   /** 武器技能的描述 */
   weaponSkill: string;
@@ -590,7 +592,7 @@ export function emptyWeaponVariant(factionId: string): WeaponVariant {
 
 /** 完全沒有內容的變體不需要存 */
 export function isVariantEmpty(v: WeaponVariant): boolean {
-  return ![v.name, v.summary, v.trait ?? '', v.weaponSkillName ?? '', v.weaponSkillIcon ?? '', v.weaponSkillCooldown ?? '', ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0 && !cleanTiers(v.damage);
+  return ![v.name, v.summary, v.trait ?? '', v.guardRating ?? '', v.weaponSkillName ?? '', v.weaponSkillIcon ?? '', v.weaponSkillCooldown ?? '', ...VARIANT_INPUTS.map((k) => v[k])].some((x) => x.trim()) && v.images.length === 0 && Object.keys(v.impact ?? {}).length === 0 && !cleanTiers(v.damage);
 }
 
 /** 一個操作實際生效的內容：變體有填就用變體的，否則沿用基本版 */
