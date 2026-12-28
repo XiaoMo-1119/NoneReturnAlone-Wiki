@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-28T12:07:38.325Z",
+    "updatedAt": "2026-12-28T15:09:55.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -4448,12 +4448,12 @@
       "passive": {
         "name": "守護者之翼",
         "icon": "images/items/guardian-wings.png",
-        "description": "左手的屏障裝置不管拿什麼武器都在。格擋時左手舉起裝置，屏障往兩側展開（寬 3.6 公尺、高 1.9 公尺），擋下正面的近戰和遠程攻擊，保護身後 6 公尺內的隊友。拿任何能舉盾或橫檔的武器都有效。\n\n屏障耐久＝最大生命 100% ＋ 魔法攻擊 300%。放下盾，或 3 秒沒被打，每秒回復 25%。被打破後 8 秒才能再展開。"
+        "description": "格擋時，屏障從盾牌往兩側展開（寬 3.6 公尺、高 1.9 公尺），擋下正面的近戰和遠程攻擊，保護身後 6 公尺內的隊友。守護者的每把武器都有盾牌，都能展開。\n\n屏障耐久＝最大生命 100% ＋ 魔法攻擊 300%。放下盾，或 3 秒沒被打，每秒回復 25%。被打破後 8 秒才能再展開。"
       },
       "counter": {
         "name": "鐵壁反戈",
         "icon": "images/items/guardian-counter.png",
-        "description": "擋下攻擊、硬直結束後 0.6 秒內按一次左鍵，自動連出兩下：先橫劈，再接一記重擊。\n\n第一下 80% 物理攻擊，第二下 140%。第二下打中時獲得 1 層凜然。出手後要整套打完，中間不能翻滾、格擋或用技能取消。\n\n守護劍盾和矛盾是橫劈接突刺。起手比普攻慢，期間不會被輕攻擊打斷。",
+        "description": "擋下攻擊、硬直結束後 0.6 秒內按一次左鍵，自動連出兩下：先橫劈，再接一記重擊。\n\n第一下 80% 物理攻擊，第二下 140%。第二下打中時獲得 1 層凜然。出手後要整套打完，中間不能翻滾、格擋或用技能取消。\n\n守護劍盾和矛盾是橫劈接突刺。盾錘是連續兩記過頭重砸。起手比普攻慢，期間不會被輕攻擊打斷。",
         "damage": "80＋140",
         "damageType": "physical",
         "impact": 2
@@ -12233,6 +12233,106 @@
       "trait": "拖刀：奔跑時刀尖拖在地上，連續跑 4／8／12 公尺後，第一下普攻變成 130%／170%／200% 的拖刀斬，失衡 12／18／26。翻滾不會中斷，停下超過 1 秒就重算。",
       "reach": "3.4",
       "traitShared": true
+    },
+    {
+      "id": "W016",
+      "name": "盾錘",
+      "status": "靈感提案",
+      "classes": [
+        "Guardian"
+      ],
+      "summary": "一手塔盾、一手重錘。出手慢、距離短，但最會打失衡，專門把精英和首領敲到跪下。",
+      "primaryTap": "先由右上往左下斜敲，再反手橫敲，最後蹬地舉過頭往前重砸。第三下失衡 16，落點 1.5 公尺內的其他敵人受到一半傷害。",
+      "primaryHold": "",
+      "secondaryAction": "舉起塔盾格擋，屏障從盾牌展開。",
+      "weaponMechanism": "",
+      "weaponSkill": "錘子砸地，裂痕往前衝 5 公尺、寬 1.6 公尺，造成 130% 傷害、失衡 22，小兵會踉蹌。\n\n消耗 20% 耐力。",
+      "notes": "",
+      "images": [],
+      "attackPower": "28",
+      "weaponSkillName": "裂地錘",
+      "weaponSkillCooldown": "10",
+      "damage": {
+        "primaryTap": "100",
+        "weaponSkill": "130",
+        "jumpAttack": "150"
+      },
+      "impact": {
+        "primaryTap": 1,
+        "secondaryAction": 0,
+        "weaponSkill": 2,
+        "jumpAttack": 2
+      },
+      "variants": [
+        {
+          "id": "MO",
+          "name": "密涅瓦盾錘",
+          "status": "尚未設計",
+          "summary": "招式先跟普通款一樣，之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        },
+        {
+          "id": "OE",
+          "name": "黑曜盾錘",
+          "status": "尚未設計",
+          "summary": "招式先跟普通款一樣，之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        },
+        {
+          "id": "DI",
+          "name": "潛龍盾錘",
+          "status": "尚未設計",
+          "summary": "招式先跟普通款一樣，之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        },
+        {
+          "id": "AG",
+          "name": "灰隼盾錘",
+          "status": "尚未設計",
+          "summary": "招式先跟普通款一樣，之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        },
+        {
+          "id": "TA",
+          "name": "荊冠盾錘",
+          "status": "尚未設計",
+          "summary": "招式先跟普通款一樣，之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        }
+      ],
+      "damageType": "physical",
+      "rollCost": "16",
+      "recovery": "0.50／0.55",
+      "jumpAttack": "在空中後仰舉錘，落地時往前重砸。",
+      "staminaCost": {
+        "primaryTap": "16",
+        "jumpAttack": "24"
+      },
+      "guard": {
+        "rating": "60",
+        "block": "100"
+      },
+      "stance": {
+        "primaryTap": "10",
+        "jumpAttack": "28"
+      },
+      "trait": "舉盾衝鋒：奔跑時盾牌自動擋在身前，持續格擋正面 120 度。\n「鐵壁反戈」是連續兩記過頭重砸，打中的主要目標受到全額傷害，旁邊的敵人受到一半。\n站定舉盾會展開職業被動「守護者之翼」，防禦性能 +15；衝鋒時只展開護住自己的小屏障。",
+      "reach": "2.3／2.5"
     }
   ],
   "enemies": [
