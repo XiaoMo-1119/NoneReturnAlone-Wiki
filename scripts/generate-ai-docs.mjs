@@ -121,7 +121,7 @@ const GROWTH_ATTRS = [
   { key: 'vitality', label: '體魄', stat: '生命' },
   { key: 'endurance', label: '持久', stat: '耐力' },
   { key: 'martial', label: '武藝', stat: '物理攻擊' },
-  { key: 'spirit', label: '靈性', stat: '魔法攻擊、治療、護盾' },
+  { key: 'spirit', label: '靈性', stat: '魔法攻擊' },
 ];
 const GROWTH_LEVELS = [
   { key: 'lv1', level: 1 },
