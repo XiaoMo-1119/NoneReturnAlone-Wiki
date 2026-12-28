@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Keyboard, Pencil, Plus, Shield, ShieldHalf, Sword, Swords, Sparkles, Timer, Trash2, Wind, Zap, type LucideIcon } from 'lucide-react';
+import { Keyboard, Pencil, Plus, Ruler, Shield, ShieldHalf, Sword, Swords, Sparkles, Timer, Trash2, Wind, Zap, type LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
@@ -34,6 +34,7 @@ import { DamageTypePicker, DamageTypeTag } from './DamageType';
 
 type ClassKey = Exclude<ClassType, ''>;
 
+const REACH_COLOR = '#c4b5fd';
 const ROLL_COLOR = '#38bdf8';
 const STAMINA_COLOR = '#facc15';
 const RECOVERY_COLOR = '#a3e635';
@@ -455,6 +456,7 @@ function WeaponDetail({
             <WeaponClassBadges classes={w.classes} />
             <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
               <StatTile icon={Sword} color={ATTACK_COLOR} label="基礎攻擊力" value={w.attackPower} unit={w.damageType ? DAMAGE_TYPE_META[w.damageType].label : ''} />
+              {w.reach && <StatTile icon={Ruler} color={REACH_COLOR} label="普攻距離" value={w.reach} unit="公尺" />}
               <StatTile icon={Timer} color={RECOVERY_COLOR} label="普攻後搖（格擋／翻滾）" value={w.recovery} unit="秒" />
               <StatTile icon={Wind} color={ROLL_COLOR} label="翻滾耐力消耗" value={w.rollCost} unit="" />
               <StatTile icon={ShieldHalf} color={GUARD_COLOR} label="防禦性能" value={guardRating || '不能格擋'} text={!guardRating} unit="" />
@@ -735,6 +737,7 @@ function WeaponEditor({
             [
               ['recovery', '普攻後搖（秒，格擋／翻滾）', '例如：0.30／0.40'],
               ['rollCost', '翻滾耐力消耗', '例如：22'],
+              ['reach', '普攻距離（公尺，揮砍／突刺）', '例如：3.2／4.0'],
             ] as const
           ).map(([key, label, placeholder]) => (
             <Field key={key} label={label}>

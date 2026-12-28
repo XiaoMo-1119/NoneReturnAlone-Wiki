@@ -328,7 +328,7 @@ export function renderWeaponsMarkdown(weapons: WeaponDef[], factions: FactionRec
     lines.push(`## ${w.id}｜${val(w.name)} [${val(w.status)}]`, '');
     lines.push(`- **可用職業**：${(w.classes || []).map((c) => `${CLASS_META[c].zh} (${CLASS_META[c].en})`).join('、') || '—'}`);
     lines.push(`- **風格簡介**：${val(w.summary)}`);
-    lines.push(`- **基礎攻擊力**：${val(w.attackPower)}（${w.damageType ? DAMAGE_TYPE_META[w.damageType].attack : '—'}） ｜ **普攻後搖（秒，格擋／翻滾）**：${val(w.recovery)} ｜ **翻滾耐力消耗**：${val(w.rollCost)}`);
+    lines.push(`- **基礎攻擊力**：${val(w.attackPower)}（${w.damageType ? DAMAGE_TYPE_META[w.damageType].attack : '—'}）${w.reach ? ` ｜ **普攻距離**：${w.reach} 公尺` : ''} ｜ **普攻後搖（秒，格擋／翻滾）**：${val(w.recovery)} ｜ **翻滾耐力消耗**：${val(w.rollCost)}`);
     lines.push(`- **防禦性能**：${w.guard ? `${w.guard.rating} ｜ **格擋擋掉的傷害**：${w.guard.block}%` : '不能格擋'} ｜ **每下失衡**：${Object.entries({ 普攻: w.stance?.primaryTap, 蓄滿: w.stance?.primaryHold, 空中攻擊: w.stance?.jumpAttack }).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join('、') || '—'}`);
     if (w.trait) lines.push(`- **武器特性**：${w.trait}`);
     lines.push(`- **主攻擊・連段（LMB）**：${val(w.primaryTap)}${inputNote(w.damage?.primaryTap, w.impact?.primaryTap, '', w.staminaCost?.primaryTap)}`);

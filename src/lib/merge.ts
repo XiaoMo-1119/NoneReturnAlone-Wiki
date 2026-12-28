@@ -65,6 +65,7 @@ const FIELD_LABELS: Record<string, string> = {
   unblockable: '擋不住',
   trait: '武器特性',
   rollCost: '翻滾耐力消耗',
+  reach: '普攻距離',
   recovery: '後搖',
   growth: '成長屬性',
   vitality: '體魄',
