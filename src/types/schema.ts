@@ -641,6 +641,8 @@ export interface WeaponDef {
   stance?: Partial<Record<WeaponInputKey, string>>;
   /** 每個操作消耗的耐力；格擋扣的耐力等於剩下的衝擊，不填在這裡 */
   staminaCost?: Partial<Record<WeaponInputKey, string>>;
+  /** 普攻打得到多遠（公尺）；同時有揮砍和突刺時寫「揮砍／突刺」 */
+  reach?: string;
   /** 翻滾一次消耗的耐力 */
   rollCost?: string;
   /** 普攻後搖（秒）：揮完要等多久才能「格擋／翻滾」 */
