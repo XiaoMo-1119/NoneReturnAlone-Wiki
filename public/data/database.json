@@ -12614,10 +12614,10 @@
       "status": "討論中",
       "tier": "boss",
       "range": "melee",
-      "summary": "副首領。引牠撞上石柱會暈倒，生命剩一半時發怒。",
+      "summary": "第一張地圖的副首領。徒手重拳和衝撞，引牠撞上石柱會暈倒，生命剩一半時發怒。",
       "hp": "9610",
-      "damage": "35.7",
-      "moveSpeed": "3.4",
+      "damage": "53.5",
+      "moveSpeed": "2.7",
       "weakPointMultiplier": "1.5",
       "weakPoint": "頭部",
       "staggerResist": 3,
@@ -12626,45 +12626,79 @@
       "moves": [
         {
           "id": "E010-1",
-          "name": "揮擊",
-          "impact": "65"
+          "name": "怒吼震退",
+          "impact": "60"
         },
         {
           "id": "E010-2",
-          "name": "發怒後的震波",
+          "name": "左右勾拳",
           "impact": "70"
         },
         {
           "id": "E010-3",
-          "name": "扇形",
-          "impact": "90"
+          "name": "回身橫掃",
+          "impact": "70"
         },
         {
           "id": "E010-4",
-          "name": "丟石頭",
-          "impact": "100"
+          "name": "延遲雙拳",
+          "impact": "120"
         },
         {
           "id": "E010-5",
-          "name": "衝鋒",
+          "name": "碎地重拳",
           "impact": "120"
         },
         {
           "id": "E010-6",
-          "name": "砸地",
-          "impact": "140"
+          "name": "大地震顫",
+          "impact": "120"
         },
         {
           "id": "E010-7",
-          "name": "破盾重擊",
+          "name": "摧盾重擊",
           "impact": "200",
           "unblockable": true
         }
       ],
       "firstDifficulty": 1,
       "threat": {},
-      "mechanics": [],
-      "notes": "數值是第一張地圖的；第二張地圖生命 15375、傷害 53.6。另外減傷 10%。",
+      "mechanics": [
+        {
+          "id": "E010-M1",
+          "name": "破城衝撞",
+          "description": "朝人直線衝過來。引牠撞上石柱，牠會暈倒。",
+          "counters": [
+            "閃避"
+          ]
+        },
+        {
+          "id": "E010-M2",
+          "name": "碎地重拳",
+          "description": "拳頭會卡在地上，是反擊的時機。",
+          "counters": [
+            "閃避",
+            "格擋"
+          ]
+        },
+        {
+          "id": "E010-M3",
+          "name": "巨岩投擲",
+          "description": "瞄準最遠的人丟石頭，離開紅圈就能躲開。",
+          "counters": [
+            "閃避"
+          ]
+        },
+        {
+          "id": "E010-M4",
+          "name": "巨魔發怒",
+          "description": "生命剩一半時怒吼。之後碎地重拳會多一圈震波，沒撞到石柱會再衝一次，並開始使用大地震顫。",
+          "counters": [
+            "閃避"
+          ]
+        }
+      ],
+      "notes": "數值以第一張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。",
       "images": []
     },
     {
@@ -12673,9 +12707,9 @@
       "status": "討論中",
       "tier": "boss",
       "range": "melee",
-      "summary": "最終首領，在第三張地圖。旗槍揮擊、衝撞、重砸和彈幕，血少後會叫援軍。",
-      "hp": "16632",
-      "damage": "72.7",
+      "summary": "第三張地圖的最終首領。用旗槍，分成統帥、征服者、最後一面旗三個階段。",
+      "hp": "22176",
+      "damage": "106.6",
       "moveSpeed": "2.6",
       "weakPointMultiplier": "1.5",
       "weakPoint": "頭部",
@@ -12685,29 +12719,192 @@
       "moves": [
         {
           "id": "E011-1",
-          "name": "扇形彈、環狀彈（每發）",
-          "impact": "30"
+          "name": "旗槍一、二段",
+          "impact": "70"
         },
         {
           "id": "E011-2",
-          "name": "揮擊",
+          "name": "疾行斬",
           "impact": "70"
         },
         {
           "id": "E011-3",
-          "name": "衝撞",
-          "impact": "90"
+          "name": "最後的連擊，前四段",
+          "impact": "70"
         },
         {
           "id": "E011-4",
-          "name": "重砸",
+          "name": "旗槍收尾",
           "impact": "120"
+        },
+        {
+          "id": "E011-5",
+          "name": "橫掃千軍",
+          "impact": "120"
+        },
+        {
+          "id": "E011-6",
+          "name": "迴旋旗槍",
+          "impact": "120"
+        },
+        {
+          "id": "E011-7",
+          "name": "撼地",
+          "impact": "120"
+        },
+        {
+          "id": "E011-8",
+          "name": "立旗召兵",
+          "impact": "120"
+        },
+        {
+          "id": "E011-9",
+          "name": "裂旗天降",
+          "impact": "120"
+        },
+        {
+          "id": "E011-10",
+          "name": "最後的連擊，最後一段",
+          "impact": "120"
+        },
+        {
+          "id": "E011-11",
+          "name": "斷旗突刺",
+          "impact": "200",
+          "unblockable": true
         }
       ],
       "firstDifficulty": 1,
       "threat": {},
-      "mechanics": [],
-      "notes": "另外減傷 10%。",
+      "mechanics": [
+        {
+          "id": "E011-M1",
+          "name": "立旗召兵",
+          "description": "把旗幟插進地面，叫來援軍。最後階段不再使用。",
+          "counters": [
+            "閃避"
+          ]
+        },
+        {
+          "id": "E011-M2",
+          "name": "征服者",
+          "description": "生命低於 60% 時旗幟燃燒，攻擊過的地方會再爆一次，並開始使用疾行斬和裂旗天降。",
+          "counters": [
+            "閃避"
+          ]
+        },
+        {
+          "id": "E011-M3",
+          "name": "最後一面旗",
+          "description": "生命低於 25% 時動作更快，會打出五段的最後連擊。撐過最後一擊，他會跪下喘氣。",
+          "counters": [
+            "格擋",
+            "閃避"
+          ]
+        }
+      ],
+      "notes": "數值以第三張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。",
+      "images": []
+    },
+    {
+      "id": "E012",
+      "name": "末鐘守衛",
+      "status": "討論中",
+      "tier": "boss",
+      "range": "melee",
+      "summary": "第二張地圖的副首領。揮舞鐘槌，砸過的地方會再響一次，背後的裂鐘可以打碎。",
+      "hp": "14783",
+      "damage": "76.6",
+      "moveSpeed": "2.1",
+      "weakPointMultiplier": "1.5",
+      "weakPoint": "頭部，另外背後的裂鐘可以打碎",
+      "staggerResist": 3,
+      "staggerImmune": "",
+      "stanceMax": "100",
+      "moves": [
+        {
+          "id": "E012-1",
+          "name": "暮鐘橫掃",
+          "impact": "70"
+        },
+        {
+          "id": "E012-2",
+          "name": "守夜行進",
+          "impact": "70"
+        },
+        {
+          "id": "E012-3",
+          "name": "槌頭直推",
+          "impact": "70"
+        },
+        {
+          "id": "E012-4",
+          "name": "暮鐘重砸",
+          "impact": "120"
+        },
+        {
+          "id": "E012-5",
+          "name": "鐘樓崩落",
+          "impact": "120"
+        },
+        {
+          "id": "E012-6",
+          "name": "喪鐘三響",
+          "impact": "120"
+        },
+        {
+          "id": "E012-7",
+          "name": "迴旋鐘槌",
+          "impact": "120"
+        },
+        {
+          "id": "E012-8",
+          "name": "最後的警鐘",
+          "impact": "120"
+        },
+        {
+          "id": "E012-9",
+          "name": "守夜鐘鳴",
+          "impact": "200",
+          "unblockable": true
+        }
+      ],
+      "firstDifficulty": 1,
+      "threat": {},
+      "mechanics": [
+        {
+          "id": "E012-M1",
+          "name": "餘響",
+          "description": "暮鐘、鐘樓崩落砸過的地方，過一會兒會再響一次，別站回去。",
+          "counters": [
+            "閃避"
+          ]
+        },
+        {
+          "id": "E012-M2",
+          "name": "喪鐘三響",
+          "description": "連砸三下，第三響會慢半拍。",
+          "counters": [
+            "格擋",
+            "閃避"
+          ]
+        },
+        {
+          "id": "E012-M3",
+          "name": "裂鐘崩碎",
+          "description": "從背後累積造成最大生命 18% 的傷害，背上的鐘會碎裂，他會跪倒 7 秒。",
+          "counters": []
+        },
+        {
+          "id": "E012-M4",
+          "name": "最後的警鐘",
+          "description": "生命剩一半時敲鐘。之後每一擊都有餘響。",
+          "counters": [
+            "閃避"
+          ]
+        }
+      ],
+      "notes": "數值以第二張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。",
       "images": []
     }
   ]
