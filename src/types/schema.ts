@@ -523,8 +523,8 @@ export const GUARD_RATING_CAP = 85;
 
 /** 剩下的衝擊 = 招式衝擊力 ×（1 − 防禦性能%），落在哪一格就是什麼結果 */
 export const HIT_OUTCOMES = [
-  { from: 0, guarded: '站穩', open: '站穩', color: '#4ade80', guardedDesc: '可以馬上反擊' },
-  { from: 20, guarded: '後退', open: '小踉蹌', color: '#fbbf24', guardedDesc: '往後滑約 1 公尺，還是可以反擊' },
+  { from: 0, guarded: '站穩', open: '站穩', color: '#4ade80', guardedDesc: '頓 0.15～0.25 秒，接著可以反擊' },
+  { from: 20, guarded: '後退', open: '小踉蹌', color: '#fbbf24', guardedDesc: '往後滑約 1 公尺，頓 0.45 秒，接著可以反擊' },
   { from: 45, guarded: '防守打開', open: '大踉蹌', color: '#fb923c', guardedDesc: '0.8 秒不能動，退約 2 公尺' },
   { from: 80, guarded: '打飛', open: '打飛', color: '#f87171', guardedDesc: '飛出約 4 公尺倒地' },
 ] as const;
