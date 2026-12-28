@@ -99,6 +99,8 @@ export function ClassesPage({
     setSkillDraft((d) => (d ? { ...d, skill: { ...d.skill, followUp: { ...(d.skill.followUp ?? emptySkillFollowUp()), ...patch } } } : d));
 
   const ultimates = rec.ultimates || [];
+  /** 沒有傷害也沒有衝擊等級的機制，只顯示說明 */
+  const hasCounterTiles = !!(rec.counter?.damage || rec.counter?.impact);
   /** 目前編輯的這一招有沒有派生：終極技能沒有派生 */
   const draftHasFollowUp = hasFollowUps && skillDraft?.list === 'skills';
   /** 同一線超過天賦樹放得下的數量時提醒 */
@@ -414,17 +416,19 @@ export function ClassesPage({
         {rec.counter && (
           <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
             <div className="flex flex-wrap items-baseline gap-x-2.5">
-              <SectionHeading label="格擋反擊" name={rec.counter.name} color={meta.color} />
+              <SectionHeading label={rec.counter.label || '格擋反擊'} name={rec.counter.name} color={meta.color} />
               <DamageTypeTag type={rec.counter.damageType} />
             </div>
             <AbilityRow
               iconSrc={resolveAssetUrl(rec.counter.icon, pendingUploads)}
               iconAlt={rec.counter.name || '格擋反擊圖示'}
               middle={
-                <>
-                  <DamageTile damage={rec.counter.damage} type={rec.counter.damageType} />
-                  <ImpactTile impact={rec.counter.impact} />
-                </>
+                hasCounterTiles && (
+                  <>
+                    <DamageTile damage={rec.counter.damage} type={rec.counter.damageType} />
+                    <ImpactTile impact={rec.counter.impact} />
+                  </>
+                )
               }
               tiles={2}
               description={rec.counter.description}

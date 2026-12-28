@@ -1284,6 +1284,8 @@ export interface ClassPassive {
 
 /** 格擋反擊：擋下攻擊後短時間內按左鍵打出的招式 */
 export interface ClassCounter extends ClassPassive {
+  /** 區塊標題；沒有填時顯示「格擋反擊」 */
+  label?: string;
   /** 傷害（% 攻擊力） */
   damage?: string;
   damageType?: DamageType;

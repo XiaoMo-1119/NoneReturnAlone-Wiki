@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-28T15:11:45.000Z",
+    "updatedAt": "2026-12-28T17:36:17.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -5110,7 +5110,7 @@
     },
     {
       "id": "Conqueror",
-      "summary": "以攻代守的侵略型前排，擅長強行突入、破陣壓制與打斷敵軍節奏。能頂著火力撕開盾陣、硬扛重壓並分擔前線壓力，為隊伍強行搶下推進主導權。",
+      "summary": "以攻代守的前排。別人躲開或擋下的攻擊，他選擇正面對砍；受了傷，就再砍回來。衝進敵陣推開戰線，最後從天而降，把首領砸到跪下。",
       "stats": {
         "hp": "200",
         "stamina": "150",
@@ -5119,7 +5119,7 @@
         "uniqueResource": "戰意",
         "resourceIcon": "",
         "resourceMax": "100",
-        "resourceRule": "攻擊命中敵人時獲得 10 點戰意，受到敵人傷害時獲得 15 點戰意，各自每秒最多觸發一次。\n\n停止交戰 4 秒後，每秒失去 10 點。",
+        "resourceRule": "普攻打中 +5，第三段和跳劈打中 +10，受到傷害 +5（每秒最多一次）。把敵人打到跪下 +20，「撼岳」成功 +25。每次揮擊只算一次。\n\n脫離戰鬥 5 秒後，每秒失去 10 點。",
         "critChance": "5",
         "damageReduction": "0",
         "notes": "開局為 0"
@@ -5127,9 +5127,36 @@
       "passive": {
         "name": "百戰不屈",
         "icon": "",
-        "description": "每10點戰意值，提升 2% 攻擊力、 1.5% 減傷。"
+        "description": "每 10 點戰意，物理攻擊 +2%，近戰攻擊補回灰色血的效率 +5%。\n\n戰意全滿時，身上和武器會燃起戰焰。"
       },
       "skills": [
+        {
+          "id": "skill-conqueror-linebreaker",
+          "name": "摧鋒",
+          "icon": "",
+          "cost": "20",
+          "cooldown": "12",
+          "description": "按 Q 往前肩撞 6 公尺，推著沿路的小兵一起往前。撞到精英或首領會停下，造成失衡 30。\n\n撞到敵人後 1.5 秒內按左鍵，直接使出第三段普攻，這一刀也能觸發「撼岳」。\n\n衝撞途中不會被小兵的輕攻擊打斷。",
+          "impact": 2,
+          "tags": [
+            "位移"
+          ],
+          "lane": "left",
+          "damage": "160",
+          "damageType": "physical"
+        },
+        {
+          "id": "skill-conqueror-warblaze",
+          "name": "戰火焚身",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "24",
+          "description": "按 E 怒吼，立刻獲得 40 點戰意，持續 8 秒。\n\n期間不會被一般攻擊打斷，戰意不會流失，每一下普攻都能觸發「撼岳」。\n\n「撼岳」每成功一次延長 1 秒，最多延長 4 秒。強制擊飛和抓取仍然有效。",
+          "tags": [
+            "強化"
+          ],
+          "lane": "mid"
+        },
         {
           "id": "skill-mxzlj517ajf6",
           "name": "破陣",
@@ -5144,7 +5171,8 @@
           ],
           "lane": "mid",
           "damage": "160",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-mxzln6jm0izr",
@@ -5160,7 +5188,8 @@
           "impact": 2,
           "lane": "left",
           "damage": "80",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-my065n18kb0n",
@@ -5172,7 +5201,8 @@
           "impact": 3,
           "lane": "right",
           "damage": "220",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-my069l5pgzvy",
@@ -5183,7 +5213,8 @@
           "description": "立即獲得 35 點戰意，並在 4 秒內獲得 霸體 與 20% 額外減傷",
           "impact": 0,
           "lane": "mid",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         }
       ],
       "ratings": {
@@ -5194,6 +5225,22 @@
         "support": "D"
       },
       "ultimates": [
+        {
+          "id": "ult-conqueror-wrath",
+          "name": "萬軍辟易",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "500",
+          "impact": 3,
+          "tags": [
+            "位移",
+            "範圍"
+          ],
+          "lane": "mid",
+          "description": "「所踏之處，皆為疆土！」\n\n施放 4.5 秒，全程無敵。手上的武器化成一把光斧，筆直衝上高空，再斜斜俯衝，第 2.6 秒砸在鎖定的敵人身上。鎖定得到就跳得到；沒有鎖定時，跳向準心指的位置，最遠 14 公尺。\n\n半徑 7 公尺內的小兵被擊飛，精英大幅踉蹌，首領失衡 60。\n\n地面裂開 6 秒，精英和首領在上面跪下時，會多跪 2 秒。結束後戰意全滿。",
+          "damageType": "physical"
+        },
         {
           "id": "ult-conqueror-left",
           "name": "不死狂怒",
@@ -5206,7 +5253,8 @@
           ],
           "lane": "left",
           "description": "瞬間補滿 100 點戰意進入 8 秒狂戰形態：期間戰意不會流失、獲得霸體與 +30% 攻擊力，且生命最低鎖在 1 點不會倒地。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "ult-conqueror-mid",
@@ -5222,7 +5270,8 @@
           ],
           "lane": "mid",
           "description": "朝準心位置（最遠 14 公尺）高躍重砸落地，引發半徑 7 公尺地震造成傷害、超重踉蹌並強制嘲諷範圍內所有敵人 6 秒。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "ult-conqueror-right",
@@ -5237,538 +5286,502 @@
           ],
           "lane": "right",
           "description": "朝周圍 10 公尺爆發怒吼造成傷害與超重踉蹌，使普通敵人驚慌逃竄 3 秒，精英與首領 8 秒內造成傷害 -25% 且受到傷害 +15%。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         }
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 12,
+        "budget": 10,
+        "startPoints": 1,
+        "tiers": [
+          {
+            "label": "戰鬥技巧",
+            "y": 80
+          },
+          {
+            "label": "基礎訓練",
+            "y": 215
+          },
+          {
+            "label": "戰意專精",
+            "y": 350
+          },
+          {
+            "label": "團隊光環",
+            "y": 525
+          },
+          {
+            "label": "招式專精",
+            "y": 730
+          },
+          {
+            "label": "核心基石",
+            "y": 945
+          }
+        ],
         "nodes": [
           {
-            "id": "CON-S1A",
-            "name": "血戰到底",
-            "kind": "skill",
+            "id": "CON-T1",
+            "name": "血性",
+            "kind": "minor",
             "x": 200,
             "y": 80,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "踉蹌周圍敵人，獲得 20% 生命偷取和 15% 攻擊速度，持續 8 秒。",
+            "effect": "灰色血開始消退的時間延後 1 秒。",
             "status": "靈感提案",
-            "skillId": "skill-mxzln6jm0izr"
+            "icon": "glyph:droplet"
           },
           {
-            "id": "CON-U1",
-            "name": "不死狂怒",
-            "kind": "ultimate",
-            "x": 200,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-S1A",
-              "CON-S2A"
-            ],
-            "effect": "瞬間補滿 100 點戰意進入 8 秒狂戰形態：期間戰意不會流失、獲得霸體與 +30% 攻擊力，且生命最低鎖在 1 點不會倒地。",
-            "status": "靈感提案",
-            "icon": "glyph:mountain",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-conqueror-left"
-          },
-          {
-            "id": "CON-UM1A",
-            "name": "越殘越狂",
-            "kind": "abilityMod",
-            "x": 100,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-U1"
-            ],
-            "effect": "不死狂怒鎖血期間，自身已損生命比例越高，攻擊速度最高額外 +25%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "CON-UM1B",
-            "name": "血戰餘溫",
-            "kind": "abilityMod",
-            "x": 300,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-U1"
-            ],
-            "effect": "不死狂怒結束時，將期間造成傷害的 15% 轉化為自身生命回復。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "CON-S2A",
-            "name": "破陣",
-            "kind": "skill",
-            "x": 400,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "向前衝撞 5 公尺沿路撞倒敵人，而後踉蹌終點周圍敵人，然後嘲諷周圍8公尺內的敵人，強制攻擊自己，持續 6 秒。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-mxzlj517ajf6"
-          },
-          {
-            "id": "CON-S2B",
-            "name": "不屈怒火",
-            "kind": "skill",
-            "x": 600,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "立即獲得 35 點戰意，並在 4 秒內獲得 霸體 與 20% 額外減傷",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my069l5pgzvy"
-          },
-          {
-            "id": "CON-U2",
-            "name": "隕星躍擊",
-            "kind": "ultimate",
-            "x": 500,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-S2A",
-              "CON-S2B"
-            ],
-            "effect": "朝準心位置（最遠 14 公尺）高躍重砸落地，引發半徑 7 公尺地震造成傷害、超重踉蹌並強制嘲諷範圍內所有敵人 6 秒。",
-            "status": "靈感提案",
-            "preset": true,
-            "icon": "glyph:wand",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-conqueror-mid"
-          },
-          {
-            "id": "CON-UM2A",
-            "name": "焦土震區",
-            "kind": "abilityMod",
-            "x": 400,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-U2"
-            ],
-            "effect": "隕星躍擊落地處留下持續 5 秒的裂地減速區，每秒造成 40% 攻擊力傷害。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "CON-UM2B",
-            "name": "重甲粉碎",
-            "kind": "abilityMod",
-            "x": 600,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-U2"
-            ],
-            "effect": "被隕星躍擊命中的敵人，8 秒內受到全隊傷害 +12%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "CON-S3A",
-            "name": "裂地重踏",
-            "kind": "skill",
-            "x": 800,
-            "y": 80,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "猛踏震裂前方 6 公尺扇形地面，造成傷害並引發超重踉蹌。",
-            "status": "靈感提案",
-            "skillId": "skill-my065n18kb0n"
-          },
-          {
-            "id": "CON-U3",
-            "name": "破膽震嘯",
-            "kind": "ultimate",
-            "x": 800,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-S2B",
-              "CON-S3A"
-            ],
-            "effect": "朝周圍 10 公尺爆發怒吼造成傷害與超重踉蹌，使普通敵人驚慌逃竄 3 秒，精英與首領 8 秒內造成傷害 -25% 且受到傷害 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-conqueror-right"
-          },
-          {
-            "id": "CON-UM3A",
-            "name": "恐懼蔓延",
-            "kind": "abilityMod",
-            "x": 700,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-U3"
-            ],
-            "effect": "破膽震嘯半徑擴大至 13 公尺，普通敵人逃竄延長至 4.5 秒。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "CON-UM3B",
-            "name": "戰意沸騰",
-            "kind": "abilityMod",
-            "x": 900,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-U3"
-            ],
-            "effect": "破膽震嘯每震懾 1 名敵人立刻回復 8 點戰意（最多 40 點）。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "CON-C1",
-            "name": "燃燒血性",
+            "id": "CON-T2",
+            "name": "迎鋒",
             "kind": "minor",
             "x": 500,
-            "y": 365,
+            "y": 80,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "「撼岳」的判定由 0.35 秒放寬至 0.4 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:timer"
+          },
+          {
+            "id": "CON-T3",
+            "name": "奔襲",
+            "kind": "minor",
+            "x": 800,
+            "y": 80,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "朝 15 公尺內的精英或首領奔跑時，耐力消耗 -30%。",
+            "status": "靈感提案",
+            "icon": "glyph:footprints"
+          },
+          {
+            "id": "CON-B1",
+            "name": "強健體魄",
+            "kind": "minor",
+            "x": 140,
+            "y": 215,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-T1",
+              "CON-T2"
+            ],
+            "needPoints": 1,
+            "effect": "最大生命 +12%。",
+            "status": "靈感提案",
+            "icon": "glyph:heart"
+          },
+          {
+            "id": "CON-B2",
+            "name": "深厚耐力",
+            "kind": "minor",
+            "x": 380,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-U1",
-              "CON-U2",
-              "CON-U3"
+              "CON-T1",
+              "CON-T2"
             ],
-            "effect": "戰意開始流失的延遲從 4 秒延長至 6 秒。",
+            "needPoints": 1,
+            "effect": "耐力上限 +20。",
+            "status": "靈感提案",
+            "icon": "glyph:battery"
+          },
+          {
+            "id": "CON-B3",
+            "name": "疾息回氣",
+            "kind": "minor",
+            "x": 620,
+            "y": 215,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-T2",
+              "CON-T3"
+            ],
+            "needPoints": 1,
+            "effect": "耐力回復速度 +15%。",
             "status": "靈感提案",
             "icon": "glyph:up"
           },
           {
-            "id": "CON-A1",
-            "name": "血戰狂潮",
-            "kind": "aura",
+            "id": "CON-B4",
+            "name": "躍擊訓練",
+            "kind": "minor",
+            "x": 860,
+            "y": 215,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-T2",
+              "CON-T3"
+            ],
+            "needPoints": 1,
+            "effect": "跳劈的耐力消耗 -20%。",
+            "status": "靈感提案",
+            "icon": "glyph:axe"
+          },
+          {
+            "id": "CON-R1",
+            "name": "浴血回勇",
+            "kind": "minor",
             "x": 200,
-            "y": 500,
+            "y": 350,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-C1"
+              "CON-B1",
+              "CON-B2"
             ],
-            "effect": "連攜範圍（10 公尺）內友軍擊殺敵人時，補回灰色血，最多 4% 最大生命。",
+            "needPoints": 3,
+            "effect": "近戰攻擊補回灰色血時，額外獲得 5 點戰意，每 3 秒最多 1 次。",
             "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "aura"
+            "icon": "glyph:heartpulse"
           },
           {
-            "id": "CON-A2",
-            "name": "進擊鼓舞",
-            "kind": "aura",
+            "id": "CON-R2",
+            "name": "百戰餘燼",
+            "kind": "minor",
             "x": 500,
-            "y": 500,
+            "y": 350,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-C1"
+              "CON-B2",
+              "CON-B3"
             ],
-            "effect": "連攜範圍（10 公尺）內友軍對踉蹌中的敵人傷害 +12%。",
+            "needPoints": 3,
+            "effect": "戰意開始流失的時間由 5 秒延長至 9 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:hourglass"
+          },
+          {
+            "id": "CON-R3",
+            "name": "先聲奪人",
+            "kind": "minor",
+            "x": 800,
+            "y": 350,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-B3",
+              "CON-B4"
+            ],
+            "needPoints": 3,
+            "effect": "「摧鋒」撞到精英、首領或至少 3 名敵人時，返還 15 點戰意。",
+            "status": "靈感提案",
+            "icon": "glyph:swords"
+          },
+          {
+            "id": "CON-AU1",
+            "name": "鐵血同袍",
+            "kind": "aura",
+            "x": 200,
+            "y": 525,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-R1",
+              "CON-R2",
+              "CON-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊最大生命 +5%。",
+            "status": "靈感提案",
+            "icon": "glyph:flag",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "CON-AU2",
+            "name": "破軍之勢",
+            "kind": "aura",
+            "x": 500,
+            "y": 525,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-R1",
+              "CON-R2",
+              "CON-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊對正在出招的敵人造成的傷害 +8%。",
             "status": "靈感提案",
             "icon": "glyph:users",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "CON-A3",
-            "name": "鐵血無懼",
+            "id": "CON-AU3",
+            "name": "進擊鼓舞",
             "kind": "aura",
             "x": 800,
-            "y": 500,
+            "y": 525,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-C1"
+              "CON-R1",
+              "CON-R2",
+              "CON-R3"
             ],
-            "effect": "連攜範圍（10 公尺）內友軍耐力回復 +15%，受到擊退與緩速時間減半。",
+            "needPoints": 4,
+            "effect": "全隊耐力回復速度 +10%。",
             "status": "靈感提案",
-            "icon": "glyph:swords",
+            "icon": "glyph:wind",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "CON-C2",
-            "name": "破甲蠻力",
-            "kind": "minor",
-            "x": 500,
-            "y": 640,
+            "id": "CON-P1A",
+            "name": "奪生",
+            "kind": "skillMod",
+            "x": 107,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "近戰攻擊補回的灰色血 +30%。",
+            "status": "靈感提案",
+            "icon": "glyph:flame",
+            "exclusiveGroup": "百戰不屈"
+          },
+          {
+            "id": "CON-P1B",
+            "name": "餘勇",
+            "kind": "skillMod",
+            "x": 203,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "戰意最少保留 30 點，遠征開始時就有。",
+            "status": "靈感提案",
+            "icon": "glyph:flame",
+            "exclusiveGroup": "百戰不屈"
+          },
+          {
+            "id": "CON-P2A",
+            "name": "摧甲",
+            "kind": "skillMod",
+            "x": 337,
+            "y": 730,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-A1",
-              "CON-A2",
-              "CON-A3"
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
             ],
-            "effect": "跳劈傷害 +15%，大招充能速度 +10%。",
+            "needPoints": 5,
+            "effect": "「撼岳」成功時，該次攻擊傷害 +25%。",
             "status": "靈感提案",
-            "icon": "glyph:orbit"
+            "icon": "glyph:hammer",
+            "exclusiveGroup": "撼岳"
           },
           {
-            "id": "CON-M1",
-            "name": "狂暴力量",
-            "kind": "minor",
-            "x": 200,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-C2"
-            ],
-            "effect": "基礎攻擊力 +10%。",
-            "status": "靈感提案",
-            "icon": "glyph:anchor"
-          },
-          {
-            "id": "CON-M2",
-            "name": "疾速揮砍",
-            "kind": "minor",
-            "x": 350,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-C2"
-            ],
-            "effect": "攻擊速度 +8%。",
-            "status": "靈感提案",
-            "icon": "glyph:leaf"
-          },
-          {
-            "id": "CON-M3",
-            "name": "戰士體質",
-            "kind": "minor",
-            "x": 500,
-            "y": 760,
+            "id": "CON-P2B",
+            "name": "回氣",
+            "kind": "skillMod",
+            "x": 433,
+            "y": 730,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-C2"
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
             ],
-            "effect": "最大生命值 +15%。",
+            "needPoints": 5,
+            "effect": "「撼岳」成功時恢復 20 點耐力，每次揮擊 1 次。",
             "status": "靈感提案",
-            "icon": "glyph:sparkles"
+            "icon": "glyph:hammer",
+            "exclusiveGroup": "撼岳"
           },
           {
-            "id": "CON-M4",
-            "name": "戰技流轉",
-            "kind": "minor",
-            "x": 650,
-            "y": 760,
+            "id": "CON-P3A",
+            "name": "長驅",
+            "kind": "skillMod",
+            "x": 567,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「摧鋒」距離由 6 公尺提升至 9 公尺。",
+            "status": "靈感提案",
+            "icon": "glyph:radio",
+            "exclusiveGroup": "摧鋒"
+          },
+          {
+            "id": "CON-P3B",
+            "name": "破陣",
+            "kind": "skillMod",
+            "x": 663,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「摧鋒」撞到精英或首領後，接的第三段普攻不耗耐力。",
+            "status": "靈感提案",
+            "icon": "glyph:radio",
+            "exclusiveGroup": "摧鋒"
+          },
+          {
+            "id": "CON-P4A",
+            "name": "引燃",
+            "kind": "skillMod",
+            "x": 797,
+            "y": 730,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-C2"
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
             ],
-            "effect": "職業技能冷卻時間 -8%。",
+            "needPoints": 5,
+            "effect": "「戰火焚身」立即獲得的戰意由 40 點提升至 60 點。",
             "status": "靈感提案",
-            "icon": "glyph:timer"
+            "icon": "glyph:zap",
+            "exclusiveGroup": "戰火焚身"
           },
           {
-            "id": "CON-M5",
-            "name": "戰場充能",
-            "kind": "minor",
-            "x": 800,
-            "y": 760,
+            "id": "CON-P4B",
+            "name": "長燃",
+            "kind": "skillMod",
+            "x": 893,
+            "y": 730,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-C2"
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
             ],
-            "effect": "大招充能速度 +10%。",
+            "needPoints": 5,
+            "effect": "「撼岳」延長「戰火焚身」的上限由 4 秒提升至 6 秒。",
             "status": "靈感提案",
-            "icon": "glyph:target"
+            "icon": "glyph:zap",
+            "exclusiveGroup": "戰火焚身"
           },
           {
-            "id": "CON-E1A",
-            "name": "嗜血壓制",
-            "kind": "minor",
-            "x": 130,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-M1"
-            ],
-            "effect": "自身生命低於 60% 時，額外獲得 8% 吸血（只補灰色血）。",
-            "status": "靈感提案",
-            "icon": "glyph:shield"
-          },
-          {
-            "id": "CON-E1B",
-            "name": "狂戰連斬",
-            "kind": "minor",
-            "x": 270,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-M1",
-              "CON-M2"
-            ],
-            "effect": "武器普攻每第 3 下額外獲得 5 點戰意。",
-            "status": "靈感提案",
-            "icon": "glyph:heart"
-          },
-          {
-            "id": "CON-K1",
+            "id": "CON-KS1",
             "name": "浴血狂神",
             "kind": "keystone",
             "x": 200,
-            "y": 1015,
+            "y": 945,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-E1A",
-              "CON-E1B"
+              "CON-P1A",
+              "CON-P1B",
+              "CON-P2A",
+              "CON-P2B",
+              "CON-P3A",
+              "CON-P3B",
+              "CON-P4A",
+              "CON-P4B"
             ],
-            "effect": "戰意上限提高至 150；超過 100 點的戰意照常觸發被動加成，但停止交戰時流失加快。",
-            "status": "靈感提案",
-            "icon": "glyph:crown",
-            "exclusiveGroup": "keystone"
-          },
-          {
-            "id": "CON-E2A",
-            "name": "重擊破陣",
-            "kind": "minor",
-            "x": 430,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-M2",
-              "CON-M3"
-            ],
-            "effect": "跳劈對敵人觸發踉蹌時，立即回復 20 點耐力。",
-            "status": "靈感提案",
-            "icon": "glyph:footprints"
-          },
-          {
-            "id": "CON-E2B",
-            "name": "硬扛威壓",
-            "kind": "minor",
-            "x": 570,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-M3",
-              "CON-M4"
-            ],
-            "effect": "場上有被自身嘲諷的敵人期間，自身獲得 10% 額外減傷。",
-            "status": "靈感提案",
-            "icon": "glyph:battery"
-          },
-          {
-            "id": "CON-K2",
-            "name": "破陣主宰",
-            "kind": "keystone",
-            "x": 500,
-            "y": 1015,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-E2A",
-              "CON-E2B"
-            ],
-            "effect": "每消耗 20 點戰意，下一次跳劈或職業技能額外 Impact +1 並附帶 30% 額外傷害。",
-            "status": "靈感提案",
-            "icon": "glyph:gem",
-            "exclusiveGroup": "keystone"
-          },
-          {
-            "id": "CON-E3A",
-            "name": "震盪餘威",
-            "kind": "minor",
-            "x": 730,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-M4",
-              "CON-M5"
-            ],
-            "effect": "被自身觸發重踉蹌的敵人額外減速 3 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:sword"
-          },
-          {
-            "id": "CON-E3B",
-            "name": "破盾先鋒",
-            "kind": "minor",
-            "x": 870,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-M5"
-            ],
-            "effect": "對盾兵與重甲精英造成的傷害 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:crosshair"
-          },
-          {
-            "id": "CON-K3",
-            "name": "震場領袖",
-            "kind": "keystone",
-            "x": 800,
-            "y": 1015,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-E3A",
-              "CON-E3B"
-            ],
-            "effect": "每當你觸發任一敵人重踉蹌時，連攜範圍內所有友軍獲得 4 秒 +10% 攻擊力與 +10% 移動速度（冷卻 6 秒）。",
+            "needPoints": 7,
+            "effect": "戰意 50 點以上、灰色血達到最大生命 10% 時，第三段普攻或跳劈打中，會消耗 30 點戰意，立刻補回 10% 最大生命的灰色血。\n\n每 6 秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:skull",
+            "exclusiveGroup": "keystone"
+          },
+          {
+            "id": "CON-KS2",
+            "name": "撼天動地",
+            "kind": "keystone",
+            "x": 500,
+            "y": 945,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-P1A",
+              "CON-P1B",
+              "CON-P2A",
+              "CON-P2B",
+              "CON-P3A",
+              "CON-P3B",
+              "CON-P4A",
+              "CON-P4B"
+            ],
+            "needPoints": 7,
+            "effect": "「撼岳」成功後 3 秒內，下一下普攻直接使出第三段。這一刀又觸發「撼岳」的話，可以繼續接，沒有次數上限。",
+            "status": "靈感提案",
+            "icon": "glyph:mountain",
+            "exclusiveGroup": "keystone"
+          },
+          {
+            "id": "CON-KS3",
+            "name": "破陣主宰",
+            "kind": "keystone",
+            "x": 800,
+            "y": 945,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "CON-P1A",
+              "CON-P1B",
+              "CON-P2A",
+              "CON-P2B",
+              "CON-P3A",
+              "CON-P3B",
+              "CON-P4A",
+              "CON-P4B"
+            ],
+            "needPoints": 7,
+            "effect": "「摧鋒」接的第三段普攻打中時，自己和 10 公尺內的隊友恢復 15 點耐力，被打中的敵人 4 秒內受到全隊的傷害 +8%。\n\n每次「摧鋒」最多 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:crown",
             "exclusiveGroup": "keystone"
           }
         ]
@@ -5808,7 +5821,14 @@
           "lv6": "22",
           "lv10": "22"
         }
-      }
+      },
+      "counter": {
+        "label": "特殊機制",
+        "name": "撼岳",
+        "icon": "",
+        "description": "正面對砍。用第三段普攻、跳劈、武器技能，或「摧鋒」接的那一刀打中敵人後，0.35 秒內受到牠的攻擊，就會觸發。\n\n那次攻擊的傷害 -65%，剩下的全部變成灰色血，而且不會被打斷或擊退。自己這一刀的失衡加倍，並獲得 25 點戰意。\n\n首領的重擊也能對砍。紅光攻擊和抓取不行，小兵很輕的攻擊也不會觸發。"
+      },
+      "fixedKit": true
     },
     {
       "id": "Duelist",
