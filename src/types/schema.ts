@@ -722,7 +722,7 @@ export const GROWTH_ATTRS = [
   { key: 'vitality', label: '體魄', stat: '生命', color: '#f87171' },
   { key: 'endurance', label: '持久', stat: '耐力', color: '#facc15' },
   { key: 'martial', label: '武藝', stat: '物理攻擊', color: '#ff9166' },
-  { key: 'spirit', label: '靈性', stat: '魔法攻擊、治療、護盾', color: '#c4a1ff' },
+  { key: 'spirit', label: '靈性', stat: '魔法攻擊', color: '#c4a1ff' },
 ] as const;
 export type GrowthKey = (typeof GROWTH_ATTRS)[number]['key'];
 /** 表格列出的遠征等級；key 是舊檔的欄位名（當時上限 10 級），不改名以免讀不到資料 */
