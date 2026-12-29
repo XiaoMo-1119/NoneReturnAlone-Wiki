@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-29T02:22:54.000Z",
+    "updatedAt": "2026-12-29T03:30:15.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -11397,12 +11397,12 @@
       "classes": [
         "Tactician"
       ],
-      "summary": "攻防均衡、揮砍弧面寬廣的萬金油標準直劍。",
-      "primaryTap": "流暢的水平橫斬與斜劈四連，甩刀手感極佳，清雜兵與單挑都穩。",
+      "summary": "像劍舞一樣連著轉的直劍，替隊友打開破綻，也能放出半月劍氣。",
+      "primaryTap": "三段劍舞：往右上外展斬出；壓低身體轉一整圈橫掃；再撩過頭頂往前劈落。上一刀的收尾就是下一刀的起手。\n\n起手 0.25／0.28／0.42 秒。",
       "primaryHold": "雙手握劍斜上挑斬或直劈，收招俐落、衝擊力紮實。",
-      "secondaryAction": "標準穩健的舉劍格擋（耐力消耗均衡、防禦容錯率高）。",
+      "secondaryAction": "彈反：按下後 0.2 秒內被打到就往外撥開，不會受傷。\n\n彈到後 0.6 秒內按左鍵接轉身橫斬，造成 130% 傷害、失衡 10，並留下破綻。\n\n首領的重擊和紅光攻擊彈不掉。\n\n沒彈到會有 0.45 秒空檔；馬上再按，有效時間減半。\n\n按一次消耗 8 耐力，彈到退回 6。",
       "weaponMechanism": "劍氣蓄勢：收劍蓄勢 0.8 秒，消耗50耐力，使接下來 1 次劍擊延伸出半月短距離劍氣（射程 +8 公尺、傷害 +30%）。",
-      "weaponSkill": "消耗 15% 耐力向前跨步斜斬，附帶輕微前撲位移與重踉蹌起手。",
+      "weaponSkill": "弓步蓄勢 0.45 秒，轉身斬出一道寬 3 公尺的半月，往前飛 8 公尺，穿過小兵和精英。\n\n蓄勢時不會被小兵的輕攻擊打斷。可以翻滾取消，但照樣進冷卻。\n\n消耗 15% 耐力。",
       "notes": "",
       "images": [],
       "attackPower": "23",
@@ -11420,7 +11420,7 @@
         "weaponSkill": 2,
         "jumpAttack": 2
       },
-      "weaponSkillName": "跨步上挑斬",
+      "weaponSkillName": "半月劍氣",
       "weaponSkillCooldown": "9.8",
       "variants": [
         {
@@ -11430,9 +11430,9 @@
           "summary": "延長星光劍氣距離，讓單手劍擁有優雅的中距壓制力。",
           "secondaryAction": "",
           "weaponMechanism": "劍氣蓄勢升級：消耗 50 耐力蓄勢後，接下來 3 次劍擊延伸出可穿透敵人的星輝劍氣（射程再 +2 公尺，共 +10 公尺）。",
-          "weaponSkill": "消耗 15% 耐力跨步斜斬並釋放一道射程 6 公尺的直線星光劍波。",
+          "weaponSkill": "斬出飛 11 公尺的星光半月，穿過小兵和精英。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "星耀上挑斬",
+          "weaponSkillName": "星耀劍氣",
           "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "165"
@@ -11448,9 +11448,9 @@
           "summary": "帝國軍官電熱直劍，專以高溫破甲切開重裝敵人。",
           "secondaryAction": "",
           "weaponMechanism": "劍氣蓄勢改為「熱能過載」：接下來 4 次攻擊附帶灼燒且無視敵人 15% 減傷。",
-          "weaponSkill": "消耗 15% 耐力跨步重斬引發灼熱火花，造成重踉蹌並點燃目標 3 秒。",
+          "weaponSkill": "斬出熾熱的半月，飛 8 公尺，造成重踉蹌，並點燃敵人 3 秒。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "熔刃重挑",
+          "weaponSkillName": "熔刃劍氣",
           "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "170"
@@ -11463,20 +11463,20 @@
           "id": "DI",
           "name": "潛龍青鋒劍",
           "status": "靈感提案",
-          "summary": "正統武俠長劍，講究完美格擋蓄勢與回身燕返連斬。",
-          "secondaryAction": "舉劍格擋；精準時機格擋成功時，立即免費獲得 1 層劍氣蓄勢。",
+          "summary": "正統武俠長劍，彈開攻擊後揮出劍氣，一次能連射三道。",
+          "secondaryAction": "",
           "weaponMechanism": "劍氣蓄勢縮短至 0.4 秒，接下來 4 次劍擊皆揮出穿透劍氣。",
-          "weaponSkill": "消耗 15% 耐力跨步斜斬接回身反挑二連擊，弧面寬廣且收招極快。",
+          "weaponSkill": "一次連射三道劍氣：左、右，最後轉身放出最大的一道，傷害 70%／70%／110%。同一個敵人三道都打得到。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "燕返連挑",
+          "weaponSkillName": "燕返三疊",
           "weaponSkillCooldown": "9.8",
           "damage": {
-            "weaponSkill": "170"
+            "weaponSkill": "250"
           },
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "精準格擋成功時，下一次劍擊揮出穿透劍氣。"
+          "trait": "彈反後的橫斬會多飛出一道劍氣。"
         },
         {
           "id": "AG",
@@ -11485,9 +11485,9 @@
           "summary": "靈活狠辣的黑市直劍，專攻弱點爆擊與斷筋控速。",
           "secondaryAction": "",
           "weaponMechanism": "劍氣蓄勢改為「淬刃銳鋒」：消耗 50 耐力整備 0.8 秒，使接下來 3 次劍擊爆擊率 +20% 且對弱點傷害 +15%（不發射劍氣，專攻貼身暴擊）。",
-          "weaponSkill": "消耗 15% 耐力跨步快斬，使目標 3 秒內移速 -30% 並附加流血。",
+          "weaponSkill": "斬出飛 8 公尺的半月，使敵人 3 秒內移動速度 -30%，並附加流血。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "斷筋斜挑",
+          "weaponSkillName": "斷筋劍氣",
           "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "155"
@@ -11503,9 +11503,9 @@
           "summary": "古銀纏藤長劍，靠持續連斬不斷延長流血折磨重甲精英。",
           "secondaryAction": "",
           "weaponMechanism": "劍氣蓄勢改為「荊棘附刃」：接下來 4 次劍擊疊加流血並刷新目標既有流血持續時間。",
-          "weaponSkill": "消耗 15% 耐力跨步重挑，對流血目標傷害 +25% 並強制重踉蹌。",
+          "weaponSkill": "斬出飛 8 公尺的半月，造成重踉蹌，對流血的敵人傷害 +25%。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "裂棘上挑",
+          "weaponSkillName": "裂棘劍氣",
           "weaponSkillCooldown": "9.8",
           "damage": {
             "weaponSkill": "160"
@@ -11518,20 +11518,18 @@
       "damageType": "physical",
       "rollCost": "16",
       "recovery": "0.35／0.30",
-      "jumpAttack": "跳起來把武器高舉過頭，落下時往正前方直劈。",
+      "jumpAttack": "單手舉劍過頭，落下時左手扶上劍柄，往正前方劈下。",
       "staminaCost": {
         "primaryTap": "10",
         "jumpAttack": "15"
-      },
-      "guard": {
-        "rating": "35",
-        "block": "65"
       },
       "stance": {
         "primaryTap": "5",
         "jumpAttack": "20"
       },
-      "reach": "2.6"
+      "reach": "2.6",
+      "trait": "破綻：第三段普攻，或彈反後的橫斬打中時，在敵人身上留下破綻 5 秒。\n\n隊友打中破綻時，那一擊傷害 +20%、失衡 +6，隊友和自己各恢復 8 點耐力。同一個敵人 6 秒內最多一次。\n\n沒有隊友站著時，自己的「半月劍氣」也能打破綻，但不會恢復耐力。\n\n不能按住格擋，只能彈反。",
+      "traitShared": true
     },
     {
       "id": "W011",
@@ -11959,7 +11957,7 @@
         "jumpAttack": "20"
       },
       "reach": "2.9",
-      "trait": "刃鳴：每彈到一次疊 1 層，最多 3 層。8 秒沒再彈到就清空，被打中少 1 層。\n\n滿 3 層會順勢收刀，4 秒內按左鍵使出「居合・一閃」：往前突進 4 公尺，斬過路徑上的敵人，造成 300% 傷害、失衡 30，突進時無敵 0.2 秒。揮空也會用掉全部層數。\n\n不能按住格擋，只能彈反。",
+      "trait": "刃鳴：每彈到一次疊 1 層，最多 3 層。8 秒沒再彈到就清空，被打中少 1 層。\n\n滿 3 層後 4 秒內按左鍵使出「居合・一閃」：往前突進 4 公尺，斬過路徑上的敵人，造成 300% 傷害、失衡 30，突進時無敵 0.2 秒。揮空也會用掉全部層數。\n\n滿層後可以繼續彈，每彈到一次重新算 4 秒。0.6 秒沒再彈到才會收刀。\n\n不能按住格擋，只能彈反。",
       "traitShared": true
     },
     {
