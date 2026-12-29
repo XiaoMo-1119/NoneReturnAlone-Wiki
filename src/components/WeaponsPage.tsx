@@ -549,7 +549,9 @@ function WeaponDetail({
                   <dd className={row.key === 'weaponSkill' ? 'pt-2' : 'mt-auto pt-3'}>
                     <span className="flex h-8 items-end justify-between gap-2 border-t border-zinc-800/80 text-xs leading-5">
                       <span className="text-zinc-500">傷害</span>
-                      {damage ? (
+                      {damage === '0' ? (
+                        <span className="text-zinc-400">不造成傷害</span>
+                      ) : damage ? (
                         <span className="font-semibold whitespace-nowrap" style={{ color: ATTACK_COLOR }}>
                           <span className="mr-0.5 font-mono text-sm font-bold">{damage}</span>% {w.damageType ? DAMAGE_TYPE_META[w.damageType].attack : '攻擊力'}
                         </span>

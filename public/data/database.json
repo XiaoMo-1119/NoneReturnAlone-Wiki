@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-29T18:33:03.000Z",
+    "updatedAt": "2026-12-29T20:48:59.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -10436,96 +10436,96 @@
           "id": "MO",
           "name": "星芒細劍",
           "status": "靈感提案",
-          "summary": "高速連刺時折射星光殘芒，拉長刺劍的中近距壓制。",
+          "summary": "先把星星排好，再一口氣穿過去。",
           "secondaryAction": "",
-          "weaponMechanism": "劍式改為「折射式 ⇄ 破甲式」：折射式連續命中同一目標 3 次時，額外射出一道 40% 攻擊力的星芒追刺。",
-          "weaponSkill": "在 0.5 秒內刺出 3 道延伸至 5 公尺的星光劍芒，每道獨立判定弱點與連擊次數。",
+          "weaponMechanism": "",
+          "weaponSkill": "依序穿過場上的每一顆星，每段路徑造成 90% 傷害、失衡 4，同一個敵人每段都打得到。\n\n路被牆或懸崖擋住時，會停在前一顆星。沒有星星時，往前刺一劍 90%。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "星辰三連突",
+          "weaponSkillName": "連星",
           "weaponSkillCooldown": "9.8",
           "damage": {
-            "weaponSkill": "190"
+            "weaponSkill": "90"
           },
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用折射式：攻速 +12%，連續命中同一目標 3 次時，射出一道 40% 攻擊力的星芒。"
+          "trait": "攻速 +12%。\n\n連星：第三刺會在落點留下一顆星，最多 3 顆，維持 8 秒。\n\n代價：沒先排好星星，技能只有一劍。"
         },
         {
           "id": "OE",
           "name": "高頻熱能刺劍",
           "status": "靈感提案",
-          "summary": "帝國微震電熱劍刃，專以破甲連刺切穿重甲精英。",
+          "summary": "刺進去，鑽深，再炸開。",
           "secondaryAction": "",
-          "weaponMechanism": "劍式改為「常規式 ⇄ 高頻熱刃」：切換至高頻熱刃時每次攻擊額外消耗 6 點耐力，但刺擊無視敵人 20% 減傷並附帶 3 秒燃燒（耐力歸零時自動切回常規式）。",
-          "weaponSkill": "向前突刺出高壓熱能一擊，無視 25% 減傷並造成重踉蹌。",
+          "weaponMechanism": "",
+          "weaponSkill": "往前 3 公尺刺入敵人並卡住，最多 1.2 秒。每按一次左鍵鑽一下，造成 35% 傷害、失衡 3，最多 3 下。\n\n拔劍時炸開，鑽了 1／2／3 下分別造成 40%／70%／120% 傷害。敵人跳走時劍會自己拔出來，照樣爆炸。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "過熱貫穿刺",
-          "weaponSkillCooldown": "11.2",
+          "weaponSkillName": "鑽心",
+          "weaponSkillCooldown": "9.8",
           "damage": {
-            "weaponSkill": "195"
+            "weaponSkill": "35"
           },
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用常規式：攻速 +12%。"
+          "trait": "攻速 +12%。\n\n卡住時不會被小兵打斷。\n\n代價：卡住時不能彈反，只能翻滾拔劍。刺空會有 0.5 秒空檔。"
         },
         {
           "id": "DI",
           "name": "飛霜御風劍",
           "status": "靈感提案",
-          "summary": "仙門輕劍身法，強化招架反打與側步連刺。",
-          "secondaryAction": "跟基本版一樣彈反，彈到時還會往前斬出一道 3 公尺的劍氣，造成 50% 傷害。",
-          "weaponMechanism": "劍式改為「雲步式 ⇄ 破甲式」：雲步式期間耐力回復速度 +15%。",
-          "weaponSkill": "高速刺出 3 劍並順勢向側方滑步 2.5 公尺，靈活閃避反擊同時維持連擊。",
+          "summary": "踩著敵人翻過去，從背後刺下來。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "踩上 4 公尺內的敵人翻到半空，落到背後往下刺，合計造成 200% 傷害、失衡 14，翻身時無敵 0.25 秒。\n\n沒有踩到敵人時，只會往前小跳 2 公尺刺出 90%。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "流雲點星刺",
+          "weaponSkillName": "踏燕",
           "weaponSkillCooldown": "9.8",
           "damage": {
-            "weaponSkill": "185"
+            "weaponSkill": "200"
           },
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用雲步式：攻速 +12%，耐力回復速度 +15%。"
+          "trait": "攻速 +12%。\n\n彈反成功後 2 秒內使用踏燕，不消耗耐力。\n\n代價：落地後有 0.5 秒空檔。"
         },
         {
           "id": "AG",
           "name": "淬毒暗刺劍",
           "status": "靈感提案",
-          "summary": "塗滿神經毒素的決鬥細劍，針對殘血與弱點收割。",
+          "summary": "一次只跟一個敵人決鬥。",
           "secondaryAction": "",
-          "weaponMechanism": "劍式改為「淬毒式」：連刺對目標疊加持續毒素，目標生命低於 30% 時刺擊額外 +20% 傷害。",
-          "weaponSkill": "極速連刺 3 劍專攻要害；若直接擊殺目標，本次技能冷卻縮短 50%（每輪冷卻最多觸發 1 次）。",
+          "weaponMechanism": "",
+          "weaponSkill": "把帖子射到 15 公尺內一個敵人身上，持續 10 秒，不造成傷害。\n\n他倒下時，馬上可以再發一張。附近沒有敵人時不會放出去，也不扣冷卻。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "致命穿心",
-          "weaponSkillCooldown": "11.2",
+          "weaponSkillName": "決鬥帖",
+          "weaponSkillCooldown": "14",
           "damage": {
-            "weaponSkill": "190"
+            "weaponSkill": "0"
           },
           "impact": {
-            "weaponSkill": 2
+            "weaponSkill": 0
           },
-          "trait": "固定使用淬毒式：攻速 +12%，連刺附加毒素，目標生命低於 30% 時傷害 +20%。"
+          "trait": "攻速 +12%。\n\n對收到帖子的敵人傷害 +20%。彈反後的反刺，最遠能追到 8 公尺外的他。\n\n代價：這段時間對其他敵人的傷害 -30%。"
         },
         {
           "id": "TA",
           "name": "薔薇荊棘劍",
           "status": "靈感提案",
-          "summary": "在高速連刺中埋下薔薇荊棘刺，疊滿自動綻放撕裂。",
+          "summary": "一路種下花苞，彈反時一起綻放。",
           "secondaryAction": "",
-          "weaponMechanism": "劍式改為「綻放式」：爆擊或弱點命中時種下 1 枚荊棘刺（上限 3 層，滿層自動綻放造成 60% 流血爆發）。",
-          "weaponSkill": "極速刺出 3 劍皆附帶流血，若目標已帶荊棘刺則額外延長流血並加深傷害。",
+          "weaponMechanism": "",
+          "weaponSkill": "連刺三劍，每劍 40%，合計造成 120% 傷害，一次種下 3 朵花苞。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "薔薇穿刺舞",
-          "weaponSkillCooldown": "11.2",
+          "weaponSkillName": "薔薇",
+          "weaponSkillCooldown": "9.8",
           "damage": {
-            "weaponSkill": "190"
+            "weaponSkill": "120"
           },
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用綻放式：攻速 +12%，爆擊或命中弱點時種下荊棘刺，滿 3 層綻放造成 60% 流血爆發。"
+          "trait": "攻速 +12%。\n\n薔薇：普攻會在敵人身上種下花苞，最多 5 朵，10 秒沒種新的就消失。彈開他的攻擊時全部綻放，每朵造成 30% 傷害、失衡 2。\n\n代價：不彈反，花就不會開。"
         }
       ],
       "damageType": "physical",
@@ -11460,37 +11460,39 @@
           "id": "MO",
           "name": "星輝騎士劍",
           "status": "靈感提案",
-          "summary": "延長星光劍氣距離，讓單手劍擁有優雅的中距壓制力。",
+          "summary": "半月停在空中，誰穿過就借到劍氣。",
           "secondaryAction": "",
-          "weaponMechanism": "劍氣蓄勢升級：消耗 50 耐力蓄勢後，接下來 3 次劍擊延伸出可穿透敵人的星輝劍氣（射程再 +2 公尺，共 +10 公尺）。",
-          "weaponSkill": "斬出飛 11 公尺的星光半月，穿過小兵和精英。\n\n消耗 15% 耐力。",
+          "weaponMechanism": "",
+          "weaponSkill": "斬出半月，飛到底或碰到首領後，停在空中 4 秒。\n\n隊友或自己穿過它，或把箭和法術射過它，下一擊會多飛出一道 50% 傷害的小劍氣。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "星耀劍氣",
+          "weaponSkillName": "懸月",
           "weaponSkillCooldown": "9.8",
           "damage": {
-            "weaponSkill": "165"
+            "weaponSkill": "100"
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "trait": "代價：半月本身降到 100%。每個人每次只能拿一道，6 秒沒打出去就消失。"
         },
         {
           "id": "OE",
           "name": "黑曜熱能劍",
           "status": "靈感提案",
-          "summary": "帝國軍官電熱直劍，專以高溫破甲切開重裝敵人。",
+          "summary": "在地上燒出一條線，等它燒紅再引爆。",
           "secondaryAction": "",
-          "weaponMechanism": "劍氣蓄勢改為「熱能過載」：接下來 4 次攻擊附帶灼燒且無視敵人 15% 減傷。",
-          "weaponSkill": "斬出熾熱的半月，飛 8 公尺，造成重踉蹌，並點燃敵人 3 秒。\n\n消耗 15% 耐力。",
+          "weaponMechanism": "",
+          "weaponSkill": "劍氣造成 70% 傷害，在地上燒出一條 8 公尺的熔線，持續 6 秒，踩到的敵人每 0.5 秒受到 5% 傷害。\n\n1.5 秒燒紅後再按一次，整條線炸開 110% 傷害、失衡 12。隊友踩到沒事。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "熔刃劍氣",
+          "weaponSkillName": "熔線",
           "weaponSkillCooldown": "9.8",
           "damage": {
-            "weaponSkill": "170"
+            "weaponSkill": "70"
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "trait": "代價：要等它燒紅才能炸，劍氣本身的傷害也比較低。"
         },
         {
           "id": "DI",
@@ -11498,7 +11500,7 @@
           "status": "靈感提案",
           "summary": "正統武俠長劍，彈開攻擊後揮出劍氣，一次能連射三道。",
           "secondaryAction": "",
-          "weaponMechanism": "劍氣蓄勢縮短至 0.4 秒，接下來 4 次劍擊皆揮出穿透劍氣。",
+          "weaponMechanism": "",
           "weaponSkill": "一次連射三道劍氣：左、右，最後轉身放出最大的一道，傷害 70%／70%／110%。同一個敵人三道都打得到。\n\n消耗 15% 耐力。",
           "images": [],
           "weaponSkillName": "燕返三疊",
@@ -11509,43 +11511,45 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "彈反後的橫斬會多飛出一道劍氣。"
+          "trait": "彈反後的橫斬會多飛出一道劍氣。\n\n代價：每道劍氣比較窄，蓄勢時會被打斷。"
         },
         {
           "id": "AG",
           "name": "灰隼實戰短劍",
           "status": "靈感提案",
-          "summary": "靈活狠辣的黑市直劍，專攻弱點爆擊與斷筋控速。",
+          "summary": "獵隼盯住誰，全隊就打誰。",
           "secondaryAction": "",
-          "weaponMechanism": "劍氣蓄勢改為「淬刃銳鋒」：消耗 50 耐力整備 0.8 秒，使接下來 3 次劍擊爆擊率 +20% 且對弱點傷害 +15%（不發射劍氣，專攻貼身暴擊）。",
-          "weaponSkill": "斬出飛 8 公尺的半月，使敵人 3 秒內移動速度 -30%，並附加流血。\n\n消耗 15% 耐力。",
+          "weaponMechanism": "",
+          "weaponSkill": "放出獵隼，盯住 15 公尺內一個敵人 8 秒，並直接打開破綻，不造成傷害。附近沒有敵人時不會放出去，也不扣冷卻。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "斷筋劍氣",
-          "weaponSkillCooldown": "9.8",
+          "weaponSkillName": "隼令",
+          "weaponSkillCooldown": "14",
           "damage": {
-            "weaponSkill": "155"
+            "weaponSkill": "0"
           },
           "impact": {
-            "weaponSkill": 2
-          }
+            "weaponSkill": 0
+          },
+          "trait": "獵隼打開的破綻不會用完，全隊每個人都能打一次，自己也可以。只有一個人玩時，自己能打兩次。\n\n代價：沒有劍氣，一次只能盯住一個敵人。"
         },
         {
           "id": "TA",
           "name": "荊冠誓約劍",
           "status": "靈感提案",
-          "summary": "古銀纏藤長劍，靠持續連斬不斷延長流血折磨重甲精英。",
+          "summary": "用自己的血，換大家一次重擊。",
           "secondaryAction": "",
-          "weaponMechanism": "劍氣蓄勢改為「荊棘附刃」：接下來 4 次劍擊疊加流血並刷新目標既有流血持續時間。",
-          "weaponSkill": "斬出飛 8 公尺的半月，造成重踉蹌，對流血的敵人傷害 +25%。\n\n消耗 15% 耐力。",
+          "weaponMechanism": "",
+          "weaponSkill": "把自己 15% 生命變成灰血。10 公尺內的隊友和自己，6 秒內的下一擊多造成 60% 傷害。\n\n每有一個人打中，自己補回 5% 灰血。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "裂棘劍氣",
+          "weaponSkillName": "血令",
           "weaponSkillCooldown": "9.8",
           "damage": {
-            "weaponSkill": "160"
+            "weaponSkill": "0"
           },
           "impact": {
-            "weaponSkill": 2
-          }
+            "weaponSkill": 0
+          },
+          "trait": "代價：大家沒打中，那些血就真的沒了。沒有劍氣，大招也吃不到加成。"
         }
       ],
       "damageType": "physical",
@@ -11892,91 +11896,84 @@
           "id": "MO",
           "name": "星月居合太刀",
           "status": "靈感提案",
-          "summary": "拔刀瞬間迸發長距星月刀光，進退自如且覆蓋更遠。",
+          "summary": "斬出去，再沿著殘影斬回來。",
           "secondaryAction": "",
-          "weaponMechanism": "納刀居合拔刀斬延伸出射程 6 公尺的星月刀芒；精準拔刀成功時附帶 2.5 秒星霜緩速。",
-          "weaponSkill": "消耗 15% 耐力斬出射程 7 公尺的星月直線刀光，穿透整排敵人。",
+          "weaponMechanism": "",
+          "weaponSkill": "往前斬 5 公尺，人跟著過去，原地留下一道殘影 3 秒。\n\n3 秒內再按一次，沿原路斬回殘影。兩趟各造成 110% 傷害、失衡 8，每趟開頭無敵 0.15 秒。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "星月一文字",
+          "weaponSkillName": "往返",
           "weaponSkillCooldown": "11.2",
           "damage": {
-            "weaponSkill": "175"
+            "weaponSkill": "110"
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "trait": "代價：不按第二次，傷害就比基本版低。殘影的位置也可能已經被敵人圍住。"
         },
         {
           "id": "OE",
           "name": "高頻熱能太刀",
           "status": "靈感提案",
-          "summary": "黑曜電熱武士刀，出鞘即伴隨高溫破甲切斷重裝防禦。",
+          "summary": "把刃鳴當火藥，拔刀時一次炸光。",
           "secondaryAction": "",
-          "weaponMechanism": "納刀居合拔刀斬無視敵人 25% 減傷並點燃目標 3 秒，專斬重甲精英。",
-          "weaponSkill": "消耗 15% 耐力斬出高溫電弧刀光（射程 5.5 公尺），無視 20% 減傷並造成重踉蹌。",
+          "weaponMechanism": "",
+          "weaponSkill": "用掉身上所有刃鳴，拔刀往前炸開 5 公尺的扇形，推開小兵。\n\n0／1／2／3 層刃鳴分別造成 120%／170%／220%／280% 傷害、失衡 8／13／18／25。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "灼熱居合閃",
+          "weaponSkillName": "爆鞘",
           "weaponSkillCooldown": "11.2",
           "damage": {
-            "weaponSkill": "185"
+            "weaponSkill": "120"
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "trait": "代價：每用掉一層，自己 4% 生命會變成灰血，不會因此倒地。刃鳴炸掉就不能用居合。"
         },
         {
           "id": "DI",
           "name": "潛龍無痕太刀",
           "status": "靈感提案",
-          "summary": "宗門居合極境，追求格擋瞬入納刀與極速閃避循環。",
+          "summary": "滿層後不出手，等敵人先動。",
           "secondaryAction": "",
-          "weaponMechanism": "納刀居合突進距離增至 5.5 公尺；精準拔刀成功時回復 20 點耐力。",
-          "weaponSkill": "消耗 15% 耐力極速斬出兩道交叉直線劍氣（合計 185%），收招俐落。",
+          "weaponMechanism": "",
+          "weaponSkill": "",
           "images": [],
-          "weaponSkillName": "雙燕一文字",
-          "weaponSkillCooldown": "11.2",
-          "damage": {
-            "weaponSkill": "185"
-          },
-          "impact": {
-            "weaponSkill": 2
-          }
+          "weaponSkillName": "",
+          "weaponSkillCooldown": "",
+          "trait": "後發先至：刃鳴滿 3 層後，4 秒內被近身攻擊打中時，那一下不會受傷，還會閃到敵人背後斬出 330% 傷害、失衡 33，用掉全部層數。\n\n箭、法術和紅光攻擊不會觸發。\n\n代價：不能自己主動使出居合，敵人不出手就浪費了。"
         },
         {
           "id": "AG",
           "name": "浪人斬影太刀",
           "status": "靈感提案",
-          "summary": "暗巷浪人用刀，專打殘血側背與一擊脫身。",
+          "summary": "斬倒一個，馬上衝向下一個。",
           "secondaryAction": "",
-          "weaponMechanism": "納刀居合從敵人側背命中或打中低於 35% 生命目標時傷害 +30%，擊殺回復 25 耐力。",
-          "weaponSkill": "消耗 15% 耐力斬出直線刀光並向側方閃身 2.5 公尺；擊殺敵人返還 50% 冷卻（每輪限 1 次）。",
+          "weaponMechanism": "",
+          "weaponSkill": "",
           "images": [],
-          "weaponSkillName": "殘影一文字",
-          "weaponSkillCooldown": "11.2",
-          "damage": {
-            "weaponSkill": "170"
-          },
-          "impact": {
-            "weaponSkill": 2
-          }
+          "weaponSkillName": "",
+          "weaponSkillCooldown": "",
+          "trait": "連斬：居合斬倒敵人後，1 秒內可以按左鍵再衝一次，最多連續 4 次。\n\n居合打中精英或首領，而且沒有打倒時，會留下 1 層刃鳴。\n\n代價：居合的傷害降到 220%、失衡 22。"
         },
         {
           "id": "TA",
           "name": "血櫻荊棘太刀",
           "status": "靈感提案",
-          "summary": "刀鋒劃過如血櫻延遲綻放，製造二段流血爆裂美學。",
+          "summary": "傷口會記住你接下來的每一刀。",
           "secondaryAction": "",
-          "weaponMechanism": "納刀居合拔刀斬命中後，在路徑敵人身上刻下延遲 1.5 秒綻放的血櫻傷口（額外造成 50% 流血傷害）。",
-          "weaponSkill": "消耗 15% 耐力斬出寬幅血色刀光，對所有命中敵人施加 4 秒深層流血。",
+          "weaponMechanism": "",
+          "weaponSkill": "拔刀斬出刀光，造成 100% 傷害，在最多 3 個敵人身上留下傷口 4 秒。\n\n這段時間你對牠造成的傷害，會在傷口綻放時以 35% 再開一次。牠提早倒下也會綻放。\n\n消耗 15% 耐力。",
           "images": [],
-          "weaponSkillName": "血櫻一文字",
+          "weaponSkillName": "血櫻",
           "weaponSkillCooldown": "11.2",
           "damage": {
-            "weaponSkill": "175"
+            "weaponSkill": "100"
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "trait": "代價：技能本身的傷害比較低，沒接著打就沒什麼傷害。大招的傷害不會被傷口記住。"
         }
       ],
       "damageType": "physical",
