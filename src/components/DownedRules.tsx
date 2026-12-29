@@ -1,4 +1,4 @@
-import { DOWNED_LAYERS, DOWNED_RULES, type ClassRecord } from '../types/schema';
+import { DOWNED_LAYERS, DOWNED_RULES } from '../types/schema';
 
 /** 頭上標誌的三片羽毛（右翼，左翼鏡像），由下往上是第 1～3 段 */
 const FEATHERS = [
@@ -7,22 +7,12 @@ const FEATHERS = [
   { d: 'M27.5,-1 C26.9,-4.2 26.6,-7.3 26.7,-10.2 C26.8,-12.9 27.2,-15.5 28,-17.9 C28.7,-20.2 29.9,-22.4 31.1,-24.4 C32.4,-26.3 33.7,-28 35.4,-29.5 C37.2,-31.1 39.5,-32.1 41.5,-33.5 C43.7,-35.1 46.1,-36.8 48.1,-38.6 C50,-40.3 51.6,-42.1 53.3,-44 C55,-45.9 56.7,-47.9 58,-50.1 C59.4,-52.3 60.6,-54.9 61.5,-57.1 C62.3,-59.1 62.9,-60.9 63.3,-62.7 C64,-60.4 64.4,-58 64.6,-55.5 C64.9,-52.8 64.7,-50 64.5,-47.2 C64.2,-44.3 63.8,-41.2 63,-38.4 C62.2,-35.5 61,-32.7 59.6,-30.2 C58.1,-27.8 56.4,-25.6 54.4,-23.8 C52.4,-21.9 50,-20.4 47.5,-18.9 C45.1,-17.5 42.2,-16.5 39.9,-15.2 C37.7,-13.9 35.6,-12.7 33.9,-11.2 C32.4,-9.8 31.1,-8.3 30,-6.6 C28.9,-4.9 28.1,-3 27.5,-1 Z', from: [27.49, -0.96], to: [63.29, -62.72] },
 ];
 
-/** 八個職業圖標（512 像素）的視覺中心與半徑，縮放後都落在同一個圓裡 */
-const ICON_FIT: Record<ClassRecord['id'], readonly [x: number, y: number, r: number]> = {
-  Guardian: [255.5, 255.5, 182.0],
-  Conqueror: [255.5, 285.5, 214.4],
-  Duelist: [255.5, 253.5, 186.0],
-  Predator: [255.5, 255.0, 184.6],
-  Deadeye: [255.5, 255.0, 187.9],
-  Tactician: [255.5, 255.5, 206.9],
-  Arcanist: [258.5, 255.5, 191.0],
-  Redeemer: [255.5, 241.0, 193.1],
-};
+/** 示範用守護者的圖標（512 像素）：視覺中心與半徑，縮放後剛好落在圓裡 */
+const ICON = { cls: 'Guardian', x: 255.5, y: 255.5, r: 182 } as const;
 const ICON_RADIUS = 25;
 
-function DownedMark({ layers, cls }: { layers: number; cls: ClassRecord['id'] }) {
-  const [cx, cy, r] = ICON_FIT[cls];
-  const k = ICON_RADIUS / r;
+function DownedMark({ layers }: { layers: number }) {
+  const k = ICON_RADIUS / ICON.r;
   return (
     <svg viewBox="-76 -68 152 102" className="mx-auto w-full max-w-36" aria-hidden="true">
       <defs>
@@ -42,19 +32,19 @@ function DownedMark({ layers, cls }: { layers: number; cls: ClassRecord['id'] })
         </g>
       ))}
       <ellipse cx="0" cy="-38.3" rx="19" ry="5.6" fill="none" stroke="#ffe7b4" strokeWidth="3" />
-      <image href={`./images/classes/${cls}.png`} x={-cx * k} y={-cy * k} width={512 * k} height={512 * k} />
+      <image href={`./images/classes/${ICON.cls}.png`} x={-ICON.x * k} y={-ICON.y * k} width={512 * k} height={512 * k} />
     </svg>
   );
 }
 
 /** 倒地、叫醒與營火復活：八個職業共用 */
-export function DownedRules({ cls }: { cls: ClassRecord['id'] }) {
+export function DownedRules() {
   return (
     <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5 sm:p-5">
       <ol className="grid grid-cols-3 gap-2 text-center tabular-nums">
         {DOWNED_LAYERS.map((l) => (
           <li key={l.layer}>
-            <DownedMark layers={l.layer} cls={cls} />
+            <DownedMark layers={l.layer} />
             <span className="mt-1.5 block text-xs font-semibold text-zinc-100 sm:text-sm">{l.name}</span>
             <span className="block text-[0.6875rem] text-zinc-400 sm:text-xs">一人叫醒要 {l.seconds} 秒</span>
           </li>
