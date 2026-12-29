@@ -70,8 +70,7 @@ function guardColumns(weapons: WeaponDef[]): { label: string; guard?: number }[]
   return [
     { label: '守護者站定', guard: shield + BARRIER_GUARD_BONUS },
     { label: '守護劍盾', guard: shield },
-    { label: '巨劍', guard: rating('W012') },
-    { label: '獵手雙匕', guard: rating('W004') },
+    { label: '王者之劍', guard: rating('W012') },
     { label: '沒格擋' },
   ];
 }
