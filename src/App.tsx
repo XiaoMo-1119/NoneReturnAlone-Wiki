@@ -499,7 +499,7 @@ export default function App() {
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-5 lg:gap-6">
+          <div className="flex items-center gap-3 lg:gap-6">
             <button
               type="button"
               onClick={() => navigate('#/')}
@@ -509,7 +509,7 @@ export default function App() {
               <BrandMark className="size-11 drop-shadow-[0_0_10px_rgba(34,211,238,0.35)] transition-transform duration-300 group-hover:scale-110" />
             </button>
 
-            <nav aria-label="主導覽" className="hidden items-center gap-0.5 md:flex">
+            <nav aria-label="主導覽" className="hidden items-center md:flex lg:gap-0.5">
               <NavTab
                 active={pageRoute.view === 'home'}
                 icon={<Home className="size-5" />}
