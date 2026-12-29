@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-29T16:32:11.000Z",
+    "updatedAt": "2026-12-29T16:50:34.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -8879,533 +8879,496 @@
       },
       "talentTree": {
         "layout": "classTree",
-        "budget": 12,
+        "budget": 10,
+        "startPoints": 1,
+        "tiers": [
+          {
+            "label": "戰鬥技巧",
+            "y": 80
+          },
+          {
+            "label": "基礎訓練",
+            "y": 215
+          },
+          {
+            "label": "恩典專精",
+            "y": 350
+          },
+          {
+            "label": "團隊光環",
+            "y": 525
+          },
+          {
+            "label": "招式專精",
+            "y": 730
+          },
+          {
+            "label": "核心基石",
+            "y": 945
+          }
+        ],
         "nodes": [
           {
-            "id": "RED-S1A",
-            "name": "庇佑",
-            "kind": "skill",
+            "id": "RED-T1",
+            "name": "赴援",
+            "kind": "minor",
             "x": 200,
             "y": 80,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "指定一名10米內的隊友和自身，獲得 100 臨時護盾值，持續 6 秒。",
+            "effect": "朝 15 公尺內倒地或生命低於 50% 的隊友移動時，移動速度 +25%。",
             "status": "靈感提案",
-            "skillId": "skill-my04xhc0c929"
+            "icon": "glyph:footprints"
           },
           {
-            "id": "RED-U1",
-            "name": "聖光審判",
-            "kind": "ultimate",
-            "x": 200,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-S1A",
-              "RED-S2A"
-            ],
-            "effect": "立刻回滿 100 點恩典，並在自身周圍展開半徑 6 公尺、持續 8 秒的聖炎光環：每秒對周圍敵人造成 65% 攻擊力傷害並為自己回復 10 點生命，期間自身攻擊力 +25%。\n\n附近倒地的隊友減少 3 段，減到 0 就立刻起身。",
-            "status": "靈感提案",
-            "icon": "glyph:mountain",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-redeemer-left"
-          },
-          {
-            "id": "RED-UM1A",
-            "name": "懲戒擴張",
-            "kind": "abilityMod",
-            "x": 100,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-U1"
-            ],
-            "effect": "聖光審判光環半徑增至 8.5 公尺，每秒傷害提高至 85% 攻擊力。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "RED-UM1B",
-            "name": "餘輝療癒",
-            "kind": "abilityMod",
-            "x": 300,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-U1"
-            ],
-            "effect": "聖光審判光環同時每秒為連攜範圍內所有友軍回復 12 點生命。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "RED-S2A",
-            "name": "緊急治療",
-            "kind": "skill",
-            "x": 400,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "指定一名10米內的隊友，瞬間恢復 60 生命值。\n\n(不可幫自己回)",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my04s7u678lf"
-          },
-          {
-            "id": "RED-S2B",
-            "name": "甘露",
-            "kind": "skill",
-            "x": 600,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "指定一名10米內的隊友，每秒恢復 10 生命值，持續 8 秒。\n\n(不可幫自己回)",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my04tyeggtpt"
-          },
-          {
-            "id": "RED-U2",
-            "name": "治癒聖火",
-            "kind": "ultimate",
-            "x": 500,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-S2A",
-              "RED-S2B"
-            ],
-            "effect": "放置一團聖火，踉蹌一下半徑10內周圍敵軍，半徑10內所有友軍每秒回復 40 生命值並獲得 15%減傷，聖火持續8秒。\n\n附近倒地的隊友減少 3 段，減到 0 就立刻起身。",
-            "status": "靈感提案",
-            "preset": true,
-            "icon": "glyph:wand",
-            "exclusiveGroup": "ultimate",
-            "skillId": "skill-my0dd41l28xf"
-          },
-          {
-            "id": "RED-UM2A",
-            "name": "淨化聖焰",
-            "kind": "abilityMod",
-            "x": 400,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-U2"
-            ],
-            "effect": "治癒聖火每 2 秒自動清除一次範圍內友軍的所有負面異常狀態。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "RED-UM2B",
-            "name": "聖火炙烤",
-            "kind": "abilityMod",
-            "x": 600,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-U2"
-            ],
-            "effect": "治癒聖火每秒對範圍內敵人造成 50% 攻擊力傷害並附加輕踉蹌。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "RED-S3A",
-            "name": "淨化聖言",
-            "kind": "skill",
-            "x": 800,
-            "y": 80,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "清除連攜範圍（10 公尺）內所有友軍的負面異常狀態，震開身旁雜兵並賦予包含自己的連攜範圍所有人 30 點臨時護盾值，持續 6 秒；並且 6 秒內自身救援倒地隊友的引導速度加速 35%。\n\n範圍內所有人的灰色血立刻全部變回生命。",
-            "status": "靈感提案",
-            "skillId": "skill-my072x4onogx"
-          },
-          {
-            "id": "RED-U3",
-            "name": "不滅聖域",
-            "kind": "ultimate",
-            "x": 800,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-S2B",
-              "RED-S3A"
-            ],
-            "effect": "原地展開半徑 8 公尺、持續 6 秒的神聖領域：領域內所有友軍不會因致命傷害倒地（最低鎖在 1 血）。\n\n附近倒地的隊友減少 3 段，減到 0 就立刻起身。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-redeemer-right"
-          },
-          {
-            "id": "RED-UM3A",
-            "name": "奇蹟復原",
-            "kind": "abilityMod",
-            "x": 700,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-U3"
-            ],
-            "effect": "透過不滅聖域自動起身的倒地隊友，起身生命提高至 70% 且免除 1 層重傷。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "RED-UM3B",
-            "name": "聖盾庇護",
-            "kind": "abilityMod",
-            "x": 900,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-U3"
-            ],
-            "effect": "不滅聖域結束時，為場內所有友軍賦予 60 點臨時護盾。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "RED-C1",
-            "name": "恩典溢流",
+            "id": "RED-T2",
+            "name": "先見",
             "kind": "minor",
             "x": 500,
-            "y": 365,
+            "y": 80,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "「神聖干涉」的完美判定由 0.35 秒放寬至 0.4 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:timer"
+          },
+          {
+            "id": "RED-T3",
+            "name": "踏光",
+            "kind": "minor",
+            "x": 800,
+            "y": 80,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "翻滾躲掉敵人的攻擊時，也會觸發「聖光迴響」。間隔 3 秒和最多存 1 次的規則不變。",
+            "status": "靈感提案",
+            "icon": "glyph:wind"
+          },
+          {
+            "id": "RED-B1",
+            "name": "強健體魄",
+            "kind": "minor",
+            "x": 140,
+            "y": 215,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-T1",
+              "RED-T2"
+            ],
+            "needPoints": 1,
+            "effect": "最大生命 +12%。",
+            "status": "靈感提案",
+            "icon": "glyph:heart"
+          },
+          {
+            "id": "RED-B2",
+            "name": "深厚耐力",
+            "kind": "minor",
+            "x": 380,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-U1",
-              "RED-U2",
-              "RED-U3"
+              "RED-T1",
+              "RED-T2"
             ],
-            "effect": "普攻命中獲得恩典由 4 點提高至 6 點，並新增每秒自然回復 1 點。",
+            "needPoints": 1,
+            "effect": "耐力上限 +20。",
+            "status": "靈感提案",
+            "icon": "glyph:battery"
+          },
+          {
+            "id": "RED-B3",
+            "name": "疾息回氣",
+            "kind": "minor",
+            "x": 620,
+            "y": 215,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-T2",
+              "RED-T3"
+            ],
+            "needPoints": 1,
+            "effect": "耐力回復速度 +15%。",
             "status": "靈感提案",
             "icon": "glyph:up"
           },
           {
-            "id": "RED-A1",
-            "name": "聖火鼓舞",
-            "kind": "aura",
+            "id": "RED-B4",
+            "name": "聖術研習",
+            "kind": "minor",
+            "x": 860,
+            "y": 215,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-T2",
+              "RED-T3"
+            ],
+            "needPoints": 1,
+            "effect": "魔法攻擊力 +6%。治療量不變。",
+            "status": "靈感提案",
+            "icon": "glyph:wand"
+          },
+          {
+            "id": "RED-R1",
+            "name": "涓滴成泉",
+            "kind": "minor",
             "x": 200,
-            "y": 500,
+            "y": 350,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-C1"
+              "RED-B1",
+              "RED-B2"
             ],
-            "effect": "連攜範圍（10 公尺）內生命高於 75% 的友軍，攻擊力 +8%。",
+            "needPoints": 3,
+            "effect": "武器或「慈悲垂憐」補回灰色血時，額外獲得 5 點恩典，每 4 秒最多 1 次。",
             "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "aura"
+            "icon": "glyph:droplet"
           },
           {
-            "id": "RED-A2",
-            "name": "生命共鳴",
-            "kind": "aura",
+            "id": "RED-R2",
+            "name": "不熄微光",
+            "kind": "minor",
             "x": 500,
-            "y": 500,
+            "y": 350,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-C1"
+              "RED-B2",
+              "RED-B3"
             ],
-            "effect": "連攜範圍（10 公尺）內友軍受到的所有治療與護盾效果 +12%。",
+            "needPoints": 3,
+            "effect": "恩典不到 1 滴時，每秒回復由 2.5 點提升至 5 點，一樣最多回到 1 滴。",
+            "status": "靈感提案",
+            "icon": "glyph:flame"
+          },
+          {
+            "id": "RED-R3",
+            "name": "三重禱言",
+            "kind": "minor",
+            "x": 800,
+            "y": 350,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-B3",
+              "RED-B4"
+            ],
+            "needPoints": 3,
+            "effect": "普攻第三段打中時，額外獲得 5 點恩典，每 3 秒最多 1 次。第三段變成神聖光矛時也算。",
+            "status": "靈感提案",
+            "icon": "glyph:sparkles"
+          },
+          {
+            "id": "RED-AU1",
+            "name": "餘溫",
+            "kind": "aura",
+            "x": 200,
+            "y": 525,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-R1",
+              "RED-R2",
+              "RED-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊灰色血開始消退的時間延後 1 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:hourglass",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "RED-AU2",
+            "name": "同心守望",
+            "kind": "aura",
+            "x": 500,
+            "y": 525,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-R1",
+              "RED-R2",
+              "RED-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊翻滾的耐力消耗 -10%。",
             "status": "靈感提案",
             "icon": "glyph:users",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "RED-A3",
-            "name": "堅韌生機",
+            "id": "RED-AU3",
+            "name": "晨星",
             "kind": "aura",
             "x": 800,
-            "y": 500,
+            "y": 525,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-C1"
+              "RED-R1",
+              "RED-R2",
+              "RED-R3"
             ],
-            "effect": "連攜範圍（10 公尺）內友軍最大生命 +10%，倒地存活時間延長 15 秒。",
+            "needPoints": 4,
+            "effect": "全隊對精英和首領造成的傷害 +4%。",
             "status": "靈感提案",
-            "icon": "glyph:swords",
+            "icon": "glyph:sun",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "RED-C2",
-            "name": "慈悲迅行",
-            "kind": "minor",
-            "x": 500,
-            "y": 640,
+            "id": "RED-P1A",
+            "name": "深憫",
+            "kind": "skillMod",
+            "x": 107,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「慈悲垂憐」補回的灰色血由最大生命 3% 提升至 4%。",
+            "status": "靈感提案",
+            "icon": "glyph:heartpulse",
+            "exclusiveGroup": "慈悲垂憐"
+          },
+          {
+            "id": "RED-P1B",
+            "name": "普照",
+            "kind": "skillMod",
+            "x": 203,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「慈悲垂憐」多照顧一名隊友，補回他最大生命 2% 的灰色血。附近沒有第二名需要的隊友時，改為自己多補 2%。",
+            "status": "靈感提案",
+            "icon": "glyph:users",
+            "exclusiveGroup": "慈悲垂憐"
+          },
+          {
+            "id": "RED-P2A",
+            "name": "餘音",
+            "kind": "skillMod",
+            "x": 337,
+            "y": 730,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-A1",
-              "RED-A2",
-              "RED-A3"
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
             ],
-            "effect": "救援倒地隊友速度 +20%，治療與護盾技能射程／範圍 +2 公尺。",
+            "needPoints": 5,
+            "effect": "神聖光矛打中時，自己和 10 公尺內耐力最少的一名隊友各恢復 12 點耐力。",
             "status": "靈感提案",
-            "icon": "glyph:orbit"
+            "icon": "glyph:radio",
+            "exclusiveGroup": "聖光迴響"
           },
           {
-            "id": "RED-M1",
-            "name": "懲戒之光",
-            "kind": "minor",
-            "x": 200,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-C2"
-            ],
-            "effect": "基礎攻擊力 +8%。",
-            "status": "靈感提案",
-            "icon": "glyph:anchor"
-          },
-          {
-            "id": "RED-M2",
-            "name": "虔誠體質",
-            "kind": "minor",
-            "x": 350,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-C2"
-            ],
-            "effect": "最大生命值 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:leaf"
-          },
-          {
-            "id": "RED-M3",
-            "name": "迅速禱言",
-            "kind": "minor",
-            "x": 500,
-            "y": 760,
+            "id": "RED-P2B",
+            "name": "貫日",
+            "kind": "skillMod",
+            "x": 433,
+            "y": 730,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-C2"
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
             ],
-            "effect": "職業技能冷卻時間 -10%。",
+            "needPoints": 5,
+            "effect": "神聖光矛的傷害由 180% 提升至 225%。",
             "status": "靈感提案",
-            "icon": "glyph:sparkles"
+            "icon": "glyph:target",
+            "exclusiveGroup": "聖光迴響"
           },
           {
-            "id": "RED-M4",
-            "name": "聖恩增幅",
-            "kind": "minor",
-            "x": 650,
-            "y": 760,
+            "id": "RED-P3A",
+            "name": "垂翼",
+            "kind": "skillMod",
+            "x": 567,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「神聖干涉」的守護時間由 1.5 秒延長至 2 秒，完美判定不變。",
+            "status": "靈感提案",
+            "icon": "glyph:shield",
+            "exclusiveGroup": "神聖干涉"
+          },
+          {
+            "id": "RED-P3B",
+            "name": "還光",
+            "kind": "skillMod",
+            "x": 663,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「神聖干涉」完美擋下攻擊時，立刻補回這次攻擊留下的灰色血的一半。",
+            "status": "靈感提案",
+            "icon": "glyph:shieldcheck",
+            "exclusiveGroup": "神聖干涉"
+          },
+          {
+            "id": "RED-P4A",
+            "name": "短禱",
+            "kind": "skillMod",
+            "x": 797,
+            "y": 730,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-C2"
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
             ],
-            "effect": "治療與護盾效果 +12%。",
+            "needPoints": 5,
+            "effect": "「救贖聖言」的施放時間由 0.8 秒縮短至 0.6 秒。",
             "status": "靈感提案",
-            "icon": "glyph:timer"
+            "icon": "glyph:timer",
+            "exclusiveGroup": "救贖聖言"
           },
           {
-            "id": "RED-M5",
-            "name": "祈願充能",
-            "kind": "minor",
-            "x": 800,
-            "y": 760,
+            "id": "RED-P4B",
+            "name": "烈陽",
+            "kind": "skillMod",
+            "x": 893,
+            "y": 730,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-C2"
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
             ],
-            "effect": "大招充能速度 +10%。",
+            "needPoints": 5,
+            "effect": "「救贖聖言」的傷害範圍由 6 公尺擴大至 8 公尺，傷害由 200% 提升至 230%。治療範圍不變。",
             "status": "靈感提案",
-            "icon": "glyph:target"
+            "icon": "glyph:sun",
+            "exclusiveGroup": "救贖聖言"
           },
           {
-            "id": "RED-E1A",
-            "name": "戰鬥牧師",
-            "kind": "minor",
-            "x": 130,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-M1"
-            ],
-            "effect": "武器普攻傷害 +15%，且命中敵人時補回自己 2 點灰色血。",
-            "status": "靈感提案",
-            "icon": "glyph:shield"
-          },
-          {
-            "id": "RED-E1B",
-            "name": "聖光自保",
-            "kind": "minor",
-            "x": 270,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-M1",
-              "RED-M2"
-            ],
-            "effect": "施放庇佑或大招時，自身額外獲得 3 秒 15% 減傷。",
-            "status": "靈感提案",
-            "icon": "glyph:heart"
-          },
-          {
-            "id": "RED-K1",
-            "name": "審判之光",
+            "id": "RED-KS1",
+            "name": "長明之誓",
             "kind": "keystone",
             "x": 200,
-            "y": 1015,
+            "y": 945,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-E1A",
-              "RED-E1B"
+              "RED-P1A",
+              "RED-P1B",
+              "RED-P2A",
+              "RED-P2B",
+              "RED-P3A",
+              "RED-P3B",
+              "RED-P4A",
+              "RED-P4B"
             ],
-            "effect": "恩典滿 100 時，下一次法杖的蓄力攻擊會消耗 30 點恩典降下一道 180% 攻擊力光柱（Impact 2），並替連攜內血量最低的隊友回 30 血。",
+            "needPoints": 7,
+            "effect": "施放「救贖聖言」時，原本生命就在 90% 以上的人會留下一盞心燈，持續 6 秒。\n\n心燈還在時第一次被敵人打傷，立刻回復 10% 最大生命。每人最多一盞，不能免死，也救不起倒地的人。\n\n滿血的人從「救贖聖言」恢復的耐力由 40 點改為 20 點。",
+            "status": "靈感提案",
+            "icon": "glyph:flame",
+            "exclusiveGroup": "keystone"
+          },
+          {
+            "id": "RED-KS2",
+            "name": "聖翼再臨",
+            "kind": "keystone",
+            "x": 500,
+            "y": 945,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-P1A",
+              "RED-P1B",
+              "RED-P2A",
+              "RED-P2B",
+              "RED-P3A",
+              "RED-P3B",
+              "RED-P4A",
+              "RED-P4B"
+            ],
+            "needPoints": 7,
+            "effect": "「神聖干涉」完美擋下攻擊後，3 秒內可以再花 1 滴恩典，按 Q 展開第二次。\n\n第二次只有完美判定，擋下時一樣大幅減傷、不會踉蹌，但不反擊、不返還恩典，也不能再接第三次。",
+            "status": "靈感提案",
+            "icon": "glyph:shieldcheck",
+            "exclusiveGroup": "keystone"
+          },
+          {
+            "id": "RED-KS3",
+            "name": "天秤審判",
+            "kind": "keystone",
+            "x": 800,
+            "y": 945,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "RED-P1A",
+              "RED-P1B",
+              "RED-P2A",
+              "RED-P2B",
+              "RED-P3A",
+              "RED-P3B",
+              "RED-P4A",
+              "RED-P4B"
+            ],
+            "needPoints": 7,
+            "effect": "神聖光矛或武器技能打中時，在一名敵人身上留下天秤，持續 8 秒，只保留最近的一個。\n\n「救贖聖言」放出時，15 公尺內的天秤會降下光柱，額外造成 160% 魔法攻擊。治療和原本的範圍傷害照常。",
             "status": "靈感提案",
             "icon": "glyph:crown",
-            "exclusiveGroup": "keystone"
-          },
-          {
-            "id": "RED-E2A",
-            "name": "溢出轉盾",
-            "kind": "minor",
-            "x": 430,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-M2",
-              "RED-M3"
-            ],
-            "effect": "治療溢出隊友最大生命時，將溢出量的 50% 轉化為持續 5 秒的臨時護盾。",
-            "status": "靈感提案",
-            "icon": "glyph:footprints"
-          },
-          {
-            "id": "RED-E2B",
-            "name": "高效垂憐",
-            "kind": "minor",
-            "x": 570,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-M3",
-              "RED-M4"
-            ],
-            "effect": "被動「慈悲垂憐」消耗的恩典由 25 點降為 20 點。",
-            "status": "靈感提案",
-            "icon": "glyph:battery"
-          },
-          {
-            "id": "RED-K2",
-            "name": "慈悲之源",
-            "kind": "keystone",
-            "x": 500,
-            "y": 1015,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-E2A",
-              "RED-E2B"
-            ],
-            "effect": "觸發被動「慈悲垂憐」時，額外替連攜範圍內另一名生命最低的隊友同時施加 50% 該次治療或護盾效果。",
-            "status": "靈感提案",
-            "icon": "glyph:gem",
-            "exclusiveGroup": "keystone"
-          },
-          {
-            "id": "RED-E3A",
-            "name": "無畏救援",
-            "kind": "minor",
-            "x": 730,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-M4",
-              "RED-M5"
-            ],
-            "effect": "長按 F 救援倒地隊友期間，獲得 40% 額外減傷與抗打斷（霸體）。",
-            "status": "靈感提案",
-            "icon": "glyph:sword"
-          },
-          {
-            "id": "RED-E3B",
-            "name": "雙向照護",
-            "kind": "minor",
-            "x": 870,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-M5"
-            ],
-            "effect": "對隊友施放單體治療或護盾時，自身同步獲得該數值 35% 的治療／護盾。",
-            "status": "靈感提案",
-            "icon": "glyph:crosshair"
-          },
-          {
-            "id": "RED-K3",
-            "name": "不墜微光",
-            "kind": "keystone",
-            "x": 800,
-            "y": 1015,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-E3A",
-              "RED-E3B"
-            ],
-            "effect": "連攜範圍內隊友生命首次跌破 30% 時，自動為其觸發 50 點緊急護盾並震退周圍雜兵（每名隊友冷卻 30 秒）。",
-            "status": "靈感提案",
-            "icon": "glyph:skull",
             "exclusiveGroup": "keystone"
           }
         ]
