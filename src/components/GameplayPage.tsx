@@ -1,3 +1,4 @@
+import { RunLevels } from './ClassGrowth';
 import { DownedRules } from './DownedRules';
 import { PageHeader } from './ui';
 
@@ -12,6 +13,10 @@ export function GameplayPage() {
           <span className="font-sans text-xs font-normal text-zinc-500">數值待測試</span>
         </h2>
         <DownedRules />
+      </section>
+      <section className="animate-fade-up">
+        <h2 className="mb-3 font-serif text-xl font-bold text-zinc-50">遠征等級</h2>
+        <RunLevels />
       </section>
     </div>
   );

@@ -53,7 +53,7 @@ export function GrowthTable({ growth }: { growth: ClassGrowth | undefined }) {
 /** 遠征等級怎麼升、敵人何時變強：八個職業共用 */
 export function RunLevels() {
   return (
-    <div className="mt-3 grid gap-3 lg:grid-cols-2">
+    <div className="grid gap-3 lg:grid-cols-2">
       <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5">
         <div className="text-[0.6875rem] text-zinc-500">升級所需經驗（全隊共享，每場重新開始）</div>
         <ol className="mt-2.5 grid grid-cols-6 gap-x-1 gap-y-2 text-center tabular-nums sm:grid-cols-11">
