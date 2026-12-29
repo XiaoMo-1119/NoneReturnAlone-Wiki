@@ -39,6 +39,7 @@ import { LanePicker, LaneTag, TagList, TagPicker } from './SkillTags';
 import { DamageField } from './PercentInput';
 import { ClassRadar, RatingFields } from './ClassRadar';
 import { GrowthFields, GrowthTable, RunLevels } from './ClassGrowth';
+import { DownedRules } from './DownedRules';
 import { DamageTypePicker, DamageTypeTag } from './DamageType';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
@@ -357,6 +358,15 @@ export function ClassesPage({
           </h2>
           <GrowthTable growth={rec.growth} />
           <RunLevels />
+        </div>
+
+        {/* 倒地與復活 */}
+        <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          <h2 className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-[0.6875rem] font-semibold tracking-[0.3em] text-zinc-400 uppercase">
+            倒地與復活
+            <span className="font-sans text-xs font-normal tracking-normal text-zinc-500 normal-case">八個職業共用，數值待測試</span>
+          </h2>
+          <DownedRules cls={rec.id} />
         </div>
 
         {/* 基礎數值 */}

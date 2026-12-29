@@ -9,6 +9,8 @@ import {
   RUN_MAPS,
   ENEMY_RANGE_META,
   formatBoost,
+  DOWNED_LAYERS,
+  DOWNED_RULES,
   IMPACT_META,
   LANE_LABELS,
   ENEMY_TIER_META,
@@ -276,6 +278,14 @@ function runLevelLines(): string[] {
   ];
 }
 
+/** 倒地、叫醒與營火復活（全職業共用） */
+function downedLines(): string[] {
+  return [
+    `- **倒地次數**：${DOWNED_LAYERS.map((l) => `${l.name}一人叫醒要 ${l.seconds} 秒`).join('、')}（待測試）`,
+    ...DOWNED_RULES.map((r) => `- **${r.title}**：${r.text}`),
+  ];
+}
+
 /** 四個成長屬性：評級與 1／2／7／12 級的數值 */
 function growthLines(cls: ClassRecord): string[] {
   return GROWTH_ATTRS.flatMap((a) => {
@@ -478,7 +488,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   }
   const skillClasses = (db.classes || []).filter((c) => c.ratings || c.skills?.length || c.ultimates?.length);
   if (skillClasses.length > 0) {
-    fullLines.push('# 職業：能力評級、職業技能與終極技能', '', ...runLevelLines(), '');
+    fullLines.push('# 職業：能力評級、職業技能與終極技能', '', ...runLevelLines(), ...downedLines(), '');
     for (const c of skillClasses) {
       const m = CLASS_META[c.id];
       fullLines.push(`## ${m ? `${m.zh} (${m.en})` : c.id}`, '', ...classSkillLines(c), '');

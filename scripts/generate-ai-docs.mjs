@@ -135,6 +135,27 @@ const RUN_MAPS = [
   { name: '第二張地圖', from: 7, to: 10, health: 1.6, damage: 1.5 },
   { name: '第三張地圖', from: 10, to: 12, health: 2, damage: 1.9 },
 ];
+/** 倒地、叫醒與營火復活（與 src/types/schema.ts、src/lib/aiExport.ts 相同） */
+const DOWNED_LAYERS = [
+  { layer: 1, name: '第一次倒地', seconds: 2 },
+  { layer: 2, name: '第二次倒地', seconds: 4 },
+  { layer: 3, name: '第三次之後', seconds: 6 },
+];
+const DOWNED_RULES = [
+  { title: '叫醒隊友', text: '靠近倒地的隊友按住 F，把他搧醒。兩個人一起搧會更快。放手 3 秒後，進度才慢慢退回去。' },
+  { title: '探索時倒地', text: '倒地後有 15 秒，可以爬行，有人在搧就暫停倒數。時間到會在最近的已點燃營火復活，生命 50%，倒地次數保留。' },
+  { title: '首領戰倒地', text: '沒有時間限制，打贏後全員起身，全隊倒地才算輸。單人遊玩時，每場首領戰可以自己站起來一次。' },
+  { title: '營火', text: '回血營地、攻下的據點和首領門前都有營火。每次點燃營火，全隊的倒地次數都會歸零。' },
+  { title: '全隊倒地', text: '探索時全隊倒地不算失敗，大家會一起回到營火。' },
+  { title: '大招救援', text: '守護者和征服者的大招讓倒地的隊友減少 2 段，救贖使的大招減少 3 段。' },
+];
+function downedLines() {
+  return [
+    `- **倒地次數**：${DOWNED_LAYERS.map((l) => `${l.name}一人叫醒要 ${l.seconds} 秒`).join('、')}（待測試）`,
+    ...DOWNED_RULES.map((r) => `- **${r.title}**：${r.text}`),
+  ];
+}
+
 /** 遠征等級的經驗需求與三張地圖的敵人強度（與 src/lib/aiExport.ts 相同） */
 function runLevelLines() {
   return [
@@ -529,7 +550,7 @@ export function generateAllAiFiles(db) {
   }
   const skillClasses = (db.classes || []).filter((c) => c.ratings || c.skills?.length || c.ultimates?.length);
   if (skillClasses.length > 0) {
-    fullLines.push('# 職業：能力評級、職業技能與終極技能', '', ...runLevelLines(), '');
+    fullLines.push('# 職業：能力評級、職業技能與終極技能', '', ...runLevelLines(), ...downedLines(), '');
     for (const c of skillClasses) fullLines.push(`## ${CLASS_META[c.id] || c.id}`, '', ...classSkillLines(c), '');
     fullLines.push('---', '');
   }
