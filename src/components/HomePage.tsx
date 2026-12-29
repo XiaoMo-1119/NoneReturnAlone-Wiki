@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Bot, Flag, ScrollText, Shield, Sparkles, Swords, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, Bot, Flag, ScrollText, Shield, Sparkles, Swords, Users } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
@@ -325,6 +325,25 @@ export function HomePage({
             );
           })}
         </div>
+      </section>
+
+      {/* ───────── GAMEPLAY ───────── */}
+      <section>
+        <SectionTitle eyebrow="Gameplay" title="遊戲玩法" />
+        <button
+          type="button"
+          onClick={() => onNavigate('#/gameplay')}
+          className="panel group flex w-full items-center gap-3.5 rounded-xl p-4 text-left transition-colors hover:border-cyan-400/40"
+        >
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-300 ring-1 ring-cyan-400/20 transition-colors group-hover:bg-cyan-400/15">
+            <BookOpen className="size-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold text-zinc-100">倒地與復活</span>
+            <span className="mt-0.5 block text-xs text-zinc-400">怎麼叫醒隊友、在哪裡復活、什麼時候算輸</span>
+          </span>
+          <ArrowRight className="size-4 shrink-0 text-sky-300 transition-transform group-hover:translate-x-0.5" />
+        </button>
       </section>
 
       {/* ───────── FACTIONS ───────── */}

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  BookOpen,
   Bot,
   CheckCircle2,
   Compass,
@@ -43,6 +44,7 @@ import { BrandMark } from './components/ui';
 import { ConflictModal } from './components/ConflictModal';
 import { buildBonds } from './components/Bonds';
 import { ClassesPage } from './components/ClassesPage';
+import { GameplayPage } from './components/GameplayPage';
 import { EnemiesPage } from './components/EnemiesPage';
 import { FatedWeaponsPage } from './components/FatedWeaponsPage';
 import { WeaponsPage } from './components/WeaponsPage';
@@ -61,6 +63,7 @@ type RouteState =
   | { view: 'weapons' }
   | { view: 'fated' }
   | { view: 'enemies' }
+  | { view: 'gameplay' }
   | { view: 'starmap' }
   | { view: 'ai' };
 
@@ -78,6 +81,7 @@ function parseHash(): RouteState {
   if (parts[0] === 'weapons') return { view: 'weapons' };
   if (parts[0] === 'fated-weapons') return { view: 'fated' };
   if (parts[0] === 'enemies') return { view: 'enemies' };
+  if (parts[0] === 'gameplay') return { view: 'gameplay' };
   if (parts[0] === 'starmap') return { view: 'starmap' };
   if (parts[0] === 'classes') return parts[1] ? { view: 'classes', cls: decodeURIComponent(parts[1]) } : { view: 'classes' };
   if (parts[0] === 'ai') return { view: 'ai' };
@@ -513,6 +517,12 @@ export default function App() {
                 onClick={() => navigate('#/')}
               />
               <NavTab
+                active={pageRoute.view === 'gameplay'}
+                icon={<BookOpen className="size-5" />}
+                label="玩法"
+                onClick={() => navigate('#/gameplay')}
+              />
+              <NavTab
                 active={pageRoute.view === 'classes'}
                 icon={<Shield className="size-5" />}
                 label="職業"
@@ -739,6 +749,8 @@ export default function App() {
             onUpdateCharacter={updateCharacter}
             onQueueUpload={queueUpload}
           />
+        ) : pageRoute.view === 'gameplay' ? (
+          <GameplayPage />
         ) : pageRoute.view === 'enemies' ? (
           <EnemiesPage
             enemies={db.enemies || []}
@@ -890,10 +902,11 @@ export default function App() {
         aria-label="行動版導覽"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <div className={cn('grid', canEdit ? 'grid-cols-9' : 'grid-cols-8')}>
+        <div className={cn('grid', canEdit ? 'grid-cols-10' : 'grid-cols-9')}>
           {(
             [
               { key: 'home', hash: '#/', label: '首頁', icon: Home, active: pageRoute.view === 'home' },
+              { key: 'gameplay', hash: '#/gameplay', label: '玩法', icon: BookOpen, active: pageRoute.view === 'gameplay' },
               { key: 'classes', hash: '#/classes', label: '職業', icon: Shield, active: pageRoute.view === 'classes' },
               { key: 'weapons', hash: '#/weapons', label: '武器', icon: Swords, active: pageRoute.view === 'weapons' },
               { key: 'starmap', hash: '#/starmap', label: '星盤', icon: Compass, active: pageRoute.view === 'starmap' },
@@ -1018,11 +1031,11 @@ function NavTab({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative inline-flex h-16 items-center gap-1.5 px-1.5 whitespace-nowrap text-base font-medium transition-colors lg:px-2',
+        'relative inline-flex h-16 items-center gap-1.5 px-1 whitespace-nowrap text-sm font-medium transition-colors lg:px-1.5 lg:text-base xl:px-2',
         active ? 'text-sky-100' : 'text-zinc-400 hover:text-zinc-100'
       )}
     >
-      <span className="hidden lg:inline-flex">{icon}</span>
+      <span className="hidden xl:inline-flex">{icon}</span>
       <span>{label}</span>
       <span
         aria-hidden="true"

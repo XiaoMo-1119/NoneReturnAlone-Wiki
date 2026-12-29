@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Bot, Compass, CornerDownLeft, Flag, Gem, Home, Search, Shield, Skull, Swords, Users } from 'lucide-react';
+import { BookOpen, Bot, Compass, CornerDownLeft, Flag, Gem, Home, Search, Shield, Skull, Swords, Users } from 'lucide-react';
 import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import { CLASS_META, type DesignDatabase } from '../types/schema';
@@ -51,6 +51,7 @@ export function CommandPalette({
     const factionMap = new Map(db.factions.map((f) => [f.id, f]));
     const pages: Item[] = [
       { key: 'p-home', group: '頁面', title: '首頁', subtitle: '手冊總覽', hash: '#/', icon: <Home className="size-4" />, haystack: '首頁 home' },
+      { key: 'p-gameplay', group: '頁面', title: '遊戲玩法', subtitle: '倒地與復活', hash: '#/gameplay', icon: <BookOpen className="size-4" />, haystack: '遊戲玩法 規則 倒地 復活 叫醒 營火 gameplay' },
       { key: 'p-classes', group: '頁面', title: '職業', subtitle: '8 個職業與天賦樹', hash: '#/classes', icon: <Shield className="size-4" />, haystack: '職業 天賦樹 classes' },
       { key: 'p-weapons', group: '頁面', title: '武器', subtitle: `${db.weapons?.length ?? 0} 把武器`, hash: '#/weapons', icon: <Swords className="size-4" />, haystack: '武器 變體 weapons' },
       { key: 'p-starmap', group: '頁面', title: '星盤', subtitle: '全職業通用的勢力星盤', hash: '#/starmap', icon: <Compass className="size-4" />, haystack: '星盤 勢力 starmap' },

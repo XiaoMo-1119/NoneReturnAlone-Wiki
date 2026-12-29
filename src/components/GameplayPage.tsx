@@ -1,0 +1,18 @@
+import { DownedRules } from './DownedRules';
+import { PageHeader } from './ui';
+
+/** 遊戲玩法：不屬於任何一個職業、全隊共用的規則都放這裡 */
+export function GameplayPage() {
+  return (
+    <div className="space-y-8">
+      <PageHeader eyebrow="Gameplay" title="遊戲玩法" description="不管選哪個職業都一樣的規則。" />
+      <section className="animate-fade-up">
+        <h2 className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-xl font-bold text-zinc-50">
+          倒地與復活
+          <span className="font-sans text-xs font-normal text-zinc-500">數值待測試</span>
+        </h2>
+        <DownedRules />
+      </section>
+    </div>
+  );
+}
