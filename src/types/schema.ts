@@ -746,6 +746,21 @@ export const RUN_MAPS = [
   { name: '第二張地圖', from: 7, to: 10, health: 1.6, damage: 1.5 },
   { name: '第三張地圖', from: 10, to: 12, health: 2, damage: 1.9 },
 ] as const;
+/** 倒地與復活：八個職業共用，數值待測試 */
+export const DOWNED_LAYERS = [
+  { layer: 1, name: '第一次倒地', seconds: 2 },
+  { layer: 2, name: '第二次倒地', seconds: 4 },
+  { layer: 3, name: '第三次之後', seconds: 6 },
+] as const;
+export const DOWNED_RULES = [
+  { title: '叫醒隊友', text: '靠近倒地的隊友按住 F，把他搧醒。兩個人一起搧會更快。放手 3 秒後，進度才慢慢退回去。' },
+  { title: '探索時倒地', text: '倒地後有 15 秒，可以爬行，有人在搧就暫停倒數。時間到會在最近的已點燃營火復活，生命 50%，倒地次數保留。' },
+  { title: '首領戰倒地', text: '沒有時間限制，打贏後全員起身，全隊倒地才算輸。單人遊玩時，每場首領戰可以自己站起來一次。' },
+  { title: '營火', text: '回血營地、攻下的據點和首領門前都有營火。每次點燃營火，全隊的倒地次數都會歸零。' },
+  { title: '全隊倒地', text: '探索時全隊倒地不算失敗，大家會一起回到營火。' },
+  { title: '大招救援', text: '守護者和征服者的大招讓倒地的隊友減少 2 段，救贖使的大招減少 3 段。' },
+] as const;
+
 export type GrowthRow = { grade?: Grade } & Partial<Record<(typeof GROWTH_LEVELS)[number]['key'], string>>;
 export type ClassGrowth = Partial<Record<GrowthKey, GrowthRow>>;
 
