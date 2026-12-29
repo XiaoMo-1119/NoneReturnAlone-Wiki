@@ -442,6 +442,10 @@ export function ClassesPage({
 
         {/* 職業專屬天賦樹（三路交叉樹） */}
         <div className="relative border-t border-white/5 px-6 py-6 sm:px-10">
+          {/* 招式已經固定，但天賦樹還放著舊技能：等這個職業的天賦重做完就會自動消失 */}
+          {rec.fixedKit && talentTree?.nodes.some((n) => n.kind === 'skill') && (
+            <p className="mb-3 text-sm text-zinc-400">這棵天賦樹還是舊版，正在配合新招式重做。</p>
+          )}
           <TalentGraphCanvas
             key={current}
             tree={talentTree}
