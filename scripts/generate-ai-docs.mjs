@@ -550,8 +550,8 @@ export function generateAllAiFiles(db) {
   }
   const skillClasses = (db.classes || []).filter((c) => c.ratings || c.skills?.length || c.ultimates?.length);
   if (skillClasses.length > 0) {
-    fullLines.push('# 遊戲玩法：倒地與復活（全職業共用）', '', ...downedLines(), '', '---', '');
-    fullLines.push('# 職業：能力評級、職業技能與終極技能', '', ...runLevelLines(), '');
+    fullLines.push('# 遊戲玩法（全職業共用）', '', '## 倒地與復活', '', ...downedLines(), '', '## 遠征等級', '', ...runLevelLines(), '', '---', '');
+    fullLines.push('# 職業：能力評級、職業技能與終極技能', '');
     for (const c of skillClasses) fullLines.push(`## ${CLASS_META[c.id] || c.id}`, '', ...classSkillLines(c), '');
     fullLines.push('---', '');
   }
