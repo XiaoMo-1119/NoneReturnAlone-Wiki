@@ -653,8 +653,10 @@ export interface WeaponDef {
   primaryTap: string;
   /** 主攻擊 LMB：按住蓄力；只有 hasCharge 的武器能用 */
   primaryHold: string;
-  /** 可以按住蓄力（弓、步槍、法杖） */
+  /** 可以按住蓄力 */
   hasCharge?: boolean;
+  /** 遠程武器（弓、步槍、法杖、聖典）：跳起來是射擊，不是跳劈 */
+  ranged?: boolean;
   /** 空中 LMB：跳劈或空中射擊 */
   jumpAttack?: string;
   /** 特殊動作 RMB：格擋、招架、瞄準、引導等 */

@@ -343,7 +343,7 @@ export function renderWeaponsMarkdown(weapons: WeaponDef[], factions: FactionRec
     if (w.trait) lines.push(`- **武器特性**：${w.trait}`);
     lines.push(`- **主攻擊・連段（LMB）**：${val(w.primaryTap)}${inputNote(w.damage?.primaryTap, w.impact?.primaryTap, '', w.staminaCost?.primaryTap)}`);
     if (w.hasCharge) lines.push(`- **主攻擊・蓄力（LMB 長按）**：${val(w.primaryHold)}${inputNote(w.damage?.primaryHold, w.impact?.primaryHold, '', w.staminaCost?.primaryHold)}`);
-    lines.push(`- **${w.hasCharge ? '空中射擊' : '跳劈'}（空中 LMB）**：${val(w.jumpAttack)}${inputNote(w.damage?.jumpAttack, w.impact?.jumpAttack, '', w.staminaCost?.jumpAttack)}`);
+    lines.push(`- **${w.ranged ? '空中射擊' : '跳劈'}（空中 LMB）**：${val(w.jumpAttack)}${inputNote(w.damage?.jumpAttack, w.impact?.jumpAttack, '', w.staminaCost?.jumpAttack)}`);
     lines.push(`- **特殊動作（RMB）**：${val(w.secondaryAction)}${inputNote(w.damage?.secondaryAction, w.impact?.secondaryAction, '', w.staminaCost?.secondaryAction)}`);
     lines.push(`- **武器技能（Mouse 4 / C）**：${skillText(w.weaponSkillName, val(w.weaponSkill))}${inputNote(w.damage?.weaponSkill, w.impact?.weaponSkill, w.weaponSkillCooldown)}`);
     for (const v of w.variants || []) {

@@ -47,16 +47,16 @@ export const WEAPON_INPUTS: {
   hint: string;
 }[] = [
   { key: 'primaryTap', label: '主攻擊・連段', keys: ['LMB'], hint: '輕點（Tap）的連段' },
-  { key: 'primaryHold', label: '主攻擊・蓄力', keys: ['LMB 長按'], hint: '按住（Hold）的蓄力攻擊，只有弓、步槍、法杖有' },
+  { key: 'primaryHold', label: '主攻擊・蓄力', keys: ['LMB 長按'], hint: '按住（Hold）的蓄力攻擊，傷害和失衡都填蓄滿時的數字' },
   { key: 'jumpAttack', label: '跳劈', keys: ['空中 LMB'], hint: '跳起來再按左鍵，舉高往下劈' },
   { key: 'secondaryAction', label: '特殊動作', keys: ['RMB'], hint: '依武器為格擋、招架、瞄準、引導等' },
   { key: 'weaponSkill', label: '武器技能', keys: ['Mouse 4', 'C'], hint: '綁定此武器的勢力武學核心技，不可附帶跨職能效果' },
 ];
 
-/** 不能蓄力的武器不列蓄力；能蓄力的都是遠程武器，跳起來是射擊而不是劈砍 */
+/** 不能蓄力的武器不列蓄力；遠程武器跳起來是射擊而不是劈砍 */
 function weaponInputs(w: WeaponDef) {
-  if (!w.hasCharge) return WEAPON_INPUTS.filter((row) => row.key !== 'primaryHold');
-  return WEAPON_INPUTS.map((row) => (row.key === 'jumpAttack' ? { ...row, label: '空中射擊', hint: '跳起來再按左鍵' } : row));
+  const rows = w.hasCharge ? WEAPON_INPUTS : WEAPON_INPUTS.filter((row) => row.key !== 'primaryHold');
+  return w.ranged ? rows.map((row) => (row.key === 'jumpAttack' ? { ...row, label: '空中射擊', hint: '跳起來再按左鍵' } : row)) : rows;
 }
 
 export function WeaponsPage({
@@ -783,7 +783,11 @@ function WeaponEditor({
         <DamageTypePicker value={draft.damageType} onChange={(damageType) => onChange({ ...draft, damageType })} />
         <label className="flex items-center gap-2 text-sm text-zinc-300">
           <input type="checkbox" checked={Boolean(draft.hasCharge)} onChange={(e) => onChange({ ...draft, hasCharge: e.target.checked || undefined })} />
-          可以按住蓄力（弓、步槍、法杖）
+          可以按住蓄力
+        </label>
+        <label className="flex items-center gap-2 text-sm text-zinc-300">
+          <input type="checkbox" checked={Boolean(draft.ranged)} onChange={(e) => onChange({ ...draft, ranged: e.target.checked || undefined })} />
+          遠程武器（跳起來是射擊，不是跳劈）
         </label>
 
         <Field label="武器特性" hint="不用按鍵、一直生效的效果">
