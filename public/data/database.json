@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-30T08:45:06.485Z",
+    "updatedAt": "2026-12-30T09:00:46.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -7324,7 +7324,7 @@
           "grade": "C",
           "lv1": "66",
           "lv2": "108",
-          "lv6": "186",
+          "lv6": "187",
           "lv10": "265"
         },
         "endurance": {
@@ -7335,18 +7335,18 @@
           "lv10": "170"
         },
         "martial": {
-          "grade": "S",
-          "lv1": "13",
-          "lv2": "21",
-          "lv6": "46",
-          "lv10": "72"
+          "grade": "A",
+          "lv1": "14",
+          "lv2": "22",
+          "lv6": "43",
+          "lv10": "64"
         },
         "spirit": {
           "grade": "E",
-          "lv1": "13",
-          "lv2": "14",
-          "lv6": "14",
-          "lv10": "14"
+          "lv1": "14",
+          "lv2": "15",
+          "lv6": "16",
+          "lv10": "16"
         }
       }
     },
@@ -9455,32 +9455,32 @@
       },
       "growth": {
         "vitality": {
-          "grade": "D",
+          "grade": "C",
           "lv1": "62",
-          "lv2": "100",
-          "lv6": "168",
-          "lv10": "235"
+          "lv2": "102",
+          "lv6": "176",
+          "lv10": "250"
         },
         "endurance": {
-          "grade": "D",
-          "lv1": "54",
-          "lv2": "66",
-          "lv6": "90",
-          "lv10": "115"
+          "grade": "C",
+          "lv1": "55",
+          "lv2": "68",
+          "lv6": "97",
+          "lv10": "125"
         },
         "martial": {
-          "grade": "E",
-          "lv1": "14",
-          "lv2": "15",
-          "lv6": "16",
-          "lv10": "16"
+          "grade": "D",
+          "lv1": "15",
+          "lv2": "18",
+          "lv6": "21",
+          "lv10": "24"
         },
         "spirit": {
-          "grade": "S",
-          "lv1": "14",
-          "lv2": "23",
-          "lv6": "52",
-          "lv10": "80"
+          "grade": "A",
+          "lv1": "15",
+          "lv2": "24",
+          "lv6": "47",
+          "lv10": "70"
         }
       },
       "counter": {
@@ -10632,7 +10632,7 @@
       "weaponSkill": "低身竄出 2.5 公尺，雙刃在脖子高度交叉一剪，再滑到敵人側面。\n\n從背後命中時傷害提高 40%，並恢復 25 點耐力。不會和「背獵」疊加。\n\n消耗 15% 耐力。",
       "notes": "",
       "images": [],
-      "attackPower": "18",
+      "attackPower": "20",
       "dodgeCharges": "5",
       "damage": {
         "primaryTap": "100",
@@ -11067,7 +11067,7 @@
       "weaponSkill": "往周圍震出一道聖光，對 4.5 公尺內的敵人造成 90% 傷害並推開。\n\n範圍內的隊友和自己，灰色血 4 秒內不會消失。消耗 15% 耐力。",
       "notes": "",
       "images": [],
-      "attackPower": "20",
+      "attackPower": "22",
       "dodgeCharges": "3",
       "damage": {
         "primaryTap": "100",
@@ -12075,7 +12075,7 @@
       "weaponSkill": "低身竄出 3.5 公尺，抹過敵人的脖子，停在牠背後。首領則停在正面。\n\n敵人本來就在流血時，刀刃收回護腕的那一刻引爆傷口，額外造成 40% 攻擊力的傷害。\n\n消耗 15% 耐力。",
       "notes": "單手護腕長臂刃。獵手雙匕是貼身連砍，這把是抓準時機的一刀。",
       "images": [],
-      "attackPower": "22",
+      "attackPower": "24.4",
       "dodgeCharges": "4",
       "weaponSkillName": "割喉錯身",
       "weaponSkillCooldown": "11.2",
@@ -12557,7 +12557,7 @@
       "weaponMechanism": "",
       "notes": "",
       "images": [],
-      "attackPower": "26",
+      "attackPower": "28.6",
       "damageType": "magic",
       "rollCost": "16",
       "summary": "右手錘、左手提燈的近戰武器。把燈放在對的地方，再用重砸讓聖火在那裡跳起來，一次照顧身邊的一群人。",
@@ -12655,7 +12655,7 @@
       "weaponMechanism": "",
       "notes": "",
       "images": [],
-      "attackPower": "25",
+      "attackPower": "27.5",
       "damageType": "magic",
       "rollCost": "16",
       "summary": "浮在手邊的大書。在敵人身上刻下印記，隊友一起打就會越疊越深，最後由你決定什麼時候裁決。",
