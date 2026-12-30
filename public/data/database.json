@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-29T20:48:59.000Z",
+    "updatedAt": "2026-12-30T06:25:23.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -5837,7 +5837,7 @@
     },
     {
       "id": "Duelist",
-      "summary": "講究精準操作與攻防節奏的正面近戰輸出。透過俐落閃避、招架反擊與高頻連段緊咬精英與首領，在刀尖上持續打出壓倒性的單體壓制力。",
+      "summary": "一次只看著一個對手的劍士。彈開牠的每一刀，在牠身上留下劍痕，再由你決定，哪一刀是最後一刀。\n\n「前兩劍我接，最後一劍，換我。」",
       "stats": {
         "hp": "150",
         "stamina": "150",
@@ -5846,17 +5846,62 @@
         "uniqueResource": "心流",
         "resourceIcon": "",
         "resourceMax": "5",
-        "resourceRule": "成功完美閃避、完美格擋或招架時獲得 1 層心流，連續命中同一敵人 5 次獲得 1 層心流，持續傷害與額外傷害不計入。\n\n受到傷害時失去 1 層，每 1 秒最多失去 1 層。",
+        "resourceRule": "完美閃避或彈反成功時 +1 層。連續打中同一個敵人 5 下 +1 層，換目標會重新計算，持續傷害不算。\n\n受到傷害 -1 層，每秒最多一次。",
         "critChance": "7.5",
         "damageReduction": "0",
-        "notes": "開局為滿層數，技能從第一次施放開始計算 CD，派生不重置 CD。"
+        "notes": "開局為滿層"
       },
       "passive": {
         "name": "無我之境",
         "icon": "",
-        "description": "每 1 層心流提升 3% 傷害與 5% 耐力回復速度。\n\n職業技能施放後，3秒內可再按下同一技能，消耗1層心流打出技能派生。"
+        "description": "每 1 層心流，傷害 +3%，耐力回復速度 +5%。"
       },
       "skills": [
+        {
+          "id": "skill-duelist-flashthrust",
+          "name": "瞬影突刺",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "8",
+          "impact": 2,
+          "lane": "left",
+          "damage": "140",
+          "damageType": "physical",
+          "tags": [
+            "範圍",
+            "位移"
+          ],
+          "description": "按 Q 往前突刺最多 8 公尺，沿路的敵人都會受傷。起點會留下一道劍光。\n\n鎖定敵人時，停在牠背後；穿不過去的大型敵人，停在牠身前。",
+          "followUp": {
+            "name": "燕返",
+            "icon": "",
+            "cost": "1",
+            "impact": 2,
+            "damage": "160",
+            "description": "3 秒內再按 Q，直線刺回起點，沿路的敵人都會受傷。\n\n等待時彈反或完美閃避成功，傷害提高到 208%。"
+          }
+        },
+        {
+          "id": "skill-duelist-askblade",
+          "name": "問劍",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "14",
+          "lane": "mid",
+          "damage": "100",
+          "damageType": "physical",
+          "tags": [
+            "位移"
+          ],
+          "description": "按 E 踏步斬向 4 公尺內的一個敵人。打中後留下記號 5 秒，打空也會進冷卻。\n\n記號期間可以疊「劍痕」，最多 3 道，每疊一道多 1 秒，最長 8 秒：\n・彈開牠的攻擊\n・完美閃過牠的攻擊\n・決鬥劍打中牠 3 下，或太刀打中牠 2 下",
+          "followUp": {
+            "name": "奉還／無念",
+            "icon": "",
+            "cost": "1",
+            "damage": "140",
+            "description": "再按 E 收劍 0.18 秒，衝到牠面前斬下。沒有劍痕是 140%，每道多 80%，3 道時 380%，失衡再加 20。沒有無敵，會被打斷。\n\n「無念」：收劍時剛好被牠從正面打到，就會彈開那一刀，多得 1 道劍痕和 1 層心流，並造成 1.3 倍傷害，最高 494%。\n\n只彈開那一刀，下一刀還是會打到你。紅光、遠程和抓取看不穿。"
+          }
+        },
         {
           "id": "skill-mxyte0i1prsg",
           "name": "強襲突刺",
@@ -5879,7 +5924,8 @@
           "impact": 2,
           "lane": "left",
           "damage": "140",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-mxytg0cgka8w",
@@ -5902,7 +5948,8 @@
           "impact": 1,
           "lane": "mid",
           "damage": "130",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-my06c9upn9nx",
@@ -5925,7 +5972,8 @@
           ],
           "lane": "mid",
           "damage": "220",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-my0d11qvrbat",
@@ -5945,7 +5993,8 @@
             "description": "回復滿耐力，並獲得 10% 生命偷取持續 5 秒。"
           },
           "impact": 0,
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         }
       ],
       "ratings": {
@@ -5956,6 +6005,21 @@
         "support": "F"
       },
       "ultimates": [
+        {
+          "id": "ult-duelist-oneblade",
+          "name": "一劍萬象",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "800",
+          "lane": "mid",
+          "damageType": "physical",
+          "tags": [
+            "位移",
+            "範圍"
+          ],
+          "description": "「萬般變化，一劍足矣！」\n\n鎖定 12 公尺內的一個敵人，施放約 5.6 秒，全程無敵。手上的武器化成一把細長的光劍。\n\n八道殘影輪流衝過牠，每道 40%，越衝越快。安靜片刻後，五道殘影和本體同時斬下，再造成 480%。\n\n衝過的路徑上，其他敵人每次受到一半傷害。首領失衡 30。\n\n落點 7 公尺內倒地的隊友減少 1 段，減到 0 就立刻起身。結束後心流全滿。沒有目標時不會施放，也不扣充能。"
+        },
         {
           "id": "ult-duelist-left",
           "name": "無雙心流",
@@ -5968,7 +6032,8 @@
           ],
           "lane": "left",
           "description": "瞬間補滿 5 層心流，接下來 8 秒內攻擊速度 +30%、耐力回復速度加倍，且期間施放職業小技能的心流派生完全不消耗心流。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "ult-duelist-mid",
@@ -5984,7 +6049,8 @@
           ],
           "lane": "mid",
           "description": "化身殘影，自動鎖定前方 12 公尺內對隨機敵人直線極速瞬斬（期間無敵），對路徑上所有敵人造成傷害10次，每次隨機鎖定目標",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "ult-duelist-right",
@@ -5999,7 +6065,8 @@
           ],
           "lane": "right",
           "description": "以自身為中心展開半徑 6 公尺、持續 6 秒的劍氣領域：領域內自動斬毀所有飛入的敵方遠程投射物，敵人每次出招都會受到反制劍氣傷害並減速 30%。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         }
       ],
       "talentTree": {
@@ -6570,7 +6637,14 @@
           "lv6": "23",
           "lv10": "26"
         }
-      }
+      },
+      "counter": {
+        "label": "特殊機制",
+        "name": "劍式派生",
+        "icon": "",
+        "description": "Q 和 E 第一下不用心流。限時內再按一次同一個鍵，消耗 1 層心流，使出第二式。\n\n兩招分開計時，等待時可以普攻、彈反和翻滾。冷卻從第一下開始算。\n\n沒有心流時按了不會浪費機會，補到心流就能再按。"
+      },
+      "fixedKit": true
     },
     {
       "id": "Predator",
@@ -11896,20 +11970,14 @@
           "id": "MO",
           "name": "星月居合太刀",
           "status": "靈感提案",
-          "summary": "斬出去，再沿著殘影斬回來。",
+          "summary": "不用衝過去，讓刀光自己飛過去。",
           "secondaryAction": "",
           "weaponMechanism": "",
-          "weaponSkill": "往前斬 5 公尺，人跟著過去，原地留下一道殘影 3 秒。\n\n3 秒內再按一次，沿原路斬回殘影。兩趟各造成 110% 傷害、失衡 8，每趟開頭無敵 0.15 秒。\n\n消耗 15% 耐力。",
+          "weaponSkill": "",
           "images": [],
-          "weaponSkillName": "往返",
-          "weaponSkillCooldown": "11.2",
-          "damage": {
-            "weaponSkill": "110"
-          },
-          "impact": {
-            "weaponSkill": 2
-          },
-          "trait": "代價：不按第二次，傷害就比基本版低。殘影的位置也可能已經被敵人圍住。"
+          "weaponSkillName": "",
+          "weaponSkillCooldown": "",
+          "trait": "飛月：居合不再突進，改成站在原地放出一道月牙刀光，往前飛 10 公尺，穿過小兵和精英，碰到首領或牆就停下。造成 240% 傷害、失衡 24。\n\n代價：傷害比原本的居合低，也沒有突進時的無敵。"
         },
         {
           "id": "OE",
