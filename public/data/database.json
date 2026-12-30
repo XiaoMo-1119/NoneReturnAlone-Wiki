@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-30T16:30:40.000Z",
+    "updatedAt": "2026-12-30T17:35:41.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -7578,533 +7578,496 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 12,
+        "budget": 10,
+        "startPoints": 1,
+        "tiers": [
+          {
+            "label": "戰鬥技巧",
+            "y": 80
+          },
+          {
+            "label": "基礎訓練",
+            "y": 215
+          },
+          {
+            "label": "專注專精",
+            "y": 350
+          },
+          {
+            "label": "團隊光環",
+            "y": 525
+          },
+          {
+            "label": "招式專精",
+            "y": 730
+          },
+          {
+            "label": "核心基石",
+            "y": 945
+          }
+        ],
         "nodes": [
           {
-            "id": "DEA-S1A",
-            "name": "滑步裝填",
-            "kind": "skill",
+            "id": "DEA-T1",
+            "name": "輕足",
+            "kind": "minor",
             "x": 200,
             "y": 80,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "向移動方向快速滑步 5 公尺，並讓下一次遠程命中額外獲得 1 格專注。",
-            "status": "靈感提案",
-            "skillId": "skill-my06n13g93mh"
-          },
-          {
-            "id": "DEA-U1",
-            "name": "心眼連射",
-            "kind": "ultimate",
-            "x": 200,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-S1A",
-              "DEA-S2A"
-            ],
-            "effect": "持續 7 秒，槍械射擊間隔縮短，攻速與蓄力速度 +35%，且期間每一發遠程攻擊自動視為命中弱點。",
-            "status": "靈感提案",
-            "icon": "glyph:mountain",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-deadeye-left"
-          },
-          {
-            "id": "DEA-UM1A",
-            "name": "彈幕傾瀉",
-            "kind": "abilityMod",
-            "x": 100,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-U1"
-            ],
-            "effect": "心眼連射持續時間 +2 秒，期間自身移動速度 +15%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DEA-UM1B",
-            "name": "弱點爆破",
-            "kind": "abilityMod",
-            "x": 300,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-U1"
-            ],
-            "effect": "心眼連射期間每次命中目標，會在目標身旁炸開半徑 2.5 公尺、45% 攻擊力的濺射傷害。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DEA-S2A",
-            "name": "穿透射擊",
-            "kind": "skill",
-            "x": 400,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "附魔武器 1.5 秒，下一次武器攻擊提高 20% 傷害，並且會貫穿直線所有目標，每打中一個弱點都會獲得 1 格專注。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-mxytqcfoklg3"
-          },
-          {
-            "id": "DEA-S2B",
-            "name": "爆燃手雷",
-            "kind": "skill",
-            "x": 600,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "投出手雷，1.8 秒後爆炸，對半徑 4 公尺內造成爆炸傷害，並使敵人燃燒（每秒 20% 攻擊力）和大幅緩速 3 秒。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my06op0n09xb"
-          },
-          {
-            "id": "DEA-U2",
-            "name": "貫星狙擊",
-            "kind": "ultimate",
-            "x": 500,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-S2A",
-              "DEA-S2B"
-            ],
-            "effect": "短暫蓄力 0.8 秒後朝準心射出貫穿一切敵人與盾牌的超高速重擊（射程 40 公尺），造成高額傷害（命中弱點倍率照算）與超重踉蹌。",
-            "status": "靈感提案",
-            "preset": true,
-            "icon": "glyph:wand",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-deadeye-mid"
-          },
-          {
-            "id": "DEA-UM2A",
-            "name": "連發雙星",
-            "kind": "abilityMod",
-            "x": 400,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-U2"
-            ],
-            "effect": "貫星狙擊蓄力時間縮短至 0.4 秒，改為可連續射出 2 發各 260% 攻擊力的穿甲彈。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DEA-UM2B",
-            "name": "貫穿增幅",
-            "kind": "abilityMod",
-            "x": 600,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-U2"
-            ],
-            "effect": "貫星狙擊每穿透 1 名敵人，對後續目標傷害遞增 +20%（最高 +80%）。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DEA-S3A",
-            "name": "鷹眼偵查",
-            "kind": "skill",
-            "x": 800,
-            "y": 80,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "拿出照明彈手槍向天空射出，20公尺內所有敵人受到傷害增加 6 %，持續 6 秒。",
-            "status": "靈感提案",
-            "skillId": "skill-my06u0ez0gfh"
-          },
-          {
-            "id": "DEA-U3",
-            "name": "火力覆蓋",
-            "kind": "ultimate",
-            "x": 800,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-S2B",
-              "DEA-S3A"
-            ],
-            "effect": "標定前方 25 公尺內半徑 7 公尺區域，持續 5 秒傾瀉密集火力覆蓋（每秒造成 75% 攻擊力傷害、持續輕踉蹌與 40% 緩速），封鎖敵軍推進路線。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-deadeye-right"
-          },
-          {
-            "id": "DEA-UM3A",
-            "name": "燃燒彈幕",
-            "kind": "abilityMod",
-            "x": 700,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-U3"
-            ],
-            "effect": "火力覆蓋區域留下持續 4 秒的燃燒地面，每秒造成 35% 攻擊力傷害。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DEA-UM3B",
-            "name": "壓制標定",
-            "kind": "abilityMod",
-            "x": 900,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-U3"
-            ],
-            "effect": "被火力覆蓋命中的敵人 6 秒內受到全隊傷害 +12% 且無法衝刺。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DEA-C1",
-            "name": "穩定呼吸",
-            "kind": "minor",
-            "x": 500,
-            "y": 365,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-U1",
-              "DEA-U2",
-              "DEA-U3"
-            ],
-            "effect": "受擊失去專注新增 2 秒保護間隔，不會因連續受擊瞬間歸零。",
-            "status": "靈感提案",
-            "icon": "glyph:up"
-          },
-          {
-            "id": "DEA-A1",
-            "name": "精準射界",
-            "kind": "aura",
-            "x": 200,
-            "y": 500,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內所有友軍弱點傷害 +12%。",
-            "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "DEA-A2",
-            "name": "遠程壓制",
-            "kind": "aura",
-            "x": 500,
-            "y": 500,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內友軍攻擊距離超過 8 公尺的敵人時傷害 +10%。",
-            "status": "靈感提案",
-            "icon": "glyph:users",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "DEA-A3",
-            "name": "戰場警戒",
-            "kind": "aura",
-            "x": 800,
-            "y": 500,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內友軍受到遠程敵人傷害 -12%、技能冷卻 -6%。",
-            "status": "靈感提案",
-            "icon": "glyph:swords",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "DEA-C2",
-            "name": "精準彈道",
-            "kind": "minor",
-            "x": 500,
-            "y": 640,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-A1",
-              "DEA-A2",
-              "DEA-A3"
-            ],
-            "effect": "弱點傷害倍率 +12%，蓄力速度 +12%，槍械射擊間隔略微縮短。",
-            "status": "靈感提案",
-            "icon": "glyph:orbit"
-          },
-          {
-            "id": "DEA-M1",
-            "name": "鎖頭專精",
-            "kind": "minor",
-            "x": 200,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-C2"
-            ],
-            "effect": "弱點傷害 +12%。",
-            "status": "靈感提案",
-            "icon": "glyph:anchor"
-          },
-          {
-            "id": "DEA-M2",
-            "name": "穿心重傷",
-            "kind": "minor",
-            "x": 350,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-C2"
-            ],
-            "effect": "爆擊傷害 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:leaf"
-          },
-          {
-            "id": "DEA-M3",
-            "name": "速射節奏",
-            "kind": "minor",
-            "x": 500,
-            "y": 760,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-C2"
-            ],
-            "effect": "攻擊速度 +8%。",
-            "status": "靈感提案",
-            "icon": "glyph:sparkles"
-          },
-          {
-            "id": "DEA-M4",
-            "name": "戰術整備",
-            "kind": "minor",
-            "x": 650,
-            "y": 760,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-C2"
-            ],
-            "effect": "職業技能冷卻時間 -8%。",
-            "status": "靈感提案",
-            "icon": "glyph:timer"
-          },
-          {
-            "id": "DEA-M5",
-            "name": "鷹眼充能",
-            "kind": "minor",
-            "x": 800,
-            "y": 760,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-C2"
-            ],
-            "effect": "大招充能速度 +10%。",
-            "status": "靈感提案",
-            "icon": "glyph:target"
-          },
-          {
-            "id": "DEA-E1A",
-            "name": "連頭節奏",
-            "kind": "minor",
-            "x": 130,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-M1"
-            ],
-            "effect": "連續命中弱點 3 次後，第 3 下額外造成 +25% 傷害。",
-            "status": "靈感提案",
-            "icon": "glyph:shield"
-          },
-          {
-            "id": "DEA-E1B",
-            "name": "滑步急射",
-            "kind": "minor",
-            "x": 270,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-M1",
-              "DEA-M2"
-            ],
-            "effect": "閃避或施放位移技能後 3 秒內，自身爆擊機率 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:heart"
-          },
-          {
-            "id": "DEA-K1",
-            "name": "致命連鎖",
-            "kind": "keystone",
-            "x": 200,
-            "y": 1015,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-E1A",
-              "DEA-E1B"
-            ],
-            "effect": "觸發「致命瞬間」的該次攻擊必定爆擊，且若擊殺敵人立刻返還 3 格專注。",
-            "status": "靈感提案",
-            "icon": "glyph:crown",
-            "exclusiveGroup": "keystone"
-          },
-          {
-            "id": "DEA-E2A",
-            "name": "遠距狙殺",
-            "kind": "minor",
-            "x": 430,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-M2",
-              "DEA-M3"
-            ],
-            "effect": "與目標距離每增加 5 公尺傷害 +4%（最高 +16%）。",
+            "effect": "普攻射擊時的走路速度由平常的 70% 提高到 90%。",
             "status": "靈感提案",
             "icon": "glyph:footprints"
           },
           {
-            "id": "DEA-E2B",
-            "name": "穩健上彈",
+            "id": "DEA-T2",
+            "name": "穩息",
             "kind": "minor",
-            "x": 570,
-            "y": 880,
+            "x": 500,
+            "y": 80,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "蓄滿後繼續瞄準，前 1.5 秒不消耗耐力。每次蓄力 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:timer"
+          },
+          {
+            "id": "DEA-T3",
+            "name": "臨危不亂",
+            "kind": "minor",
+            "x": 800,
+            "y": 80,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "C 武器技能打中身邊 5 公尺內的敵人時，恢復 18 點耐力。每次施放 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:shield"
+          },
+          {
+            "id": "DEA-B1",
+            "name": "強健體魄",
+            "kind": "minor",
+            "x": 140,
+            "y": 215,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-T1",
+              "DEA-T2"
+            ],
+            "needPoints": 1,
+            "effect": "最大生命 +12%。",
+            "status": "靈感提案",
+            "icon": "glyph:heart"
+          },
+          {
+            "id": "DEA-B2",
+            "name": "深厚耐力",
+            "kind": "minor",
+            "x": 380,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DEA-M3",
-              "DEA-M4"
+              "DEA-T1",
+              "DEA-T2"
             ],
-            "effect": "滿專注觸發「致命瞬間」時，立即回復 20 點耐力。",
+            "needPoints": 1,
+            "effect": "耐力上限 +20。",
             "status": "靈感提案",
             "icon": "glyph:battery"
           },
           {
-            "id": "DEA-K2",
-            "name": "狙擊心流",
-            "kind": "keystone",
-            "x": 500,
-            "y": 1015,
+            "id": "DEA-B3",
+            "name": "疾息回氣",
+            "kind": "minor",
+            "x": 620,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DEA-E2A",
-              "DEA-E2B"
+              "DEA-T2",
+              "DEA-T3"
             ],
-            "effect": "專注不再於滿格自動清空，改為每持有 1 格提升 6% 弱點傷害與 4% 攻擊力；施放技能或蓄力攻擊時耗盡全部專注打出強化一擊。",
+            "needPoints": 1,
+            "effect": "耐力回復速度 +15%。",
             "status": "靈感提案",
-            "icon": "glyph:gem",
+            "icon": "glyph:up"
+          },
+          {
+            "id": "DEA-B4",
+            "name": "張弛有度",
+            "kind": "minor",
+            "x": 860,
+            "y": 215,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-T2",
+              "DEA-T3"
+            ],
+            "needPoints": 1,
+            "effect": "蓄力時的耐力消耗 -20%。",
+            "status": "靈感提案",
+            "icon": "glyph:hourglass"
+          },
+          {
+            "id": "DEA-R1",
+            "name": "乘風",
+            "kind": "minor",
+            "x": 200,
+            "y": 350,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-B1",
+              "DEA-B2"
+            ],
+            "needPoints": 3,
+            "effect": "完美閃避成功時，獲得 1 格專注，每 6 秒最多 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:wind"
+          },
+          {
+            "id": "DEA-R2",
+            "name": "心如止水",
+            "kind": "minor",
+            "x": 500,
+            "y": 350,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-B2",
+              "DEA-B3"
+            ],
+            "needPoints": 3,
+            "effect": "專注全滿時受傷不會掉專注，每 12 秒最多 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:shieldcheck"
+          },
+          {
+            "id": "DEA-R3",
+            "name": "循跡",
+            "kind": "minor",
+            "x": 800,
+            "y": 350,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-B3",
+              "DEA-B4"
+            ],
+            "needPoints": 3,
+            "effect": "用掉專注的那一發打中白色菱形時，留下 1 格專注。",
+            "status": "靈感提案",
+            "icon": "glyph:target"
+          },
+          {
+            "id": "DEA-AU1",
+            "name": "並肩疾行",
+            "kind": "aura",
+            "x": 200,
+            "y": 525,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-R1",
+              "DEA-R2",
+              "DEA-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊戰鬥中的走路速度 +8%。",
+            "status": "靈感提案",
+            "icon": "glyph:footprints",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "DEA-AU2",
+            "name": "見微知著",
+            "kind": "aura",
+            "x": 500,
+            "y": 525,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-R1",
+              "DEA-R2",
+              "DEA-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊打中弱點時，傷害 +6%。金色裂痕也算。",
+            "status": "靈感提案",
+            "icon": "glyph:eye",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "DEA-AU3",
+            "name": "遠哨",
+            "kind": "aura",
+            "x": 800,
+            "y": 525,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-R1",
+              "DEA-R2",
+              "DEA-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊受到的遠程傷害 -10%。",
+            "status": "靈感提案",
+            "icon": "glyph:shield",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "DEA-P1A",
+            "name": "留力",
+            "kind": "skillMod",
+            "x": 107,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「致命瞬間」打中敵人時，恢復 18 點耐力。每發 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:battery",
+            "exclusiveGroup": "致命瞬間"
+          },
+          {
+            "id": "DEA-P1B",
+            "name": "穿心",
+            "kind": "skillMod",
+            "x": 203,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「致命瞬間」真的打中弱點時，增加的傷害由 100% 提升至 140%。",
+            "status": "靈感提案",
+            "icon": "glyph:crosshair",
+            "exclusiveGroup": "致命瞬間"
+          },
+          {
+            "id": "DEA-P2A",
+            "name": "碎甲",
+            "kind": "skillMod",
+            "x": 337,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "打中白色菱形的額外失衡由 6 提升至 10。",
+            "status": "靈感提案",
+            "icon": "glyph:hammer",
+            "exclusiveGroup": "弱點洞察"
+          },
+          {
+            "id": "DEA-P2B",
+            "name": "護陣",
+            "kind": "skillMod",
+            "x": 433,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「千鈞一發」成功時，你和敵人身邊 8 公尺內的隊友各恢復 15 點耐力。",
+            "status": "靈感提案",
+            "icon": "glyph:users",
+            "exclusiveGroup": "弱點洞察"
+          },
+          {
+            "id": "DEA-P3A",
+            "name": "長風",
+            "kind": "skillMod",
+            "x": 567,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「掠風步」的距離由 5 公尺增加到 6.5 公尺。",
+            "status": "靈感提案",
+            "icon": "glyph:wind",
+            "exclusiveGroup": "掠風步"
+          },
+          {
+            "id": "DEA-P3B",
+            "name": "定弦",
+            "kind": "skillMod",
+            "x": 663,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「掠風步」滑行中，蓄力速度加快一倍。",
+            "status": "靈感提案",
+            "icon": "glyph:zap",
+            "exclusiveGroup": "掠風步"
+          },
+          {
+            "id": "DEA-P4A",
+            "name": "一線穿雲",
+            "kind": "skillMod",
+            "x": 797,
+            "y": 730,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「鳴鏑」貫穿敵人時，從第二名敵人起，每名額外受到 50% 傷害。",
+            "status": "靈感提案",
+            "icon": "glyph:sword",
+            "exclusiveGroup": "鳴鏑"
+          },
+          {
+            "id": "DEA-P4B",
+            "name": "長鳴",
+            "kind": "skillMod",
+            "x": 893,
+            "y": 730,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「鳴鏑」的金色裂痕由 6 秒延長至 8 秒。\n\n隊友打中裂痕時，你獲得 1 格專注，每道裂痕最多 1 格。",
+            "status": "靈感提案",
+            "icon": "glyph:radio",
+            "exclusiveGroup": "鳴鏑"
+          },
+          {
+            "id": "DEA-KS1",
+            "name": "燕掠長空",
+            "kind": "keystone",
+            "x": 200,
+            "y": 945,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DEA-P1A",
+              "DEA-P1B",
+              "DEA-P2A",
+              "DEA-P2B",
+              "DEA-P3A",
+              "DEA-P3B",
+              "DEA-P4A",
+              "DEA-P4B"
+            ],
+            "needPoints": 7,
+            "effect": "「掠風步」滑行中或結束後 0.5 秒內射出的左鍵打中敵人後，3 秒內可以再滑一次。\n\n第二次滑步時，按住左鍵，弓會立刻拉滿，步槍會立刻上膛並蓄滿。每次「掠風步」最多多滑 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:leaf",
             "exclusiveGroup": "keystone"
           },
           {
-            "id": "DEA-E3A",
-            "name": "精準斷招",
-            "kind": "minor",
-            "x": 730,
-            "y": 880,
-            "group": "right",
+            "id": "DEA-KS2",
+            "name": "三星連珠",
+            "kind": "keystone",
+            "x": 500,
+            "y": 945,
+            "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DEA-M4",
-              "DEA-M5"
+              "DEA-P1A",
+              "DEA-P1B",
+              "DEA-P2A",
+              "DEA-P2B",
+              "DEA-P3A",
+              "DEA-P3B",
+              "DEA-P4A",
+              "DEA-P4B"
             ],
-            "effect": "命中敵人弱點時，額外附加 3 秒 25% 緩速。",
+            "needPoints": 7,
+            "effect": "接連打中同一個敵人的兩個白色菱形，下一個菱形會變成四芒星。\n\n打中四芒星，額外造成 160% 傷害。每打中一個後有 6 秒去打下一個，超過就重新開始。",
             "status": "靈感提案",
-            "icon": "glyph:sword"
+            "icon": "glyph:star",
+            "exclusiveGroup": "keystone"
           },
           {
-            "id": "DEA-E3B",
-            "name": "集火鎖定",
-            "kind": "minor",
-            "x": 870,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-M5"
-            ],
-            "effect": "擊殺特殊或遠程敵人時，為連攜範圍內所有隊友回復 15 點耐力。",
-            "status": "靈感提案",
-            "icon": "glyph:crosshair"
-          },
-          {
-            "id": "DEA-K3",
-            "name": "全場鷹眼",
+            "id": "DEA-KS3",
+            "name": "掩護射擊",
             "kind": "keystone",
             "x": 800,
-            "y": 1015,
+            "y": 945,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DEA-E3A",
-              "DEA-E3B"
+              "DEA-P1A",
+              "DEA-P1B",
+              "DEA-P2A",
+              "DEA-P2B",
+              "DEA-P3A",
+              "DEA-P3B",
+              "DEA-P4A",
+              "DEA-P4B"
             ],
-            "effect": "命中精英或特殊敵人弱點時，在其身上留下 5 秒「曝光」印記，全隊對該目標傷害 +10% 且更容易觸發踉蹌（Impact +0.5）。",
+            "needPoints": 7,
+            "effect": "敵人身上有你的金色裂痕時，抓準「千鈞一發」的時機，打中身體也算成功。\n\n成功時，裂痕會重新計時。",
             "status": "靈感提案",
-            "icon": "glyph:skull",
+            "icon": "glyph:shieldcheck",
             "exclusiveGroup": "keystone"
           }
         ]
