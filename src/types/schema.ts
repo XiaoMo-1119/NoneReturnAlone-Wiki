@@ -758,7 +758,8 @@ export const DOWNED_RULES = [
   { title: '首領戰倒地', text: '沒有時間限制，打贏後全員起身，全隊倒地才算輸。單人遊玩時，每場首領戰可以自己站起來一次。' },
   { title: '營火', text: '回血營地、攻下的據點和首領門前都有營火。每次點燃營火，全隊的倒地次數都會歸零。' },
   { title: '全隊倒地', text: '探索時全隊倒地不算失敗，大家會一起回到營火。' },
-  { title: '大招救援', text: '守護者和征服者的大招讓倒地的隊友減少 2 段，救贖使的大招減少 3 段。' },
+  { title: '大招救援', text: '守護者、征服者、決鬥家和神射手的大招讓倒地的隊友減少 2 段，追獵者減少 1 段，救贖使減少 3 段。' },
+  { title: '鎖定隊友', text: '滑鼠中鍵也可以鎖定倒地的隊友。會朝目標去的大招就會朝他去，不管旁邊有沒有敵人。' },
 ] as const;
 
 export type GrowthRow = { grade?: Grade } & Partial<Record<(typeof GROWTH_LEVELS)[number]['key'], string>>;
