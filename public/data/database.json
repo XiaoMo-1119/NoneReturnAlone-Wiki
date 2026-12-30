@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-30T09:00:46.000Z",
+    "updatedAt": "2026-12-30T10:04:05.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -6657,7 +6657,7 @@
         "uniqueResource": "獵印",
         "resourceIcon": "",
         "resourceMax": "3",
-        "resourceRule": "擊殺獲得 1 格、按下閃避獲得 1 格、衝刺每滿 1 秒獲得 1 格。\n\n若 5 秒沒有獲得，每秒少 1 格。",
+        "resourceRule": "最多 3 枚。這些時候會 +1：\n・影步到位\n・影刃打中敵人，打斷牠或兩刀交錯時再 +1\n・彈反或完美閃避成功\n・從背後打中敵人，每 3 秒一次\n\n脫離戰鬥 5 秒後，每秒少 1 枚。",
         "critChance": "10",
         "damageReduction": "0",
         "notes": "開局為 0"
@@ -6665,9 +6665,44 @@
       "passive": {
         "name": "影襲",
         "icon": "",
-        "description": "跳劈會用掉全部獵印，每格讓這一擊傷害 +40%。"
+        "description": "跳劈會用掉全部獵印，每枚讓這一擊傷害 +40%。打空也會用掉。"
       },
       "skills": [
+        {
+          "id": "skill-predator-shadowstep",
+          "name": "影步",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "9",
+          "impact": 0,
+          "lane": "left",
+          "damageType": "physical",
+          "tags": [
+            "位移"
+          ],
+          "description": "按 Q 閃到 10 公尺內一個敵人的背後，沒有傷害，也沒有無敵。身上有影刃記號的敵人，距離可以到 20 公尺。\n\n原地會留下一個分身，持續 5 秒。",
+          "followUp": {
+            "name": "返影",
+            "icon": "",
+            "cost": "0",
+            "description": "分身還在時再按 Q，回到分身的位置。剛落地的 0.4 秒內按了不算。"
+          }
+        },
+        {
+          "id": "skill-predator-crossblades",
+          "name": "影刃交錯",
+          "icon": "",
+          "cost": "0",
+          "cooldown": "8",
+          "impact": 2,
+          "lane": "mid",
+          "damage": "120",
+          "damageType": "physical",
+          "tags": [
+            "投射物"
+          ],
+          "description": "按 E 丟出影刃，射程 20 公尺，會穿過敵人，造成 120% 傷害。能打斷瞄準和施法，舉起的盾會擋住。\n\n分身還在時會一起丟，造成 80% 傷害。兩刀打中同一個敵人，再多 100%。\n\n打中的敵人留下記號 4 秒，影步可以從更遠的地方閃過去。"
+        },
         {
           "id": "skill-mxytl3oojfer",
           "name": "影步",
@@ -6680,7 +6715,8 @@
             "位移"
           ],
           "lane": "mid",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-mxytmysfs4wo",
@@ -6694,7 +6730,8 @@
             "強化"
           ],
           "lane": "mid",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-mxytojkc0yyx",
@@ -6709,7 +6746,8 @@
           ],
           "lane": "left",
           "damage": "130",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "skill-my06kao4qsq0",
@@ -6725,7 +6763,8 @@
           ],
           "lane": "right",
           "damage": "60",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         }
       ],
       "ratings": {
@@ -6736,6 +6775,20 @@
         "support": "F"
       },
       "ultimates": [
+        {
+          "id": "ult-predator-bloodmoon",
+          "name": "血月封喉",
+          "icon": "",
+          "cost": "",
+          "charge": "100",
+          "damage": "600",
+          "lane": "mid",
+          "damageType": "physical",
+          "tags": [
+            "位移"
+          ],
+          "description": "「長夜已至，獵殺之時！」\n\n鎖定 16 公尺內的一個敵人，全程無敵。月亮從背後升起，你沉進影子裡，變成黑影出現在月亮前，再用一對彎月短刃交叉斬下，造成 600% 傷害。\n\n目標生命低於 35% 時，傷害提高到 900%。首領失衡 20。\n\n落點附近倒地的隊友減少 1 段，減到 0 就立刻起身。結束後獵印全滿，並進入遁影。沒有目標時不會施放，也不扣充能。\n\n拿勢力武器施放時，月亮裡會出現該勢力的英靈，光也換成勢力的顏色。地板上永遠是追獵者的圖標，隊友一看就知道是誰開的。"
+        },
         {
           "id": "ult-predator-left",
           "name": "血月狩獵",
@@ -6748,7 +6801,8 @@
           ],
           "lane": "left",
           "description": "進入 10 秒獵殺形態：立刻補滿 3 格獵印、移速 +25%，期間跳劈消耗獵印後若造成擊殺，立即返還滿格 3 獵印並延長形態 2 秒（最多延長 2 次）。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "ult-predator-mid",
@@ -6763,7 +6817,8 @@
           ],
           "lane": "mid",
           "description": "瞬移至準心 16 公尺內指定目標背後打出必爆背刺（目標生命低於 35% 時額外 +40% 斬殺傷害），命中後進入 1.5 秒隱身以便安全撤回連攜範圍。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         },
         {
           "id": "ult-predator-right",
@@ -6777,7 +6832,8 @@
           ],
           "lane": "right",
           "description": "在周圍放出半徑 10 公尺、持續 6 秒的大型暗影煙幕：幕內所有連攜友軍進入隱蔽狀態（敵人丟失瞄準與追擊目標，攻擊後各自顯形），幕內敵人移速 -35%。",
-          "damageType": "physical"
+          "damageType": "physical",
+          "archived": true
         }
       ],
       "talentTree": {
@@ -7348,7 +7404,14 @@
           "lv6": "16",
           "lv10": "16"
         }
-      }
+      },
+      "counter": {
+        "label": "特殊機制",
+        "name": "遁影",
+        "icon": "",
+        "description": "用 3 枚獵印的跳劈從背後打中敵人，收招後會隱形 2.5 秒，移動速度 +30%。\n\n小兵和精英會找不到你，首領看得見。出手或受傷就會現身，但搧醒隊友不會。\n\n「暗襲」：影步落地後 1.5 秒內，或隱形的時候，下一刀近戰一定算從背後打中。"
+      },
+      "fixedKit": true
     },
     {
       "id": "Deadeye",
