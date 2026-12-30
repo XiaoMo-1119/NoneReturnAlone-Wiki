@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-30T10:04:05.000Z",
+    "updatedAt": "2026-12-30T11:04:03.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -6838,533 +6838,496 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 12,
+        "budget": 10,
+        "startPoints": 1,
+        "tiers": [
+          {
+            "label": "戰鬥技巧",
+            "y": 80
+          },
+          {
+            "label": "基礎訓練",
+            "y": 215
+          },
+          {
+            "label": "獵印專精",
+            "y": 350
+          },
+          {
+            "label": "團隊光環",
+            "y": 525
+          },
+          {
+            "label": "招式專精",
+            "y": 730
+          },
+          {
+            "label": "核心基石",
+            "y": 945
+          }
+        ],
         "nodes": [
           {
-            "id": "PRE-S1A",
-            "name": "飛刃",
-            "kind": "skill",
+            "id": "PRE-T1",
+            "name": "追風",
+            "kind": "minor",
             "x": 200,
             "y": 80,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "投出飛刃，射程 20 公尺，打斷正在施法或瞄準的普通與特殊敵人，若擊殺目標會立刻返還冷卻時間。",
+            "effect": "「影刃交錯」的記號由 4 秒延長至 6 秒。",
             "status": "靈感提案",
-            "skillId": "skill-mxytojkc0yyx"
+            "icon": "glyph:crosshair"
           },
           {
-            "id": "PRE-U1",
-            "name": "血月狩獵",
-            "kind": "ultimate",
-            "x": 200,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-S1A",
-              "PRE-S2A"
-            ],
-            "effect": "進入 10 秒獵殺形態：立刻補滿 3 格獵印、移速 +25%，期間跳劈消耗獵印後若造成擊殺，立即返還滿格 3 獵印並延長形態 2 秒（最多延長 2 次）。",
-            "status": "靈感提案",
-            "icon": "glyph:mountain",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-predator-left"
-          },
-          {
-            "id": "PRE-UM1A",
-            "name": "嗜血延續",
-            "kind": "abilityMod",
-            "x": 100,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-U1"
-            ],
-            "effect": "血月狩獵延長上限提高至 4 次，且期間每次擊殺回復 15 點生命。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "PRE-UM1B",
-            "name": "獵殺隱步",
-            "kind": "abilityMod",
-            "x": 300,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-U1"
-            ],
-            "effect": "血月狩獵期間，每次閃避附帶 1 秒短暫隱身。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "PRE-S2A",
-            "name": "影步",
-            "kind": "skill",
-            "x": 400,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "瞬移到準心指到的敵人背後（ 10 公尺內），獲得 1 格獵印。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-mxytl3oojfer"
-          },
-          {
-            "id": "PRE-S2B",
-            "name": "匿蹤",
-            "kind": "skill",
-            "x": 600,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "隱身 5 秒，敵人會丟失目標。隱身期間內移動速度 +20% ，並使下次攻擊 + 10%基礎傷害，攻擊後現身。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-mxytmysfs4wo"
-          },
-          {
-            "id": "PRE-U2",
-            "name": "暗影絕殺",
-            "kind": "ultimate",
-            "x": 500,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-S2A",
-              "PRE-S2B"
-            ],
-            "effect": "瞬移至準心 16 公尺內指定目標背後打出必爆背刺（目標生命低於 35% 時額外 +40% 斬殺傷害），命中後進入 1.5 秒隱身以便安全撤回連攜範圍。",
-            "status": "靈感提案",
-            "preset": true,
-            "icon": "glyph:wand",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-predator-mid"
-          },
-          {
-            "id": "PRE-UM2A",
-            "name": "連鎖收割",
-            "kind": "abilityMod",
-            "x": 400,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-U2"
-            ],
-            "effect": "暗影絕殺若直接擊殺目標，立即返還 40% 大招充能。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "PRE-UM2B",
-            "name": "裂魂背刺",
-            "kind": "abilityMod",
-            "x": 600,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-U2"
-            ],
-            "effect": "暗影絕殺命中後使目標 6 秒內持續流血，每秒受到 50% 攻擊力傷害。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "PRE-S3A",
-            "name": "煙幕撤離",
-            "kind": "skill",
-            "x": 800,
-            "y": 80,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "向後翻躍拉開 6 公尺 並獲得 1 格獵印，在原處留下半徑 4 公尺的圓形煙幕使周圍敵人輕踉蹌並減速 2.5 秒。",
-            "status": "靈感提案",
-            "skillId": "skill-my06kao4qsq0"
-          },
-          {
-            "id": "PRE-U3",
-            "name": "永夜帷幕",
-            "kind": "ultimate",
-            "x": 800,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-S2B",
-              "PRE-S3A"
-            ],
-            "effect": "在周圍放出半徑 10 公尺、持續 6 秒的大型暗影煙幕：幕內所有連攜友軍進入隱蔽狀態（敵人丟失瞄準與追擊目標，攻擊後各自顯形），幕內敵人移速 -35%。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-predator-right"
-          },
-          {
-            "id": "PRE-UM3A",
-            "name": "毒霧迷障",
-            "kind": "abilityMod",
-            "x": 700,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-U3"
-            ],
-            "effect": "永夜帷幕內的敵人每秒受到 40% 攻擊力傷害，且受到全隊傷害 +10%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "PRE-UM3B",
-            "name": "暗影疾行",
-            "kind": "abilityMod",
-            "x": 900,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-U3"
-            ],
-            "effect": "永夜帷幕內所有友軍移速 +25%，且獲得 1 次不消耗耐力的翻滾。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "PRE-C1",
-            "name": "狩獵本能",
+            "id": "PRE-T2",
+            "name": "從容落刃",
             "kind": "minor",
             "x": 500,
-            "y": 365,
+            "y": 80,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "「影步」落地後，下一刀算從背後打中的時間由 1.5 秒延長至 2 秒，一樣只算一刀。",
+            "status": "靈感提案",
+            "icon": "glyph:timer"
+          },
+          {
+            "id": "PRE-T3",
+            "name": "探路",
+            "kind": "minor",
+            "x": 800,
+            "y": 80,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "「影刃交錯」打斷敵人時恢復 18 點耐力，每次施放 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:zap"
+          },
+          {
+            "id": "PRE-B1",
+            "name": "強健體魄",
+            "kind": "minor",
+            "x": 140,
+            "y": 215,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-T1",
+              "PRE-T2"
+            ],
+            "needPoints": 1,
+            "effect": "最大生命 +12%。",
+            "status": "靈感提案",
+            "icon": "glyph:heart"
+          },
+          {
+            "id": "PRE-B2",
+            "name": "深厚耐力",
+            "kind": "minor",
+            "x": 380,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-U1",
-              "PRE-U2",
-              "PRE-U3"
+              "PRE-T1",
+              "PRE-T2"
             ],
-            "effect": "獵印開始流失的延遲從 5 秒延長至 8 秒。",
+            "needPoints": 1,
+            "effect": "耐力上限 +20。",
+            "status": "靈感提案",
+            "icon": "glyph:battery"
+          },
+          {
+            "id": "PRE-B3",
+            "name": "疾息回氣",
+            "kind": "minor",
+            "x": 620,
+            "y": 215,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-T2",
+              "PRE-T3"
+            ],
+            "needPoints": 1,
+            "effect": "耐力回復速度 +15%。",
             "status": "靈感提案",
             "icon": "glyph:up"
           },
           {
-            "id": "PRE-A1",
-            "name": "殘血收割",
-            "kind": "aura",
+            "id": "PRE-B4",
+            "name": "躍擊訓練",
+            "kind": "minor",
+            "x": 860,
+            "y": 215,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-T2",
+              "PRE-T3"
+            ],
+            "needPoints": 1,
+            "effect": "跳劈的耐力消耗 -20%。",
+            "status": "靈感提案",
+            "icon": "glyph:swords"
+          },
+          {
+            "id": "PRE-R1",
+            "name": "轉獵",
+            "kind": "minor",
             "x": 200,
-            "y": 500,
+            "y": 350,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-C1"
+              "PRE-B1",
+              "PRE-B2"
             ],
-            "effect": "連攜範圍（10 公尺）內友軍對生命低於 35% 的敵人傷害 +12%。",
+            "needPoints": 3,
+            "effect": "從背後打中敵人獲得獵印的 3 秒間隔，改成每個敵人分開算。一次攻擊最多獲得 1 枚。",
             "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "aura"
+            "icon": "glyph:orbit"
           },
           {
-            "id": "PRE-A2",
-            "name": "側翼疾行",
-            "kind": "aura",
+            "id": "PRE-R2",
+            "name": "沉著",
+            "kind": "minor",
             "x": 500,
-            "y": 500,
+            "y": 350,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-C1"
+              "PRE-B2",
+              "PRE-B3"
             ],
-            "effect": "連攜範圍（10 公尺）內所有友軍移動速度與衝刺移速 +8%。",
+            "needPoints": 3,
+            "effect": "獵印開始流失的時間由 5 秒延長至 10 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:timer"
+          },
+          {
+            "id": "PRE-R3",
+            "name": "伺隙",
+            "kind": "minor",
+            "x": 800,
+            "y": 350,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-B3",
+              "PRE-B4"
+            ],
+            "needPoints": 3,
+            "effect": "彈反或完美閃避成功時，額外獲得 1 枚獵印，每 6 秒最多 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:sparkles"
+          },
+          {
+            "id": "PRE-AU1",
+            "name": "輕裝疾行",
+            "kind": "aura",
+            "x": 200,
+            "y": 525,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-R1",
+              "PRE-R2",
+              "PRE-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊奔跑的耐力消耗 -12%。",
+            "status": "靈感提案",
+            "icon": "glyph:footprints",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "PRE-AU2",
+            "name": "趁虛而入",
+            "kind": "aura",
+            "x": 500,
+            "y": 525,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-R1",
+              "PRE-R2",
+              "PRE-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊對生命低於 35% 的敵人造成的傷害 +8%。",
+            "status": "靈感提案",
+            "icon": "glyph:skull",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "PRE-AU3",
+            "name": "守望相助",
+            "kind": "aura",
+            "x": 800,
+            "y": 525,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-R1",
+              "PRE-R2",
+              "PRE-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊朝 15 公尺內倒地的隊友移動時，移動速度 +15%。",
             "status": "靈感提案",
             "icon": "glyph:users",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "PRE-A3",
-            "name": "隱秘減壓",
-            "kind": "aura",
-            "x": 800,
-            "y": 500,
-            "group": "right",
+            "id": "PRE-P1A",
+            "name": "追魂",
+            "kind": "skillMod",
+            "x": 107,
+            "y": 730,
+            "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-C1"
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
             ],
-            "effect": "連攜範圍（10 公尺）內友軍對非近身敵人的仇恨產生 -15%、耐力回復速度 +10%。",
+            "needPoints": 5,
+            "effect": "「影襲」只用掉 1 或 2 枚獵印時，每枚的傷害加成由 40% 提升至 55%。用掉 3 枚時不變。",
             "status": "靈感提案",
-            "icon": "glyph:swords",
-            "exclusiveGroup": "aura"
+            "icon": "glyph:sword",
+            "exclusiveGroup": "影襲"
           },
           {
-            "id": "PRE-C2",
-            "name": "疾影突襲",
-            "kind": "minor",
-            "x": 500,
-            "y": 640,
+            "id": "PRE-P1B",
+            "name": "裂甲",
+            "kind": "skillMod",
+            "x": 203,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "用掉 3 枚獵印的跳劈從背後打中時，額外造成 10 點失衡。",
+            "status": "靈感提案",
+            "icon": "glyph:hammer",
+            "exclusiveGroup": "影襲"
+          },
+          {
+            "id": "PRE-P2A",
+            "name": "匿跡",
+            "kind": "skillMod",
+            "x": 337,
+            "y": 730,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-A1",
-              "PRE-A2",
-              "PRE-A3"
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
             ],
-            "effect": "衝刺移速 +0.4 m/s，側背攻擊傷害 +12%。",
+            "needPoints": 5,
+            "effect": "「遁影」的移動速度加成由 30% 提升至 45%。",
             "status": "靈感提案",
-            "icon": "glyph:orbit"
+            "icon": "glyph:wind",
+            "exclusiveGroup": "遁影"
           },
           {
-            "id": "PRE-M1",
-            "name": "暗殺暴擊",
-            "kind": "minor",
-            "x": 200,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-C2"
-            ],
-            "effect": "爆擊機率 +6%。",
-            "status": "靈感提案",
-            "icon": "glyph:anchor"
-          },
-          {
-            "id": "PRE-M2",
-            "name": "割喉重創",
-            "kind": "minor",
-            "x": 350,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-C2"
-            ],
-            "effect": "爆擊傷害 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:leaf"
-          },
-          {
-            "id": "PRE-M3",
-            "name": "鋒銳利刃",
-            "kind": "minor",
-            "x": 500,
-            "y": 760,
+            "id": "PRE-P2B",
+            "name": "無聲赴援",
+            "kind": "skillMod",
+            "x": 433,
+            "y": 730,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-C2"
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
             ],
-            "effect": "基礎攻擊力 +8%。",
+            "needPoints": 5,
+            "effect": "隱形時搧醒隊友，隱形的倒數會停住，每次隱形最多停 2 秒。",
             "status": "靈感提案",
-            "icon": "glyph:sparkles"
+            "icon": "glyph:heartpulse",
+            "exclusiveGroup": "遁影"
           },
           {
-            "id": "PRE-M4",
-            "name": "鬼魅身法",
-            "kind": "minor",
-            "x": 650,
-            "y": 760,
+            "id": "PRE-P3A",
+            "name": "長影",
+            "kind": "skillMod",
+            "x": 567,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「影步」的分身由 5 秒延長至 7 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:hourglass",
+            "exclusiveGroup": "影步"
+          },
+          {
+            "id": "PRE-P3B",
+            "name": "回身",
+            "kind": "skillMod",
+            "x": 663,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "用「返影」回到分身的位置時，恢復 20 點耐力。",
+            "status": "靈感提案",
+            "icon": "glyph:battery",
+            "exclusiveGroup": "影步"
+          },
+          {
+            "id": "PRE-P4A",
+            "name": "斷弦",
+            "kind": "skillMod",
+            "x": 797,
+            "y": 730,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-C2"
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
             ],
-            "effect": "耐力提早 0.2 秒開始回復。",
+            "needPoints": 5,
+            "effect": "「影刃交錯」打斷敵人時，冷卻時間 -2 秒，每次施放 1 次。",
             "status": "靈感提案",
-            "icon": "glyph:timer"
+            "icon": "glyph:timer",
+            "exclusiveGroup": "影刃交錯"
           },
           {
-            "id": "PRE-M5",
-            "name": "迅捷匿蹤",
-            "kind": "minor",
-            "x": 800,
-            "y": 760,
+            "id": "PRE-P4B",
+            "name": "穿陣",
+            "kind": "skillMod",
+            "x": 893,
+            "y": 730,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-C2"
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
             ],
-            "effect": "職業技能冷卻時間 -10%。",
+            "needPoints": 5,
+            "effect": "「影刃交錯」一次打中至少 2 名敵人時，每名額外受到 6 點失衡。",
             "status": "靈感提案",
-            "icon": "glyph:target"
+            "icon": "glyph:target",
+            "exclusiveGroup": "影刃交錯"
           },
           {
-            "id": "PRE-E1A",
-            "name": "致命跳劈",
-            "kind": "minor",
-            "x": 130,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-M1"
-            ],
-            "effect": "跳劈消耗獵印時，該擊爆擊機率額外 +20%。",
-            "status": "靈感提案",
-            "icon": "glyph:shield"
-          },
-          {
-            "id": "PRE-E1B",
-            "name": "快意追殺",
-            "kind": "minor",
-            "x": 270,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-M1",
-              "PRE-M2"
-            ],
-            "effect": "擊殺敵人後 4 秒內，自身攻速與移速 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:heart"
-          },
-          {
-            "id": "PRE-K1",
-            "name": "死神連斬",
+            "id": "PRE-KS1",
+            "name": "如影隨形",
             "kind": "keystone",
             "x": 200,
-            "y": 1015,
+            "y": 945,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-E1A",
-              "PRE-E1B"
+              "PRE-P1A",
+              "PRE-P1B",
+              "PRE-P2A",
+              "PRE-P2B",
+              "PRE-P3A",
+              "PRE-P3B",
+              "PRE-P4A",
+              "PRE-P4B"
             ],
-            "effect": "獵印上限 +1（至 4 格）；滿格跳劈必定爆擊，若擊殺目標則立刻返還 2 格獵印。",
+            "needPoints": 7,
+            "effect": "「影刃交錯」打中敵人後，用「影步」追上牠，留下的分身會朝牠補丟一刀。\n\n補的這一刀打中就算兩刀交錯，傷害和獵印照算。每次「影刃交錯」最多補 1 次，已經一起丟過就不會再補。",
             "status": "靈感提案",
-            "icon": "glyph:crown",
+            "icon": "glyph:ghost",
             "exclusiveGroup": "keystone"
           },
           {
-            "id": "PRE-E2A",
-            "name": "脫逃大師",
-            "kind": "minor",
-            "x": 430,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-M2",
-              "PRE-M3"
-            ],
-            "effect": "離開連攜 10 公尺範圍的孤立寬限期由 3 秒延長為 5 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:footprints"
-          },
-          {
-            "id": "PRE-E2B",
-            "name": "暗影蓄能",
-            "kind": "minor",
-            "x": 570,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-M3",
-              "PRE-M4"
-            ],
-            "effect": "隱身期間每秒回復 15 點耐力，並縮短職業小技能冷卻 1 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:battery"
-          },
-          {
-            "id": "PRE-K2",
-            "name": "影舞循環",
+            "id": "PRE-KS2",
+            "name": "月下伏殺",
             "kind": "keystone",
             "x": 500,
-            "y": 1015,
+            "y": 945,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-E2A",
-              "PRE-E2B"
+              "PRE-P1A",
+              "PRE-P1B",
+              "PRE-P2A",
+              "PRE-P2B",
+              "PRE-P3A",
+              "PRE-P3B",
+              "PRE-P4A",
+              "PRE-P4B"
             ],
-            "effect": "施放任何職業小技能後，獲得 1.5 秒 +20% 移速（冷卻 6 秒）。瞬發重擊暫時停用。",
+            "needPoints": 7,
+            "effect": "隱形滿 1.5 秒後，刀鋒會亮起。\n\n亮起後，從隱形中打出的第一下普攻或武器技能，額外造成 140% 傷害。每次隱形 1 次。",
             "status": "靈感提案",
-            "icon": "glyph:gem",
+            "icon": "glyph:moon",
             "exclusiveGroup": "keystone"
           },
           {
-            "id": "PRE-E3A",
-            "name": "後排剋星",
-            "kind": "minor",
-            "x": 730,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-M4",
-              "PRE-M5"
-            ],
-            "effect": "對遠程敵人與特殊敵人造成的傷害 +20%。",
-            "status": "靈感提案",
-            "icon": "glyph:sword"
-          },
-          {
-            "id": "PRE-E3B",
-            "name": "煙霧干擾",
-            "kind": "minor",
-            "x": 870,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-M5"
-            ],
-            "effect": "被自身職業技能命中的敵人，4 秒內攻擊力 -12%。",
-            "status": "靈感提案",
-            "icon": "glyph:crosshair"
-          },
-          {
-            "id": "PRE-K3",
+            "id": "PRE-KS3",
             "name": "群狼圍獵",
             "kind": "keystone",
             "x": 800,
-            "y": 1015,
+            "y": 945,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-E3A",
-              "PRE-E3B"
+              "PRE-P1A",
+              "PRE-P1B",
+              "PRE-P2A",
+              "PRE-P2B",
+              "PRE-P3A",
+              "PRE-P3B",
+              "PRE-P4A",
+              "PRE-P4B"
             ],
-            "effect": "背後命中或擊殺特殊／遠程敵人時，向全隊高亮 20 公尺內所有特殊敵人 8 秒，且連攜隊友對該類敵人傷害 +12%。",
+            "needPoints": 7,
+            "effect": "用掉 3 枚獵印的跳劈從背後打中時，在敵人身上留下爪痕 4 秒。\n\n隊友打中牠就會引爆爪痕，造成 15 點失衡，你和他各恢復 18 點耐力。沒有隊友時，可以用自己從隱形中打出的第一刀引爆。",
             "status": "靈感提案",
-            "icon": "glyph:skull",
+            "icon": "glyph:users",
             "exclusiveGroup": "keystone"
           }
         ]
