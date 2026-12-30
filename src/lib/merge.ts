@@ -54,6 +54,7 @@ const FIELD_LABELS: Record<string, string> = {
   weaponMechanism: '舊的 R 鍵機制（已停用）',
   jumpAttack: '跳劈',
   hasCharge: '可以蓄力',
+  ranged: '遠程武器',
   damageType: '物理／魔法',
   staminaCost: '耐力消耗',
   guard: '格擋',
