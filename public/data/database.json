@@ -12967,6 +12967,8 @@
       "status": "討論中",
       "tier": "minion",
       "range": "melee",
+      "role": "swarm",
+      "family": "horde",
       "summary": "繞著你找空檔，連砍一到三刀，偶爾突刺或跳劈。",
       "hp": "70",
       "damage": "29.3",
@@ -13014,6 +13016,8 @@
       "status": "討論中",
       "tier": "minion",
       "range": "melee",
+      "role": "swarm",
+      "family": "horde",
       "summary": "打法和雜兵相同，比較耐打。",
       "hp": "73",
       "damage": "29.3",
@@ -13059,8 +13063,10 @@
       "id": "E003",
       "name": "魔裔術士",
       "status": "討論中",
-      "tier": "special",
+      "tier": "minion",
       "range": "ranged",
+      "role": "caster",
+      "family": "horde",
       "summary": "在遠處射魔彈和扇形彈，還會在你腳下引爆。",
       "hp": "46",
       "damage": "12.8",
@@ -13093,6 +13099,8 @@
       "status": "討論中",
       "tier": "special",
       "range": "melee",
+      "role": "shield",
+      "family": "horde",
       "summary": "舉盾擋住正面，要繞到側面或打破盾牌。",
       "hp": "183",
       "damage": "38.3",
@@ -13125,6 +13133,8 @@
       "status": "討論中",
       "tier": "special",
       "range": "melee",
+      "role": "ambush",
+      "family": "horde",
       "summary": "繞到側面或背後突進，砍完就退開。",
       "hp": "197",
       "damage": "45.9",
@@ -13157,6 +13167,8 @@
       "status": "討論中",
       "tier": "special",
       "range": "ranged",
+      "role": "sniper",
+      "family": "horde",
       "summary": "紅線瞄準後開一槍，躲到掩護後面會中斷。",
       "hp": "197",
       "damage": "61.2",
@@ -13189,6 +13201,8 @@
       "status": "討論中",
       "tier": "elite",
       "range": "melee",
+      "role": "bruiser",
+      "family": "horde",
       "summary": "大範圍揮擊、衝撞和重砸，硬擋很傷。",
       "hp": "732",
       "damage": "40.8",
@@ -13227,6 +13241,8 @@
       "status": "討論中",
       "tier": "invader",
       "range": "melee",
+      "role": "commander",
+      "family": "horde",
       "summary": "連砍四刀，搭配紅圈的扇形、衝鋒、大圓和跳砸。",
       "hp": "1830",
       "damage": "35.7",
@@ -13280,6 +13296,8 @@
       "status": "討論中",
       "tier": "boss",
       "range": "melee",
+      "role": "commander",
+      "family": "horde",
       "summary": "揮砍加上紅圈的扇形、衝鋒、大圓和跳砸。",
       "hp": "2394",
       "damage": "30.6",
@@ -13328,6 +13346,10 @@
       "status": "討論中",
       "tier": "boss",
       "range": "melee",
+      "role": "commander",
+      "family": "beast",
+      "weakTo": "fire",
+      "resistTo": "lightning",
       "summary": "第一張地圖的副首領。徒手重拳和衝撞，引牠撞上石柱會暈倒，生命剩一半時發怒。",
       "hp": "9610",
       "damage": "53.5",
@@ -13412,7 +13434,7 @@
           ]
         }
       ],
-      "notes": "數值以第一張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。",
+      "notes": "數值以第一張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。 屬性強弱已決定，還沒做進遊戲。",
       "images": []
     },
     {
@@ -13421,6 +13443,10 @@
       "status": "討論中",
       "tier": "boss",
       "range": "melee",
+      "role": "commander",
+      "family": "horde",
+      "weakTo": "ice",
+      "resistTo": "fire",
       "summary": "第三張地圖的最終首領。用旗槍，分成統帥、征服者、最後一面旗三個階段。",
       "hp": "22176",
       "damage": "106.6",
@@ -13517,7 +13543,7 @@
           ]
         }
       ],
-      "notes": "數值以第三張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。",
+      "notes": "數值以第三張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。 屬性強弱已決定，還沒做進遊戲。",
       "images": []
     },
     {
@@ -13526,6 +13552,10 @@
       "status": "討論中",
       "tier": "boss",
       "range": "melee",
+      "role": "commander",
+      "family": "relic",
+      "weakTo": "lightning",
+      "resistTo": "ice",
       "summary": "第二張地圖的副首領。揮舞鐘槌，砸過的地方會再響一次，背後的裂鐘可以打碎。",
       "hp": "14783",
       "damage": "76.6",
@@ -13618,7 +13648,7 @@
           ]
         }
       ],
-      "notes": "數值以第二張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。",
+      "notes": "數值以第二張地圖、單人計算，傷害是一般攻擊，重招更高。另外減傷 10%。數值待試玩調整。 屬性強弱已決定，還沒做進遊戲。",
       "images": []
     }
   ]

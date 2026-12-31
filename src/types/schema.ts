@@ -1153,12 +1153,66 @@ export const ENEMY_TIER_META: Record<EnemyTier, { label: string; color: string; 
   minion: { label: '雜兵', color: '#94a3b8', desc: '成群出現，單隻威脅低' },
   special: { label: '特殊', color: '#4ade80', desc: '數量少，要優先處理' },
   elite: { label: '精英', color: '#fbbf24', desc: '需要隊伍合作應對' },
-  invader: { label: '入侵者', color: '#f472b6', desc: '中途闖入的敵方將領' },
+  invader: { label: '敵將', color: '#f472b6', desc: '帶隊的將領，算首領級：凍不住、不能被控制' },
   boss: { label: '首領', color: '#f87171', desc: '多階段的終點戰' },
 };
 /** 各層級預設的抗衝擊等級，新增敵人或換層級時帶入 */
-export const ENEMY_TIER_RESIST: Record<EnemyTier, ImpactLevel> = { minion: 0, special: 1, elite: 2, invader: 2, boss: 3 };
+export const ENEMY_TIER_RESIST: Record<EnemyTier, ImpactLevel> = { minion: 0, special: 1, elite: 2, invader: 3, boss: 3 };
 export const ENEMY_TIERS = Object.keys(ENEMY_TIER_META) as EnemyTier[];
+
+/** 職責：牠逼玩家改變什麼行為 */
+export type EnemyRole = 'swarm' | 'shield' | 'ambush' | 'sniper' | 'caster' | 'support' | 'bruiser' | 'commander';
+export const ENEMY_ROLE_META: Record<EnemyRole, { label: string; desc: string }> = {
+  swarm: { label: '圍攻', desc: '看時機格擋、翻滾，不要被包圍' },
+  shield: { label: '盾衛', desc: '繞到側面或破盾' },
+  ambush: { label: '突襲', desc: '回頭保護後排和救人的隊友' },
+  sniper: { label: '遠射', desc: '找掩護，派人去後排' },
+  caster: { label: '術士', desc: '不要一直站在原地' },
+  support: { label: '支援', desc: '先打牠，不然其他敵人變強' },
+  bruiser: { label: '重擊', desc: '坦克穩住正面，其他人等收招' },
+  commander: { label: '統帥', desc: '全隊一起對付，找機會打跪' },
+};
+export const ENEMY_ROLES = Object.keys(ENEMY_ROLE_META) as EnemyRole[];
+
+export type EnemyFamily = 'horde' | 'beast' | 'relic';
+export const ENEMY_FAMILY_META: Record<EnemyFamily, { label: string; desc: string }> = {
+  horde: { label: '灼角軍團', desc: '異界魔裔的正規軍' },
+  beast: { label: '攻城巨獸', desc: '軍團帶來的大型野獸' },
+  relic: { label: '亡城遺骸', desc: '被蝕霧困住的守軍' },
+};
+export const ENEMY_FAMILIES = Object.keys(ENEMY_FAMILY_META) as EnemyFamily[];
+
+export type EnemyElement = 'fire' | 'ice' | 'lightning' | 'arcane';
+export const ENEMY_ELEMENT_META: Record<EnemyElement, { label: string; color: string }> = {
+  fire: { label: '火', color: '#fb923c' },
+  ice: { label: '冰', color: '#7dd3fc' },
+  lightning: { label: '雷', color: '#fde047' },
+  arcane: { label: '奧', color: '#c4b5fd' },
+};
+export const ENEMY_ELEMENTS = Object.keys(ENEMY_ELEMENT_META) as EnemyElement[];
+/** 怕或抗的屬性：傷害和累積（燃燒、冰霜、失衡）都乘這個倍率 */
+export const ELEMENT_WEAK = 1.35;
+export const ELEMENT_RESIST = 0.65;
+
+/** 數值檔位：第一張地圖、單人、難度 II。新增敵人時整組帶入 */
+export interface EnemyPreset {
+  label: string;
+  tier: EnemyTier;
+  hp: string;
+  damage: string;
+  staggerResist: ImpactLevel;
+  staggerImmune: string;
+  stanceMax?: string;
+}
+export const ENEMY_PRESETS: EnemyPreset[] = [
+  { label: '雜兵', tier: 'minion', hp: '70', damage: '29', staggerResist: 0, staggerImmune: '' },
+  { label: '特殊', tier: 'special', hp: '190', damage: '45', staggerResist: 1, staggerImmune: '1' },
+  { label: '精英', tier: 'elite', hp: '730', damage: '41', staggerResist: 2, staggerImmune: '1', stanceMax: '50' },
+  { label: '敵將', tier: 'invader', hp: '1830', damage: '36', staggerResist: 3, staggerImmune: '', stanceMax: '80' },
+  { label: '野外首領', tier: 'boss', hp: '2400', damage: '31', staggerResist: 3, staggerImmune: '', stanceMax: '80' },
+  { label: '副首領', tier: 'boss', hp: '9600', damage: '54', staggerResist: 3, staggerImmune: '', stanceMax: '100' },
+  { label: '最終首領', tier: 'boss', hp: '11000', damage: '56', staggerResist: 3, staggerImmune: '', stanceMax: '120' },
+];
 
 export type EnemyRange = 'melee' | 'ranged';
 export const ENEMY_RANGE_META: Record<EnemyRange, { label: string; color: string }> = {
@@ -1198,6 +1252,11 @@ export interface EnemyDef {
   tier: EnemyTier;
   /** 攻擊距離 */
   range: EnemyRange;
+  role?: EnemyRole;
+  family?: EnemyFamily;
+  /** 最多怕一種、抗一種；沒有填代表全部普通 */
+  weakTo?: EnemyElement;
+  resistTo?: EnemyElement;
   /** 一句話職責：逼玩家改變什麼行為 */
   summary: string;
   /** 數值以難度 II 為基準；空白代表尚無資料 */
