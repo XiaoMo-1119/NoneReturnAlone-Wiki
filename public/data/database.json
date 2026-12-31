@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2026-12-31T12:38:43.459Z",
+    "updatedAt": "2026-12-31T17:04:26.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -8118,7 +8118,7 @@
     },
     {
       "id": "Arcanist",
-      "summary": "把火、冰、雷、奧編成魔法的遠程職業。存三顆元素，配出 20 種組合，能打、能控場，也能幫隊友補血。魔壓越高打得越痛，衝過頭會讓自己倒地。",
+      "summary": "把火、冰、雷、奧編成魔法的遠程職業。存三顆元素，配出 14 種組合魔法，能打、能控場，也能幫隊友補血。魔壓越高打得越痛，衝過頭會讓自己倒地。",
       "stats": {
         "hp": "120",
         "stamina": "50",
@@ -8150,11 +8150,10 @@
           "tags": [
             "投射物",
             "範圍",
-            "位移",
             "護盾／治療",
             "強化"
           ],
-          "description": "短按 Q 吸收目前選的元素，最多存三顆，順序不限。存滿後再按一次 Q，放出那個組合的魔法。沒有冷卻，每次吸收降 8 魔壓。\n\n按住 Q 散熱，每秒降 8 魔壓，可以翻滾中止。吸收時不能翻滾。\n\n右鍵換元素：點一下換下一個，按住可以直接選火、冰、雷、奧。\n\n【同一種元素】（魔壓 +38）\n・火＋火＋火「天火葬列」：前方 15 公尺依序落下 5 枚火隕，每枚 124%，同一個敵人最多吃 2 枚。\n・冰＋冰＋冰「永冬之棺」：把自己冰封 3 秒，全程無敵但不能動。周圍 5 公尺吹起暴風雪，共 240%。再按 Q 可以提早出來。\n・雷＋雷＋雷「九霄雷霆」：同一個落點連劈三次，每次 84%。\n・奧＋奧＋奧「星界裂隙」：短移 4 公尺，走過的地方留下裂隙，合上時造成 245%。\n\n【兩種元素】（魔壓 +40）\n・火＋火＋冰「熔霜彈」：火球炸開 260%，再射出 6 枚冰片，各 70%。\n・火＋火＋雷「赤雷隕星」：隕石落下，半徑 3 公尺 328%，再跳到 3 個圈外敵人，各 60%。\n・火＋火＋奧「聖焰吐息」：往前噴火 4 秒，10 公尺內的敵人每秒 85%，被火穿過的隊友每秒回 4% 最大生命。可以邊走邊轉向。\n・冰＋冰＋火「霧海爆破」：自己周圍 4 公尺 324%，推開小兵。\n・冰＋冰＋雷「雷晶牢籠」：橫放 4 根冰柱，跨過去的敵人受到 165% 並緩速，最多兩次。\n・冰＋冰＋奧「霜時停滯」：半徑 5 公尺、持續 6 秒。小兵和精英移速 -50%，敵人的飛行攻擊慢 80%，並持續累積冰霜。沒有傷害。\n・雷＋雷＋火「焚天雷獄」：落雷 165%，地上再燒 3 秒，每秒 60%。\n・雷＋雷＋冰「風雷加護」：12 公尺內的全隊移速 +15%、耐力回復 +25%，持續 12 秒。\n・雷＋雷＋奧「貫天之槍」：一把穿透 24 公尺的雷槍，348%。\n・奧＋奧＋火「星命祝福」：12 公尺內的全隊得到最大生命 15% 的額外生命，持續 30 秒。\n・奧＋奧＋冰「極寒奇點」：把小兵往中間拖 2 秒，最後造成 330% 並緩速。\n・奧＋奧＋雷「星幕庇佑」：12 公尺內的全隊每人一顆星，15 秒內下一次受到的攻擊傷害 -70%。\n\n【三種元素】（魔壓 +44，效果最強）\n・火＋冰＋奧「極晝恩澤」：跪下詠唱 4 秒，8 公尺內的隊友每秒回 7% 最大生命，自己 3%。不能動，被打斷就停。\n・冰＋雷＋奧「天穹雷獄」：半徑 4 公尺，持續 4 秒，每秒 116%。\n・火＋奧＋雷「星核崩解」：1.2 秒後引爆，半徑 6 公尺，480%。\n・火＋冰＋雷「萬象天災」：冰雨 105%、落雷 145%、地火 210%，依序落下。\n\n火會上燃燒，冰會累積冰霜，雷容易把敵人打跪，規則在「遊戲玩法」的屬性效果。\n\n補血在戰鬥中補真的生命，脫離戰鬥後只能補回灰血。"
+          "description": "短按 Q 吸收目前選的元素，最多存三顆，順序不限。存滿後再按一次 Q，三顆元素會融合成一個魔法放出去。沒有冷卻，每次吸收降 8 魔壓。\n\n按住 Q 散熱，每秒降 8 魔壓，可以翻滾中止。吸收和施放時不能翻滾。\n\n右鍵換元素：點一下換下一個，按住可以直接選火、冰、雷、奧。\n\n只要是同樣的兩種元素，哪一種放兩顆都是同一招，一共 14 招。\n\n【同一種元素】（魔壓 +38）\n・火「天火葬列」：小太陽往前滾 15 公尺，沿路五個漩渦依序燒開，每個 124%，同一個敵人最多吃 2 個。\n・冰「永冬之棺」：把自己冰封 3 秒，全程無敵但不能動。周圍 8 公尺吹起暴風雪，共 240%。再按 Q 可以提早出來。\n・雷「九霄雷霆」：同一個落點連劈三次，每次 84%。\n・奧「群星同行」：自己拿 6 顆小星球，12 公尺內的隊友各拿 3 顆，留 15 秒。帶著星球打中敵人，就有一顆自動飛過去，每顆 40%。重放是補滿，不會疊加。\n\n【兩種元素】（魔壓 +40）\n・火＋冰「熔霜彈」：半徑 3.5 公尺，340%，推開小兵並緩速 25%，持續 2 秒。\n・火＋雷「赤雷隕星」：砸下來 200%，再插在地上放雷 3 秒，每秒 45%，半徑 3 公尺。\n・火＋奧「聖焰吐息」：從嘴裡吐火 4 秒，10 公尺內的敵人每秒 85%，被火吐到的隊友每秒回 4% 最大生命。可以邊走邊轉向，走路速度是平常的 55%。\n・冰＋雷「風雷加護」：12 公尺內的全隊跑速 +15%、耐力回復 +25%，持續 12 秒。每人多一層冰殼，15 秒內擋掉下一次攻擊的一半，並電回去 80%。\n・冰＋奧「霜時停滯」：半徑 5 公尺、持續 4 秒。小兵和精英移速 -50%，敵人的飛行攻擊慢 80%，並持續累積冰霜。結束時整片碎掉，200%。\n・雷＋奧「貫天之槍」：在頭頂凝成一把雷槍再射出去，穿透 24 公尺，348%。\n\n【三種元素】（魔壓 +44，效果最強）\n・火＋冰＋奧「極晝恩澤」：跪下詠唱 4 秒，8 公尺內的隊友每秒回 7% 最大生命，自己 3%。補滿後多的變成額外生命，最多 15%，持續 30 秒。不能動，被打斷就停。\n・冰＋雷＋奧「天穹雷獄」：半徑 7 公尺，持續 4 秒，每秒 116%。\n・火＋奧＋雷「星核崩解」：1.2 秒後引爆，半徑 6 公尺，480%。\n・火＋冰＋雷「萬象天災」：大星渦連打三次，火 105%、冰 145%、雷 210%，範圍依序 6、7、8 公尺。\n\n火會上燃燒，冰會累積冰霜，雷容易把敵人打跪，規則在「遊戲玩法」的屬性效果。\n\n補血在戰鬥中補真的生命，脫離戰鬥後只能補回灰血。"
         },
         {
           "id": "skill-my06xia2pqy6",
@@ -8194,13 +8193,13 @@
           "icon": "",
           "cost": "0",
           "cooldown": "16",
-          "description": "在目標區域展開持續 4 秒的法陣，將普通敵人輕微聚向中心並持續緩速，每秒造成 30% 攻擊力傷害（合計 120%）。\n\n成功放出時降低 30 魔壓，不會用掉存好的元素。",
+          "description": "在目標區域展開持續 6 秒的法陣，將普通敵人輕微聚向中心並持續緩速，每秒造成 30% 攻擊力傷害（合計 180%）。\n\n成功放出時降低 30 魔壓，不會用掉存好的元素。",
           "impact": 2,
           "tags": [
             "範圍"
           ],
           "lane": "right",
-          "damage": "120",
+          "damage": "180",
           "damageType": "magic"
         },
         {
@@ -8277,533 +8276,496 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 12,
+        "budget": 10,
+        "startPoints": 1,
+        "tiers": [
+          {
+            "label": "戰鬥技巧",
+            "y": 80
+          },
+          {
+            "label": "基礎訓練",
+            "y": 215
+          },
+          {
+            "label": "魔壓專精",
+            "y": 350
+          },
+          {
+            "label": "團隊光環",
+            "y": 525
+          },
+          {
+            "label": "招式專精",
+            "y": 730
+          },
+          {
+            "label": "核心基石",
+            "y": 945
+          }
+        ],
         "nodes": [
           {
-            "id": "ARC-S1A",
-            "name": "魔力湧動",
-            "kind": "skill",
+            "id": "ARC-T1",
+            "name": "漫步吟詠",
+            "kind": "minor",
             "x": 200,
             "y": 80,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "向移動方向瞬間移動 6 公尺，並立即回復 35 點魔力。",
-            "status": "靈感提案",
-            "skillId": "skill-my070ywev6nx"
-          },
-          {
-            "id": "ARC-U1",
-            "name": "魔力超載",
-            "kind": "ultimate",
-            "x": 200,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-S1A",
-              "ARC-S2A"
-            ],
-            "effect": "立即回滿 100 點魔力，接下來 8 秒內魔力鎖定不消耗（全程吃滿奧術共鳴 +15% 增傷），且職業小技能冷卻縮短 50%。",
-            "status": "靈感提案",
-            "icon": "glyph:mountain",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-arcanist-left"
-          },
-          {
-            "id": "ARC-UM1A",
-            "name": "秘法護盾",
-            "kind": "abilityMod",
-            "x": 100,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-U1"
-            ],
-            "effect": "魔力超載啟動時獲得 80 點臨時護盾，期間施法不會被打斷。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "ARC-UM1B",
-            "name": "奧術連鎖",
-            "kind": "abilityMod",
-            "x": 300,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-U1"
-            ],
-            "effect": "魔力超載期間每次施放職業技能，自動朝附近敵人追加 2 枚追蹤魔法飛彈。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "ARC-S2A",
-            "name": "奧術飛彈",
-            "kind": "skill",
-            "x": 400,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "朝準心連發 3 枚追蹤魔法小飛彈（每枚 50% 攻擊力，合計 150%）。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my06xia2pqy6"
-          },
-          {
-            "id": "ARC-S2B",
-            "name": "裂星爆破",
-            "kind": "skill",
-            "x": 600,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "在準心位置（18 公尺內）引爆半徑 4.5 公尺的圓，造成傷害並踉蹌敵人。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my06yz05c11f"
-          },
-          {
-            "id": "ARC-U2",
-            "name": "終焉星隕",
-            "kind": "ultimate",
-            "x": 500,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-S2A",
-              "ARC-S2B"
-            ],
-            "effect": "召下一顆巨星，砸在 22 公尺內的目標身上，對半徑 8 公尺造成 520% 傷害，倒地的隊友減少 2 段。",
-            "status": "靈感提案",
-            "preset": true,
-            "icon": "glyph:wand",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-arcanist-mid"
-          },
-          {
-            "id": "ARC-UM2A",
-            "name": "流星雨",
-            "kind": "abilityMod",
-            "x": 400,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-U2"
-            ],
-            "effect": "終焉星隕改為連續降下 3 顆半徑 5.5 公尺、各 210% 攻擊力的隕石，總覆蓋區域更大。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "ARC-UM2B",
-            "name": "熔星餘燼",
-            "kind": "abilityMod",
-            "x": 600,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-U2"
-            ],
-            "effect": "隕石落地後留下持續 6 秒的灼燒法陣，每秒造成 50% 攻擊力傷害並大幅緩速。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "ARC-S3A",
-            "name": "重力力場",
-            "kind": "skill",
-            "x": 800,
-            "y": 80,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "在目標區域展開持續 4 秒的法陣，將普通敵人輕微聚向中心並持續緩速，每秒造成 30% 攻擊力傷害（合計 120%）。",
-            "status": "靈感提案",
-            "skillId": "skill-my070afl2z4t"
-          },
-          {
-            "id": "ARC-U3",
-            "name": "絕對禁域",
-            "kind": "ultimate",
-            "x": 800,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-S2B",
-              "ARC-S3A"
-            ],
-            "effect": "在準心 18 公尺內展開半徑 7 公尺、持續 5 秒的禁制結界：將普通與特殊敵人完全凍結定身 3.5 秒（精英減速 60% 並打斷施法），結束時碎裂造成範圍傷害。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-arcanist-right"
-          },
-          {
-            "id": "ARC-UM3A",
-            "name": "脆化冰封",
-            "kind": "abilityMod",
-            "x": 700,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-U3"
-            ],
-            "effect": "被絕對禁域凍結或減速的敵人，受到全隊傷害 +18%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "ARC-UM3B",
-            "name": "永凍延長",
-            "kind": "abilityMod",
-            "x": 900,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-U3"
-            ],
-            "effect": "絕對禁域持續時間 +2 秒，結束時的碎裂傷害提高至 280% 攻擊力。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "ARC-C1",
-            "name": "魔力泉湧",
-            "kind": "minor",
-            "x": 500,
-            "y": 365,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-U1",
-              "ARC-U2",
-              "ARC-U3"
-            ],
-            "effect": "魔力自然回復速度 +2/秒，普攻命中額外回魔 +2 點。",
-            "status": "靈感提案",
-            "icon": "glyph:up"
-          },
-          {
-            "id": "ARC-A1",
-            "name": "奧術增幅",
-            "kind": "aura",
-            "x": 200,
-            "y": 500,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內所有友軍職業技能傷害 +10%。",
-            "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "ARC-A2",
-            "name": "魔力流通",
-            "kind": "aura",
-            "x": 500,
-            "y": 500,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內所有友軍技能冷卻時間縮短 8%。",
-            "status": "靈感提案",
-            "icon": "glyph:users",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "ARC-A3",
-            "name": "秘法護幕",
-            "kind": "aura",
-            "x": 800,
-            "y": 500,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內友軍護盾持續時間 +25%、大招充能速度 +8%。",
-            "status": "靈感提案",
-            "icon": "glyph:swords",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "ARC-C2",
-            "name": "奧術嫻熟",
-            "kind": "minor",
-            "x": 500,
-            "y": 640,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-A1",
-              "ARC-A2",
-              "ARC-A3"
-            ],
-            "effect": "職業技能冷卻時間 -10%，技能作用範圍 +10%。",
-            "status": "靈感提案",
-            "icon": "glyph:orbit"
-          },
-          {
-            "id": "ARC-M1",
-            "name": "奧能強化",
-            "kind": "minor",
-            "x": 200,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-C2"
-            ],
-            "effect": "基礎攻擊力 +10%。",
-            "status": "靈感提案",
-            "icon": "glyph:anchor"
-          },
-          {
-            "id": "ARC-M2",
-            "name": "法術暴擊",
-            "kind": "minor",
-            "x": 350,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-C2"
-            ],
-            "effect": "爆擊機率 +6%。",
-            "status": "靈感提案",
-            "icon": "glyph:leaf"
-          },
-          {
-            "id": "ARC-M3",
-            "name": "深邃魔池",
-            "kind": "minor",
-            "x": 500,
-            "y": 760,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-C2"
-            ],
-            "effect": "魔力上限 +20。",
-            "status": "靈感提案",
-            "icon": "glyph:sparkles"
-          },
-          {
-            "id": "ARC-M4",
-            "name": "迅速詠唱",
-            "kind": "minor",
-            "x": 650,
-            "y": 760,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-C2"
-            ],
-            "effect": "職業技能冷卻時間 -10%。",
-            "status": "靈感提案",
-            "icon": "glyph:timer"
-          },
-          {
-            "id": "ARC-M5",
-            "name": "星能匯聚",
-            "kind": "minor",
-            "x": 800,
-            "y": 760,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-C2"
-            ],
-            "effect": "大招充能速度 +10%。",
-            "status": "靈感提案",
-            "icon": "glyph:target"
-          },
-          {
-            "id": "ARC-E1A",
-            "name": "高壓施法",
-            "kind": "minor",
-            "x": 130,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-M1"
-            ],
-            "effect": "魔力高於 70 時，職業技能爆擊機率額外 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:shield"
-          },
-          {
-            "id": "ARC-E1B",
-            "name": "秘法回能",
-            "kind": "minor",
-            "x": 270,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-M1",
-              "ARC-M2"
-            ],
-            "effect": "以職業技能擊殺敵人時，立刻回復 8 點魔力。",
-            "status": "靈感提案",
-            "icon": "glyph:heart"
-          },
-          {
-            "id": "ARC-K1",
-            "name": "奧術過載",
-            "kind": "keystone",
-            "x": 200,
-            "y": 1015,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-E1A",
-              "ARC-E1B"
-            ],
-            "effect": "奧術共鳴的增傷門檻由 70 魔力降為 50；魔力高於 80 施放技能時，增傷進一步提高至 30%。",
-            "status": "靈感提案",
-            "icon": "glyph:crown",
-            "exclusiveGroup": "keystone"
-          },
-          {
-            "id": "ARC-E2A",
-            "name": "奧術擴散",
-            "kind": "minor",
-            "x": 430,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-M2",
-              "ARC-M3"
-            ],
-            "effect": "所有帶「範圍」標籤的技能半徑額外 +15%。",
+            "effect": "吸收元素時的走路速度由平常的 40% 提高到 65%。",
             "status": "靈感提案",
             "icon": "glyph:footprints"
           },
           {
-            "id": "ARC-E2B",
-            "name": "詠唱穩固",
+            "id": "ARC-T2",
+            "name": "換手",
             "kind": "minor",
-            "x": 570,
-            "y": 880,
+            "x": 500,
+            "y": 80,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "連續兩發左鍵用不同元素時，後一發打中會恢復 8 點耐力。每發 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:wind"
+          },
+          {
+            "id": "ARC-T3",
+            "name": "行雲流水",
+            "kind": "minor",
+            "x": 800,
+            "y": 80,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "散熱時翻滾不會中斷散熱，翻滾完接著降。",
+            "status": "靈感提案",
+            "icon": "glyph:up"
+          },
+          {
+            "id": "ARC-B1",
+            "name": "強健體魄",
+            "kind": "minor",
+            "x": 140,
+            "y": 215,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-T1",
+              "ARC-T2"
+            ],
+            "needPoints": 1,
+            "effect": "最大生命 +12%。",
+            "status": "靈感提案",
+            "icon": "glyph:heart"
+          },
+          {
+            "id": "ARC-B2",
+            "name": "深厚耐力",
+            "kind": "minor",
+            "x": 380,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "ARC-M3",
-              "ARC-M4"
+              "ARC-T1",
+              "ARC-T2"
             ],
-            "effect": "施放職業技能後 3 秒內，自身獲得 20 點臨時護盾。",
+            "needPoints": 1,
+            "effect": "耐力上限 +20。",
             "status": "靈感提案",
             "icon": "glyph:battery"
           },
           {
-            "id": "ARC-K2",
-            "name": "雙重共鳴",
-            "kind": "keystone",
-            "x": 500,
-            "y": 1015,
+            "id": "ARC-B3",
+            "name": "疾息回氣",
+            "kind": "minor",
+            "x": 620,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "ARC-E2A",
-              "ARC-E2B"
+              "ARC-T2",
+              "ARC-T3"
             ],
-            "effect": "每施放 3 次職業小技能後，下一次職業小技能免費不耗魔力，並額外觸發 40% 攻擊力的範圍濺射傷害。",
+            "needPoints": 1,
+            "effect": "耐力回復速度 +15%。",
             "status": "靈感提案",
-            "icon": "glyph:gem",
+            "icon": "glyph:up"
+          },
+          {
+            "id": "ARC-B4",
+            "name": "輕咒",
+            "kind": "minor",
+            "x": 860,
+            "y": 215,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-T2",
+              "ARC-T3"
+            ],
+            "needPoints": 1,
+            "effect": "左鍵出手後的收招時間縮短 10%。",
+            "status": "靈感提案",
+            "icon": "glyph:wand"
+          },
+          {
+            "id": "ARC-R1",
+            "name": "吐納",
+            "kind": "minor",
+            "x": 200,
+            "y": 350,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-B1",
+              "ARC-B2"
+            ],
+            "needPoints": 3,
+            "effect": "按住 Q 散熱滿 1 秒後，每秒降的魔壓由 8 提高到 14，直到這次散熱結束。",
+            "status": "靈感提案",
+            "icon": "glyph:wind"
+          },
+          {
+            "id": "ARC-R2",
+            "name": "引流",
+            "kind": "minor",
+            "x": 500,
+            "y": 350,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-B2",
+              "ARC-B3"
+            ],
+            "needPoints": 3,
+            "effect": "吸收跟上一顆不同的元素時，多降 4 魔壓。",
+            "status": "靈感提案",
+            "icon": "glyph:orbit"
+          },
+          {
+            "id": "ARC-R3",
+            "name": "借風",
+            "kind": "minor",
+            "x": 800,
+            "y": 350,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-B3",
+              "ARC-B4"
+            ],
+            "needPoints": 3,
+            "effect": "完美閃避成功時降低 12 魔壓，每 6 秒最多 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:leaf"
+          },
+          {
+            "id": "ARC-AU1",
+            "name": "元素共感",
+            "kind": "aura",
+            "x": 200,
+            "y": 525,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-R1",
+              "ARC-R2",
+              "ARC-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊攻擊正在燃燒、累積冰霜或中毒的敵人時，傷害 +6%。",
+            "status": "靈感提案",
+            "icon": "glyph:flame",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "ARC-AU2",
+            "name": "星光護幕",
+            "kind": "aura",
+            "x": 500,
+            "y": 525,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-R1",
+              "ARC-R2",
+              "ARC-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊受到的魔法傷害 -10%。",
+            "status": "靈感提案",
+            "icon": "glyph:shield",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "ARC-AU3",
+            "name": "靈光共享",
+            "kind": "aura",
+            "x": 800,
+            "y": 525,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-R1",
+              "ARC-R2",
+              "ARC-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊技能冷卻 -6%。",
+            "status": "靈感提案",
+            "icon": "glyph:timer",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "ARC-P1A",
+            "name": "交織",
+            "kind": "skillMod",
+            "x": 107,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "吸收跟上一顆不同的元素時，動作由 0.50 秒縮短到 0.38 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:sparkles",
+            "exclusiveGroup": "萬象編織"
+          },
+          {
+            "id": "ARC-P1B",
+            "name": "同源",
+            "kind": "skillMod",
+            "x": 203,
+            "y": 730,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "吸收跟上一顆相同的元素時，動作由 0.50 秒縮短到 0.32 秒。冰不算。",
+            "status": "靈感提案",
+            "icon": "glyph:timer",
+            "exclusiveGroup": "萬象編織"
+          },
+          {
+            "id": "ARC-P2A",
+            "name": "屏息",
+            "kind": "skillMod",
+            "x": 337,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "魔壓到 100 後的倒數由 2 秒延長到 3.5 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:hourglass",
+            "exclusiveGroup": "奧術共鳴"
+          },
+          {
+            "id": "ARC-P2B",
+            "name": "反衝",
+            "kind": "skillMod",
+            "x": 433,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "倒數中成功把魔壓降下來時，震開身邊 4 公尺的敵人，造成 150% 傷害，每 10 秒最多 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:zap",
+            "exclusiveGroup": "奧術共鳴"
+          },
+          {
+            "id": "ARC-P3A",
+            "name": "碎星",
+            "kind": "skillMod",
+            "x": 567,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "每招組合魔法第一次直接打中自己「重力力場」裡的敵人時，額外造成 8 點失衡。每名敵人 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:hammer",
+            "exclusiveGroup": "重力力場"
+          },
+          {
+            "id": "ARC-P3B",
+            "name": "歸途",
+            "kind": "skillMod",
+            "x": 663,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「重力力場」展開時，在力場裡的自己和隊友各恢復 18 點耐力。每人 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:battery",
+            "exclusiveGroup": "重力力場"
+          },
+          {
+            "id": "ARC-P4A",
+            "name": "燈火相隨",
+            "kind": "skillMod",
+            "x": 797,
+            "y": 730,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「極晝恩澤」的範圍由 8 公尺增加到 10 公尺，「聖焰吐息」時的走路速度由平常的 55% 提高到 75%。",
+            "status": "靈感提案",
+            "icon": "glyph:heartpulse",
+            "exclusiveGroup": "星燈祝禱"
+          },
+          {
+            "id": "ARC-P4B",
+            "name": "星伴",
+            "kind": "skillMod",
+            "x": 893,
+            "y": 730,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「群星同行」給每名隊友的星由 3 顆增加到 4 顆，「風雷加護」生效時每人恢復 12 點耐力。",
+            "status": "靈感提案",
+            "icon": "glyph:users",
+            "exclusiveGroup": "星燈祝禱"
+          },
+          {
+            "id": "ARC-KS1",
+            "name": "萬象輪迴",
+            "kind": "keystone",
+            "x": 200,
+            "y": 945,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "ARC-P1A",
+              "ARC-P1B",
+              "ARC-P2A",
+              "ARC-P2B",
+              "ARC-P3A",
+              "ARC-P3B",
+              "ARC-P4A",
+              "ARC-P4B"
+            ],
+            "needPoints": 7,
+            "effect": "連續放出三招不同的組合魔法後，三格元素會立刻補滿第一招的配方。\n\n這樣補滿的那一招不增加魔壓，也不算進下一輪。",
+            "status": "靈感提案",
+            "icon": "glyph:orbit",
             "exclusiveGroup": "keystone"
           },
           {
-            "id": "ARC-E3A",
-            "name": "力場牽制",
-            "kind": "minor",
-            "x": 730,
-            "y": 880,
-            "group": "right",
+            "id": "ARC-KS2",
+            "name": "星火宣洩",
+            "kind": "keystone",
+            "x": 500,
+            "y": 945,
+            "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "ARC-M4",
-              "ARC-M5"
+              "ARC-P1A",
+              "ARC-P1B",
+              "ARC-P2A",
+              "ARC-P2B",
+              "ARC-P3A",
+              "ARC-P3B",
+              "ARC-P4A",
+              "ARC-P4B"
             ],
-            "effect": "受自身技能減速或聚怪的敵人，4 秒內造成傷害 -12%。",
+            "needPoints": 7,
+            "effect": "魔壓 80 以上按住 Q 時，散熱會變成朝敵人放出流星，每秒降 24 魔壓、射出 4 顆，每顆 25% 魔法傷害，最多 2 秒。\n\n可以邊走邊放，翻滾就會停。倒數時也能用，存好的元素不會用掉。",
             "status": "靈感提案",
-            "icon": "glyph:sword"
+            "icon": "glyph:flame",
+            "exclusiveGroup": "keystone"
           },
           {
-            "id": "ARC-E3B",
-            "name": "控場加速",
-            "kind": "minor",
-            "x": 870,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-M5"
-            ],
-            "effect": "單次技能同時命中 4 名以上敵人時，縮短職業小技能冷卻 1.5 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:crosshair"
-          },
-          {
-            "id": "ARC-K3",
-            "name": "控場宗師",
+            "id": "ARC-KS3",
+            "name": "群星同在",
             "kind": "keystone",
             "x": 800,
-            "y": 1015,
+            "y": 945,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "ARC-E3A",
-              "ARC-E3B"
+              "ARC-P1A",
+              "ARC-P1B",
+              "ARC-P2A",
+              "ARC-P2B",
+              "ARC-P3A",
+              "ARC-P3B",
+              "ARC-P4A",
+              "ARC-P4B"
             ],
-            "effect": "職業技能命中緩速或踉蹌中的敵人時，在目標腳下觸發一次微聚怪震波並延長緩速 2 秒，且連攜隊友對受控目標傷害 +10%。",
+            "needPoints": 7,
+            "effect": "自己的「重力力場」還在時，放出「極晝恩澤」「風雷加護」或「群星同行」，效果也會從力場中心展開。\n\n同一個人不會重複得到。",
             "status": "靈感提案",
-            "icon": "glyph:skull",
+            "icon": "glyph:star",
             "exclusiveGroup": "keystone"
           }
         ]
@@ -12960,6 +12922,90 @@
       "reach": "22",
       "trait": "動態星儀：平常星環慢慢轉，法球會換成目前元素的顏色。魔壓超過 80 時會不穩定地高速旋轉。",
       "ranged": true
+    },
+    {
+      "id": "W022",
+      "name": "魔導書",
+      "status": "靈感提案",
+      "classes": [
+        "Arcanist"
+      ],
+      "weaponMechanism": "",
+      "notes": "",
+      "images": [],
+      "attackPower": "70",
+      "damageType": "magic",
+      "summary": "浮在身前的金色經書。出手後過一會兒神蹟才落下，要先想好敵人會走到哪裡。",
+      "primaryTap": "指向地面祈禱，過一下神蹟才落在那裡。右鍵選的元素決定落下什麼：\n\n・火「降世聖焰」：0.45 秒後升起半徑 2.2 公尺的火柱，155%，魔壓 +12。\n・冰「霜之荊棘」：前方 10 公尺長出結晶荊棘，125%。荊棘留 2 秒，緩速 30%，魔壓 +10。\n・雷「神罰雷槍」：擲出金色雷槍，第一個敵人 175%，穿過去的第二個 90%，魔壓 +12。\n・奧「幻光聖劍」：三把光劍依序斬下，每把 65%，全中 195%，魔壓 +15。",
+      "primaryHold": "",
+      "secondaryAction": "換元素：點一下照火、奧、冰、雷輪流換，按住可以直接選。",
+      "weaponSkillName": "神諭降臨",
+      "weaponSkillCooldown": "18",
+      "weaponSkill": "在腳下展開半徑 4 公尺的祈禱陣，持續 6 秒。\n\n站在陣裡用左鍵，0.6 秒後同一招會再落下一次，造成一半傷害，最多 3 次。\n\n重現的那一次不會多升魔壓。放完就離開陣地也沒關係，已經排好的還是會落下。",
+      "damage": {
+        "primaryTap": "155"
+      },
+      "impact": {
+        "primaryTap": 2,
+        "secondaryAction": 0,
+        "weaponSkill": 0
+      },
+      "variants": [
+        {
+          "id": "MO",
+          "name": "密涅瓦魔導書",
+          "status": "尚未設計",
+          "summary": "還沒開放，招式之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        },
+        {
+          "id": "OE",
+          "name": "黑曜魔導書",
+          "status": "尚未設計",
+          "summary": "還沒開放，招式之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        },
+        {
+          "id": "DI",
+          "name": "潛龍魔導書",
+          "status": "尚未設計",
+          "summary": "還沒開放，招式之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        },
+        {
+          "id": "AG",
+          "name": "灰隼魔導書",
+          "status": "尚未設計",
+          "summary": "還沒開放，招式之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        },
+        {
+          "id": "TA",
+          "name": "荊冠魔導書",
+          "status": "尚未設計",
+          "summary": "還沒開放，招式之後再設計。",
+          "secondaryAction": "",
+          "weaponMechanism": "",
+          "weaponSkill": "",
+          "images": []
+        }
+      ],
+      "reach": "20",
+      "trait": "打出去的神蹟不會被打斷。出手後離開原地，它還是會照樣落下。",
+      "ranged": true,
+      "rollCost": "16"
     }
   ],
   "enemies": [
