@@ -245,7 +245,7 @@ function renderWeaponsMarkdown(weapons, factions) {
 const ENEMY_TIER_LABELS = { minion: '雜兵', special: '特殊', elite: '精英', invader: '敵將', boss: '首領' };
 const ENEMY_ROLE_LABELS = { swarm: '圍攻', shield: '盾衛', ambush: '突襲', sniper: '遠射', caster: '術士', support: '支援', bruiser: '重擊', commander: '統帥' };
 const ENEMY_FAMILY_LABELS = { horde: '灼角軍團', beast: '攻城巨獸', relic: '亡城遺骸' };
-const ENEMY_ELEMENT_LABELS = { fire: '火', ice: '冰', lightning: '雷', arcane: '奧' };
+const ENEMY_ELEMENT_LABELS = { fire: '火', ice: '冰', lightning: '雷', poison: '毒', holy: '聖' };
 
 /** 敵人一覽（enemies.md，也收進 llms-full.txt） */
 function renderEnemiesMarkdown(enemies) {
