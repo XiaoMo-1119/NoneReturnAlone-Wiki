@@ -29,9 +29,18 @@ import {
   emptyEnemyDef,
   emptyEnemyMechanic,
   emptyEnemyMove,
+  ELEMENT_RESIST,
+  ELEMENT_WEAK,
   ENEMY_COUNTERS,
+  ENEMY_ELEMENT_META,
+  ENEMY_ELEMENTS,
+  ENEMY_FAMILIES,
+  ENEMY_FAMILY_META,
+  ENEMY_PRESETS,
   ENEMY_RANGE_META,
   ENEMY_RANGES,
+  ENEMY_ROLE_META,
+  ENEMY_ROLES,
   ENEMY_TIER_META,
   ENEMY_TIER_RESIST,
   ENEMY_TIERS,
@@ -45,9 +54,12 @@ import {
   staggerResult,
   type DesignStatus,
   type EnemyDef,
+  type EnemyElement,
+  type EnemyFamily,
   type EnemyMechanic,
   type EnemyMove,
   type EnemyRange,
+  type EnemyRole,
   type EnemyTier,
   type WeaponDef,
 } from '../types/schema';
@@ -95,14 +107,15 @@ export function EnemiesPage({
   onQueueUpload: (upload: PendingBinaryUpload) => void;
 }) {
   const [tier, setTier] = useState<'ALL' | EnemyTier>('ALL');
+  const [role, setRole] = useState<'ALL' | EnemyRole>('ALL');
   const [openId, setOpenId] = useState<string | null>(null);
   const [draft, setDraft] = useState<{ isNew: boolean; enemy: EnemyDef } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<EnemyDef | null>(null);
 
   // 由弱到強排列，同層級維持新增順序
   const shown = useMemo(
-    () => ENEMY_TIERS.flatMap((t) => (tier === 'ALL' || tier === t ? enemies.filter((e) => e.tier === t) : [])),
-    [enemies, tier]
+    () => ENEMY_TIERS.flatMap((t) => (tier === 'ALL' || tier === t ? enemies.filter((e) => e.tier === t && (role === 'ALL' || e.role === role)) : [])),
+    [enemies, tier, role]
   );
   const index = shown.findIndex((e) => e.id === openId);
   const current = shown[index];
@@ -171,10 +184,29 @@ export function EnemiesPage({
         })}
       </div>
 
+      {/* 職責篩選 */}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="職責">
+        {(['ALL', ...ENEMY_ROLES] as const).map((r) => (
+          <button
+            key={r}
+            type="button"
+            aria-pressed={role === r}
+            title={r === 'ALL' ? undefined : ENEMY_ROLE_META[r].desc}
+            onClick={() => setRole(r)}
+            className={cn(
+              'grow rounded-lg border px-3 py-1.5 text-sm whitespace-nowrap transition-colors',
+              role === r ? 'border-sky-500/70 bg-sky-500/15 font-semibold text-sky-200' : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+            )}
+          >
+            {r === 'ALL' ? '所有職責' : ENEMY_ROLE_META[r].label}
+          </button>
+        ))}
+      </div>
+
       {shown.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/30 px-6 py-16 text-center">
           <Skull className="mb-3 size-8 text-zinc-600" />
-          <p className="text-sm text-zinc-400">{enemies.length === 0 ? '還沒有任何敵人。' : '這個層級還沒有敵人。'}</p>
+          <p className="text-sm text-zinc-400">{enemies.length === 0 ? '還沒有任何敵人。' : '這個分類還沒有敵人。'}</p>
           {isEditorMode && <p className="mt-1 text-xs text-zinc-500">點右上角「新增敵人」開始建立。</p>}
         </div>
       ) : (
@@ -329,6 +361,43 @@ function RangeBadge({ range }: { range: EnemyRange }) {
   );
 }
 
+function PlainBadge({ title, children }: { title?: string; children: ReactNode }) {
+  return (
+    <span title={title} className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-zinc-300">
+      {children}
+    </span>
+  );
+}
+
+/** 職責、族群、怕和抗的屬性，沒有填的不顯示 */
+function KindBadges({ enemy: e }: { enemy: EnemyDef }) {
+  const elements = [
+    { el: e.weakTo, word: '怕', times: ELEMENT_WEAK },
+    { el: e.resistTo, word: '抗', times: ELEMENT_RESIST },
+  ];
+  return (
+    <>
+      {e.role && <PlainBadge title={ENEMY_ROLE_META[e.role].desc}>{ENEMY_ROLE_META[e.role].label}</PlainBadge>}
+      {e.family && <PlainBadge title={ENEMY_FAMILY_META[e.family].desc}>{ENEMY_FAMILY_META[e.family].label}</PlainBadge>}
+      {elements.map(({ el, word, times }) => {
+        if (!el) return null;
+        const meta = ENEMY_ELEMENT_META[el];
+        return (
+          <span
+            key={word}
+            title={`${meta.label}屬性的傷害和累積 ×${times}`}
+            className="rounded border px-2 py-0.5 text-xs font-medium whitespace-nowrap"
+            style={{ color: meta.color, backgroundColor: `${meta.color}1a`, borderColor: `${meta.color}55` }}
+          >
+            {word}
+            {meta.label} ×{times}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
 function EnemyCard({
   enemy: e,
   pendingUploads,
@@ -385,6 +454,7 @@ function EnemyCard({
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           <TierBadge tier={e.tier} />
           <RangeBadge range={e.range} />
+          <KindBadges enemy={e} />
           <StatusBadge status={e.status} />
         </div>
       </div>
@@ -422,6 +492,7 @@ function EnemyDetail({
             <div className="flex flex-wrap gap-1.5">
               <TierBadge tier={e.tier} />
               <RangeBadge range={e.range} />
+              <KindBadges enemy={e} />
             </div>
             <p className={cn('mt-3 text-pretty text-base leading-relaxed', e.summary ? 'text-zinc-200' : 'text-zinc-600')}>
               {e.summary || '尚無職責說明'}
@@ -575,6 +646,31 @@ function CounterBadges({ counters }: { counters: EnemyMechanic['counters'] }) {
   );
 }
 
+function OptionField({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value?: string;
+  options: { value: string; label: string }[];
+  onChange: (v: string | undefined) => void;
+}) {
+  return (
+    <Field label={label}>
+      <select className={inputClass} value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)}>
+        <option value="">沒有</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </Field>
+  );
+}
+
 function EnemyEditor({
   draft,
   isNew,
@@ -613,6 +709,9 @@ function EnemyEditor({
     set({ tier, ...(auto && { staggerResist: ENEMY_TIER_RESIST[tier] }) });
   };
 
+  const applyPreset = ({ label: _label, ...values }: (typeof ENEMY_PRESETS)[number]) =>
+    set({ ...values, stanceMax: values.stanceMax, weakPointMultiplier: draft.weakPointMultiplier || '1.5' });
+
   const stats: { key: 'hp' | 'damage' | 'moveSpeed' | 'weakPointMultiplier'; label: string; placeholder: string }[] = [
     { key: 'hp', label: '生命', placeholder: '例如 120' },
     { key: 'damage', label: '傷害', placeholder: '例如 15' },
@@ -646,6 +745,25 @@ function EnemyEditor({
               ))}
             </select>
           </Field>
+        </div>
+
+        <div className="space-y-1.5">
+          <span className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-xs font-medium text-zinc-300">帶入檔位</span>
+            <span className="text-[0.6875rem] text-zinc-500">會換掉層級、生命、傷害、抗衝擊和失衡。以第一張地圖、單人計算</span>
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {ENEMY_PRESETS.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                onClick={() => applyPreset(p)}
+                className="grow rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-sm whitespace-nowrap text-zinc-300 hover:border-sky-500/60 hover:text-sky-200"
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="space-y-1.5">
@@ -712,7 +830,34 @@ function EnemyEditor({
           </Field>
         </div>
 
-        <Field label="職責" hint="牠逼玩家改變什麼行為">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <OptionField
+            label="職責"
+            value={draft.role}
+            options={ENEMY_ROLES.map((r) => ({ value: r, label: `${ENEMY_ROLE_META[r].label}：${ENEMY_ROLE_META[r].desc}` }))}
+            onChange={(v) => set({ role: v as EnemyRole | undefined })}
+          />
+          <OptionField
+            label="族群"
+            value={draft.family}
+            options={ENEMY_FAMILIES.map((f) => ({ value: f, label: ENEMY_FAMILY_META[f].label }))}
+            onChange={(v) => set({ family: v as EnemyFamily | undefined })}
+          />
+          <OptionField
+            label={`怕的屬性（×${ELEMENT_WEAK}）`}
+            value={draft.weakTo}
+            options={ENEMY_ELEMENTS.filter((x) => x !== draft.resistTo).map((x) => ({ value: x, label: ENEMY_ELEMENT_META[x].label }))}
+            onChange={(v) => set({ weakTo: v as EnemyElement | undefined })}
+          />
+          <OptionField
+            label={`抗的屬性（×${ELEMENT_RESIST}）`}
+            value={draft.resistTo}
+            options={ENEMY_ELEMENTS.filter((x) => x !== draft.weakTo).map((x) => ({ value: x, label: ENEMY_ELEMENT_META[x].label }))}
+            onChange={(v) => set({ resistTo: v as EnemyElement | undefined })}
+          />
+        </div>
+
+        <Field label="一句話說明" hint="牠逼玩家改變什麼行為">
           <input
             className={inputClass}
             value={draft.summary}

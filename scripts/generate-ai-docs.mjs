@@ -242,7 +242,10 @@ function renderWeaponsMarkdown(weapons, factions) {
   return lines.join('\n');
 }
 
-const ENEMY_TIER_LABELS = { minion: '雜兵', special: '特殊', elite: '精英', invader: '入侵者', boss: '首領' };
+const ENEMY_TIER_LABELS = { minion: '雜兵', special: '特殊', elite: '精英', invader: '敵將', boss: '首領' };
+const ENEMY_ROLE_LABELS = { swarm: '圍攻', shield: '盾衛', ambush: '突襲', sniper: '遠射', caster: '術士', support: '支援', bruiser: '重擊', commander: '統帥' };
+const ENEMY_FAMILY_LABELS = { horde: '灼角軍團', beast: '攻城巨獸', relic: '亡城遺骸' };
+const ENEMY_ELEMENT_LABELS = { fire: '火', ice: '冰', lightning: '雷', arcane: '奧' };
 
 /** 敵人一覽（enemies.md，也收進 llms-full.txt） */
 function renderEnemiesMarkdown(enemies) {
@@ -252,7 +255,9 @@ function renderEnemiesMarkdown(enemies) {
     const threat = Object.keys(CLASS_META).filter((c) => (e.threat?.[c] ?? 1) !== 1).map((c) => `${CLASS_META[c]} ${e.threat[c]}`).join('、');
     lines.push(`## ${e.id}｜${val(e.name)} [${val(e.status)}]`, '');
     lines.push(`- **層級**：${ENEMY_TIER_LABELS[e.tier] || e.tier} ｜ **攻擊距離**：${e.range === 'ranged' ? '遠程' : '近戰'} ｜ **最早出現難度**：${e.firstDifficulty}`);
-    lines.push(`- **職責**：${val(e.summary)}`);
+    lines.push(`- **職責**：${e.role ? `${ENEMY_ROLE_LABELS[e.role]}。` : ''}${val(e.summary)}`);
+    if (e.family) lines.push(`- **族群**：${ENEMY_FAMILY_LABELS[e.family]}`);
+    if (e.weakTo || e.resistTo) lines.push(`- **屬性**：${[e.weakTo && `怕${ENEMY_ELEMENT_LABELS[e.weakTo]} ×1.35`, e.resistTo && `抗${ENEMY_ELEMENT_LABELS[e.resistTo]} ×0.65`].filter(Boolean).join('、')}`);
     lines.push(`- **生命**：${val(e.hp)} ｜ **傷害**：${val(e.damage)} ｜ **移動速度(m/s)**：${val(e.moveSpeed)} ｜ **弱點倍率**：${val(e.weakPointMultiplier)}`);
     lines.push(`- **弱點**：${val(e.weakPoint)}`);
     lines.push(`- **抗衝擊等級**：${val(e.staggerResist?.toString())} ｜ **踉蹌保護冷卻(秒)**：${val(e.staggerImmune)}`);

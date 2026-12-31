@@ -7,7 +7,12 @@ import {
   GROWTH_LEVELS,
   RUN_LEVEL_XP,
   RUN_MAPS,
+  ELEMENT_RESIST,
+  ELEMENT_WEAK,
+  ENEMY_ELEMENT_META,
+  ENEMY_FAMILY_META,
   ENEMY_RANGE_META,
+  ENEMY_ROLE_META,
   formatBoost,
   DOWNED_LAYERS,
   DOWNED_RULES,
@@ -374,7 +379,9 @@ export function renderEnemiesMarkdown(enemies: EnemyDef[]): string {
     const threat = CLASS_OPTIONS.filter((c) => (e.threat[c] ?? 1) !== 1).map((c) => `${CLASS_META[c].zh} (${CLASS_META[c].en}) ${e.threat[c]}`).join('、');
     lines.push(`## ${e.id}｜${val(e.name)} [${val(e.status)}]`, '');
     lines.push(`- **層級**：${ENEMY_TIER_META[e.tier].label} ｜ **攻擊距離**：${ENEMY_RANGE_META[e.range].label} ｜ **最早出現難度**：${e.firstDifficulty}`);
-    lines.push(`- **職責**：${val(e.summary)}`);
+    lines.push(`- **職責**：${e.role ? `${ENEMY_ROLE_META[e.role].label}。` : ''}${val(e.summary)}`);
+    if (e.family) lines.push(`- **族群**：${ENEMY_FAMILY_META[e.family].label}`);
+    if (e.weakTo || e.resistTo) lines.push(`- **屬性**：${[e.weakTo && `怕${ENEMY_ELEMENT_META[e.weakTo].label} ×${ELEMENT_WEAK}`, e.resistTo && `抗${ENEMY_ELEMENT_META[e.resistTo].label} ×${ELEMENT_RESIST}`].filter(Boolean).join('、')}`);
     lines.push(`- **生命**：${val(e.hp)} ｜ **傷害**：${val(e.damage)} ｜ **移動速度(m/s)**：${val(e.moveSpeed)} ｜ **弱點倍率**：${val(e.weakPointMultiplier)}`);
     lines.push(`- **弱點**：${val(e.weakPoint)}`);
     lines.push(`- **抗衝擊等級**：${val(e.staggerResist?.toString())} ｜ **踉蹌保護冷卻(秒)**：${val(e.staggerImmune)}`);
