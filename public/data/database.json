@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2027-01-01T12:37:00.000Z",
+    "updatedAt": "2027-01-01T15:23:56.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -4469,12 +4469,12 @@
       },
       "passive": {
         "name": "守護者之翼",
-        "icon": "images/items/guardian-wings.png",
+        "icon": "images/skills/Guardian_Passive.webp",
         "description": "格擋時，屏障從盾牌或劍身往兩側展開（寬 3.6 公尺、高 1.9 公尺），擋下正面的近戰和遠程攻擊，保護身後 6 公尺內的隊友。守護者的每把武器都能展開。\n\n屏障耐久＝最大生命 100% ＋ 魔法攻擊 300%。放下盾，或 3 秒沒被打，每秒回復 25%。被打破後 8 秒才能再展開。"
       },
       "counter": {
         "name": "鐵壁反戈",
-        "icon": "images/items/guardian-counter.png",
+        "icon": "images/skills/Guardian_Special.webp",
         "description": "擋下攻擊、硬直結束後 0.6 秒內按一次左鍵，自動連出兩下：先橫劈，再接一記重擊。\n\n第一下 80% 物理攻擊，第二下 140%。第二下打中時獲得 1 層凜然。出手後要整套打完，中間不能翻滾、格擋或用技能取消。\n\n守護劍盾和矛盾是橫劈接突刺。盾錘是連續兩記過頭重砸。騎士聖劍是橫劈，再把劍拉到身後往下重砸。起手比普攻慢，期間不會被輕攻擊打斷。",
         "damage": "80＋140",
         "damageType": "physical",
@@ -4484,7 +4484,7 @@
         {
           "id": "skill-my03orc87hnr",
           "name": "誓約守護",
-          "icon": "images/items/guardian-oath.png",
+          "icon": "images/skills/Guardian_Q.webp",
           "cost": "2",
           "cooldown": "10",
           "description": "按 Q 衝到瞄準的隊友身邊（10 公尺內，包含倒地的隊友），兩人各獲得魔法攻擊 200% 的護盾，持續 4 秒。\n\n沒有瞄準隊友時，改為舉盾往前衝撞 5 公尺，對撞到的敵人造成傷害。",
@@ -4500,7 +4500,7 @@
         {
           "id": "skill-mxzm2twumsgd",
           "name": "審判之光",
-          "icon": "images/items/guardian-judgement.png",
+          "icon": "images/skills/Guardian_E.webp",
           "cost": "0",
           "cooldown": "24",
           "description": "按 E 高舉發光的武器，震退 6 公尺內的敵人，並嘲諷 8 公尺內的敵人攻擊自己，持續 12 秒。\n\n首領不會被震退，只會被嘲諷 4 秒。",
@@ -4568,7 +4568,7 @@
         {
           "id": "ult-guardian-mid",
           "name": "此身為城",
-          "icon": "images/items/guardian-ultimate.png",
+          "icon": "images/skills/Guardian_X.webp",
           "cost": "",
           "charge": "100",
           "impact": 3,
@@ -5148,14 +5148,14 @@
       },
       "passive": {
         "name": "百戰不屈",
-        "icon": "",
+        "icon": "images/skills/Conqueror_Passive.webp",
         "description": "每 10 點戰意，物理攻擊 +2%，近戰攻擊補回灰色血的效率 +5%。\n\n戰意全滿時，身上和武器會燃起戰焰。"
       },
       "skills": [
         {
           "id": "skill-conqueror-linebreaker",
           "name": "摧鋒",
-          "icon": "",
+          "icon": "images/skills/Conqueror_Q.webp",
           "cost": "20",
           "cooldown": "12",
           "description": "按 Q 往前肩撞 6 公尺，推著沿路的小兵一起往前。撞到精英或首領會停下，造成失衡 30。\n\n撞到敵人後 1.5 秒內按左鍵，直接使出第三段普攻，這一刀也能觸發「撼岳」。改成按住左鍵，會接著蓄力，而且已經蓄了一半。\n\n衝撞途中不會被小兵的輕攻擊打斷。",
@@ -5170,7 +5170,7 @@
         {
           "id": "skill-conqueror-warblaze",
           "name": "戰火焚身",
-          "icon": "",
+          "icon": "images/skills/Conqueror_E.webp",
           "cost": "0",
           "cooldown": "24",
           "description": "按 E 怒吼，立刻獲得 40 點戰意，持續 8 秒。\n\n期間不會被一般攻擊打斷，戰意不會流失，每一下普攻都能觸發「撼岳」。\n\n「撼岳」每成功一次延長 1 秒，最多延長 4 秒。強制擊飛和抓取仍然有效。",
@@ -5250,7 +5250,7 @@
         {
           "id": "ult-conqueror-wrath",
           "name": "隕星躍擊",
-          "icon": "",
+          "icon": "images/skills/Conqueror_X.webp",
           "cost": "",
           "charge": "100",
           "damage": "500",
@@ -5830,7 +5830,7 @@
       "counter": {
         "label": "特殊機制",
         "name": "撼岳",
-        "icon": "",
+        "icon": "images/skills/Conqueror_Special.webp",
         "description": "正面對砍。用第三段普攻、跳劈、蓄滿的重擊、武器技能，或「摧鋒」接的那一刀打中敵人後，0.35 秒內受到牠的攻擊，就會觸發。蓄滿的重擊比較難抓時機，放寬到 0.45 秒。\n\n那次攻擊的傷害 -65%，剩下的全部變成灰色血，而且不會被打斷或擊退。自己這一刀的失衡加倍，並獲得 25 點戰意。\n\n首領的重擊也能對砍。紅光攻擊和抓取不行，小兵很輕的攻擊也不會觸發。"
       },
       "fixedKit": true
@@ -5853,14 +5853,14 @@
       },
       "passive": {
         "name": "無我之境",
-        "icon": "",
+        "icon": "images/skills/Duelist_Passive.webp",
         "description": "每 1 層心流，傷害 +3%，耐力回復速度 +5%。"
       },
       "skills": [
         {
           "id": "skill-duelist-flashthrust",
           "name": "瞬影突刺",
-          "icon": "",
+          "icon": "images/skills/Duelist_Q.webp",
           "cost": "0",
           "cooldown": "8",
           "impact": 2,
@@ -5874,7 +5874,7 @@
           "description": "按 Q 往前突刺最多 8 公尺，沿路的敵人都會受傷。起點會留下一道劍光。\n\n鎖定敵人時，停在牠背後；穿不過去的大型敵人，停在牠身前。",
           "followUp": {
             "name": "燕返",
-            "icon": "",
+            "icon": "images/skills/Duelist_Q2.webp",
             "cost": "1",
             "impact": 2,
             "damage": "160",
@@ -5884,7 +5884,7 @@
         {
           "id": "skill-duelist-askblade",
           "name": "問劍",
-          "icon": "",
+          "icon": "images/skills/Duelist_E.webp",
           "cost": "0",
           "cooldown": "14",
           "lane": "mid",
@@ -5896,7 +5896,7 @@
           "description": "按 E 踏步斬向 4 公尺內的一個敵人。打中後留下記號 5 秒，打空也會進冷卻。\n\n記號期間可以疊「劍痕」，最多 3 道，每疊一道多 1 秒，最長 8 秒：\n・彈開牠的攻擊\n・完美閃過牠的攻擊\n・決鬥劍打中牠 3 下，或太刀打中牠 2 下",
           "followUp": {
             "name": "奉還／無念",
-            "icon": "",
+            "icon": "images/skills/Duelist_E2.webp",
             "cost": "1",
             "damage": "140",
             "description": "再按 E 收劍 0.18 秒，衝到牠面前斬下。沒有劍痕是 140%，每道多 80%，3 道時 380%，失衡再加 20。沒有無敵，會被打斷。\n\n「無念」：收劍時剛好被牠從正面打到，就會彈開那一刀，多得 1 道劍痕和 1 層心流，並造成 1.3 倍傷害，最高 494%。\n\n只彈開那一刀，下一刀還是會打到你。紅光、遠程和抓取看不穿。"
@@ -6008,7 +6008,7 @@
         {
           "id": "ult-duelist-oneblade",
           "name": "一劍萬象",
-          "icon": "",
+          "icon": "images/skills/Duelist_X.webp",
           "cost": "",
           "charge": "100",
           "damage": "800",
@@ -6641,7 +6641,7 @@
       "counter": {
         "label": "特殊機制",
         "name": "劍式派生",
-        "icon": "",
+        "icon": "images/skills/Duelist_Special.webp",
         "description": "Q 和 E 第一下不用心流。限時內再按一次同一個鍵，消耗 1 層心流，使出第二式。\n\n兩招分開計時，等待時可以普攻、彈反和翻滾。冷卻從第一下開始算。\n\n沒有心流時按了不會浪費機會，補到心流就能再按。"
       },
       "fixedKit": true
@@ -6664,14 +6664,14 @@
       },
       "passive": {
         "name": "影襲",
-        "icon": "",
+        "icon": "images/skills/Predator_Passive.webp",
         "description": "跳劈和蓄滿的重擊會用掉全部獵印，每枚讓這一擊傷害 +40%。打空也會用掉。"
       },
       "skills": [
         {
           "id": "skill-predator-shadowstep",
           "name": "影步",
-          "icon": "",
+          "icon": "images/skills/Predator_Q.webp",
           "cost": "0",
           "cooldown": "9",
           "impact": 0,
@@ -6683,7 +6683,7 @@
           "description": "按 Q 閃到 10 公尺內一個敵人的背後，沒有傷害，也沒有無敵。身上有影刃記號的敵人，距離可以到 20 公尺。\n\n原地會留下一個分身，持續 5 秒。",
           "followUp": {
             "name": "返影",
-            "icon": "",
+            "icon": "images/skills/Predator_Q2.webp",
             "cost": "0",
             "description": "分身還在時再按 Q，回到分身的位置。剛落地的 0.4 秒內按了不算。"
           }
@@ -6691,7 +6691,7 @@
         {
           "id": "skill-predator-crossblades",
           "name": "影刃交錯",
-          "icon": "",
+          "icon": "images/skills/Predator_E.webp",
           "cost": "0",
           "cooldown": "8",
           "impact": 2,
@@ -6778,7 +6778,7 @@
         {
           "id": "ult-predator-veil",
           "name": "血月帷幕",
-          "icon": "",
+          "icon": "images/skills/Predator_X.webp",
           "cost": "",
           "charge": "100",
           "lane": "mid",
@@ -7386,7 +7386,7 @@
       "counter": {
         "label": "特殊機制",
         "name": "遁影",
-        "icon": "",
+        "icon": "images/skills/Predator_Special.webp",
         "description": "用 3 枚獵印的跳劈或蓄滿的重擊，從背後打中敵人，收招後會隱形 2.5 秒，移動速度 +30%。\n\n小兵和精英會找不到你，首領看得見。出手或受傷就會現身，但搧醒隊友不會。\n\n「暗襲」：影步落地後 1.5 秒內，或隱形的時候，下一刀近戰一定算從背後打中。"
       },
       "fixedKit": true
@@ -7409,14 +7409,14 @@
       },
       "passive": {
         "name": "致命瞬間",
-        "icon": "",
+        "icon": "images/skills/Deadeye_Passive.webp",
         "description": "滿 5 格時，下一發蓄滿的普攻會用光專注，打中身體也算弱點。\n\n如果真的打中弱點，傷害再多 100%。沒蓄滿的射擊不會用掉專注，射空會。"
       },
       "skills": [
         {
           "id": "skill-deadeye-windstep",
           "name": "掠風步",
-          "icon": "",
+          "icon": "images/skills/Deadeye_Q.webp",
           "cost": "0",
           "cooldown": "8",
           "impact": 0,
@@ -7430,7 +7430,7 @@
         {
           "id": "skill-deadeye-whistle",
           "name": "鳴鏑",
-          "icon": "",
+          "icon": "images/skills/Deadeye_E.webp",
           "cost": "0",
           "cooldown": "14",
           "impact": 0,
@@ -7515,7 +7515,7 @@
         {
           "id": "ult-deadeye-star",
           "name": "一矢貫星",
-          "icon": "",
+          "icon": "images/skills/Deadeye_X.webp",
           "cost": "",
           "charge": "100",
           "damage": "600",
@@ -8112,7 +8112,7 @@
       "counter": {
         "label": "特殊機制",
         "name": "弱點洞察",
-        "icon": "",
+        "icon": "images/skills/Deadeye_Special.webp",
         "description": "你盯著的精英和首領身上，會有一個只有你看得到的白色菱形。射中它算打中弱點，失衡再多 6，然後它會跳到另一個部位。鎖定時箭射向身體，按住右鍵才能自己瞄。\n\n「千鈞一發」：敵人的近戰快要打中人時，菱形會收緊並響一聲。這時放箭射中菱形或頭部，小兵和精英會被打斷；首領不會停手，但那一下的傷害減半，牠的失衡多 12。冷卻 5 秒，擋不了紅光、抓取和遠程攻擊。"
       }
     },
@@ -8134,14 +8134,14 @@
       },
       "passive": {
         "name": "奧術共鳴",
-        "icon": "",
+        "icon": "images/skills/Arcanist_Passive.webp",
         "description": "每滿 20 魔壓，傷害 +5%，最多 +20%。"
       },
       "skills": [
         {
           "id": "skill-arcanist-weave",
           "name": "萬象編織",
-          "icon": "",
+          "icon": "images/skills/Arcanist_Q.webp",
           "cost": "0",
           "cooldown": "0",
           "impact": 2,
@@ -8190,7 +8190,7 @@
         {
           "id": "skill-my070afl2z4t",
           "name": "重力力場",
-          "icon": "",
+          "icon": "images/skills/Arcanist_E.webp",
           "cost": "0",
           "cooldown": "16",
           "description": "在目標區域展開持續 6 秒的法陣，將普通敵人輕微聚向中心並持續緩速，每秒造成 30% 攻擊力傷害（合計 180%）。\n\n成功放出時降低 30 魔壓，不會用掉存好的元素。",
@@ -8230,7 +8230,7 @@
         {
           "id": "ult-arcanist-mid",
           "name": "終焉星隕",
-          "icon": "",
+          "icon": "images/skills/Arcanist_X.webp",
           "cost": "",
           "charge": "120",
           "damage": "520",
@@ -8825,14 +8825,14 @@
       },
       "passive": {
         "name": "慈悲垂憐",
-        "icon": "",
+        "icon": "images/skills/Redeemer_Passive.webp",
         "description": "普攻打中敵人時，自己和 10 公尺內灰色血最多的一名隊友，各把最大生命 3% 的灰色血補回生命。\n\n只能補回灰色血。技能打中不算。"
       },
       "skills": [
         {
           "id": "skill-redeemer-intervention",
           "name": "神聖干涉",
-          "icon": "",
+          "icon": "images/skills/Redeemer_Q.webp",
           "cost": "25",
           "cooldown": "12",
           "description": "消耗 1 滴恩典。按 Q 立刻展開光之羽翼，自己和 10 公尺內的隊友在 1.5 秒內各能擋下一次攻擊，並用聖光反擊攻擊者。\n\n普通干涉：受到的傷害 -40%，不會踉蹌，反擊 100% 魔法攻擊。擋下後每秒回復 1.5% 生命，持續 10 秒。\n\n完美干涉：施放後 0.35 秒內擋下。受到的傷害 -80%，剩下的全部變成灰色血，不會踉蹌也不會被擊退，反擊 250% 魔法攻擊，並返還 15 點恩典。擋下後改為每秒回復 3% 生命，持續 10 秒。\n\n同一次施放，對同一個敵人只反擊一次，恩典最多返還一次。回復只給真的擋下攻擊的人，再次觸發會重新計時，不會疊加。抓取、紅光攻擊和環境傷害擋不住；小兵很輕的攻擊不會用掉干涉。沒有受到攻擊就會消失，不返還恩典。",
@@ -8847,7 +8847,7 @@
         {
           "id": "skill-redeemer-word",
           "name": "救贖聖言",
-          "icon": "",
+          "icon": "images/skills/Redeemer_E.webp",
           "cost": "50",
           "cooldown": "6",
           "description": "消耗 2 滴恩典。按 E 高舉武器，0.8 秒後放出聖光。\n\n自己和 10 公尺內的隊友：灰色血全部變回生命，再回復 20% 最大生命，並清除負面狀態。沒有受傷的人改為回復 40 耐力。\n\n6 公尺內的敵人受到 200% 魔法攻擊。\n\n放出前被打斷，不會扣恩典，但仍會進入冷卻。",
@@ -8927,7 +8927,7 @@
         {
           "id": "ult-redeemer-onward",
           "name": "一人不棄",
-          "icon": "",
+          "icon": "images/skills/Redeemer_X.webp",
           "cost": "",
           "charge": "100",
           "damage": "350",
@@ -9533,7 +9533,7 @@
       "counter": {
         "label": "特殊機制",
         "name": "聖光迴響",
-        "icon": "",
+        "icon": "images/skills/Redeemer_Special.webp",
         "description": "自己或 10 公尺內的隊友觸發「鐵壁反戈」、彈反或「撼岳」成功，或自己的「神聖干涉」完美擋下攻擊時，獲得一次聖光迴響，武器頂端會亮起。\n\n下一下普攻變成神聖光矛，造成 180% 魔法攻擊，並獲得 15 點恩典。\n\n每 3 秒最多觸發一次，只能存一次。",
         "damage": "180",
         "damageType": "magic"
@@ -9542,7 +9542,7 @@
     },
     {
       "id": "Tactician",
-      "summary": "主導戰局節奏的戰場指揮支援，擅長團隊增益、敵方削弱與陣地控場。能透過戰術部署放大隊友戰力、切斷敵軍增援與包夾，將混亂戰局轉化為己方優勢。",
+      "summary": "一道命令就能改變戰局的指揮官。落下軍旗，從八道軍令裡挑一道，召來一隊戰爭殘響：衝鋒、放箭、架槍、補給，還能跟著隊友一起砍。",
       "stats": {
         "hp": "150",
         "stamina": "100",
@@ -9550,18 +9550,48 @@
         "sprintSpeed": "5.0",
         "uniqueResource": "先機",
         "resourceIcon": "",
-        "resourceMax": "3",
-        "resourceRule": "每 15 秒回復 1 格。被「全頻重整」標記的敵人在期間死亡，立刻返還 1 格。",
+        "resourceMax": "5",
+        "resourceRule": "5 格青藍菱形，顯示在血條下面，開場就是滿的。每道軍令用掉 1 格。\n\n每 12 秒自動回 1 格。\n\n「臨場反應」：自己完美閃避、彈反、打斷敵人或打出失衡時回 1 格，軍旗 10 公尺內的隊友做到也算，每 5 秒最多一次。",
         "critChance": "2.5",
         "damageReduction": "0",
         "notes": ""
       },
       "passive": {
-        "name": "戰術指揮",
-        "icon": "",
-        "description": "標記功能重新設計中，被動暫時停用。"
+        "name": "運籌帷幄",
+        "icon": "images/skills/Tactician_Passive.webp",
+        "description": "軍令達成它的條件時，退回 1 格先機。每道軍令最多退一次，全部軍令共用 8 秒間隔。\n\n例如長槍拒馬擋下一次衝撞，或協同進擊讓兩名不同的玩家都觸發。"
       },
       "skills": [
+        {
+          "id": "skill-tactician-flag",
+          "name": "落旗定陣",
+          "icon": "images/skills/Tactician_Q.webp",
+          "cost": "0",
+          "cooldown": "3",
+          "impact": 0,
+          "lane": "left",
+          "damageType": "magic",
+          "tags": [
+            "強化"
+          ],
+          "description": "短按讓軍旗從天而降，落在準心指到的地面，最遠 20 公尺。按住可以先看落點，放開才落旗。對著自己的軍旗短按就收回。\n\n自己到軍旗之間有一條寬 4 公尺的行軍路線，隊友沿著它奔跑時，跑速 +20%、耐力消耗減半。\n\n軍旗不會被打壞，不消耗先機。移動軍旗時，正在旁邊的醫護兵和火銃兵會跟著走。"
+        },
+        {
+          "id": "skill-tactician-orders",
+          "name": "下達軍令",
+          "icon": "images/skills/Tactician_E.webp",
+          "cost": "1",
+          "cooldown": "",
+          "impact": 2,
+          "lane": "mid",
+          "damageType": "higher",
+          "tags": [
+            "範圍",
+            "強化",
+            "護盾／治療"
+          ],
+          "description": "按住 E 開輪盤，滑到想要的軍令再放開就下令。短按 E 重複上一道。放在中間放開，或是翻滾，就會取消，不會用掉先機。\n\n每道軍令用掉 1 格先機，各自有冷卻。正方向的四道從自己身邊發出，斜方向的四道從軍旗發出，沒有軍旗時改成從自己身邊。\n\n【從自己身邊】\n・上「破陣衝鋒」：5 名騎兵往前衝 16 公尺、寬 6 公尺，280%，撞倒一般敵人，精英和首領失衡 30。冷卻 5 秒。\n・右「萬箭齊發」：對半徑 5 公尺落下三波箭雨，每波 95%。冷卻 5 秒。\n・下「盾牆推進」：4 名塔盾兵從身後往前推 6 公尺、寬 7 公尺，持續 4 秒，擋下一般飛行攻擊，碰到的敵人受到 120%，小兵會被推開。擋不住紅光攻擊和首領重擊。冷卻 5 秒。\n・左「長槍拒馬」：5 名槍兵在前方 2 公尺架槍 6 秒，寬 8 公尺。走進來的敵人受到 160%、失衡 15；衝進來的受到 320%、失衡 45，一般的衝撞會當場停下。冷卻 5 秒。\n\n【從軍旗】\n・右上「協同進擊」：自己身邊 10 公尺內的隊友和自己獲得 8 秒協同。蓄力攻擊或跳劈打中時，兩名殘影一左一右各自砍一刀再刺穿敵人，四下共 60%、失衡 4。每人每 2 秒最多一次。冷卻 12 秒。\n・右下「火力掩護」：3 名火銃兵守在軍旗旁 8 秒，共 3 發。10 公尺內的隊友快被近戰打到時先開槍，每發 90%、失衡 10。紅光攻擊不會開槍。冷卻 8 秒。\n・左下「休養生息」：半徑 8 公尺，每秒回復 2% 最大生命，持續 8 秒。脫離戰鬥後只能補回灰血，不能救起倒地的隊友。冷卻 12 秒。\n・左上「重整旗鼓」：震退 10 公尺內的小兵，精英失衡 15。隊友立刻恢復 30 耐力，並獲得最大生命 15% 的護盾和 20% 跑速，持續 6 秒。冷卻 12 秒。"
+        },
         {
           "id": "skill-my03tu8ry4ei",
           "name": "戰術掩護",
@@ -9576,7 +9606,8 @@
           "impact": 2,
           "lane": "mid",
           "damage": "60",
-          "damageType": "magic"
+          "damageType": "magic",
+          "archived": true
         },
         {
           "id": "skill-my03ypvemto2",
@@ -9593,7 +9624,8 @@
           ],
           "lane": "mid",
           "damage": "70",
-          "damageType": "magic"
+          "damageType": "magic",
+          "archived": true
         }
       ],
       "talentTree": {
@@ -10129,6 +10161,23 @@
       },
       "ultimates": [
         {
+          "id": "ult-tactician-legion",
+          "name": "萬軍聽令",
+          "icon": "images/skills/Tactician_X.webp",
+          "cost": "",
+          "charge": "100",
+          "damage": "800",
+          "impact": 3,
+          "lane": "mid",
+          "damageType": "higher",
+          "tags": [
+            "範圍",
+            "護盾／治療",
+            "強化"
+          ],
+          "description": "「以我為旗，萬軍聽令！」\n\n施放 4.5 秒，全程無敵。舉起軍旗，身後站起一整支殘響軍隊，第 2.6 秒揮旗下令：盾兵推進 150%，三波箭雨各 100%，最後騎兵衝鋒 350%，全部打中共 800%。\n\n15 公尺內的隊友和自己回滿耐力，獲得最大生命 25% 的護盾，持續 10 秒。倒地的隊友減少 2 段，減到 0 就立刻起身。\n\n先機補滿，並進入 10 秒「最高指揮」：每道軍令的第一次不用先機，也不用等冷卻，兩道軍令之間至少隔 1 秒，落旗的冷卻降到 1 秒。這段時間「運籌帷幄」不會退回先機。\n\n拿勢力武器施放時，軍隊和光會換成勢力的顏色。地板上永遠是戰術家的圖標，隊友一看就知道是誰開的。"
+        },
+        {
           "id": "ult-tactician-left",
           "name": "精準砲擊",
           "icon": "",
@@ -10142,7 +10191,8 @@
           ],
           "lane": "left",
           "description": "鎖定前方 25 公尺內指定區域（1 秒標記後），連續轟下 3 發高衝擊砲火（每發半徑 5 公尺、160% 攻擊力）；若範圍內有被「全頻重整」標記的敵人，砲擊會自動微調追蹤該目標。",
-          "damageType": "higher"
+          "damageType": "higher",
+          "archived": true
         },
         {
           "id": "skill-my0b1fwh70kc",
@@ -10158,7 +10208,8 @@
             "強化"
           ],
           "charge": "100",
-          "damageType": "magic"
+          "damageType": "magic",
+          "archived": true
         },
         {
           "id": "ult-tactician-right",
@@ -10173,7 +10224,8 @@
           ],
           "lane": "right",
           "description": "立即補滿自身 3 格先機，對連攜範圍（10 公尺）內所有友軍下達總攻號令：瞬間重置全隊的職業小技能冷卻並回復 20 點耐力，並使 20 公尺內所有敵人自動掛上 10 秒戰術指揮（全隊增傷 10%）。",
-          "damageType": "magic"
+          "damageType": "magic",
+          "archived": true
         }
       ],
       "ratings": {
@@ -10218,7 +10270,8 @@
           "lv6": "51",
           "lv10": "77"
         }
-      }
+      },
+      "fixedKit": true
     }
   ],
   "weapons": [
