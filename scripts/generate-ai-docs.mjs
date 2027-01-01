@@ -250,11 +250,11 @@ const ENEMY_ELEMENT_LABELS = { fire: '火', ice: '冰', lightning: '雷', poison
 /** 敵人一覽（enemies.md，也收進 llms-full.txt） */
 function renderEnemiesMarkdown(enemies) {
   if (enemies.length === 0) return '';
-  const lines = ['# 敵人（Enemies）', '', '數值以難度 II 為基準；仇恨倍率沒列出的職業為 1。', '', '剩下的衝擊 = 招式衝擊力 ×（1 − 武器防禦性能%），沒格擋時防禦性能為 0。未滿 20 站穩；20 起後退（沒格擋是小踉蹌）；45 起防守打開（沒格擋是大踉蹌）；80 起打飛。格擋扣的耐力等於剩下的衝擊。', ''];
+  const lines = ['# 敵人（Enemies）', '', '數值以單人為基準；仇恨倍率沒列出的職業為 1。', '', '剩下的衝擊 = 招式衝擊力 ×（1 − 武器防禦性能%），沒格擋時防禦性能為 0。未滿 20 站穩；20 起後退（沒格擋是小踉蹌）；45 起防守打開（沒格擋是大踉蹌）；80 起打飛。格擋扣的耐力等於剩下的衝擊。', ''];
   for (const e of enemies) {
     const threat = Object.keys(CLASS_META).filter((c) => (e.threat?.[c] ?? 1) !== 1).map((c) => `${CLASS_META[c]} ${e.threat[c]}`).join('、');
     lines.push(`## ${e.id}｜${val(e.name)} [${val(e.status)}]`, '');
-    lines.push(`- **層級**：${ENEMY_TIER_LABELS[e.tier] || e.tier} ｜ **攻擊距離**：${e.range === 'ranged' ? '遠程' : '近戰'} ｜ **最早出現難度**：${e.firstDifficulty}`);
+    lines.push(`- **層級**：${ENEMY_TIER_LABELS[e.tier] || e.tier} ｜ **攻擊距離**：${e.range === 'ranged' ? '遠程' : '近戰'}`);
     lines.push(`- **職責**：${e.role ? `${ENEMY_ROLE_LABELS[e.role]}。` : ''}${val(e.summary)}`);
     if (e.family) lines.push(`- **族群**：${ENEMY_FAMILY_LABELS[e.family]}`);
     if (e.weakTo || e.resistTo) lines.push(`- **屬性**：${[e.weakTo && `怕${ENEMY_ELEMENT_LABELS[e.weakTo]} ×1.35`, e.resistTo && `抗${ENEMY_ELEMENT_LABELS[e.resistTo]} ×0.65`].filter(Boolean).join('、')}`);

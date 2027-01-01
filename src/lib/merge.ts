@@ -135,7 +135,6 @@ const FIELD_LABELS: Record<string, string> = {
   moveSpeed: '移動速度',
   weakPoint: '弱點',
   weakPointMultiplier: '弱點倍率',
-  firstDifficulty: '出現難度',
   mechanics: '機制',
   counters: '應對方式',
   nodes: '節點',
