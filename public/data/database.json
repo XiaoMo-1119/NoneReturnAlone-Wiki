@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2027-01-01T18:30:00.000Z",
+    "updatedAt": "2027-01-01T19:00:00.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -9630,531 +9630,496 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 12,
+        "budget": 10,
+        "startPoints": 1,
+        "tiers": [
+          {
+            "label": "戰鬥技巧",
+            "y": 80
+          },
+          {
+            "label": "基礎訓練",
+            "y": 215
+          },
+          {
+            "label": "先機專精",
+            "y": 350
+          },
+          {
+            "label": "團隊光環",
+            "y": 525
+          },
+          {
+            "label": "軍令專精",
+            "y": 730
+          },
+          {
+            "label": "核心基石",
+            "y": 945
+          }
+        ],
         "nodes": [
           {
-            "id": "TAC-S1A",
-            "name": "左線職業技能",
-            "kind": "skill",
+            "id": "TAC-T1",
+            "name": "疾行軍",
+            "kind": "minor",
             "x": 200,
             "y": 80,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "尚未對應到職業技能",
-            "status": "靈感提案"
-          },
-          {
-            "id": "TAC-U1",
-            "name": "精準砲擊",
-            "kind": "ultimate",
-            "x": 200,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-S1A",
-              "TAC-S2A"
-            ],
-            "effect": "鎖定前方 25 公尺內指定區域（1 秒標記後），連續轟下 3 發高衝擊砲火（每發半徑 5 公尺、160% 攻擊力）；若範圍內有被「全頻重整」標記的敵人，砲擊會自動微調追蹤該目標。",
+            "effect": "朝著軍旗奔跑時，不再消耗耐力。",
             "status": "靈感提案",
-            "icon": "glyph:mountain",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-tactician-left"
+            "icon": "glyph:wind"
           },
           {
-            "id": "TAC-UM1A",
-            "name": "集束轟炸",
-            "kind": "abilityMod",
-            "x": 100,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-U1"
-            ],
-            "effect": "精準砲擊由 3 發增至 5 發，總覆蓋傷害大幅提高。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "TAC-UM1B",
-            "name": "震盪彈頭",
-            "kind": "abilityMod",
-            "x": 300,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-U1"
-            ],
-            "effect": "精準砲擊區域留下 5 秒煙塵，敵人減速 40% 且造成傷害 -15%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "TAC-S2A",
-            "name": "戰術掩護",
-            "kind": "skill",
-            "x": 400,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "往前方6米內投射出圓弧形屏障(寬 3.5 公尺, 高 2.5 公尺)，並推開碰到的敵人，屏障有 300 點耐久度，持續10秒。\n\n(按下技能第一下會投出，按第二下或到最大距離時停止，速度5m/s)",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my03tu8ry4ei"
-          },
-          {
-            "id": "TAC-S2B",
-            "name": "鼓舞戰吼",
-            "kind": "skill",
-            "x": 600,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "踉蹌擊退周圍敵人，然後使包括自己的連攜範圍內的所有隊友都獲得 50 臨時護盾值、恢復 50 耐力並增加 15% 移動速度，持續8秒。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my03ypvemto2"
-          },
-          {
-            "id": "TAC-U2",
-            "name": "軍團戰旗",
-            "kind": "ultimate",
-            "x": 500,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-S2A",
-              "TAC-S2B"
-            ],
-            "effect": "放置一面戰旗，戰旗存在期間內友軍每秒恢復 15 生命值並提升 20% 攻擊力，戰旗存在 16 秒",
-            "status": "靈感提案",
-            "preset": true,
-            "icon": "glyph:wand",
-            "exclusiveGroup": "ultimate",
-            "skillId": "skill-my0b1fwh70kc"
-          },
-          {
-            "id": "TAC-UM2A",
-            "name": "移動指揮",
-            "kind": "abilityMod",
-            "x": 400,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-U2"
-            ],
-            "effect": "軍團戰旗改為背負於自身隨人移動（有效半徑調整為 8 公尺）。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "TAC-UM2B",
-            "name": "鋼鐵旗陣",
-            "kind": "abilityMod",
-            "x": 600,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-U2"
-            ],
-            "effect": "軍團戰旗範圍內友軍額外獲得 15% 減傷與耐力回復 +30%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "TAC-S3A",
-            "name": "右線職業技能",
-            "kind": "skill",
-            "x": 800,
-            "y": 80,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "尚未對應到職業技能",
-            "status": "靈感提案"
-          },
-          {
-            "id": "TAC-U3",
-            "name": "全頻重整",
-            "kind": "ultimate",
-            "x": 800,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-S2B",
-              "TAC-S3A"
-            ],
-            "effect": "立即補滿自身 3 格先機，對連攜範圍（10 公尺）內所有友軍下達總攻號令：瞬間重置全隊的職業小技能冷卻並回復 20 點耐力，並使 20 公尺內所有敵人自動掛上 10 秒戰術指揮（全隊增傷 10%）。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-tactician-right"
-          },
-          {
-            "id": "TAC-UM3A",
-            "name": "火力全開",
-            "kind": "abilityMod",
-            "x": 700,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-U3"
-            ],
-            "effect": "全頻重整重置隊友冷卻的同時，使全隊 6 秒內攻擊速度 +20%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "TAC-UM3B",
-            "name": "延續先機",
-            "kind": "abilityMod",
-            "x": 900,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-U3"
-            ],
-            "effect": "全頻重整標記到的敵人期間每死亡 1 名，為所有友軍補充 4 點大招充能（最多 20 點）。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "TAC-C1",
-            "name": "料敵機先",
+            "id": "TAC-T2",
+            "name": "令出必行",
             "kind": "minor",
             "x": 500,
-            "y": 365,
+            "y": 80,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "下達軍令的動作由 0.45 秒縮短至 0.3 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:timer"
+          },
+          {
+            "id": "TAC-T3",
+            "name": "開道",
+            "kind": "minor",
+            "x": 800,
+            "y": 80,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "行軍路線的寬度由 4 公尺增加至 7 公尺，隊友也受益。",
+            "status": "靈感提案",
+            "icon": "glyph:footprints"
+          },
+          {
+            "id": "TAC-B1",
+            "name": "強健體魄",
+            "kind": "minor",
+            "x": 140,
+            "y": 215,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-T1",
+              "TAC-T2"
+            ],
+            "needPoints": 1,
+            "effect": "最大生命 +12%。",
+            "status": "靈感提案",
+            "icon": "glyph:heart"
+          },
+          {
+            "id": "TAC-B2",
+            "name": "深厚耐力",
+            "kind": "minor",
+            "x": 380,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-U1",
-              "TAC-U2",
-              "TAC-U3"
+              "TAC-T1",
+              "TAC-T2"
             ],
-            "effect": "先機自然充能時間由 15 秒縮短為 12 秒。",
+            "needPoints": 1,
+            "effect": "耐力上限 +20。",
+            "status": "靈感提案",
+            "icon": "glyph:battery"
+          },
+          {
+            "id": "TAC-B3",
+            "name": "疾息回氣",
+            "kind": "minor",
+            "x": 620,
+            "y": 215,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-T2",
+              "TAC-T3"
+            ],
+            "needPoints": 1,
+            "effect": "耐力回復速度 +15%。",
             "status": "靈感提案",
             "icon": "glyph:up"
           },
           {
-            "id": "TAC-A1",
-            "name": "協同集火",
-            "kind": "aura",
-            "x": 200,
-            "y": 500,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內友軍攻擊被標記的敵人時，額外再 +6% 傷害。",
-            "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "TAC-A2",
-            "name": "行軍節拍",
-            "kind": "aura",
-            "x": 500,
-            "y": 500,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內所有友軍移速 +8%、耐力回復 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:users",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "TAC-A3",
-            "name": "戰術節能",
-            "kind": "aura",
-            "x": 800,
-            "y": 500,
+            "id": "TAC-B4",
+            "name": "戰地醫護",
+            "kind": "minor",
+            "x": 860,
+            "y": 215,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-C1"
+              "TAC-T2",
+              "TAC-T3"
             ],
-            "effect": "連攜範圍（10 公尺）內友軍技能冷卻 -8%、遠程蓄力速度 +10%、槍械射擊間隔略微縮短。",
+            "needPoints": 1,
+            "effect": "自己給出的治療和護盾 +10%。",
+            "status": "靈感提案",
+            "icon": "glyph:heal"
+          },
+          {
+            "id": "TAC-R1",
+            "name": "搶占先機",
+            "kind": "minor",
+            "x": 200,
+            "y": 350,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-B1",
+              "TAC-B2"
+            ],
+            "needPoints": 3,
+            "effect": "自己的蓄力攻擊或跳劈打中精英或首領時，也能觸發「臨場反應」，回 1 格先機。",
+            "status": "靈感提案",
+            "icon": "glyph:sword"
+          },
+          {
+            "id": "TAC-R2",
+            "name": "深謀遠慮",
+            "kind": "minor",
+            "x": 500,
+            "y": 350,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-B2",
+              "TAC-B3"
+            ],
+            "needPoints": 3,
+            "effect": "先機用光時，下一格只要 8 秒就會恢復。",
+            "status": "靈感提案",
+            "icon": "glyph:hourglass"
+          },
+          {
+            "id": "TAC-R3",
+            "name": "同袍之誼",
+            "kind": "minor",
+            "x": 800,
+            "y": 350,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-B3",
+              "TAC-B4"
+            ],
+            "needPoints": 3,
+            "effect": "軍旗旁的隊友完美閃避時，也能替你觸發「臨場反應」。\n\n隊友那份和你自己的分開計算，每 8 秒最多回 1 格先機。",
+            "status": "靈感提案",
+            "icon": "glyph:users"
+          },
+          {
+            "id": "TAC-AU1",
+            "name": "固若金湯",
+            "kind": "aura",
+            "x": 200,
+            "y": 525,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-R1",
+              "TAC-R2",
+              "TAC-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊獲得的護盾 +10%。",
+            "status": "靈感提案",
+            "icon": "glyph:shield",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "TAC-AU2",
+            "name": "戮力同心",
+            "kind": "aura",
+            "x": 500,
+            "y": 525,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-R1",
+              "TAC-R2",
+              "TAC-R3"
+            ],
+            "needPoints": 4,
+            "effect": "全隊跳劈和蓄力攻擊的傷害 +6%。",
             "status": "靈感提案",
             "icon": "glyph:swords",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "TAC-C2",
-            "name": "陣地指揮",
-            "kind": "minor",
-            "x": 500,
-            "y": 640,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-A1",
-              "TAC-A2",
-              "TAC-A3"
-            ],
-            "effect": "自身的連攜有效半徑由 10 公尺擴大為 13 公尺。",
-            "status": "靈感提案",
-            "icon": "glyph:orbit"
-          },
-          {
-            "id": "TAC-M1",
-            "name": "火力支援",
-            "kind": "minor",
-            "x": 200,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-C2"
-            ],
-            "effect": "基礎攻擊力 +8%。",
-            "status": "靈感提案",
-            "icon": "glyph:anchor"
-          },
-          {
-            "id": "TAC-M2",
-            "name": "精準校準",
-            "kind": "minor",
-            "x": 350,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-C2"
-            ],
-            "effect": "爆擊機率 +5%。",
-            "status": "靈感提案",
-            "icon": "glyph:leaf"
-          },
-          {
-            "id": "TAC-M3",
-            "name": "戰場防具",
-            "kind": "minor",
-            "x": 500,
-            "y": 760,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-C2"
-            ],
-            "effect": "最大生命值 +12%。",
-            "status": "靈感提案",
-            "icon": "glyph:sparkles"
-          },
-          {
-            "id": "TAC-M4",
-            "name": "迅速調度",
-            "kind": "minor",
-            "x": 650,
-            "y": 760,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-C2"
-            ],
-            "effect": "職業技能冷卻時間 -10%。",
-            "status": "靈感提案",
-            "icon": "glyph:timer"
-          },
-          {
-            "id": "TAC-M5",
-            "name": "指令充能",
-            "kind": "minor",
+            "id": "TAC-AU3",
+            "name": "勢如破竹",
+            "kind": "aura",
             "x": 800,
-            "y": 760,
+            "y": 525,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-C2"
+              "TAC-R1",
+              "TAC-R2",
+              "TAC-R3"
             ],
-            "effect": "大招充能速度 +10%。",
+            "needPoints": 4,
+            "effect": "全隊造成的失衡 +8%。",
             "status": "靈感提案",
-            "icon": "glyph:target"
+            "icon": "glyph:hammer",
+            "exclusiveGroup": "aura"
           },
           {
-            "id": "TAC-E1A",
-            "name": "鎖定弱點",
-            "kind": "minor",
-            "x": 130,
-            "y": 880,
+            "id": "TAC-P1A",
+            "name": "鑿穿",
+            "kind": "skillMod",
+            "x": 107,
+            "y": 730,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-M1"
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
             ],
-            "effect": "自身對被「全頻重整」標記的敵人爆擊機率 +15%。",
+            "needPoints": 5,
+            "effect": "「破陣衝鋒」撞上精英或首領時，額外造成 15 點失衡。",
             "status": "靈感提案",
-            "icon": "glyph:shield"
+            "icon": "glyph:hammer",
+            "exclusiveGroup": "攻勢"
           },
           {
-            "id": "TAC-E1B",
-            "name": "單兵補給",
-            "kind": "minor",
-            "x": 270,
-            "y": 880,
+            "id": "TAC-P1B",
+            "name": "追射",
+            "kind": "skillMod",
+            "x": 203,
+            "y": 730,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-M1",
-              "TAC-M2"
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
             ],
-            "effect": "擊殺被標記的敵人時，縮短自身職業小技能冷卻 2 秒。",
+            "needPoints": 5,
+            "effect": "鎖定敵人時，「萬箭齊發」的第二波和第三波會跟著牠移動，每波最多移 4 公尺。",
             "status": "靈感提案",
-            "icon": "glyph:heart"
+            "icon": "glyph:target",
+            "exclusiveGroup": "攻勢"
           },
           {
-            "id": "TAC-K1",
-            "name": "孤狼指揮官",
+            "id": "TAC-P2A",
+            "name": "駐盾",
+            "kind": "skillMod",
+            "x": 337,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「盾牆推進」走到終點後，會留在原地再擋 3 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:shieldcheck",
+            "exclusiveGroup": "防線"
+          },
+          {
+            "id": "TAC-P2B",
+            "name": "回馬槍",
+            "kind": "skillMod",
+            "x": 433,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「長槍拒馬」刺中敵人 2 秒後，可以再刺牠一次，造成一半傷害。",
+            "status": "靈感提案",
+            "icon": "glyph:anchor",
+            "exclusiveGroup": "防線"
+          },
+          {
+            "id": "TAC-P3A",
+            "name": "接力",
+            "kind": "skillMod",
+            "x": 567,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「協同進擊」期間，每個人第一次召出兩名殘影時，恢復 20 點耐力。",
+            "status": "靈感提案",
+            "icon": "glyph:battery",
+            "exclusiveGroup": "接應"
+          },
+          {
+            "id": "TAC-P3B",
+            "name": "救急",
+            "kind": "skillMod",
+            "x": 663,
+            "y": 730,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「火力掩護」多帶 1 發子彈，專門保護正在救人，或生命低於 40% 的隊友。",
+            "status": "靈感提案",
+            "icon": "glyph:zap",
+            "exclusiveGroup": "接應"
+          },
+          {
+            "id": "TAC-P4A",
+            "name": "隨軍醫護",
+            "kind": "skillMod",
+            "x": 797,
+            "y": 730,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "離開「休養生息」的範圍後，仍會再接受 3 次治療。總次數不變。",
+            "status": "靈感提案",
+            "icon": "glyph:heartpulse",
+            "exclusiveGroup": "補給"
+          },
+          {
+            "id": "TAC-P4B",
+            "name": "整隊再戰",
+            "kind": "skillMod",
+            "x": 893,
+            "y": 730,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
+            ],
+            "needPoints": 5,
+            "effect": "「重整旗鼓」的護盾被打破時，立刻恢復 20 點耐力，跑速加成至少再留 3 秒。",
+            "status": "靈感提案",
+            "icon": "glyph:flame",
+            "exclusiveGroup": "補給"
+          },
+          {
+            "id": "TAC-KS1",
+            "name": "御駕親征",
             "kind": "keystone",
             "x": 200,
-            "y": 1015,
+            "y": 945,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-E1A",
-              "TAC-E1B"
+              "TAC-P1A",
+              "TAC-P1B",
+              "TAC-P2A",
+              "TAC-P2B",
+              "TAC-P3A",
+              "TAC-P3B",
+              "TAC-P4A",
+              "TAC-P4B"
             ],
-            "effect": "先機上限 +1（至 4 格）；自身標記敵人時額外朝該目標發射一枚 110% 攻擊力的追蹤戰術彈（冷卻 8 秒）。（標記功能重新設計中，追蹤戰術彈暫時不會發射。）",
+            "needPoints": 7,
+            "effect": "下達正方向的四道軍令時，你會親自上陣，軍隊照常出現：\n\n・「破陣衝鋒」：騎上戰馬衝在最前面，撞到的敵人再受 90% 傷害。途中可以跳下馬，接跳劈。\n・「萬箭齊發」：拉滿弓射出一支貫穿巨箭，造成 150% 傷害。\n・「盾牆推進」：舉起大盾走在中央，撞到敵人造成 80% 傷害、15 點失衡。\n・「長槍拒馬」：架槍迎敵，第一個踏進來的敵人再挨一槍，造成 80% 傷害；刺中衝撞則是 160% 傷害、20 點失衡。",
             "status": "靈感提案",
-            "icon": "glyph:crown",
+            "icon": "glyph:swords",
             "exclusiveGroup": "keystone"
           },
           {
-            "id": "TAC-E2A",
-            "name": "厚實屏障",
-            "kind": "minor",
-            "x": 430,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-M2",
-              "TAC-M3"
-            ],
-            "effect": "戰術掩護屏障耐久度 +150、持續時間 +3 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:footprints"
-          },
-          {
-            "id": "TAC-E2B",
-            "name": "士氣高昂",
-            "kind": "minor",
-            "x": 570,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-M3",
-              "TAC-M4"
-            ],
-            "effect": "鼓舞戰吼賦予的護盾值 +20、持續時間 +2 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:battery"
-          },
-          {
-            "id": "TAC-K2",
-            "name": "戰場統帥",
+            "id": "TAC-KS2",
+            "name": "十面埋伏",
             "kind": "keystone",
             "x": 500,
-            "y": 1015,
+            "y": 945,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-E2A",
-              "TAC-E2B"
+              "TAC-P1A",
+              "TAC-P1B",
+              "TAC-P2A",
+              "TAC-P2B",
+              "TAC-P3A",
+              "TAC-P3B",
+              "TAC-P4A",
+              "TAC-P4B"
             ],
-            "effect": "每次施放職業小技能或大招時，為連攜內所有友軍刷新 6 秒 +10% 攻擊力，且自身屏障與護盾效果 +20%。",
+            "needPoints": 7,
+            "effect": "輪盤選好正方向的軍令後，按 Q 先把軍隊埋伏起來，不會馬上出動。\n\n12 秒內短按 E，伏兵立刻從原地殺出。攻擊途中也能發動，不打斷自己的動作。時間到會自動出擊。\n\n同時只能埋伏一隊，先機在埋伏時支付。",
             "status": "靈感提案",
-            "icon": "glyph:gem",
+            "icon": "glyph:hourglass",
             "exclusiveGroup": "keystone"
           },
           {
-            "id": "TAC-E3A",
-            "name": "全場視野",
-            "kind": "minor",
-            "x": 730,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-M4",
-              "TAC-M5"
-            ],
-            "effect": "被自身標記的敵人，10 秒內造成傷害 -10%。",
-            "status": "靈感提案",
-            "icon": "glyph:sword"
-          },
-          {
-            "id": "TAC-E3B",
-            "name": "緊密連攜",
-            "kind": "minor",
-            "x": 870,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-M5"
-            ],
-            "effect": "連攜範圍內每有 1 名隊友，自身職業技能冷卻額外 -4%。",
-            "status": "靈感提案",
-            "icon": "glyph:crosshair"
-          },
-          {
-            "id": "TAC-K3",
-            "name": "連鎖號令",
+            "id": "TAC-KS3",
+            "name": "烽火相連",
             "kind": "keystone",
             "x": 800,
-            "y": 1015,
+            "y": 945,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-E3A",
-              "TAC-E3B"
+              "TAC-P1A",
+              "TAC-P1B",
+              "TAC-P2A",
+              "TAC-P2B",
+              "TAC-P3A",
+              "TAC-P3B",
+              "TAC-P4A",
+              "TAC-P4B"
             ],
-            "effect": "被「全頻重整」標記的敵人死亡時，標記免費自動轉移至 10 公尺內下一名最近敵人，並替連攜內友軍回復 40 點耐力。",
+            "needPoints": 7,
+            "effect": "你和軍旗之間的整條行軍路線，都算在斜方向四道軍令的範圍內。隊友在路上衝鋒、撤退或救人，都能得到支援。",
             "status": "靈感提案",
-            "icon": "glyph:skull",
+            "icon": "glyph:flag",
             "exclusiveGroup": "keystone"
           }
         ]
