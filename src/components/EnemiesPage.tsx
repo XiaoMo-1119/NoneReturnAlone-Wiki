@@ -720,7 +720,7 @@ function EnemyEditor({
       onClose={onCancel}
       maxWidth="max-w-4xl"
       title={isNew ? '新增敵人' : `編輯敵人｜${draft.name || draft.id}`}
-      subtitle="數值以單人為基準。空白代表尚無資料。"
+      subtitle="數值以單人為基準。隊友越多，敵人的生命和失衡上限越高，傷害不變。空白代表尚無資料。"
       footer={<EditorFooter isNew={isNew} error={error} onCancel={onCancel} onSave={onSave} />}
     >
       <div className="space-y-5">
