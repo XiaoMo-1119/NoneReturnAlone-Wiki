@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2027-01-01T17:55:00.000Z",
+    "updatedAt": "2027-01-01T18:30:00.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -13105,7 +13105,6 @@
           "impact": "60"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "哨站營地的生命是 70，開場回血點 44，其他地點 53。重砍傷害 52.3。",
@@ -13154,7 +13153,6 @@
           "impact": "60"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "另外減傷 10%。重砍傷害 52.3。",
@@ -13188,7 +13186,6 @@
           "impact": "40"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "",
@@ -13222,7 +13219,6 @@
           "impact": "55"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "另外減傷 10%，盾牌耐久約 211。",
@@ -13256,7 +13252,6 @@
           "impact": "40"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "突刺傷害 61.2。",
@@ -13290,7 +13285,6 @@
           "impact": "60"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "近身揮砍傷害 23。",
@@ -13330,7 +13324,6 @@
           "impact": "85"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "另外減傷 10%。",
@@ -13385,7 +13378,6 @@
           "impact": "85"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "另外減傷 10%。",
@@ -13435,7 +13427,6 @@
           "impact": "95"
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [],
       "notes": "名稱暫定，另外減傷 10%。目前地牢首領也是牠，生命 4069，傷害 ×1.25。",
@@ -13498,7 +13489,6 @@
           "unblockable": true
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [
         {
@@ -13615,7 +13605,6 @@
           "unblockable": true
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [
         {
@@ -13714,7 +13703,6 @@
           "unblockable": true
         }
       ],
-      "firstDifficulty": 1,
       "threat": {},
       "mechanics": [
         {

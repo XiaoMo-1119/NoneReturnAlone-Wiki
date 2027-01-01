@@ -1195,7 +1195,7 @@ export const ENEMY_ELEMENTS = Object.keys(ENEMY_ELEMENT_META) as EnemyElement[];
 export const ELEMENT_WEAK = 1.35;
 export const ELEMENT_RESIST = 0.65;
 
-/** 數值檔位：第一張地圖、單人、難度 II。新增敵人時整組帶入 */
+/** 數值檔位：第一張地圖、單人。新增敵人時整組帶入 */
 export interface EnemyPreset {
   label: string;
   tier: EnemyTier;
@@ -1244,8 +1244,6 @@ export interface EnemyMechanic {
   counters: EnemyCounter[];
 }
 
-export const DIFFICULTY_LABELS = ['I 冒險', 'II 危險', 'III 災厄', 'IV 煉獄', 'V 天譴'] as const;
-
 export interface EnemyDef {
   id: string;
   name: string;
@@ -1260,7 +1258,7 @@ export interface EnemyDef {
   resistTo?: EnemyElement;
   /** 一句話職責：逼玩家改變什麼行為 */
   summary: string;
-  /** 數值以難度 II 為基準；空白代表尚無資料 */
+  /** 數值以單人為基準；空白代表尚無資料 */
   hp: string;
   damage: string;
   moveSpeed: string;
@@ -1276,8 +1274,6 @@ export interface EnemyDef {
   stanceMax?: string;
   /** 每一招的衝擊力 */
   moves?: EnemyMove[];
-  /** 最早出現的難度 1～5 */
-  firstDifficulty: number;
   /** 對各職業的仇恨倍率；沒有填的職業為 1 */
   threat: Partial<Record<Exclude<ClassType, ''>, number>>;
   mechanics: EnemyMechanic[];
@@ -1300,7 +1296,6 @@ export function emptyEnemyDef(id: string): EnemyDef {
     weakPoint: '',
     staggerResist: ENEMY_TIER_RESIST.minion,
     staggerImmune: '',
-    firstDifficulty: 1,
     threat: {},
     mechanics: [],
     notes: '',

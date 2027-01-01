@@ -9,7 +9,6 @@ import {
   Plus,
   ScrollText,
   ShieldHalf,
-  Signal,
   Skull,
   Sword,
   Swords,
@@ -25,7 +24,6 @@ import {
   CLASS_META,
   CLASS_OPTIONS,
   DESIGN_STATUS_OPTIONS,
-  DIFFICULTY_LABELS,
   emptyEnemyDef,
   emptyEnemyMechanic,
   emptyEnemyMove,
@@ -507,17 +505,14 @@ function EnemyDetail({
         </div>
 
         <section>
-          <SectionTitle icon={Heart} note="以難度 II 為基準">
+          <SectionTitle icon={Heart} note="以單人為基準">
             數值
           </SectionTitle>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <StatTile label="生命" value={e.hp} unit="" icon={Heart} color="#f87171" />
             <StatTile label="傷害" value={e.damage} unit="" icon={Swords} color="#fbbf24" />
             <StatTile label="移動速度" value={e.moveSpeed} unit="m/s" icon={Footprints} color="#4ade80" />
             <StatTile label="弱點倍率" value={e.weakPointMultiplier} unit="倍" icon={Crosshair} color="#f472b6" />
-            <div className="col-span-2 lg:col-span-1 [&>div]:h-full">
-              <StatTile label="最早出現難度" value={DIFFICULTY_LABELS[e.firstDifficulty - 1]} unit="" text icon={Signal} color="#38bdf8" />
-            </div>
           </div>
         </section>
 
@@ -725,7 +720,7 @@ function EnemyEditor({
       onClose={onCancel}
       maxWidth="max-w-4xl"
       title={isNew ? '新增敵人' : `編輯敵人｜${draft.name || draft.id}`}
-      subtitle="數值以難度 II 為基準。空白代表尚無資料。"
+      subtitle="數值以單人為基準。空白代表尚無資料。"
       footer={<EditorFooter isNew={isNew} error={error} onCancel={onCancel} onSave={onSave} />}
     >
       <div className="space-y-5">
@@ -819,15 +814,6 @@ function EnemyEditor({
               })}
             </div>
           </div>
-          <Field label="最早出現難度">
-            <select className={inputClass} value={draft.firstDifficulty} onChange={(e) => set({ firstDifficulty: Number(e.target.value) })}>
-              {DIFFICULTY_LABELS.map((d, i) => (
-                <option key={d} value={i + 1}>
-                  {d}
-                </option>
-              ))}
-            </select>
-          </Field>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
