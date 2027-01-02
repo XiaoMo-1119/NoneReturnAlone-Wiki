@@ -894,14 +894,16 @@ function AbilityRow({
     >
       <div
         className={cn(
-          'flex items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70',
+          'flex items-center justify-center overflow-hidden',
+          // 徽章圖示自己有八角框，不再套方框
+          !iconSrc && 'rounded-xl border border-zinc-800/80 bg-zinc-950/70',
           stretchIcon ? 'min-h-[6.5rem]' : 'aspect-square',
           middle && 'max-sm:-order-2 max-sm:!col-span-2 sm:row-span-2 lg:row-span-1',
           middle && !stretchIcon && 'self-start'
         )}
       >
         {iconSrc ? (
-          <img src={iconSrc} alt={iconAlt} className="size-full object-contain p-1.5" />
+          <img src={iconSrc} alt={iconAlt} className="size-full object-contain" />
         ) : (
           <ImageIcon className="size-7 text-zinc-700" />
         )}
@@ -963,9 +965,9 @@ function FollowUpRow({
           className="absolute -top-[2.75rem] bottom-1/2 -left-5 w-5 rounded-bl-xl border-b-2 border-l-2 border-dashed max-lg:bottom-auto max-lg:h-[6rem] sm:-left-16 sm:w-16"
           style={{ borderColor: `${color}8c` }}
         />
-        <div className="flex min-h-[6.5rem] items-center justify-center overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-950/70">
+        <div className={cn('flex min-h-[6.5rem] items-center justify-center overflow-hidden', !iconSrc && 'rounded-xl border border-zinc-800/80 bg-zinc-950/70')}>
           {iconSrc ? (
-            <img src={iconSrc} alt={f.name || '派生圖示'} className="size-full max-h-32 object-contain p-1.5" />
+            <img src={iconSrc} alt={f.name || '派生圖示'} className="size-full max-h-28 object-contain" />
           ) : (
             <ImageIcon className="size-7 text-zinc-700" />
           )}

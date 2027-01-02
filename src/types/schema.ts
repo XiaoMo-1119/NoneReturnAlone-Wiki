@@ -608,7 +608,8 @@ export function resolveWeaponInput(w: WeaponDef, variant: WeaponVariant | undefi
   const cooldown = (isSkill && variant?.weaponSkillCooldown) || '';
   return {
     name: name || (isSkill && w.weaponSkillName) || '',
-    icon: icon || (isSkill && w.weaponSkillIcon) || '',
+    // 變體換了招式（有自己的名稱）卻沒有圖示時，不借用基本版的圖，免得圖文不符
+    icon: icon || (isSkill && !name && w.weaponSkillIcon) || '',
     cooldown: cooldown || (isSkill && w.weaponSkillCooldown) || '',
     text: text || w[key] || '',
     impact: impact ?? w.impact?.[key],
