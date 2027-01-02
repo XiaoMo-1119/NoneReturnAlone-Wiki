@@ -273,7 +273,7 @@ function getEffectiveVisualSlots(c) {
 }
 
 function bondLines(bond) {
-  return [2, 3, 4, 5, 6, 8].flatMap((n) => (bond[`b${n}`] ? [`- **${n} 位**：${bond[`b${n}`]}`] : []));
+  return [2, 4].flatMap((n) => (bond[`b${n}`] ? [`- **${n} 位**：${bond[`b${n}`]}`] : []));
 }
 
 function factionBodyLines(f, members, h, root = '..') {

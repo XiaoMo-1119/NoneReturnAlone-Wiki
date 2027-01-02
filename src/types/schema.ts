@@ -154,7 +154,7 @@ export interface FactionRecord {
   namingRule: string;
   /** 勢力標語／代表台詞，顯示在勢力卡片最下方 */
   motto?: string;
-  /** 局內勢力羈絆：同勢力英雄湊滿 2／4／6／8 位的效果 */
+  /** 局內勢力羈絆：同勢力英雄湊滿 2／4 位的效果 */
   bond?: BondEffects;
   /** 勢力頁：介紹長文（以空行分段） */
   lore?: string;
@@ -404,19 +404,12 @@ export function formatBoost(v: string): string {
 }
 
 /** 羈絆門檻：b2 ＝ 湊滿 2 位不同英雄 */
-export type BondKey = 'b2' | 'b3' | 'b4' | 'b5' | 'b6' | 'b8';
+export type BondKey = 'b2' | 'b4';
 export type BondEffects = Partial<Record<BondKey, string>>;
-export const FACTION_BOND_TIERS: readonly { key: BondKey; count: number }[] = [
+/** 勢力和職業羈絆的門檻相同 */
+export const BOND_TIERS: readonly { key: BondKey; count: number }[] = [
   { key: 'b2', count: 2 },
   { key: 'b4', count: 4 },
-  { key: 'b6', count: 6 },
-  { key: 'b8', count: 8 },
-];
-export const CLASS_BOND_TIERS: readonly { key: BondKey; count: number }[] = [
-  { key: 'b2', count: 2 },
-  { key: 'b3', count: 3 },
-  { key: 'b4', count: 4 },
-  { key: 'b5', count: 5 },
 ];
 
 /** 拿掉沒寫的階段；全部空白就不存 */
@@ -790,7 +783,7 @@ export interface ClassRecord {
   ultimates?: ClassSkill[];
   /** 此職業專屬的三路交叉天賦樹 */
   talentTree?: TalentTreeDef;
-  /** 局內職業羈絆：同職業英雄湊滿 2／3／4／5 位的效果 */
+  /** 局內職業羈絆：同職業英雄湊滿 2／4 位的效果 */
   bond?: BondEffects;
 }
 

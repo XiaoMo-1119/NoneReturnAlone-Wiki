@@ -295,7 +295,7 @@ export function RosterPage({
         <PageHeader
           eyebrow="Hero Roster"
           title="英雄名冊"
-          description="局內的英雄就是手牌：每張卡自帶效果，重複拿到會升星，還能湊勢力與職業羈絆。"
+          description="局內的英雄就是手牌：最多帶 4 位，每張卡自帶效果，重複拿到會升星。同勢力或同職業湊滿 2 位、4 位會觸發羈絆。"
         />
 
         {isEditorMode && (
@@ -392,7 +392,7 @@ export function RosterPage({
       {view !== 'cards' && !reorderMode ? (
         <section className="space-y-3">
           <p className="text-xs text-zinc-500">
-            {view === 'faction' ? '同勢力的英雄湊滿 2、4、6、8 位時觸發' : '同職業的英雄湊滿 2、3、4、5 位時觸發'}
+            {view === 'faction' ? '同勢力的英雄湊滿 2 位、4 位時觸發' : '同職業的英雄湊滿 2 位、4 位時觸發'}
           </p>
           {bonds.filter((b) => b.kind === view).map(bondRow)}
         </section>

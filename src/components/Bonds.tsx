@@ -5,10 +5,9 @@ import type { PendingBinaryUpload } from '../lib/storage';
 import {
   CLASS_META,
   CLASS_OPTIONS,
-  CLASS_BOND_TIERS,
+  BOND_TIERS,
   cleanTiers,
   emptyClassRecord,
-  FACTION_BOND_TIERS,
   type BondEffects,
   type BondKey,
   type CharacterRecord,
@@ -53,7 +52,7 @@ export function buildBonds(
           name: f.name,
           color,
           icon: (className) => <FactionGlyph factionId={f.id} color={color} className={className} />,
-          tiers: FACTION_BOND_TIERS,
+          tiers: BOND_TIERS,
           effects: f.bond,
           members: sorted.filter((h) => h.factionId === f.id),
           save: (bond) => onUpdateFaction({ ...f, bond }),
@@ -68,7 +67,7 @@ export function buildBonds(
         name: meta.zh,
         color: meta.color,
         icon: (className) => <ClassIcon cls={c} className={className} />,
-        tiers: CLASS_BOND_TIERS,
+        tiers: BOND_TIERS,
         effects: rec.bond,
         members: sorted.filter((h) => h.classType === c),
         save: (bond) => onUpdateClass({ ...rec, bond }),
@@ -77,7 +76,7 @@ export function buildBonds(
   ];
 }
 
-/** 一個羈絆一列：左邊是誰能湊，右邊是四個門檻的效果 */
+/** 一個羈絆一列：左邊是誰能湊，右邊是兩個門檻的效果 */
 export function BondRow({
   bond: b,
   isEditorMode,
@@ -144,7 +143,7 @@ export function BondRow({
           })}
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid gap-2 sm:grid-cols-2">
         {b.tiers.map((t) => {
           const text = b.effects?.[t.key];
           return (
