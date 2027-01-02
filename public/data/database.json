@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2027-01-02T11:00:00.000Z",
+    "updatedAt": "2027-01-02T12:30:00.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -4588,8 +4588,7 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 10,
-        "startPoints": 1,
+        "budget": 7,
         "tiers": [
           {
             "label": "戰鬥技巧",
@@ -4608,12 +4607,8 @@
             "y": 525
           },
           {
-            "label": "招式專精",
-            "y": 730
-          },
-          {
             "label": "核心基石",
-            "y": 945
+            "y": 740
           }
         ],
         "nodes": [
@@ -4744,7 +4739,7 @@
               "GUA-B1",
               "GUA-B2"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "「鐵壁反戈」第二下打中精英或首領時，額外獲得 1 層凜然。",
             "status": "靈感提案",
             "icon": "glyph:swords"
@@ -4762,7 +4757,7 @@
               "GUA-B2",
               "GUA-B3"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "凜然開始流失的時間由 5 秒延長至 10 秒。",
             "status": "靈感提案",
             "icon": "glyph:hourglass"
@@ -4780,7 +4775,7 @@
               "GUA-B3",
               "GUA-B4"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "屏障替隊友擋下攻擊時，額外獲得 1 層凜然，每 3 秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:shield"
@@ -4799,7 +4794,7 @@
               "GUA-R2",
               "GUA-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊耐力上限 +10。",
             "status": "靈感提案",
             "icon": "glyph:flag",
@@ -4819,7 +4814,7 @@
               "GUA-R2",
               "GUA-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊受到的傷害 -5%。",
             "status": "靈感提案",
             "icon": "glyph:users",
@@ -4839,192 +4834,27 @@
               "GUA-R2",
               "GUA-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊最大生命 +5%。",
             "status": "靈感提案",
             "icon": "glyph:sun",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "GUA-P1A",
-            "name": "堅城",
-            "kind": "skillMod",
-            "x": 107,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "GUA-AU1",
-              "GUA-AU2",
-              "GUA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「守護者之翼」屏障耐久 +25%。",
-            "status": "靈感提案",
-            "icon": "images/items/guardian-wings.png",
-            "exclusiveGroup": "守護者之翼"
-          },
-          {
-            "id": "GUA-P1B",
-            "name": "列陣",
-            "kind": "skillMod",
-            "x": 203,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "GUA-AU1",
-              "GUA-AU2",
-              "GUA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「守護者之翼」屏障寬度 +30%。",
-            "status": "靈感提案",
-            "icon": "images/items/guardian-wings.png",
-            "exclusiveGroup": "守護者之翼"
-          },
-          {
-            "id": "GUA-P2A",
-            "name": "重裁",
-            "kind": "skillMod",
-            "x": 337,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "GUA-AU1",
-              "GUA-AU2",
-              "GUA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「鐵壁反戈」第二下的衝擊等級由 2 提升至 3。",
-            "status": "靈感提案",
-            "icon": "images/items/guardian-counter.png",
-            "exclusiveGroup": "鐵壁反戈"
-          },
-          {
-            "id": "GUA-P2B",
-            "name": "回氣",
-            "kind": "skillMod",
-            "x": 433,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "GUA-AU1",
-              "GUA-AU2",
-              "GUA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「鐵壁反戈」第二下打中時恢復 15 點耐力，每次反擊 1 次。",
-            "status": "靈感提案",
-            "icon": "images/items/guardian-counter.png",
-            "exclusiveGroup": "鐵壁反戈"
-          },
-          {
-            "id": "GUA-P3A",
-            "name": "疾援",
-            "kind": "skillMod",
-            "x": 567,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "GUA-AU1",
-              "GUA-AU2",
-              "GUA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「誓約守護」突進距離 +4 公尺，沒有瞄準隊友的衝撞 +2 公尺。",
-            "status": "靈感提案",
-            "icon": "images/items/guardian-oath.png",
-            "exclusiveGroup": "誓約守護"
-          },
-          {
-            "id": "GUA-P3B",
-            "name": "同袍",
-            "kind": "skillMod",
-            "x": 663,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "GUA-AU1",
-              "GUA-AU2",
-              "GUA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「誓約守護」雙方護盾的持續時間由 4 秒延長至 6 秒。",
-            "status": "靈感提案",
-            "icon": "images/items/guardian-oath.png",
-            "exclusiveGroup": "誓約守護"
-          },
-          {
-            "id": "GUA-P4A",
-            "name": "威儀",
-            "kind": "skillMod",
-            "x": 797,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "GUA-AU1",
-              "GUA-AU2",
-              "GUA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「審判之光」嘲諷範圍由 8 公尺擴大至 11 公尺。",
-            "status": "靈感提案",
-            "icon": "images/items/guardian-judgement.png",
-            "exclusiveGroup": "審判之光"
-          },
-          {
-            "id": "GUA-P4B",
-            "name": "迎敵",
-            "kind": "skillMod",
-            "x": 893,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "GUA-AU1",
-              "GUA-AU2",
-              "GUA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「審判之光」每嘲諷 1 名敵人恢復 6 點耐力，最多 30 點。",
-            "status": "靈感提案",
-            "icon": "images/items/guardian-judgement.png",
-            "exclusiveGroup": "審判之光"
-          },
-          {
             "id": "GUA-KS1",
             "name": "轉守為攻",
             "kind": "keystone",
             "x": 200,
-            "y": 945,
+            "y": 740,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "GUA-P1A",
-              "GUA-P1B",
-              "GUA-P2A",
-              "GUA-P2B",
-              "GUA-P3A",
-              "GUA-P3B",
-              "GUA-P4A",
-              "GUA-P4B"
+              "GUA-AU1",
+              "GUA-AU2",
+              "GUA-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "凜然滿 5 層時，下一次「鐵壁反戈」的第二下會消耗 3 層，傷害由 140% 提升至 350%，衝擊等級提升至 3。",
             "status": "靈感提案",
             "icon": "glyph:sword",
@@ -5035,21 +4865,16 @@
             "name": "不動如山",
             "kind": "keystone",
             "x": 500,
-            "y": 945,
+            "y": 740,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "GUA-P1A",
-              "GUA-P1B",
-              "GUA-P2A",
-              "GUA-P2B",
-              "GUA-P3A",
-              "GUA-P3B",
-              "GUA-P4A",
-              "GUA-P4B"
+              "GUA-AU1",
+              "GUA-AU2",
+              "GUA-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "凜然至少 3 層時，舉盾不會被普通攻擊打出踉蹌。\n\n滿 5 層時，成功格擋會恢復屏障耐久上限的 5%，每秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:mountain",
@@ -5060,21 +4885,16 @@
             "name": "誓約之盾",
             "kind": "keystone",
             "x": 800,
-            "y": 945,
+            "y": 740,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "GUA-P1A",
-              "GUA-P1B",
-              "GUA-P2A",
-              "GUA-P2B",
-              "GUA-P3A",
-              "GUA-P3B",
-              "GUA-P4A",
-              "GUA-P4B"
+              "GUA-AU1",
+              "GUA-AU2",
+              "GUA-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "自己獲得護盾時，連攜範圍（10 公尺）內生命比例最低的隊友獲得該次 50% 的護盾，每層凜然再 +5%。\n\n附近沒有隊友時，改為自己的護盾 +15%。",
             "status": "靈感提案",
             "icon": "glyph:heal",
@@ -5285,8 +5105,7 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 10,
-        "startPoints": 1,
+        "budget": 7,
         "tiers": [
           {
             "label": "戰鬥技巧",
@@ -5305,12 +5124,8 @@
             "y": 525
           },
           {
-            "label": "招式專精",
-            "y": 730
-          },
-          {
             "label": "核心基石",
-            "y": 945
+            "y": 740
           }
         ],
         "nodes": [
@@ -5441,7 +5256,7 @@
               "CON-B1",
               "CON-B2"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "近戰攻擊補回灰色血時，額外獲得 5 點戰意，每 3 秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:heartpulse"
@@ -5459,7 +5274,7 @@
               "CON-B2",
               "CON-B3"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "戰意開始流失的時間由 5 秒延長至 9 秒。",
             "status": "靈感提案",
             "icon": "glyph:hourglass"
@@ -5477,7 +5292,7 @@
               "CON-B3",
               "CON-B4"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "「摧鋒」撞到精英、首領或至少 3 名敵人時，返還 15 點戰意。",
             "status": "靈感提案",
             "icon": "glyph:swords"
@@ -5496,7 +5311,7 @@
               "CON-R2",
               "CON-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊最大生命 +5%。",
             "status": "靈感提案",
             "icon": "glyph:flag",
@@ -5516,7 +5331,7 @@
               "CON-R2",
               "CON-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊對正在出招的敵人造成的傷害 +8%。",
             "status": "靈感提案",
             "icon": "glyph:users",
@@ -5536,192 +5351,27 @@
               "CON-R2",
               "CON-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊耐力回復速度 +10%。",
             "status": "靈感提案",
             "icon": "glyph:wind",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "CON-P1A",
-            "name": "奪生",
-            "kind": "skillMod",
-            "x": 107,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-AU1",
-              "CON-AU2",
-              "CON-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "近戰攻擊補回的灰色血 +30%。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "百戰不屈"
-          },
-          {
-            "id": "CON-P1B",
-            "name": "餘勇",
-            "kind": "skillMod",
-            "x": 203,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-AU1",
-              "CON-AU2",
-              "CON-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "戰意最少保留 30 點，遠征開始時就有。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "百戰不屈"
-          },
-          {
-            "id": "CON-P2A",
-            "name": "摧甲",
-            "kind": "skillMod",
-            "x": 337,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-AU1",
-              "CON-AU2",
-              "CON-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「撼岳」成功時，該次攻擊傷害 +25%。",
-            "status": "靈感提案",
-            "icon": "glyph:hammer",
-            "exclusiveGroup": "撼岳"
-          },
-          {
-            "id": "CON-P2B",
-            "name": "回氣",
-            "kind": "skillMod",
-            "x": 433,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-AU1",
-              "CON-AU2",
-              "CON-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「撼岳」成功時恢復 20 點耐力，每次揮擊 1 次。",
-            "status": "靈感提案",
-            "icon": "glyph:hammer",
-            "exclusiveGroup": "撼岳"
-          },
-          {
-            "id": "CON-P3A",
-            "name": "長驅",
-            "kind": "skillMod",
-            "x": 567,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-AU1",
-              "CON-AU2",
-              "CON-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「摧鋒」距離由 6 公尺提升至 9 公尺。",
-            "status": "靈感提案",
-            "icon": "glyph:radio",
-            "exclusiveGroup": "摧鋒"
-          },
-          {
-            "id": "CON-P3B",
-            "name": "破陣",
-            "kind": "skillMod",
-            "x": 663,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-AU1",
-              "CON-AU2",
-              "CON-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「摧鋒」撞到精英或首領後，接的第三段普攻不耗耐力。",
-            "status": "靈感提案",
-            "icon": "glyph:radio",
-            "exclusiveGroup": "摧鋒"
-          },
-          {
-            "id": "CON-P4A",
-            "name": "引燃",
-            "kind": "skillMod",
-            "x": 797,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-AU1",
-              "CON-AU2",
-              "CON-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「戰火焚身」立即獲得的戰意由 40 點提升至 60 點。",
-            "status": "靈感提案",
-            "icon": "glyph:zap",
-            "exclusiveGroup": "戰火焚身"
-          },
-          {
-            "id": "CON-P4B",
-            "name": "長燃",
-            "kind": "skillMod",
-            "x": 893,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "CON-AU1",
-              "CON-AU2",
-              "CON-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「撼岳」延長「戰火焚身」的上限由 4 秒提升至 6 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:zap",
-            "exclusiveGroup": "戰火焚身"
-          },
-          {
             "id": "CON-KS1",
             "name": "浴血狂神",
             "kind": "keystone",
             "x": 200,
-            "y": 945,
+            "y": 740,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-P1A",
-              "CON-P1B",
-              "CON-P2A",
-              "CON-P2B",
-              "CON-P3A",
-              "CON-P3B",
-              "CON-P4A",
-              "CON-P4B"
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "戰意 50 點以上、灰色血達到最大生命 10% 時，第三段普攻、跳劈或蓄滿的重擊打中，會消耗 30 點戰意，立刻補回 10% 最大生命的灰色血。\n\n每 6 秒最多 1 次。\n\n「傷口尚未癒合，戰鬥便不會結束。」",
             "status": "靈感提案",
             "icon": "glyph:skull",
@@ -5732,21 +5382,16 @@
             "name": "撼天動地",
             "kind": "keystone",
             "x": 500,
-            "y": 945,
+            "y": 740,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-P1A",
-              "CON-P1B",
-              "CON-P2A",
-              "CON-P2B",
-              "CON-P3A",
-              "CON-P3B",
-              "CON-P4A",
-              "CON-P4B"
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "「撼岳」成功後 3 秒內，下一下普攻直接使出第三段。這一刀又觸發「撼岳」的話，可以繼續接，沒有次數上限。\n\n「以力破萬法。」",
             "status": "靈感提案",
             "icon": "glyph:mountain",
@@ -5757,21 +5402,16 @@
             "name": "破陣主宰",
             "kind": "keystone",
             "x": 800,
-            "y": 945,
+            "y": 740,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "CON-P1A",
-              "CON-P1B",
-              "CON-P2A",
-              "CON-P2B",
-              "CON-P3A",
-              "CON-P3B",
-              "CON-P4A",
-              "CON-P4B"
+              "CON-AU1",
+              "CON-AU2",
+              "CON-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "「摧鋒」接的第三段普攻打中時，自己和 10 公尺內的隊友恢復 15 點耐力，被打中的敵人 4 秒內受到全隊的傷害 +8%。\n\n每次「摧鋒」最多 1 次。\n\n「我既破陣，諸君隨行。」",
             "status": "靈感提案",
             "icon": "glyph:crown",
@@ -6057,534 +5697,317 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 12,
+        "budget": 7,
         "nodes": [
           {
-            "id": "DUE-S1A",
-            "name": "強襲突刺",
-            "kind": "skill",
+            "id": "DUE-T1",
+            "name": "留一線",
+            "kind": "minor",
             "x": 200,
             "y": 80,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [],
-            "effect": "向前突刺 8 公尺，穿過所有敵人並造成傷害。",
+            "effect": "「瞬影突刺」之後可以按「燕返」的時間，由 3 秒延長至 5 秒。",
             "status": "靈感提案",
-            "skillId": "skill-mxyte0i1prsg"
+            "icon": "glyph:timer"
           },
           {
-            "id": "DUE-U1",
-            "name": "無雙心流",
-            "kind": "ultimate",
-            "x": 200,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-S1A",
-              "DUE-S2A"
-            ],
-            "effect": "瞬間補滿 5 層心流，接下來 8 秒內攻擊速度 +30%、耐力回復速度加倍，且期間施放職業小技能的心流派生完全不消耗心流。",
-            "status": "靈感提案",
-            "icon": "glyph:mountain",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-duelist-left"
-          },
-          {
-            "id": "DUE-UM1A",
-            "name": "瞬步無影",
-            "kind": "abilityMod",
-            "x": 100,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-U1"
-            ],
-            "effect": "無雙心流持續期間，完美閃避判定時間窗擴大 50%。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DUE-UM1B",
-            "name": "劍意奔流",
-            "kind": "abilityMod",
-            "x": 300,
-            "y": 225,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-U1"
-            ],
-            "effect": "無雙心流持續期間，每次打出技能派生會縮短所有小技能冷卻 1.5 秒。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DUE-S2A",
-            "name": "迴身斬",
-            "kind": "skill",
-            "x": 400,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "化身殘影，旋身橫掃前方圓形範圍 3.5 公尺，耗時0.3秒，期間無法移動並無敵。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-mxytg0cgka8w"
-          },
-          {
-            "id": "DUE-S2B",
-            "name": "見切架式",
-            "kind": "skill",
-            "x": 600,
-            "y": 80,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "擺出 1.2 秒招架架勢，期間無法移動，期間遭攻擊一次自動完美格擋並反擊（220% 攻擊力）+ 擊退敵人 2 公尺。",
-            "status": "靈感提案",
-            "preset": true,
-            "skillId": "skill-my06c9upn9nx"
-          },
-          {
-            "id": "DUE-U2",
-            "name": "絕影劍舞",
-            "kind": "ultimate",
-            "x": 500,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-S2A",
-              "DUE-S2B"
-            ],
-            "effect": "化身殘影，自動鎖定前方 12 公尺內對隨機敵人直線極速瞬斬（期間無敵），對路徑上所有敵人造成傷害10次，每次隨機鎖定目標",
-            "status": "靈感提案",
-            "preset": true,
-            "icon": "glyph:wand",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-duelist-mid"
-          },
-          {
-            "id": "DUE-UM2A",
-            "name": "鎖定處決",
-            "kind": "abilityMod",
-            "x": 400,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-U2"
-            ],
-            "effect": "若絕影劍舞範圍內只有 1 名目標，全部 10 次瞬斬集中於該目標且最後一斬必定爆擊。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DUE-UM2B",
-            "name": "殘影續流",
-            "kind": "abilityMod",
-            "x": 600,
-            "y": 225,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-U2"
-            ],
-            "effect": "絕影劍舞結束時立刻補滿 5 層心流，並回復 40 點耐力。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DUE-S3A",
-            "name": "單挑死鬥",
-            "kind": "skill",
-            "x": 800,
-            "y": 80,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [],
-            "effect": "標記指定一名敵人嘲諷，強制攻擊自己，持續 8 秒，期間內自身所有攻擊對該敵人增加 20% 傷害。",
-            "status": "靈感提案",
-            "skillId": "skill-my0d11qvrbat"
-          },
-          {
-            "id": "DUE-U3",
-            "name": "劍域斷流",
-            "kind": "ultimate",
-            "x": 800,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-S2B",
-              "DUE-S3A"
-            ],
-            "effect": "以自身為中心展開半徑 6 公尺、持續 6 秒的劍氣領域：領域內自動斬毀所有飛入的敵方遠程投射物，敵人每次出招都會受到反制劍氣傷害並減速 30%。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "ultimate",
-            "skillId": "ult-duelist-right"
-          },
-          {
-            "id": "DUE-UM3A",
-            "name": "反彈劍氣",
-            "kind": "abilityMod",
-            "x": 700,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-U3"
-            ],
-            "effect": "劍域斷流每次斬毀敵方遠程投射物時，自動朝發射者回敬一道 120% 攻擊力劍氣。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DUE-UM3B",
-            "name": "護隊劍陣",
-            "kind": "abilityMod",
-            "x": 900,
-            "y": 225,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-U3"
-            ],
-            "effect": "劍域斷流半徑增至 8 公尺，並為圈內所有友軍提供 15% 額外減傷。",
-            "status": "靈感提案"
-          },
-          {
-            "id": "DUE-C1",
-            "name": "靜水明鏡",
+            "id": "DUE-T2",
+            "name": "踏前一步",
             "kind": "minor",
             "x": 500,
-            "y": 365,
+            "y": 80,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "「問劍」踏步的距離由 4 公尺增加至 6 公尺。",
+            "status": "靈感提案",
+            "icon": "glyph:footprints"
+          },
+          {
+            "id": "DUE-T3",
+            "name": "借勢",
+            "kind": "minor",
+            "x": 800,
+            "y": 80,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [],
+            "effect": "彈反成功時，額外恢復 8 點耐力。",
+            "status": "靈感提案",
+            "icon": "glyph:swords"
+          },
+          {
+            "id": "DUE-B1",
+            "name": "強健體魄",
+            "kind": "minor",
+            "x": 140,
+            "y": 215,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DUE-T1",
+              "DUE-T2"
+            ],
+            "needPoints": 1,
+            "effect": "最大生命 +12%。",
+            "status": "靈感提案",
+            "icon": "glyph:heart"
+          },
+          {
+            "id": "DUE-B2",
+            "name": "深厚耐力",
+            "kind": "minor",
+            "x": 380,
+            "y": 215,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DUE-U1",
-              "DUE-U2",
-              "DUE-U3"
+              "DUE-T1",
+              "DUE-T2"
             ],
-            "effect": "連續命中同一敵人獲得 1 層心流的需求，由 5 次縮短為 4 次。",
+            "needPoints": 1,
+            "effect": "耐力上限 +20。",
+            "status": "靈感提案",
+            "icon": "glyph:battery"
+          },
+          {
+            "id": "DUE-B3",
+            "name": "疾息回氣",
+            "kind": "minor",
+            "x": 620,
+            "y": 215,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DUE-T2",
+              "DUE-T3"
+            ],
+            "needPoints": 1,
+            "effect": "耐力回復速度 +15%。",
             "status": "靈感提案",
             "icon": "glyph:up"
           },
           {
-            "id": "DUE-A1",
-            "name": "劍鋒銳意",
-            "kind": "aura",
+            "id": "DUE-B4",
+            "name": "輕靈步法",
+            "kind": "minor",
+            "x": 860,
+            "y": 215,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DUE-T2",
+              "DUE-T3"
+            ],
+            "needPoints": 1,
+            "effect": "翻滾的耐力消耗 -15%。",
+            "status": "靈感提案",
+            "icon": "glyph:wind"
+          },
+          {
+            "id": "DUE-R1",
+            "name": "連綿",
+            "kind": "minor",
             "x": 200,
-            "y": 500,
+            "y": 350,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DUE-C1"
+              "DUE-B1",
+              "DUE-B2"
             ],
-            "effect": "連攜範圍（10 公尺）內所有友軍爆擊傷害 +15%。",
+            "needPoints": 2,
+            "effect": "連續打中同一個敵人獲得心流，由每 5 下縮短為每 4 下。",
             "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "aura"
+            "icon": "glyph:sword"
           },
           {
-            "id": "DUE-A2",
-            "name": "靈動節奏",
-            "kind": "aura",
+            "id": "DUE-R2",
+            "name": "靜水",
+            "kind": "minor",
             "x": 500,
-            "y": 500,
+            "y": 350,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DUE-C1"
+              "DUE-B2",
+              "DUE-B3"
             ],
-            "effect": "連攜範圍（10 公尺）內所有友軍耐力回復速度 +15%。",
+            "needPoints": 2,
+            "effect": "受傷失去心流的間隔，由每秒最多 1 層改成每 3 秒最多 1 層。",
+            "status": "靈感提案",
+            "icon": "glyph:droplet"
+          },
+          {
+            "id": "DUE-R3",
+            "name": "餘韻",
+            "kind": "minor",
+            "x": 800,
+            "y": 350,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DUE-B3",
+              "DUE-B4"
+            ],
+            "needPoints": 2,
+            "effect": "「奉還」或「無念」打中有 3 道劍痕的敵人時，返還 1 層心流。",
+            "status": "靈感提案",
+            "icon": "glyph:sparkles"
+          },
+          {
+            "id": "DUE-AU1",
+            "name": "劍膽",
+            "kind": "aura",
+            "x": 200,
+            "y": 525,
+            "group": "left",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DUE-R1",
+              "DUE-R2",
+              "DUE-R3"
+            ],
+            "needPoints": 3,
+            "effect": "全隊爆擊率 +4%。",
+            "status": "靈感提案",
+            "icon": "glyph:target",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "DUE-AU2",
+            "name": "一呼一吸",
+            "kind": "aura",
+            "x": 500,
+            "y": 525,
+            "group": "mid",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DUE-R1",
+              "DUE-R2",
+              "DUE-R3"
+            ],
+            "needPoints": 3,
+            "effect": "全隊完美閃避、完美格擋或彈反成功時，恢復 6 點耐力，每人每 3 秒最多 1 次。",
+            "status": "靈感提案",
+            "icon": "glyph:wind",
+            "exclusiveGroup": "aura"
+          },
+          {
+            "id": "DUE-AU3",
+            "name": "乘勢追擊",
+            "kind": "aura",
+            "x": 800,
+            "y": 525,
+            "group": "right",
+            "cost": 1,
+            "maxRank": 1,
+            "prereqIds": [
+              "DUE-R1",
+              "DUE-R2",
+              "DUE-R3"
+            ],
+            "needPoints": 3,
+            "effect": "全隊對踉蹌或倒地的敵人造成的傷害 +6%。",
             "status": "靈感提案",
             "icon": "glyph:users",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "DUE-A3",
-            "name": "精準協防",
-            "kind": "aura",
-            "x": 800,
-            "y": 500,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-C1"
-            ],
-            "effect": "連攜範圍（10 公尺）內友軍觸發完美閃避或完美格擋時，獲得 3 秒 +12% 移速。",
-            "status": "靈感提案",
-            "icon": "glyph:swords",
-            "exclusiveGroup": "aura"
-          },
-          {
-            "id": "DUE-C2",
-            "name": "輕靈步法",
-            "kind": "minor",
-            "x": 500,
-            "y": 640,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-A1",
-              "DUE-A2",
-              "DUE-A3"
-            ],
-            "effect": "耐力提早 0.2 秒開始回復，基礎爆擊機率 +5%。",
-            "status": "靈感提案",
-            "icon": "glyph:orbit"
-          },
-          {
-            "id": "DUE-M1",
-            "name": "精準暴擊",
-            "kind": "minor",
-            "x": 200,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-C2"
-            ],
-            "effect": "爆擊機率 +6%。",
-            "status": "靈感提案",
-            "icon": "glyph:anchor"
-          },
-          {
-            "id": "DUE-M2",
-            "name": "致命一擊",
-            "kind": "minor",
-            "x": 350,
-            "y": 760,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-C2"
-            ],
-            "effect": "爆擊傷害 +15%。",
-            "status": "靈感提案",
-            "icon": "glyph:leaf"
-          },
-          {
-            "id": "DUE-M3",
-            "name": "迅捷連擊",
-            "kind": "minor",
-            "x": 500,
-            "y": 760,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-C2"
-            ],
-            "effect": "攻擊速度 +8%。",
-            "status": "靈感提案",
-            "icon": "glyph:sparkles"
-          },
-          {
-            "id": "DUE-M4",
-            "name": "靈敏步履",
-            "kind": "minor",
-            "x": 650,
-            "y": 760,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-C2"
-            ],
-            "effect": "耐力提早 0.2 秒開始回復。",
-            "status": "靈感提案",
-            "icon": "glyph:timer"
-          },
-          {
-            "id": "DUE-M5",
-            "name": "行雲冷卻",
-            "kind": "minor",
-            "x": 800,
-            "y": 760,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-C2"
-            ],
-            "effect": "職業技能冷卻時間 -8%。",
-            "status": "靈感提案",
-            "icon": "glyph:target"
-          },
-          {
-            "id": "DUE-E1A",
-            "name": "連斬疊鋒",
-            "kind": "minor",
-            "x": 130,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-M1"
-            ],
-            "effect": "連續命中同一目標時，每次攻擊傷害 +2%（最高 +16%）。",
-            "status": "靈感提案",
-            "icon": "glyph:shield"
-          },
-          {
-            "id": "DUE-E1B",
-            "name": "致命派生",
-            "kind": "minor",
-            "x": 270,
-            "y": 880,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-M1",
-              "DUE-M2"
-            ],
-            "effect": "所有職業技能派生的爆擊機率額外 +20%。",
-            "status": "靈感提案",
-            "icon": "glyph:heart"
-          },
-          {
-            "id": "DUE-K1",
-            "name": "極致連舞",
+            "id": "DUE-KS1",
+            "name": "燕歸",
             "kind": "keystone",
             "x": 200,
-            "y": 1015,
+            "y": 740,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DUE-E1A",
-              "DUE-E1B"
+              "DUE-AU1",
+              "DUE-AU2",
+              "DUE-AU3"
             ],
-            "effect": "心流滿 5 層時，武器攻擊與技能派生傷害額外 +15%，且爆擊時有機率追加一道 40% 攻擊力劍氣。",
+            "needPoints": 5,
+            "effect": "「瞬影突刺」和「燕返」打中問劍的目標時，各添 1 道劍痕。",
             "status": "靈感提案",
-            "icon": "glyph:crown",
+            "icon": "glyph:orbit",
             "exclusiveGroup": "keystone"
           },
           {
-            "id": "DUE-E2A",
-            "name": "心靜如水",
-            "kind": "minor",
-            "x": 430,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-M2",
-              "DUE-M3"
-            ],
-            "effect": "受擊失去心流的保護間隔從 1 秒延長為 2.5 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:footprints"
-          },
-          {
-            "id": "DUE-E2B",
-            "name": "見縫插針",
-            "kind": "minor",
-            "x": 570,
-            "y": 880,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-M3",
-              "DUE-M4"
-            ],
-            "effect": "成功觸發完美閃避或完美格擋後，下一次攻擊傷害 +25%。",
-            "status": "靈感提案",
-            "icon": "glyph:battery"
-          },
-          {
-            "id": "DUE-K2",
-            "name": "無縫心流",
+            "id": "DUE-KS2",
+            "name": "明鏡止水",
             "kind": "keystone",
             "x": 500,
-            "y": 1015,
+            "y": 740,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DUE-E2A",
-              "DUE-E2B"
+              "DUE-AU1",
+              "DUE-AU2",
+              "DUE-AU3"
             ],
-            "effect": "成功打出技能派生時回復 20 點耐力；完美閃避或完美格擋成功時縮短小技能冷卻 2 秒。",
+            "needPoints": 5,
+            "effect": "「無念」成功後，問劍的記號會留下 3 秒，帶 1 道劍痕，可以再按一次 E。\n\n每次「問劍」只有一次，一樣消耗 1 層心流。",
             "status": "靈感提案",
-            "icon": "glyph:gem",
+            "icon": "glyph:eye",
             "exclusiveGroup": "keystone"
           },
           {
-            "id": "DUE-E3A",
-            "name": "單挑克星",
-            "kind": "minor",
-            "x": 730,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-M4",
-              "DUE-M5"
-            ],
-            "effect": "對精英與首領造成的傷害 +12%。",
-            "status": "靈感提案",
-            "icon": "glyph:sword"
-          },
-          {
-            "id": "DUE-E3B",
-            "name": "破綻洞察",
-            "kind": "minor",
-            "x": 870,
-            "y": 880,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DUE-M5"
-            ],
-            "effect": "職業技能命中敵人時，使其 5 秒內受到的爆擊機率 +6%。",
-            "status": "靈感提案",
-            "icon": "glyph:crosshair"
-          },
-          {
-            "id": "DUE-K3",
-            "name": "決鬥者之約",
+            "id": "DUE-KS3",
+            "name": "以劍為約",
             "kind": "keystone",
             "x": 800,
-            "y": 1015,
+            "y": 740,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DUE-E3A",
-              "DUE-E3B"
+              "DUE-AU1",
+              "DUE-AU2",
+              "DUE-AU3"
             ],
-            "effect": "被你以技能或大招針對的精英／首領對其他隊友傷害 -20%；每次格擋或閃避牠的攻擊時，連攜隊友獲得 5 點大招充能（冷卻 3 秒）。",
+            "needPoints": 5,
+            "effect": "隊友合計打中問劍的目標 6 下，就添 1 道劍痕，每次「問劍」最多 2 道。\n\n「奉還」或「無念」打中時，10 公尺內的隊友恢復 12 點耐力。",
             "status": "靈感提案",
-            "icon": "glyph:skull",
+            "icon": "glyph:users",
             "exclusiveGroup": "keystone"
+          }
+        ],
+        "tiers": [
+          {
+            "label": "戰鬥技巧",
+            "y": 80
+          },
+          {
+            "label": "基礎訓練",
+            "y": 215
+          },
+          {
+            "label": "心流專精",
+            "y": 350
+          },
+          {
+            "label": "團隊光環",
+            "y": 525
+          },
+          {
+            "label": "核心基石",
+            "y": 740
           }
         ]
       },
@@ -6837,8 +6260,7 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 10,
-        "startPoints": 1,
+        "budget": 7,
         "tiers": [
           {
             "label": "戰鬥技巧",
@@ -6857,12 +6279,8 @@
             "y": 525
           },
           {
-            "label": "招式專精",
-            "y": 730
-          },
-          {
             "label": "核心基石",
-            "y": 945
+            "y": 740
           }
         ],
         "nodes": [
@@ -6993,7 +6411,7 @@
               "PRE-B1",
               "PRE-B2"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "從背後打中敵人獲得獵印的 3 秒間隔，改成每個敵人分開算。一次攻擊最多獲得 1 枚。",
             "status": "靈感提案",
             "icon": "glyph:orbit"
@@ -7011,7 +6429,7 @@
               "PRE-B2",
               "PRE-B3"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "獵印開始流失的時間由 5 秒延長至 10 秒。",
             "status": "靈感提案",
             "icon": "glyph:timer"
@@ -7029,7 +6447,7 @@
               "PRE-B3",
               "PRE-B4"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "彈反或完美閃避成功時，額外獲得 1 枚獵印，每 6 秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:sparkles"
@@ -7048,7 +6466,7 @@
               "PRE-R2",
               "PRE-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊奔跑的耐力消耗 -12%。",
             "status": "靈感提案",
             "icon": "glyph:footprints",
@@ -7068,7 +6486,7 @@
               "PRE-R2",
               "PRE-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊對生命低於 35% 的敵人造成的傷害 +8%。",
             "status": "靈感提案",
             "icon": "glyph:skull",
@@ -7088,192 +6506,27 @@
               "PRE-R2",
               "PRE-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊朝 15 公尺內倒地的隊友移動時，移動速度 +15%。",
             "status": "靈感提案",
             "icon": "glyph:users",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "PRE-P1A",
-            "name": "追魂",
-            "kind": "skillMod",
-            "x": 107,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-AU1",
-              "PRE-AU2",
-              "PRE-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「影襲」只用掉 1 或 2 枚獵印時，每枚的傷害加成由 40% 提升至 55%。用掉 3 枚時不變。",
-            "status": "靈感提案",
-            "icon": "glyph:sword",
-            "exclusiveGroup": "影襲"
-          },
-          {
-            "id": "PRE-P1B",
-            "name": "裂甲",
-            "kind": "skillMod",
-            "x": 203,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-AU1",
-              "PRE-AU2",
-              "PRE-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "用掉 3 枚獵印的跳劈或重擊，從背後打中時，額外造成 10 點失衡。",
-            "status": "靈感提案",
-            "icon": "glyph:hammer",
-            "exclusiveGroup": "影襲"
-          },
-          {
-            "id": "PRE-P2A",
-            "name": "匿跡",
-            "kind": "skillMod",
-            "x": 337,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-AU1",
-              "PRE-AU2",
-              "PRE-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「遁影」的移動速度加成由 30% 提升至 45%。",
-            "status": "靈感提案",
-            "icon": "glyph:wind",
-            "exclusiveGroup": "遁影"
-          },
-          {
-            "id": "PRE-P2B",
-            "name": "無聲赴援",
-            "kind": "skillMod",
-            "x": 433,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-AU1",
-              "PRE-AU2",
-              "PRE-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "隱形時搧醒隊友，隱形的倒數會停住，每次隱形最多停 2 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:heartpulse",
-            "exclusiveGroup": "遁影"
-          },
-          {
-            "id": "PRE-P3A",
-            "name": "長影",
-            "kind": "skillMod",
-            "x": 567,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-AU1",
-              "PRE-AU2",
-              "PRE-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「影步」的分身由 5 秒延長至 7 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:hourglass",
-            "exclusiveGroup": "影步"
-          },
-          {
-            "id": "PRE-P3B",
-            "name": "回身",
-            "kind": "skillMod",
-            "x": 663,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-AU1",
-              "PRE-AU2",
-              "PRE-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "用「返影」回到分身的位置時，恢復 20 點耐力。",
-            "status": "靈感提案",
-            "icon": "glyph:battery",
-            "exclusiveGroup": "影步"
-          },
-          {
-            "id": "PRE-P4A",
-            "name": "斷弦",
-            "kind": "skillMod",
-            "x": 797,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-AU1",
-              "PRE-AU2",
-              "PRE-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「影刃交錯」打斷敵人時，冷卻時間 -2 秒，每次施放 1 次。",
-            "status": "靈感提案",
-            "icon": "glyph:timer",
-            "exclusiveGroup": "影刃交錯"
-          },
-          {
-            "id": "PRE-P4B",
-            "name": "穿陣",
-            "kind": "skillMod",
-            "x": 893,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "PRE-AU1",
-              "PRE-AU2",
-              "PRE-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「影刃交錯」一次打中至少 2 名敵人時，每名額外受到 6 點失衡。",
-            "status": "靈感提案",
-            "icon": "glyph:target",
-            "exclusiveGroup": "影刃交錯"
-          },
-          {
             "id": "PRE-KS1",
             "name": "如影隨形",
             "kind": "keystone",
             "x": 200,
-            "y": 945,
+            "y": 740,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-P1A",
-              "PRE-P1B",
-              "PRE-P2A",
-              "PRE-P2B",
-              "PRE-P3A",
-              "PRE-P3B",
-              "PRE-P4A",
-              "PRE-P4B"
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "「影刃交錯」打中敵人後，用「影步」追上牠，留下的分身會朝牠補丟一刀。\n\n補的這一刀打中就算兩刀交錯，傷害和獵印照算。每次「影刃交錯」最多補 1 次，已經一起丟過就不會再補。",
             "status": "靈感提案",
             "icon": "glyph:ghost",
@@ -7284,21 +6537,16 @@
             "name": "月下伏殺",
             "kind": "keystone",
             "x": 500,
-            "y": 945,
+            "y": 740,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-P1A",
-              "PRE-P1B",
-              "PRE-P2A",
-              "PRE-P2B",
-              "PRE-P3A",
-              "PRE-P3B",
-              "PRE-P4A",
-              "PRE-P4B"
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "隱形滿 1.5 秒後，刀鋒會亮起。\n\n亮起後，從隱形中打出的第一下普攻或武器技能，額外造成 140% 傷害。每次隱形 1 次。",
             "status": "靈感提案",
             "icon": "glyph:moon",
@@ -7309,21 +6557,16 @@
             "name": "群狼圍獵",
             "kind": "keystone",
             "x": 800,
-            "y": 945,
+            "y": 740,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "PRE-P1A",
-              "PRE-P1B",
-              "PRE-P2A",
-              "PRE-P2B",
-              "PRE-P3A",
-              "PRE-P3B",
-              "PRE-P4A",
-              "PRE-P4B"
+              "PRE-AU1",
+              "PRE-AU2",
+              "PRE-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "用掉 3 枚獵印的跳劈或重擊，從背後打中時，在敵人身上留下爪痕 4 秒。\n\n隊友打中牠就會引爆爪痕，造成 15 點失衡，你和他各恢復 18 點耐力。沒有隊友時，可以用自己從隱形中打出的第一刀引爆。",
             "status": "靈感提案",
             "icon": "glyph:users",
@@ -7560,8 +6803,7 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 10,
-        "startPoints": 1,
+        "budget": 7,
         "tiers": [
           {
             "label": "戰鬥技巧",
@@ -7580,12 +6822,8 @@
             "y": 525
           },
           {
-            "label": "招式專精",
-            "y": 730
-          },
-          {
             "label": "核心基石",
-            "y": 945
+            "y": 740
           }
         ],
         "nodes": [
@@ -7716,7 +6954,7 @@
               "DEA-B1",
               "DEA-B2"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "完美閃避成功時，獲得 1 格專注，每 6 秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:wind"
@@ -7734,7 +6972,7 @@
               "DEA-B2",
               "DEA-B3"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "專注全滿時受傷不會掉專注，每 12 秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:shieldcheck"
@@ -7752,7 +6990,7 @@
               "DEA-B3",
               "DEA-B4"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "用掉專注的那一發打中白色菱形時，留下 1 格專注。",
             "status": "靈感提案",
             "icon": "glyph:target"
@@ -7771,7 +7009,7 @@
               "DEA-R2",
               "DEA-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊戰鬥中的走路速度 +8%。",
             "status": "靈感提案",
             "icon": "glyph:footprints",
@@ -7791,7 +7029,7 @@
               "DEA-R2",
               "DEA-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊打中弱點時，傷害 +6%。金色裂痕也算。",
             "status": "靈感提案",
             "icon": "glyph:eye",
@@ -7811,192 +7049,27 @@
               "DEA-R2",
               "DEA-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊受到的遠程傷害 -10%。",
             "status": "靈感提案",
             "icon": "glyph:shield",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "DEA-P1A",
-            "name": "留力",
-            "kind": "skillMod",
-            "x": 107,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-AU1",
-              "DEA-AU2",
-              "DEA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「致命瞬間」打中敵人時，恢復 18 點耐力。每發 1 次。",
-            "status": "靈感提案",
-            "icon": "glyph:battery",
-            "exclusiveGroup": "致命瞬間"
-          },
-          {
-            "id": "DEA-P1B",
-            "name": "穿心",
-            "kind": "skillMod",
-            "x": 203,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-AU1",
-              "DEA-AU2",
-              "DEA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「致命瞬間」真的打中弱點時，增加的傷害由 100% 提升至 140%。",
-            "status": "靈感提案",
-            "icon": "glyph:crosshair",
-            "exclusiveGroup": "致命瞬間"
-          },
-          {
-            "id": "DEA-P2A",
-            "name": "碎甲",
-            "kind": "skillMod",
-            "x": 337,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-AU1",
-              "DEA-AU2",
-              "DEA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "打中白色菱形的額外失衡由 6 提升至 10。",
-            "status": "靈感提案",
-            "icon": "glyph:hammer",
-            "exclusiveGroup": "弱點洞察"
-          },
-          {
-            "id": "DEA-P2B",
-            "name": "護陣",
-            "kind": "skillMod",
-            "x": 433,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-AU1",
-              "DEA-AU2",
-              "DEA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「千鈞一發」成功時，你和敵人身邊 8 公尺內的隊友各恢復 15 點耐力。",
-            "status": "靈感提案",
-            "icon": "glyph:users",
-            "exclusiveGroup": "弱點洞察"
-          },
-          {
-            "id": "DEA-P3A",
-            "name": "長風",
-            "kind": "skillMod",
-            "x": 567,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-AU1",
-              "DEA-AU2",
-              "DEA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「掠風步」的距離由 5 公尺增加到 6.5 公尺。",
-            "status": "靈感提案",
-            "icon": "glyph:wind",
-            "exclusiveGroup": "掠風步"
-          },
-          {
-            "id": "DEA-P3B",
-            "name": "定弦",
-            "kind": "skillMod",
-            "x": 663,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-AU1",
-              "DEA-AU2",
-              "DEA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「掠風步」滑行中，蓄力速度加快一倍。",
-            "status": "靈感提案",
-            "icon": "glyph:zap",
-            "exclusiveGroup": "掠風步"
-          },
-          {
-            "id": "DEA-P4A",
-            "name": "一線穿雲",
-            "kind": "skillMod",
-            "x": 797,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-AU1",
-              "DEA-AU2",
-              "DEA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「鳴鏑」貫穿敵人時，從第二名敵人起，每名額外受到 50% 傷害。",
-            "status": "靈感提案",
-            "icon": "glyph:sword",
-            "exclusiveGroup": "鳴鏑"
-          },
-          {
-            "id": "DEA-P4B",
-            "name": "長鳴",
-            "kind": "skillMod",
-            "x": 893,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "DEA-AU1",
-              "DEA-AU2",
-              "DEA-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「鳴鏑」的金色裂痕由 6 秒延長至 8 秒。\n\n隊友打中裂痕時，你獲得 1 格專注，每道裂痕最多 1 格。",
-            "status": "靈感提案",
-            "icon": "glyph:radio",
-            "exclusiveGroup": "鳴鏑"
-          },
-          {
             "id": "DEA-KS1",
             "name": "燕掠長空",
             "kind": "keystone",
             "x": 200,
-            "y": 945,
+            "y": 740,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DEA-P1A",
-              "DEA-P1B",
-              "DEA-P2A",
-              "DEA-P2B",
-              "DEA-P3A",
-              "DEA-P3B",
-              "DEA-P4A",
-              "DEA-P4B"
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "「掠風步」滑行中或結束後 0.5 秒內射出的左鍵打中敵人後，3 秒內可以再滑一次。\n\n第二次滑步時，按住左鍵，弓會立刻拉滿，步槍會立刻上膛並蓄滿。每次「掠風步」最多多滑 1 次。",
             "status": "靈感提案",
             "icon": "glyph:leaf",
@@ -8007,21 +7080,16 @@
             "name": "三星連珠",
             "kind": "keystone",
             "x": 500,
-            "y": 945,
+            "y": 740,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DEA-P1A",
-              "DEA-P1B",
-              "DEA-P2A",
-              "DEA-P2B",
-              "DEA-P3A",
-              "DEA-P3B",
-              "DEA-P4A",
-              "DEA-P4B"
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "接連打中同一個敵人的兩個白色菱形，下一個菱形會變成四芒星。\n\n打中四芒星，額外造成 160% 傷害。每打中一個後有 6 秒去打下一個，超過就重新開始。",
             "status": "靈感提案",
             "icon": "glyph:star",
@@ -8032,21 +7100,16 @@
             "name": "掩護射擊",
             "kind": "keystone",
             "x": 800,
-            "y": 945,
+            "y": 740,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "DEA-P1A",
-              "DEA-P1B",
-              "DEA-P2A",
-              "DEA-P2B",
-              "DEA-P3A",
-              "DEA-P3B",
-              "DEA-P4A",
-              "DEA-P4B"
+              "DEA-AU1",
+              "DEA-AU2",
+              "DEA-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "敵人身上有你的金色裂痕時，抓準「千鈞一發」的時機，打中身體也算成功。\n\n成功時，裂痕會重新計時。",
             "status": "靈感提案",
             "icon": "glyph:shieldcheck",
@@ -8256,8 +7319,7 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 10,
-        "startPoints": 1,
+        "budget": 7,
         "tiers": [
           {
             "label": "戰鬥技巧",
@@ -8276,12 +7338,8 @@
             "y": 525
           },
           {
-            "label": "招式專精",
-            "y": 730
-          },
-          {
             "label": "核心基石",
-            "y": 945
+            "y": 740
           }
         ],
         "nodes": [
@@ -8412,7 +7470,7 @@
               "ARC-B1",
               "ARC-B2"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "按住 Q 散熱滿 1 秒後，每秒降的魔壓由 8 提高到 14，直到這次散熱結束。",
             "status": "靈感提案",
             "icon": "glyph:wind"
@@ -8430,7 +7488,7 @@
               "ARC-B2",
               "ARC-B3"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "吸收跟上一顆不同的元素時，多降 4 魔壓。",
             "status": "靈感提案",
             "icon": "glyph:orbit"
@@ -8448,7 +7506,7 @@
               "ARC-B3",
               "ARC-B4"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "完美閃避成功時降低 12 魔壓，每 6 秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:leaf"
@@ -8467,7 +7525,7 @@
               "ARC-R2",
               "ARC-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊攻擊正在燃燒、累積冰霜或中毒的敵人時，傷害 +6%。",
             "status": "靈感提案",
             "icon": "glyph:flame",
@@ -8487,7 +7545,7 @@
               "ARC-R2",
               "ARC-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊受到的魔法傷害 -10%。",
             "status": "靈感提案",
             "icon": "glyph:shield",
@@ -8507,192 +7565,27 @@
               "ARC-R2",
               "ARC-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊技能冷卻 -6%。",
             "status": "靈感提案",
             "icon": "glyph:timer",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "ARC-P1A",
-            "name": "交織",
-            "kind": "skillMod",
-            "x": 107,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-AU1",
-              "ARC-AU2",
-              "ARC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "吸收跟上一顆不同的元素時，動作由 0.50 秒縮短到 0.38 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:sparkles",
-            "exclusiveGroup": "萬象編織"
-          },
-          {
-            "id": "ARC-P1B",
-            "name": "同源",
-            "kind": "skillMod",
-            "x": 203,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-AU1",
-              "ARC-AU2",
-              "ARC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "吸收跟上一顆相同的元素時，動作由 0.50 秒縮短到 0.32 秒。冰不算。",
-            "status": "靈感提案",
-            "icon": "glyph:timer",
-            "exclusiveGroup": "萬象編織"
-          },
-          {
-            "id": "ARC-P2A",
-            "name": "屏息",
-            "kind": "skillMod",
-            "x": 337,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-AU1",
-              "ARC-AU2",
-              "ARC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "魔壓到 100 後的倒數由 2 秒延長到 3.5 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:hourglass",
-            "exclusiveGroup": "奧術共鳴"
-          },
-          {
-            "id": "ARC-P2B",
-            "name": "反衝",
-            "kind": "skillMod",
-            "x": 433,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-AU1",
-              "ARC-AU2",
-              "ARC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "倒數中成功把魔壓降下來時，震開身邊 4 公尺的敵人，造成 150% 傷害，每 10 秒最多 1 次。",
-            "status": "靈感提案",
-            "icon": "glyph:zap",
-            "exclusiveGroup": "奧術共鳴"
-          },
-          {
-            "id": "ARC-P3A",
-            "name": "碎星",
-            "kind": "skillMod",
-            "x": 567,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-AU1",
-              "ARC-AU2",
-              "ARC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "每招組合魔法第一次直接打中自己「重力力場」裡的敵人時，額外造成 8 點失衡。每名敵人 1 次。",
-            "status": "靈感提案",
-            "icon": "glyph:hammer",
-            "exclusiveGroup": "重力力場"
-          },
-          {
-            "id": "ARC-P3B",
-            "name": "歸途",
-            "kind": "skillMod",
-            "x": 663,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-AU1",
-              "ARC-AU2",
-              "ARC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「重力力場」展開時，在力場裡的自己和隊友各恢復 18 點耐力。每人 1 次。",
-            "status": "靈感提案",
-            "icon": "glyph:battery",
-            "exclusiveGroup": "重力力場"
-          },
-          {
-            "id": "ARC-P4A",
-            "name": "燈火相隨",
-            "kind": "skillMod",
-            "x": 797,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-AU1",
-              "ARC-AU2",
-              "ARC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「極晝恩澤」的範圍由 8 公尺增加到 10 公尺，「聖焰吐息」時的走路速度由平常的 55% 提高到 75%。",
-            "status": "靈感提案",
-            "icon": "glyph:heartpulse",
-            "exclusiveGroup": "星燈祝禱"
-          },
-          {
-            "id": "ARC-P4B",
-            "name": "星伴",
-            "kind": "skillMod",
-            "x": 893,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "ARC-AU1",
-              "ARC-AU2",
-              "ARC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「群星同行」給每名隊友的星由 3 顆增加到 4 顆，「風雷加護」生效時每人恢復 12 點耐力。",
-            "status": "靈感提案",
-            "icon": "glyph:users",
-            "exclusiveGroup": "星燈祝禱"
-          },
-          {
             "id": "ARC-KS1",
             "name": "萬象輪迴",
             "kind": "keystone",
             "x": 200,
-            "y": 945,
+            "y": 740,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "ARC-P1A",
-              "ARC-P1B",
-              "ARC-P2A",
-              "ARC-P2B",
-              "ARC-P3A",
-              "ARC-P3B",
-              "ARC-P4A",
-              "ARC-P4B"
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "連續放出三招不同的組合魔法後，三格元素會立刻補滿第一招的配方。\n\n這樣補滿的那一招不增加魔壓，也不算進下一輪。",
             "status": "靈感提案",
             "icon": "glyph:orbit",
@@ -8703,21 +7596,16 @@
             "name": "星火宣洩",
             "kind": "keystone",
             "x": 500,
-            "y": 945,
+            "y": 740,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "ARC-P1A",
-              "ARC-P1B",
-              "ARC-P2A",
-              "ARC-P2B",
-              "ARC-P3A",
-              "ARC-P3B",
-              "ARC-P4A",
-              "ARC-P4B"
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "魔壓 80 以上按住 Q 時，散熱會變成朝敵人放出流星，每秒降 24 魔壓、射出 4 顆，每顆 25% 魔法傷害，最多 2 秒。\n\n可以邊走邊放，翻滾就會停。倒數時也能用，存好的元素不會用掉。",
             "status": "靈感提案",
             "icon": "glyph:flame",
@@ -8728,21 +7616,16 @@
             "name": "群星同在",
             "kind": "keystone",
             "x": 800,
-            "y": 945,
+            "y": 740,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "ARC-P1A",
-              "ARC-P1B",
-              "ARC-P2A",
-              "ARC-P2B",
-              "ARC-P3A",
-              "ARC-P3B",
-              "ARC-P4A",
-              "ARC-P4B"
+              "ARC-AU1",
+              "ARC-AU2",
+              "ARC-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "自己的「重力力場」還在時，放出「極晝恩澤」「風雷加護」或「群星同行」，效果也會從力場中心展開。\n\n同一個人不會重複得到。",
             "status": "靈感提案",
             "icon": "glyph:star",
@@ -8978,8 +7861,7 @@
       },
       "talentTree": {
         "layout": "classTree",
-        "budget": 10,
-        "startPoints": 1,
+        "budget": 7,
         "tiers": [
           {
             "label": "戰鬥技巧",
@@ -8998,12 +7880,8 @@
             "y": 525
           },
           {
-            "label": "招式專精",
-            "y": 730
-          },
-          {
             "label": "核心基石",
-            "y": 945
+            "y": 740
           }
         ],
         "nodes": [
@@ -9134,7 +8012,7 @@
               "RED-B1",
               "RED-B2"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "武器或「慈悲垂憐」補回灰色血時，額外獲得 5 點恩典，每 4 秒最多 1 次。",
             "status": "靈感提案",
             "icon": "glyph:droplet"
@@ -9152,7 +8030,7 @@
               "RED-B2",
               "RED-B3"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "恩典不到 1 滴時，每秒回復由 2.5 點提升至 5 點，一樣最多回到 1 滴。",
             "status": "靈感提案",
             "icon": "glyph:flame"
@@ -9170,7 +8048,7 @@
               "RED-B3",
               "RED-B4"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "普攻第三段打中時，額外獲得 5 點恩典，每 3 秒最多 1 次。第三段變成神聖光矛時也算。",
             "status": "靈感提案",
             "icon": "glyph:sparkles"
@@ -9189,7 +8067,7 @@
               "RED-R2",
               "RED-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊灰色血開始消退的時間延後 1 秒。",
             "status": "靈感提案",
             "icon": "glyph:hourglass",
@@ -9209,7 +8087,7 @@
               "RED-R2",
               "RED-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊翻滾的耐力消耗 -10%。",
             "status": "靈感提案",
             "icon": "glyph:users",
@@ -9229,192 +8107,27 @@
               "RED-R2",
               "RED-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊對精英和首領造成的傷害 +4%。",
             "status": "靈感提案",
             "icon": "glyph:sun",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "RED-P1A",
-            "name": "深憫",
-            "kind": "skillMod",
-            "x": 107,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-AU1",
-              "RED-AU2",
-              "RED-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「慈悲垂憐」補回的灰色血由最大生命 3% 提升至 4%。",
-            "status": "靈感提案",
-            "icon": "glyph:heartpulse",
-            "exclusiveGroup": "慈悲垂憐"
-          },
-          {
-            "id": "RED-P1B",
-            "name": "普照",
-            "kind": "skillMod",
-            "x": 203,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-AU1",
-              "RED-AU2",
-              "RED-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「慈悲垂憐」多照顧一名隊友，補回他最大生命 2% 的灰色血。附近沒有第二名需要的隊友時，改為自己多補 2%。",
-            "status": "靈感提案",
-            "icon": "glyph:users",
-            "exclusiveGroup": "慈悲垂憐"
-          },
-          {
-            "id": "RED-P2A",
-            "name": "餘音",
-            "kind": "skillMod",
-            "x": 337,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-AU1",
-              "RED-AU2",
-              "RED-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "神聖光矛打中時，自己和 10 公尺內耐力最少的一名隊友各恢復 12 點耐力。",
-            "status": "靈感提案",
-            "icon": "glyph:radio",
-            "exclusiveGroup": "聖光迴響"
-          },
-          {
-            "id": "RED-P2B",
-            "name": "貫日",
-            "kind": "skillMod",
-            "x": 433,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-AU1",
-              "RED-AU2",
-              "RED-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "神聖光矛的傷害由 180% 提升至 225%。",
-            "status": "靈感提案",
-            "icon": "glyph:target",
-            "exclusiveGroup": "聖光迴響"
-          },
-          {
-            "id": "RED-P3A",
-            "name": "垂翼",
-            "kind": "skillMod",
-            "x": 567,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-AU1",
-              "RED-AU2",
-              "RED-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「神聖干涉」的守護時間由 1.5 秒延長至 2 秒，完美判定不變。",
-            "status": "靈感提案",
-            "icon": "glyph:shield",
-            "exclusiveGroup": "神聖干涉"
-          },
-          {
-            "id": "RED-P3B",
-            "name": "還光",
-            "kind": "skillMod",
-            "x": 663,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-AU1",
-              "RED-AU2",
-              "RED-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「神聖干涉」完美擋下攻擊時，立刻補回這次攻擊留下的灰色血的一半。",
-            "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "神聖干涉"
-          },
-          {
-            "id": "RED-P4A",
-            "name": "短禱",
-            "kind": "skillMod",
-            "x": 797,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-AU1",
-              "RED-AU2",
-              "RED-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「救贖聖言」的施放時間由 0.8 秒縮短至 0.6 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:timer",
-            "exclusiveGroup": "救贖聖言"
-          },
-          {
-            "id": "RED-P4B",
-            "name": "烈陽",
-            "kind": "skillMod",
-            "x": 893,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "RED-AU1",
-              "RED-AU2",
-              "RED-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「救贖聖言」的傷害範圍由 6 公尺擴大至 8 公尺，傷害由 200% 提升至 230%。治療範圍不變。",
-            "status": "靈感提案",
-            "icon": "glyph:sun",
-            "exclusiveGroup": "救贖聖言"
-          },
-          {
             "id": "RED-KS1",
             "name": "長明之誓",
             "kind": "keystone",
             "x": 200,
-            "y": 945,
+            "y": 740,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-P1A",
-              "RED-P1B",
-              "RED-P2A",
-              "RED-P2B",
-              "RED-P3A",
-              "RED-P3B",
-              "RED-P4A",
-              "RED-P4B"
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "施放「救贖聖言」時，原本生命就在 90% 以上的人會留下一盞心燈，持續 6 秒。\n\n心燈還在時第一次被敵人打傷，立刻回復 10% 最大生命。每人最多一盞，不能免死，也救不起倒地的人。\n\n滿血的人從「救贖聖言」恢復的耐力由 40 點改為 20 點。",
             "status": "靈感提案",
             "icon": "glyph:flame",
@@ -9425,21 +8138,16 @@
             "name": "聖翼再臨",
             "kind": "keystone",
             "x": 500,
-            "y": 945,
+            "y": 740,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-P1A",
-              "RED-P1B",
-              "RED-P2A",
-              "RED-P2B",
-              "RED-P3A",
-              "RED-P3B",
-              "RED-P4A",
-              "RED-P4B"
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "「神聖干涉」完美擋下攻擊後，3 秒內可以再花 1 滴恩典，按 Q 展開第二次。\n\n第二次只有完美判定，擋下時一樣大幅減傷、不會踉蹌，但不反擊、不返還恩典，也不能再接第三次。",
             "status": "靈感提案",
             "icon": "glyph:shieldcheck",
@@ -9450,21 +8158,16 @@
             "name": "天秤審判",
             "kind": "keystone",
             "x": 800,
-            "y": 945,
+            "y": 740,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "RED-P1A",
-              "RED-P1B",
-              "RED-P2A",
-              "RED-P2B",
-              "RED-P3A",
-              "RED-P3B",
-              "RED-P4A",
-              "RED-P4B"
+              "RED-AU1",
+              "RED-AU2",
+              "RED-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "神聖光矛或武器技能打中時，在一名敵人身上留下天秤，持續 8 秒，只保留最近的一個。\n\n「救贖聖言」放出時，15 公尺內的天秤會降下光柱，額外造成 160% 魔法攻擊。治療和原本的範圍傷害照常。",
             "status": "靈感提案",
             "icon": "glyph:crown",
@@ -9606,8 +8309,7 @@
       ],
       "talentTree": {
         "layout": "classTree",
-        "budget": 10,
-        "startPoints": 1,
+        "budget": 7,
         "tiers": [
           {
             "label": "戰鬥技巧",
@@ -9626,12 +8328,8 @@
             "y": 525
           },
           {
-            "label": "軍令專精",
-            "y": 730
-          },
-          {
             "label": "核心基石",
-            "y": 945
+            "y": 740
           }
         ],
         "nodes": [
@@ -9762,7 +8460,7 @@
               "TAC-B1",
               "TAC-B2"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "自己的蓄力攻擊或跳劈打中精英或首領時，也能觸發「臨場反應」，回 1 格先機。",
             "status": "靈感提案",
             "icon": "glyph:sword"
@@ -9780,7 +8478,7 @@
               "TAC-B2",
               "TAC-B3"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "先機用光時，下一格只要 8 秒就會恢復。",
             "status": "靈感提案",
             "icon": "glyph:hourglass"
@@ -9798,7 +8496,7 @@
               "TAC-B3",
               "TAC-B4"
             ],
-            "needPoints": 3,
+            "needPoints": 2,
             "effect": "軍旗旁的隊友完美閃避時，也能替你觸發「臨場反應」。\n\n隊友那份和你自己的分開計算，每 8 秒最多回 1 格先機。",
             "status": "靈感提案",
             "icon": "glyph:users"
@@ -9817,7 +8515,7 @@
               "TAC-R2",
               "TAC-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊獲得的護盾 +10%。",
             "status": "靈感提案",
             "icon": "glyph:shield",
@@ -9837,7 +8535,7 @@
               "TAC-R2",
               "TAC-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊跳劈和蓄力攻擊的傷害 +6%。",
             "status": "靈感提案",
             "icon": "glyph:swords",
@@ -9857,192 +8555,27 @@
               "TAC-R2",
               "TAC-R3"
             ],
-            "needPoints": 4,
+            "needPoints": 3,
             "effect": "全隊造成的失衡 +8%。",
             "status": "靈感提案",
             "icon": "glyph:hammer",
             "exclusiveGroup": "aura"
           },
           {
-            "id": "TAC-P1A",
-            "name": "鑿穿",
-            "kind": "skillMod",
-            "x": 107,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-AU1",
-              "TAC-AU2",
-              "TAC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「破陣衝鋒」撞上精英或首領時，額外造成 15 點失衡。",
-            "status": "靈感提案",
-            "icon": "glyph:hammer",
-            "exclusiveGroup": "攻勢"
-          },
-          {
-            "id": "TAC-P1B",
-            "name": "追射",
-            "kind": "skillMod",
-            "x": 203,
-            "y": 730,
-            "group": "left",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-AU1",
-              "TAC-AU2",
-              "TAC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "鎖定敵人時，「萬箭齊發」的第二波和第三波會跟著牠移動，每波最多移 4 公尺。",
-            "status": "靈感提案",
-            "icon": "glyph:target",
-            "exclusiveGroup": "攻勢"
-          },
-          {
-            "id": "TAC-P2A",
-            "name": "駐盾",
-            "kind": "skillMod",
-            "x": 337,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-AU1",
-              "TAC-AU2",
-              "TAC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「盾牆推進」走到終點後，會留在原地再擋 3 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:shieldcheck",
-            "exclusiveGroup": "防線"
-          },
-          {
-            "id": "TAC-P2B",
-            "name": "回馬槍",
-            "kind": "skillMod",
-            "x": 433,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-AU1",
-              "TAC-AU2",
-              "TAC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「長槍拒馬」刺中敵人 2 秒後，可以再刺牠一次，造成一半傷害。",
-            "status": "靈感提案",
-            "icon": "glyph:anchor",
-            "exclusiveGroup": "防線"
-          },
-          {
-            "id": "TAC-P3A",
-            "name": "接力",
-            "kind": "skillMod",
-            "x": 567,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-AU1",
-              "TAC-AU2",
-              "TAC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「協同進擊」期間，每個人第一次召出兩名殘影時，恢復 20 點耐力。",
-            "status": "靈感提案",
-            "icon": "glyph:battery",
-            "exclusiveGroup": "接應"
-          },
-          {
-            "id": "TAC-P3B",
-            "name": "救急",
-            "kind": "skillMod",
-            "x": 663,
-            "y": 730,
-            "group": "mid",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-AU1",
-              "TAC-AU2",
-              "TAC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「火力掩護」多帶 1 發子彈，專門保護正在救人，或生命低於 40% 的隊友。",
-            "status": "靈感提案",
-            "icon": "glyph:zap",
-            "exclusiveGroup": "接應"
-          },
-          {
-            "id": "TAC-P4A",
-            "name": "隨軍醫護",
-            "kind": "skillMod",
-            "x": 797,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-AU1",
-              "TAC-AU2",
-              "TAC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "離開「休養生息」的範圍後，仍會再接受 3 次治療。總次數不變。",
-            "status": "靈感提案",
-            "icon": "glyph:heartpulse",
-            "exclusiveGroup": "補給"
-          },
-          {
-            "id": "TAC-P4B",
-            "name": "整隊再戰",
-            "kind": "skillMod",
-            "x": 893,
-            "y": 730,
-            "group": "right",
-            "cost": 1,
-            "maxRank": 1,
-            "prereqIds": [
-              "TAC-AU1",
-              "TAC-AU2",
-              "TAC-AU3"
-            ],
-            "needPoints": 5,
-            "effect": "「重整旗鼓」的護盾被打破時，立刻恢復 20 點耐力，跑速加成至少再留 3 秒。",
-            "status": "靈感提案",
-            "icon": "glyph:flame",
-            "exclusiveGroup": "補給"
-          },
-          {
             "id": "TAC-KS1",
             "name": "御駕親征",
             "kind": "keystone",
             "x": 200,
-            "y": 945,
+            "y": 740,
             "group": "left",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-P1A",
-              "TAC-P1B",
-              "TAC-P2A",
-              "TAC-P2B",
-              "TAC-P3A",
-              "TAC-P3B",
-              "TAC-P4A",
-              "TAC-P4B"
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "下達正方向的四道軍令時，你會親自上陣，軍隊照常出現：\n\n・「破陣衝鋒」：騎上戰馬衝在最前面，撞到的敵人再受 90% 傷害。途中可以跳下馬，接跳劈。\n・「萬箭齊發」：拉滿弓射出一支貫穿巨箭，造成 150% 傷害。\n・「盾牆推進」：舉起大盾走在中央，撞到敵人造成 80% 傷害、15 點失衡。\n・「長槍拒馬」：架槍迎敵，第一個踏進來的敵人再挨一槍，造成 80% 傷害；刺中衝撞則是 160% 傷害、20 點失衡。",
             "status": "靈感提案",
             "icon": "glyph:swords",
@@ -10053,21 +8586,16 @@
             "name": "十面埋伏",
             "kind": "keystone",
             "x": 500,
-            "y": 945,
+            "y": 740,
             "group": "mid",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-P1A",
-              "TAC-P1B",
-              "TAC-P2A",
-              "TAC-P2B",
-              "TAC-P3A",
-              "TAC-P3B",
-              "TAC-P4A",
-              "TAC-P4B"
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "輪盤選好正方向的軍令後，按 Q 先把軍隊埋伏起來，不會馬上出動。\n\n12 秒內短按 E，伏兵立刻從原地殺出。攻擊途中也能發動，不打斷自己的動作。時間到會自動出擊。\n\n同時只能埋伏一隊，先機在埋伏時支付。",
             "status": "靈感提案",
             "icon": "glyph:hourglass",
@@ -10078,21 +8606,16 @@
             "name": "烽火相連",
             "kind": "keystone",
             "x": 800,
-            "y": 945,
+            "y": 740,
             "group": "right",
             "cost": 1,
             "maxRank": 1,
             "prereqIds": [
-              "TAC-P1A",
-              "TAC-P1B",
-              "TAC-P2A",
-              "TAC-P2B",
-              "TAC-P3A",
-              "TAC-P3B",
-              "TAC-P4A",
-              "TAC-P4B"
+              "TAC-AU1",
+              "TAC-AU2",
+              "TAC-AU3"
             ],
-            "needPoints": 7,
+            "needPoints": 5,
             "effect": "你和軍旗之間的整條行軍路線，都算在斜方向四道軍令的範圍內。隊友在路上衝鋒、撤退或救人，都能得到支援。",
             "status": "靈感提案",
             "icon": "glyph:flag",

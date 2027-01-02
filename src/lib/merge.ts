@@ -137,7 +137,6 @@ const FIELD_LABELS: Record<string, string> = {
   budget: '點數／星槽上限',
   prereqIds: '前置節點',
   needPoints: '解鎖門檻',
-  startPoints: 'LV1 點數',
   tiers: '天賦樹層級',
   exclusiveGroup: '互斥群組',
   effect: '效果',

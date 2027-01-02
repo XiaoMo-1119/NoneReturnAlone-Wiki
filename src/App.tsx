@@ -750,7 +750,7 @@ export default function App() {
             onQueueUpload={queueUpload}
           />
         ) : pageRoute.view === 'gameplay' ? (
-          <GameplayPage />
+          <GameplayPage weapons={db.weapons || []} />
         ) : pageRoute.view === 'enemies' ? (
           <EnemiesPage
             enemies={db.enemies || []}

@@ -19,7 +19,6 @@ import { cn } from '../lib/cn';
 import type { PendingBinaryUpload } from '../lib/storage';
 import {
   CLASS_MAX_LEVEL,
-  CLASS_START_POINTS,
   CLASS_TALENT_POINTS,
   classLevelForPoints,
   TALENT_NODE_KIND_META,
@@ -184,7 +183,6 @@ export function TalentGraphCanvas({
   );
   const nodes = effectiveTree.nodes;
   const isEmpty = nodes.length === 0;
-  const startPoints = effectiveTree.startPoints ?? CLASS_START_POINTS;
   const kindChoices = isStarMap ? STAR_MAP_KINDS : CLASS_TREE_KINDS;
   /** 尚未建立時，畫面上淡淡畫出範本當預覽 */
   const ghostNodes = useMemo(() => (isEmpty ? onCreateTemplate().nodes : []), [isEmpty]);
@@ -1195,9 +1193,9 @@ export function TalentGraphCanvas({
               {layout === 'classTree' && (
                 <span
                   className="text-xs text-zinc-400"
-                  title={`LV1 有 ${startPoints} 點，每升一級多 1 點，滿等 LV${CLASS_MAX_LEVEL} 共 ${startPoints + CLASS_MAX_LEVEL - 1} 點`}
+                  title={`LV2、3、5、6、7、9、10 各得 1 點，滿等 LV${CLASS_MAX_LEVEL} 共 ${CLASS_TALENT_POINTS} 點`}
                 >
-                  需要 LV{classLevelForPoints(usedBudget, startPoints)}，滿等 LV{CLASS_MAX_LEVEL}
+                  需要 LV{classLevelForPoints(usedBudget)}，滿等 LV{CLASS_MAX_LEVEL}
                 </span>
               )}
               {isStarMap && <span className="text-xs text-zinc-500">已解鎖 {unlockedCount}</span>}

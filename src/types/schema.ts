@@ -853,8 +853,6 @@ export interface TalentTreeDef {
   layout: TalentTreeLayout;
   /** 試點模擬點數／星槽上限 */
   budget: number;
-  /** 職業樹 LV1 就有的點數，沒填時用 CLASS_START_POINTS */
-  startPoints?: number;
   /** 每一層的名稱與高度，填了就取代依節點類型自動標的層級帶 */
   tiers?: TalentTierDef[];
   nodes: TalentNodeDef[];
@@ -867,15 +865,47 @@ export interface TalentTierDef {
 
 /** 職業等級上限 */
 export const CLASS_MAX_LEVEL = 10;
-/** LV1 就有的天賦點，之後每升一級多 1 點 */
-export const CLASS_START_POINTS = 3;
+/** 每個職業等級拿到什麼；武器和天賦點錯開 */
+export const CLASS_LEVELS: { level: number; weapon?: number; point?: boolean; armory?: boolean }[] = [
+  { level: 1, weapon: 1 },
+  { level: 2, point: true },
+  { level: 3, point: true },
+  { level: 4, weapon: 2 },
+  { level: 5, point: true },
+  { level: 6, point: true },
+  { level: 7, point: true },
+  { level: 8, weapon: 3 },
+  { level: 9, point: true },
+  { level: 10, point: true, armory: true },
+];
+const POINT_LEVELS = CLASS_LEVELS.filter((l) => l.point).map((l) => l.level);
 /** 滿等時的天賦點總數 */
-export const CLASS_TALENT_POINTS = CLASS_START_POINTS + CLASS_MAX_LEVEL - 1;
+export const CLASS_TALENT_POINTS = POINT_LEVELS.length;
 
 /** 花掉這些天賦點至少要幾級 */
-export function classLevelForPoints(points: number, startPoints = CLASS_START_POINTS): number {
-  return Math.max(1, points - startPoints + 1);
+export function classLevelForPoints(points: number): number {
+  return points <= 0 ? 1 : POINT_LEVELS[Math.min(points, POINT_LEVELS.length) - 1];
 }
+
+/** 各職業武器的解鎖順序：Lv 1、Lv 4、Lv 8、滿級軍械庫 */
+export const CLASS_WEAPON_ORDER: { classId: Exclude<ClassType, ''>; weapons: string[] }[] = [
+  { classId: 'Guardian', weapons: ['W001', 'W009', 'W016', 'W017'] },
+  { classId: 'Conqueror', weapons: ['W002', 'W015', 'W012'] },
+  { classId: 'Duelist', weapons: ['W003', 'W013'] },
+  { classId: 'Predator', weapons: ['W004', 'W014'] },
+  { classId: 'Deadeye', weapons: ['W005', 'W011'] },
+  { classId: 'Arcanist', weapons: ['W006', 'W022', 'W021'] },
+  { classId: 'Redeemer', weapons: ['W007', 'W018', 'W019'] },
+  { classId: 'Tactician', weapons: ['W008', 'W010'] },
+];
+
+/** 職業等級和星火（數值待測試） */
+export const CLASS_LEVEL_RULES: { title: string; text: string }[] = [
+  { title: '經驗', text: '每個職業各自升級。打下據點得 6 點，野外首領、主城各區和副首領 15 點，最終首領 45 點，順利通關一場大約 100 點。滿級合計要 900 點，提早回營地也留著。' },
+  { title: '升級給什麼', text: '只給武器和天賦點，不增加生命和攻擊。天賦點可以在營地免費重配。' },
+  { title: '星火', text: '和經驗同時拿到，數量一樣，八個職業共用。用來點亮勢力星盤，也能在滿級軍械庫買武器。' },
+  { title: '滿級軍械庫', text: '職業到 Lv 10 才會開，用星火買這個職業的第 4 把武器。目前守護者的騎士聖劍要 300 星火。' },
+];
 
 /** 節點類型對應到職業的哪一份技能清單 */
 export type ClassSkillList = 'skills' | 'ultimates';
