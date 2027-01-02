@@ -528,7 +528,10 @@ function WeaponDetail({
                           <SmoothImage src={resolveAssetUrl(skillIcon, pendingUploads)} alt="" className="size-full object-contain" />
                         </span>
                       )}
-                      <span className={cn('min-w-0 text-sm font-semibold', skillName ? 'text-zinc-100' : 'text-zinc-600')}>{skillName || '未命名技能'}</span>
+                      <span className={cn('min-w-0 text-sm font-semibold', skillName ? 'text-zinc-100' : 'text-zinc-600')}>
+                        {skillName || '未命名技能'}
+                        {variant && !changed && <span className="mt-0.5 block text-xs font-normal text-zinc-400">和基本版同一招</span>}
+                      </span>
                     </dd>
                   )}
                   <dd className={cn('mt-2 text-pretty text-sm whitespace-pre-line', val ? 'text-zinc-300' : 'text-zinc-600')}>{val || '—'}</dd>
