@@ -1206,13 +1206,12 @@ export const ENEMY_FAMILY_META: Record<EnemyFamily, { label: string; desc: strin
 };
 export const ENEMY_FAMILIES = Object.keys(ENEMY_FAMILY_META) as EnemyFamily[];
 
-export type EnemyElement = 'fire' | 'ice' | 'lightning' | 'poison' | 'holy';
+export type EnemyElement = 'fire' | 'ice' | 'lightning' | 'poison';
 export const ENEMY_ELEMENT_META: Record<EnemyElement, { label: string; color: string }> = {
   fire: { label: '火', color: '#fb923c' },
   ice: { label: '冰', color: '#7dd3fc' },
-  lightning: { label: '雷', color: '#fde047' },
+  lightning: { label: '雷', color: '#6ba1ff' },
   poison: { label: '毒', color: '#a3e635' },
-  holy: { label: '聖', color: '#fde68a' },
 };
 export const ENEMY_ELEMENTS = Object.keys(ENEMY_ELEMENT_META) as EnemyElement[];
 /** 怕或抗的屬性，物理和魔法不在內：傷害和累積（燃燒、冰霜、失衡、中毒）都乘這個倍率 */
