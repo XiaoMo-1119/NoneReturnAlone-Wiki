@@ -876,7 +876,7 @@ export const CLASS_LEVELS: { level: number; weapon?: number; point?: boolean; ar
   { level: 7, point: true },
   { level: 8, weapon: 3 },
   { level: 9, point: true },
-  { level: 10, point: true, armory: true },
+  { level: 10, armory: true },
 ];
 const POINT_LEVELS = CLASS_LEVELS.filter((l) => l.point).map((l) => l.level);
 /** 滿等時的天賦點總數 */
@@ -902,7 +902,7 @@ export const CLASS_WEAPON_ORDER: { classId: Exclude<ClassType, ''>; weapons: str
 /** 職業等級和星火（數值待測試） */
 export const CLASS_LEVEL_RULES: { title: string; text: string }[] = [
   { title: '經驗', text: '每個職業各自升級。打下據點得 6 點，野外首領、主城各區和副首領 15 點，最終首領 45 點，順利通關一場大約 100 點。滿級合計要 900 點，提早回營地也留著。' },
-  { title: '升級給什麼', text: '只給武器和天賦點，不增加生命和攻擊。天賦點可以在營地免費重配。' },
+  { title: '升級給什麼', text: '只給武器和天賦點，不增加生命和攻擊。天賦點滿級共 6 點，可以在營地免費重配。' },
   { title: '星火', text: '和經驗同時拿到，數量一樣，八個職業共用。用來點亮勢力星盤，也能在滿級軍械庫買武器。' },
   { title: '滿級軍械庫', text: '職業到 Lv 10 才會開，用星火買這個職業的第 4 把武器。目前守護者的騎士聖劍要 300 星火。' },
 ];
