@@ -43,6 +43,7 @@ import { DamageTypePicker, DamageTypeTag } from './DamageType';
 import { StatTile } from './StatTile';
 import { WeaponGrid } from './WeaponsPage';
 import { ClassIcon } from './ClassIcon';
+import { SpellText } from './SpellText';
 import { TalentGraphCanvas } from './TalentGraphCanvas';
 import { Field, ImageDropzone, inputClass, Modal, resolveAssetUrl } from './ui';
 
@@ -912,7 +913,7 @@ function AbilityRow({
       <div className={cn('rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3.5', middle && 'max-sm:-order-1 max-sm:!col-span-4 lg:col-span-1', middle && (tiles === 4 ? 'sm:col-span-4' : tiles === 3 ? 'sm:col-span-3' : 'sm:col-span-2'))}>
         <div className={cn('text-[0.6875rem] text-zinc-500', middle && 'flex min-h-6 items-center')}>{descriptionLabel}</div>
         <p className={cn('mt-1.5 text-pretty text-sm whitespace-pre-line', description ? 'text-zinc-100' : 'text-zinc-600')}>
-          {description || '—'}
+          {description ? <SpellText text={description} /> : '—'}
         </p>
       </div>
     </div>
