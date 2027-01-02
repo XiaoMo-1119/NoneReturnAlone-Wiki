@@ -13,7 +13,7 @@ export function LootRules() {
               <span className="text-sm font-semibold" style={{ color: t.color }}>{t.name}</span>
               {t.cost > 0 && (
                 <span className="flex items-center gap-1 text-xs text-zinc-400 tabular-nums">
-                  <img src={icon('Mat_Forge')} alt="鍛造石" width={16} height={16} className="size-4" />
+                  <img src={icon('Mat_Forge')} alt="鍛造石" width={20} height={20} className="size-5" />
                   {t.cost} 顆
                 </span>
               )}
@@ -28,7 +28,7 @@ export function LootRules() {
             <dt className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
               {r.title}
               <span className="flex gap-1" aria-hidden="true">
-                {r.icons.map((n) => <img key={n} src={icon(n)} alt="" width={20} height={20} loading="lazy" className="size-5" />)}
+                {r.icons.map((n) => <img key={n} src={icon(n)} alt="" width={24} height={24} loading="lazy" className="size-6" />)}
               </span>
             </dt>
             <dd className="mt-1 text-[0.8125rem] leading-relaxed text-pretty text-zinc-400">{r.text}</dd>
