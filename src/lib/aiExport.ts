@@ -14,7 +14,7 @@ import {
   ENEMY_RANGE_META,
   ENEMY_ROLE_META,
   formatBoost,
-  DOWNED_LAYERS, ELEMENT_RULES,
+  DOWNED_LAYERS, ELEMENT_RULES, FORGE_TIERS, LOOT_RULES,
   DOWNED_RULES,
   IMPACT_META,
   LANE_LABELS,
@@ -495,7 +495,7 @@ export function buildAllTextFiles(db: DesignDatabase): Array<{ path: string; con
   }
   const skillClasses = (db.classes || []).filter((c) => c.ratings || c.skills?.length || c.ultimates?.length);
   if (skillClasses.length > 0) {
-    fullLines.push('# 遊戲玩法（全職業共用）', '', '## 倒地與復活', '', ...downedLines(), '', '## 屬性效果（待測試）', '', ...ELEMENT_RULES.map((e) => `- **${e.name}（${e.short}）**：${e.text}`), '', '## 遠征等級', '', ...runLevelLines(), '', '---', '');
+    fullLines.push('# 遊戲玩法（全職業共用）', '', '## 倒地與復活', '', ...downedLines(), '', '## 寶箱、商人與武器鍛造（待測試）', '', ...FORGE_TIERS.map((t) => `- **${t.name}**${t.cost ? `（鍛造石 ${t.cost} 顆）` : ''}：${t.text}`), ...LOOT_RULES.map((r) => `- **${r.title}**：${r.text}`), '', '## 屬性效果（待測試）', '', ...ELEMENT_RULES.map((e) => `- **${e.name}（${e.short}）**：${e.text}`), '', '## 遠征等級', '', ...runLevelLines(), '', '---', '');
     fullLines.push('# 職業：能力評級、職業技能與終極技能', '');
     for (const c of skillClasses) {
       const m = CLASS_META[c.id];

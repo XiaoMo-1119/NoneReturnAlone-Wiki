@@ -761,7 +761,7 @@ export const DOWNED_RULES = [
   { title: '首領戰倒地', text: '沒有時間限制，打贏後全員起身，全隊倒地才算輸。單人遊玩時，每場首領戰可以自己站起來一次。' },
   { title: '營火', text: '回血營地、攻下的據點和首領門前都有營火。每次點燃營火，全隊的倒地次數都會歸零。' },
   { title: '全隊倒地', text: '探索時全隊倒地不算失敗，大家會一起回到營火。' },
-  { title: '大招救援', text: '守護者、征服者、決鬥家、神射手和秘法師的大招讓倒地的隊友減少 2 段，追獵者減少 1 段，救贖使減少 3 段。' },
+  { title: '大招救援', text: '守護者、征服者、決鬥家、神射手、秘法師和戰術家的大招讓倒地的隊友減少 2 段，追獵者減少 1 段，救贖使減少 3 段。' },
   { title: '鎖定隊友', text: '滑鼠中鍵也可以鎖定倒地的隊友。會朝目標去的大招就會朝他去，不管旁邊有沒有敵人。' },
 ] as const;
 
@@ -1454,11 +1454,27 @@ export function normalizeDatabase<T extends DesignDatabase | null | undefined>(d
   return db;
 }
 
+/** 武器在一趟遠征裡怎麼變強：四個階級，鍛造台升階 */
+export const FORGE_TIERS: { name: string; color: string; cost: number; text: string }[] = [
+  { name: '白階', color: '#d8dee8', cost: 0, text: '每次出發都從這裡開始，是沒有勢力的基本版。' },
+  { name: '藍階', color: '#5aa2ff', cost: 1, text: '勢力覺醒：從星盤已點亮的勢力裡三選一，換上外觀、特性、武器技和大招的英靈。攻擊力 +8%。' },
+  { name: '紫階', color: '#b98bff', cost: 2, text: '攻擊力合計 +16%，勢力特性變強。' },
+  { name: '金階', color: '#f2c25a', cost: 3, text: '攻擊力合計 +25%，勢力特性再變強。' },
+];
+
+/** 遠征中的寶箱、商人、附魔與背包（全職業共用）；icons 是 public/images/loot 裡的檔名 */
+export const LOOT_RULES: { title: string; icons: string[]; text: string }[] = [
+  { title: '據點寶箱', icons: ['Loot_Chest', 'Loot_Coin'], text: '每座據點都有火、冰、雷、毒其中一種屬性，寶箱上的寶石顏色就是。打開後全隊每人都拿到 50 金幣，再各自從鍛造石、該屬性的屬性石、小物選一個。' },
+  { title: '商人和鍛造台', icons: ['Map_Merchant', 'Mat_Forge'], text: '商人旁邊一定有鍛造台。副首領門口、主城外和最終首領前固定有一位。賣鍛造石（100 金幣）、四種屬性石（80 金幣）、小物和背包的第四格。' },
+  { title: '屬性附魔', icons: ['Mat_Fire', 'Mat_Ice', 'Mat_Thunder', 'Mat_Poison'], text: '在鍛造台用屬性石讓武器帶上屬性，升到 1、2、3 級各要 1、2、3 顆。一次只能有一種，換別種時原本的會消失，石頭不退。' },
+  { title: '背包和小物', icons: ['Item_Bag', 'Item_Bomb', 'Item_Tea', 'Item_Bell'], text: '三格，可以買到第四格，用一次就沒了，按 1 到 4 使用。屬性炸彈：丟出去爆炸。耐力茶：耐力馬上補滿。喚醒鈴：附近倒地的隊友少一段。' },
+];
+
 /** 屬性效果：打中敵人之後會發生什麼，八個職業共用（數值待測試） */
 export const ELEMENT_RULES: { name: string; color: string; short: string; text: string }[] = [
   { name: '火', color: '#fb923c', short: '疊燃燒', text: '每打中一次疊一層，3 秒內再扣那一下傷害的 9%。每一層自己倒數，新的不會刷新舊的。直接打中凍住的敵人，會讓他提早解凍。' },
   { name: '冰', color: '#7dd3fc', short: '滿了就凍住', text: '打中會累積冰霜，血條下的冰藍線滿了就凍住，小兵 3 秒、精英 2 秒。每凍一次，下一次就更難凍。首領不會被凍住，滿了只扣一次血，約攻擊力的 200%。' },
-  { name: '雷', color: '#facc15', short: '高衝擊', text: '沒有累積條。打得比較重，更容易讓精英和首領失衡跪倒。' },
-  { name: '毒', color: '#a3a0ff', short: '照生命扣血', text: '跟冰霜一樣要先累積。滿了中毒 15 秒，合計扣最大生命的 10%，最少是攻擊力的 200%，最多 400%。' },
+  { name: '雷', color: '#6ba1ff', short: '高衝擊', text: '沒有累積條。打得比較重，更容易讓精英和首領失衡跪倒。' },
+  { name: '毒', color: '#a6d84a', short: '照生命扣血', text: '跟冰霜一樣要先累積。滿了中毒 15 秒，合計扣最大生命的 10%，最少是攻擊力的 200%，最多 400%。' },
   { name: '奧', color: '#c084fc', short: '沒有異常', text: '不附加狀態，靠追蹤、牽引和位移取勝。' },
 ];

@@ -339,7 +339,7 @@ export function HomePage({
             <BookOpen className="size-5" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-base font-semibold text-zinc-100">倒地與復活、屬性效果、遠征等級</span>
+            <span className="block text-base font-semibold text-zinc-100">倒地與復活、寶箱與鍛造、屬性效果、遠征等級</span>
             <span className="mt-0.5 block text-xs text-zinc-400">怎麼叫醒隊友、在哪裡復活、火冰雷有什麼用、怎麼升級、敵人何時變強</span>
           </span>
           <ArrowRight className="size-4 shrink-0 text-sky-300 transition-transform group-hover:translate-x-0.5" />
