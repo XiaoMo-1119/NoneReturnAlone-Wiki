@@ -51,7 +51,7 @@ export function CommandPalette({
     const factionMap = new Map(db.factions.map((f) => [f.id, f]));
     const pages: Item[] = [
       { key: 'p-home', group: '頁面', title: '首頁', subtitle: '手冊總覽', hash: '#/', icon: <Home className="size-4" />, haystack: '首頁 home' },
-      { key: 'p-gameplay', group: '頁面', title: '遊戲玩法', subtitle: '倒地與復活、屬性效果、遠征等級', hash: '#/gameplay', icon: <BookOpen className="size-4" />, haystack: '遊戲玩法 屬性 異常 燃燒 冰霜 凍結 中毒 規則 倒地 復活 叫醒 營火 遠征等級 經驗 升級 地圖 gameplay' },
+      { key: 'p-gameplay', group: '頁面', title: '遊戲玩法', subtitle: '倒地與復活、寶箱與鍛造、屬性效果、遠征等級', hash: '#/gameplay', icon: <BookOpen className="size-4" />, haystack: '遊戲玩法 寶箱 商人 鍛造 附魔 背包 屬性 異常 燃燒 冰霜 凍結 中毒 規則 倒地 復活 叫醒 營火 遠征等級 經驗 升級 地圖 gameplay' },
       { key: 'p-classes', group: '頁面', title: '職業', subtitle: '8 個職業與天賦樹', hash: '#/classes', icon: <Shield className="size-4" />, haystack: '職業 天賦樹 classes' },
       { key: 'p-weapons', group: '頁面', title: '武器', subtitle: `${db.weapons?.length ?? 0} 把武器`, hash: '#/weapons', icon: <Swords className="size-4" />, haystack: '武器 變體 weapons' },
       { key: 'p-starmap', group: '頁面', title: '星盤', subtitle: '全職業通用的勢力星盤', hash: '#/starmap', icon: <Compass className="size-4" />, haystack: '星盤 勢力 starmap' },

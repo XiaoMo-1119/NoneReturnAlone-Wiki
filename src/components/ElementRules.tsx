@@ -15,7 +15,7 @@ export function ElementRules() {
           </div>
         ))}
       </dl>
-      <p className="mt-4 border-t border-zinc-800/80 pt-3 text-xs text-zinc-500">目前只有秘法師打得出這些屬性。毒和武器屬性之後才會開放。</p>
+      <p className="mt-4 border-t border-zinc-800/80 pt-3 text-xs text-zinc-500">秘法師的魔法本身就帶屬性，其他職業在鍛造台附魔後，普攻、重擊、跳擊和武器技都會帶上。</p>
     </div>
   );
 }

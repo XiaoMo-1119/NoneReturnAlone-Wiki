@@ -1,6 +1,7 @@
 import { RunLevels } from './ClassGrowth';
 import { DownedRules } from './DownedRules';
 import { ElementRules } from './ElementRules';
+import { LootRules } from './LootRules';
 import { PageHeader } from './ui';
 
 /** 遊戲玩法：不屬於任何一個職業、全隊共用的規則都放這裡 */
@@ -14,6 +15,13 @@ export function GameplayPage() {
           <span className="font-sans text-xs font-normal text-zinc-500">數值待測試</span>
         </h2>
         <DownedRules />
+      </section>
+      <section className="animate-fade-up">
+        <h2 className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-xl font-bold text-zinc-50">
+          寶箱、商人與武器鍛造
+          <span className="font-sans text-xs font-normal text-zinc-500">數值待測試</span>
+        </h2>
+        <LootRules />
       </section>
       <section className="animate-fade-up">
         <h2 className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-xl font-bold text-zinc-50">
