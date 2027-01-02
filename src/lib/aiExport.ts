@@ -72,7 +72,7 @@ function val(v: unknown, fallback = '—'): string {
 }
 
 function bondLines(bond: BondEffects): string[] {
-  return ([2, 3, 4, 5, 6, 8] as const).flatMap((n) => (bond[`b${n}`] ? [`- **${n} 位**：${bond[`b${n}`]}`] : []));
+  return ([2, 4] as const).flatMap((n) => (bond[`b${n}`] ? [`- **${n} 位**：${bond[`b${n}`]}`] : []));
 }
 
 function factionBodyLines(f: FactionRecord, members: CharacterRecord[], h: string, root = '..'): string[] {
