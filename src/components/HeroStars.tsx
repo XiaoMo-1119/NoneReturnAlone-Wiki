@@ -130,7 +130,7 @@ export function StarSection({
       <SectionBlock
         id={id}
         icon={<Star className="size-4 text-sky-400" />}
-        title="星級效果"
+        title="英雄祝福"
         action={
           isEditorMode && (
             <button

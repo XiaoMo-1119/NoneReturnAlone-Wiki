@@ -1488,8 +1488,9 @@ export const FORGE_TIERS: { name: string; color: string; cost: number; text: str
 /** 遠征中的寶箱、商人、附魔與背包（全職業共用）；icons 是 public/images/loot 裡的檔名 */
 export const LOOT_RULES: { title: string; icons: string[]; text: string }[] = [
   { title: '據點寶箱', icons: ['Loot_Chest', 'Loot_Coin'], text: '每座據點都有火、冰、雷、毒其中一種屬性，寶箱上的寶石顏色就是。打開後全隊每人都拿到 50 金幣，再各自從鍛造石、該屬性的屬性石、小物選一個。' },
-  { title: '商人和鍛造台', icons: ['Map_Merchant', 'Mat_Forge'], text: '商人旁邊一定有鍛造台。副首領門口、主城外和最終首領前固定有一位。賣鍛造石（100 金幣）、四種屬性石（80 金幣）、英雄卡（120 金幣，每位商人限買一張）、重骰券和排除券（各 40 金幣）、小物和背包的第四格。' },
+  { title: '商人和鍛造台', icons: ['Map_Merchant', 'Mat_Forge'], text: '商人旁邊一定有鍛造台。副首領門口、主城外和最終首領前固定有一位。賣鍛造石（100 金幣）、四種屬性石（80 金幣）、英雄祝福（120 金幣，每位商人限買一次）、重骰券和排除券（各 40 金幣）、小物和背包的第四格。' },
   { title: '屬性附魔', icons: ['Mat_Fire', 'Mat_Ice', 'Mat_Thunder', 'Mat_Poison'], text: '在鍛造台用屬性石讓武器帶上屬性，升到 1、2、3 級各要 1、2、3 顆。一次只能有一種，換別種時原本的會消失，石頭不退。' },
+  { title: '祝福三選一', icons: [], text: '英雄祝福和命定武器都是三選一。英雄祝福最多帶 4 個，再選到同一位會升星，最高 3 星；滿了可以換掉一個。同勢力或同職業湊到 2 個、4 個會有羈絆效果。命定武器是更稀有的祝福，會改變打法，不會換掉手上的武器。' },
   { title: '背包和小物', icons: ['Item_Bag', 'Item_Bomb', 'Item_Tea', 'Item_Bell'], text: '三格，可以買到第四格，用一次就沒了，按 1 到 4 使用。屬性炸彈：丟出去爆炸。耐力茶：耐力馬上補滿。喚醒鈴：附近倒地的隊友少一段。' },
 ];
 

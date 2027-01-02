@@ -72,7 +72,7 @@ function val(v: unknown, fallback = '—'): string {
 }
 
 function bondLines(bond: BondEffects): string[] {
-  return ([2, 4] as const).flatMap((n) => (bond[`b${n}`] ? [`- **${n} 位**：${bond[`b${n}`]}`] : []));
+  return ([2, 4] as const).flatMap((n) => (bond[`b${n}`] ? [`- **${n} 個祝福**：${bond[`b${n}`]}`] : []));
 }
 
 function factionBodyLines(f: FactionRecord, members: CharacterRecord[], h: string, root = '..'): string[] {
@@ -171,7 +171,7 @@ export function renderCharacterMarkdown(
     lines.push('');
   }
 
-  lines.push('## 星級效果（局內英雄卡）');
+  lines.push('## 英雄祝福：星級效果');
   lines.push(
     `- **屬性提升（1／2／3 星）**：${(c.statBoosts || []).map((b) => `${b.stat} ${[b.s1, b.s2, b.s3].map((v) => (v ? formatBoost(v) : '—')).join('／')}`).join('、') || '—'}`
   );
