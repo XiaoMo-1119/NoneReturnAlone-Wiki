@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2027-01-02T07:40:00.000Z",
+    "updatedAt": "2027-01-02T08:10:00.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -10289,7 +10289,8 @@
           "impact": {
             "weaponSkill": 1
           },
-          "trait": "「守護者之翼」再加寬 2.4 公尺，耐久 +20%。屏障替隊友擋下攻擊時，也能接「鐵壁反戈」。\n\n代價：普攻、重擊、跳劈和反擊的傷害 -10%。"
+          "trait": "「守護者之翼」再加寬 2.4 公尺，耐久 +20%。屏障替隊友擋下攻擊時，也能接「鐵壁反戈」。\n\n代價：普攻、重擊、跳劈和反擊的傷害 -10%。",
+          "weaponSkillIcon": "images/skills/Guardian_C_W001_MO.webp"
         },
         {
           "id": "OE",
@@ -10308,7 +10309,8 @@
           "impact": {
             "weaponSkill": 3
           },
-          "trait": "擋下的攻擊衝擊力越高，盾牌累積的熱量越多，分三段燒紅。8 秒沒擋到攻擊後會慢慢冷卻。\n\n代價：沒有熱量時，武器技能很弱。"
+          "trait": "擋下的攻擊衝擊力越高，盾牌累積的熱量越多，分三段燒紅。8 秒沒擋到攻擊後會慢慢冷卻。\n\n代價：沒有熱量時，武器技能很弱。",
+          "weaponSkillIcon": "images/skills/Guardian_C_W001_OE.webp"
         },
         {
           "id": "DI",
@@ -10328,7 +10330,8 @@
             "weaponSkill": 2
           },
           "trait": "格擋後的硬直減半。盾牌和「守護者之翼」擋下的遠程攻擊會彈回去，造成 100% 傷害。\n\n代價：防禦性能降為 50，「守護者之翼」耐久 -20%。",
-          "guardRating": "50"
+          "guardRating": "50",
+          "weaponSkillIcon": "images/skills/Guardian_C_W001_DI.webp"
         },
         {
           "id": "AG",
@@ -10347,7 +10350,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：盾牌回到手上之前，不能格擋、展開「守護者之翼」或使用「鐵壁反戈」。"
+          "trait": "代價：盾牌回到手上之前，不能格擋、展開「守護者之翼」或使用「鐵壁反戈」。",
+          "weaponSkillIcon": "images/skills/Guardian_C_W001_AG.webp"
         },
         {
           "id": "TA",
@@ -10366,7 +10370,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "近戰打到盾牌的敵人受到 30% 反刺傷害。「守護者之翼」耐久 +20%。\n\n代價：離開荊棘圈就沒什麼優勢。"
+          "trait": "近戰打到盾牌的敵人受到 30% 反刺傷害。「守護者之翼」耐久 +20%。\n\n代價：離開荊棘圈就沒什麼優勢。",
+          "weaponSkillIcon": "images/skills/Guardian_C_W001_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -10444,7 +10449,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "橫斬的弧面很寬，一次能掃到一排敵人。\n\n普攻、跳劈和反刺每次揮出，都會在空中留下一彎月牙，最多 3 彎，持續 6 秒。\n\n代價：沒有月牙時，只有身前 4 公尺一記 70% 的揮斬，不能聚怪。\n\n同一種控制打中精英後，6 秒內不會再生效。"
+          "trait": "橫斬的弧面很寬，一次能掃到一排敵人。\n\n普攻、跳劈和反刺每次揮出，都會在空中留下一彎月牙，最多 3 彎，持續 6 秒。\n\n代價：沒有月牙時，只有身前 4 公尺一記 70% 的揮斬，不能聚怪。\n\n同一種控制打中精英後，6 秒內不會再生效。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W002_MO.webp"
         },
         {
           "id": "OE",
@@ -10463,7 +10469,8 @@
           "impact": {
             "weaponSkill": 1
           },
-          "trait": "橫斬的弧面很寬，一次能掃到一排敵人。\n\n代價：刺中後沒有接著打，就只有 80% 的小爆炸，也不會震暈。\n\n同一種控制打中精英後，6 秒內不會再生效。"
+          "trait": "橫斬的弧面很寬，一次能掃到一排敵人。\n\n代價：刺中後沒有接著打，就只有 80% 的小爆炸，也不會震暈。\n\n同一種控制打中精英後，6 秒內不會再生效。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W002_OE.webp"
         },
         {
           "id": "DI",
@@ -10482,7 +10489,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "長握：普攻變成三下直刺，距離多 0.8 公尺。開局是長握。\n\n短握：普攻是橫掃，弧面更寬，速度快 10%，距離少 0.6 公尺。\n\n代價：長握打不到旁邊的敵人，短握距離短。\n\n同一種控制打中精英後，6 秒內不會再生效。"
+          "trait": "長握：普攻變成三下直刺，距離多 0.8 公尺。開局是長握。\n\n短握：普攻是橫掃，弧面更寬，速度快 10%，距離少 0.6 公尺。\n\n代價：長握打不到旁邊的敵人，短握距離短。\n\n同一種控制打中精英後，6 秒內不會再生效。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W002_DI.webp"
         },
         {
           "id": "AG",
@@ -10501,7 +10509,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "橫斬的弧面很寬，一次能掃到一排敵人。\n\n代價：沒有挑中時，0.9 秒不能動。\n\n同一種控制打中精英後，6 秒內不會再生效。"
+          "trait": "橫斬的弧面很寬，一次能掃到一排敵人。\n\n代價：沒有挑中時，0.9 秒不能動。\n\n同一種控制打中精英後，6 秒內不會再生效。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W002_AG.webp"
         },
         {
           "id": "TA",
@@ -10520,7 +10529,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "橫斬的弧面很寬，一次能掃到一排敵人。\n\n代價：一次只能控制一個敵人，清小兵幫助不大。\n\n同一種控制打中精英後，6 秒內不會再生效。"
+          "trait": "橫斬的弧面很寬，一次能掃到一排敵人。\n\n代價：一次只能控制一個敵人，清小兵幫助不大。\n\n同一種控制打中精英後，6 秒內不會再生效。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W002_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -10596,7 +10606,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "攻速 +12%。\n\n連星：第三刺會在落點留下一顆星，最多 3 顆，維持 8 秒。\n\n代價：沒先排好星星，技能只有一劍。"
+          "trait": "攻速 +12%。\n\n連星：第三刺會在落點留下一顆星，最多 3 顆，維持 8 秒。\n\n代價：沒先排好星星，技能只有一劍。",
+          "weaponSkillIcon": "images/skills/Duelist_C_W003_MO.webp"
         },
         {
           "id": "OE",
@@ -10615,7 +10626,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "攻速 +12%。\n\n卡住時不會被小兵打斷。\n\n代價：卡住時不能彈反，只能翻滾拔劍。刺空會有 0.5 秒空檔。"
+          "trait": "攻速 +12%。\n\n卡住時不會被小兵打斷。\n\n代價：卡住時不能彈反，只能翻滾拔劍。刺空會有 0.5 秒空檔。",
+          "weaponSkillIcon": "images/skills/Duelist_C_W003_OE.webp"
         },
         {
           "id": "DI",
@@ -10634,7 +10646,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "攻速 +12%。\n\n彈反成功後 2 秒內使用踏燕，不消耗耐力。\n\n代價：落地後有 0.5 秒空檔。"
+          "trait": "攻速 +12%。\n\n彈反成功後 2 秒內使用踏燕，不消耗耐力。\n\n代價：落地後有 0.5 秒空檔。",
+          "weaponSkillIcon": "images/skills/Duelist_C_W003_DI.webp"
         },
         {
           "id": "AG",
@@ -10653,7 +10666,8 @@
           "impact": {
             "weaponSkill": 0
           },
-          "trait": "攻速 +12%。\n\n對收到帖子的敵人傷害 +20%。彈反後的反刺，最遠能追到 8 公尺外的他。\n\n代價：這段時間對其他敵人的傷害 -30%。"
+          "trait": "攻速 +12%。\n\n對收到帖子的敵人傷害 +20%。彈反後的反刺，最遠能追到 8 公尺外的他。\n\n代價：這段時間對其他敵人的傷害 -30%。",
+          "weaponSkillIcon": "images/skills/Duelist_C_W003_AG.webp"
         },
         {
           "id": "TA",
@@ -10672,7 +10686,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "攻速 +12%。\n\n薔薇：普攻會在敵人身上種下花苞，最多 5 朵，10 秒沒種新的就消失。彈開他的攻擊時全部綻放，每朵造成 30% 傷害、失衡 2。\n\n代價：不彈反，花就不會開。"
+          "trait": "攻速 +12%。\n\n薔薇：普攻會在敵人身上種下花苞，最多 5 朵，10 秒沒種新的就消失。彈開他的攻擊時全部綻放，每朵造成 30% 傷害、失衡 2。\n\n代價：不彈反，花就不會開。",
+          "weaponSkillIcon": "images/skills/Duelist_C_W003_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -10743,7 +10758,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
         },
         {
           "id": "OE",
@@ -10761,7 +10777,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
         },
         {
           "id": "DI",
@@ -10780,7 +10797,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "繞背的瞬間，朝敵人彈出一道 35% 攻擊力的小劍氣。"
+          "trait": "繞背的瞬間，朝敵人彈出一道 35% 攻擊力的小劍氣。",
+          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
         },
         {
           "id": "AG",
@@ -10798,7 +10816,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
         },
         {
           "id": "TA",
@@ -10816,7 +10835,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
         }
       ],
       "damageType": "physical",
@@ -10889,7 +10909,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用星霜重箭：無視 15% 減傷，蓄力命中緩速 3 秒。"
+          "trait": "固定使用星霜重箭：無視 15% 減傷，蓄力命中緩速 3 秒。",
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
         },
         {
           "id": "OE",
@@ -10908,7 +10929,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用穿甲鋼箭：無視 15% 減傷。"
+          "trait": "固定使用穿甲鋼箭：無視 15% 減傷。",
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
         },
         {
           "id": "DI",
@@ -10927,7 +10949,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用追風連箭：拉弓與射速 +25%。"
+          "trait": "固定使用追風連箭：拉弓與射速 +25%。",
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005_DI.webp"
         },
         {
           "id": "AG",
@@ -10946,7 +10969,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用淬毒箭：命中附加毒素，無視 15% 減傷。"
+          "trait": "固定使用淬毒箭：命中附加毒素，無視 15% 減傷。",
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
         },
         {
           "id": "TA",
@@ -10965,7 +10989,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "固定使用荊棘箭：命中附加流血，無視 15% 減傷。"
+          "trait": "固定使用荊棘箭：命中附加流血，無視 15% 減傷。",
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
         }
       ],
       "damageType": "physical",
@@ -11176,7 +11201,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "C 的範圍 5 公尺。"
+          "trait": "C 的範圍 5 公尺。",
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
         },
         {
           "id": "OE",
@@ -11195,7 +11221,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "光束照到生命低於 40% 的隊友時，多補回 25%。"
+          "trait": "光束照到生命低於 40% 的隊友時，多補回 25%。",
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
         },
         {
           "id": "DI",
@@ -11214,7 +11241,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "光束每秒只要 10 耐力，引導時移動速度 +15%。"
+          "trait": "光束每秒只要 10 耐力，引導時移動速度 +15%。",
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
         },
         {
           "id": "AG",
@@ -11233,7 +11261,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "光束會把 35% 的效果分給目標旁邊 3 公尺內的另一名隊友。"
+          "trait": "光束會把 35% 的效果分給目標旁邊 3 公尺內的另一名隊友。",
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
         },
         {
           "id": "TA",
@@ -11252,7 +11281,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "C 的範圍 5 公尺，冷卻 14 秒。"
+          "trait": "C 的範圍 5 公尺，冷卻 14 秒。",
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
         }
       ],
       "damageType": "magic",
@@ -11328,7 +11358,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "軍刀跳劈命中後，接下來 2 槍變成星光長距彈：彈速極快，射程 28 公尺。"
+          "trait": "軍刀跳劈命中後，接下來 2 槍變成星光長距彈：彈速極快，射程 28 公尺。",
+          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
         },
         {
           "id": "OE",
@@ -11347,7 +11378,8 @@
           "impact": {
             "weaponSkill": 3
           },
-          "trait": "軍刀跳劈命中後，接下來 2 槍變成高爆燃燒彈：命中時 2 公尺小爆破。"
+          "trait": "軍刀跳劈命中後，接下來 2 槍變成高爆燃燒彈：命中時 2 公尺小爆破。",
+          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
         },
         {
           "id": "DI",
@@ -11365,7 +11397,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
         },
         {
           "id": "AG",
@@ -11383,7 +11416,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
         },
         {
           "id": "TA",
@@ -11402,7 +11436,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "軍刀跳劈附加 4 秒流血，左輪對流血中的目標傷害 +15%。"
+          "trait": "軍刀跳劈附加 4 秒流血，左輪對流血中的目標傷害 +15%。",
+          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
         }
       ],
       "damageType": "physical",
@@ -11477,7 +11512,8 @@
           "impact": {
             "weaponSkill": 1
           },
-          "trait": "盾後戳刺也會留下「星印」。\n\n代價：普攻、重擊、跳劈和反擊的傷害 -10%。"
+          "trait": "盾後戳刺也會留下「星印」。\n\n代價：普攻、重擊、跳劈和反擊的傷害 -10%。",
+          "weaponSkillIcon": "images/skills/Guardian_C_W009_MO.webp"
         },
         {
           "id": "OE",
@@ -11496,7 +11532,8 @@
           "impact": {
             "weaponSkill": 3
           },
-          "trait": "代價：轟完後 0.9 秒不能動。"
+          "trait": "代價：轟完後 0.9 秒不能動。",
+          "weaponSkillIcon": "images/skills/Guardian_C_W009_OE.webp"
         },
         {
           "id": "DI",
@@ -11516,7 +11553,8 @@
             "weaponSkill": 2
           },
           "trait": "盾後戳刺可以直接接「回馬槍」。\n\n代價：防禦性能降為 45。",
-          "guardRating": "45"
+          "guardRating": "45",
+          "weaponSkillIcon": "images/skills/Guardian_C_W009_DI.webp"
         },
         {
           "id": "AG",
@@ -11535,7 +11573,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：在空中不能格擋。"
+          "trait": "代價：在空中不能格擋。",
+          "weaponSkillIcon": "images/skills/Guardian_C_W009_AG.webp"
         },
         {
           "id": "TA",
@@ -11554,7 +11593,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "長矛不在手上時，格擋的耐力消耗 -20%。\n\n代價：這段時間手上只剩盾，左鍵變成盾撞。"
+          "trait": "長矛不在手上時，格擋的耐力消耗 -20%。\n\n代價：這段時間手上只剩盾，左鍵變成盾撞。",
+          "weaponSkillIcon": "images/skills/Guardian_C_W009_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -11631,7 +11671,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：半月本身降到 100%。每個人每次只能拿一道，6 秒沒打出去就消失。"
+          "trait": "代價：半月本身降到 100%。每個人每次只能拿一道，6 秒沒打出去就消失。",
+          "weaponSkillIcon": "images/skills/Tactician_C_W010_MO.webp"
         },
         {
           "id": "OE",
@@ -11650,7 +11691,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：要等它燒紅才能炸，劍氣本身的傷害也比較低。"
+          "trait": "代價：要等它燒紅才能炸，劍氣本身的傷害也比較低。",
+          "weaponSkillIcon": "images/skills/Tactician_C_W010_OE.webp"
         },
         {
           "id": "DI",
@@ -11669,7 +11711,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "彈反後的橫斬會多飛出一道劍氣。\n\n代價：每道劍氣比較窄，蓄勢時會被打斷。"
+          "trait": "彈反後的橫斬會多飛出一道劍氣。\n\n代價：每道劍氣比較窄，蓄勢時會被打斷。",
+          "weaponSkillIcon": "images/skills/Tactician_C_W010_DI.webp"
         },
         {
           "id": "AG",
@@ -11688,7 +11731,8 @@
           "impact": {
             "weaponSkill": 0
           },
-          "trait": "獵隼打開的破綻不會用完，全隊每個人都能打一次，自己也可以。只有一個人玩時，自己能打兩次。\n\n代價：沒有劍氣，一次只能盯住一個敵人。"
+          "trait": "獵隼打開的破綻不會用完，全隊每個人都能打一次，自己也可以。只有一個人玩時，自己能打兩次。\n\n代價：沒有劍氣，一次只能盯住一個敵人。",
+          "weaponSkillIcon": "images/skills/Tactician_C_W010_AG.webp"
         },
         {
           "id": "TA",
@@ -11707,7 +11751,8 @@
           "impact": {
             "weaponSkill": 0
           },
-          "trait": "代價：大家沒打中，那些血就真的沒了。沒有劍氣，大招也吃不到加成。"
+          "trait": "代價：大家沒打中，那些血就真的沒了。沒有劍氣，大招也吃不到加成。",
+          "weaponSkillIcon": "images/skills/Tactician_C_W010_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -11779,7 +11824,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
         },
         {
           "id": "OE",
@@ -11797,7 +11843,8 @@
           },
           "impact": {
             "weaponSkill": 3
-          }
+          },
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
         },
         {
           "id": "DI",
@@ -11815,7 +11862,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
         },
         {
           "id": "AG",
@@ -11833,7 +11881,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
         },
         {
           "id": "TA",
@@ -11851,7 +11900,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
         }
       ],
       "damageType": "physical",
@@ -11924,7 +11974,8 @@
           "impact": {
             "weaponSkill": 3
           },
-          "trait": "代價：普攻、重擊、跳劈和反擊的傷害 -10%。"
+          "trait": "代價：普攻、重擊、跳劈和反擊的傷害 -10%。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W012_MO.webp"
         },
         {
           "id": "OE",
@@ -11943,7 +11994,8 @@
           "impact": {
             "weaponSkill": 3
           },
-          "trait": "代價：三斬全部用完後，1.2 秒不能移動。"
+          "trait": "代價：三斬全部用完後，1.2 秒不能移動。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W012_OE.webp"
         },
         {
           "id": "DI",
@@ -11962,7 +12014,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：沒有接在攻擊後使用時，出手變慢，傷害只有 80%。"
+          "trait": "代價：沒有接在攻擊後使用時，出手變慢，傷害只有 80%。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W012_DI.webp"
         },
         {
           "id": "AG",
@@ -11981,7 +12034,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：劍不在手上時，不能攻擊或格擋。仍可以翻滾和使用職業技能。"
+          "trait": "代價：劍不在手上時，不能攻擊或格擋。仍可以翻滾和使用職業技能。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W012_AG.webp"
         },
         {
           "id": "TA",
@@ -12000,7 +12054,8 @@
           "impact": {
             "weaponSkill": 3
           },
-          "trait": "這把劍打中敵人時，拿回的灰色血 +50%。\n\n代價：沒打中敵人，付出的生命就拿不回來。"
+          "trait": "這把劍打中敵人時，拿回的灰色血 +50%。\n\n代價：沒打中敵人，付出的生命就拿不回來。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W012_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -12090,7 +12145,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：每用掉一層，自己 4% 生命會變成灰血，不會因此倒地。刃鳴炸掉就不能用居合。"
+          "trait": "代價：每用掉一層，自己 4% 生命會變成灰血，不會因此倒地。刃鳴炸掉就不能用居合。",
+          "weaponSkillIcon": "images/skills/Duelist_C_W013_OE.webp"
         },
         {
           "id": "DI",
@@ -12135,7 +12191,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：技能本身的傷害比較低，沒接著打就沒什麼傷害。大招的傷害不會被傷口記住。"
+          "trait": "代價：技能本身的傷害比較低，沒接著打就沒什麼傷害。大招的傷害不會被傷口記住。",
+          "weaponSkillIcon": "images/skills/Duelist_C_W013_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -12207,7 +12264,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
         },
         {
           "id": "OE",
@@ -12225,7 +12283,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W014_OE.webp"
         },
         {
           "id": "DI",
@@ -12243,7 +12302,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
         },
         {
           "id": "AG",
@@ -12261,7 +12321,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
         },
         {
           "id": "TA",
@@ -12279,7 +12340,8 @@
           },
           "impact": {
             "weaponSkill": 2
-          }
+          },
+          "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
         }
       ],
       "damageType": "physical",
@@ -12351,7 +12413,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "拖刀奔跑時，身後會留下最長 12 公尺的霜痕，持續 6 秒。小兵踩到減速 30%，精英 15%。自己和隊友在上面奔跑不耗耐力。\n\n代價：拖刀斬最高只有 130%。"
+          "trait": "拖刀奔跑時，身後會留下最長 12 公尺的霜痕，持續 6 秒。小兵踩到減速 30%，精英 15%。自己和隊友在上面奔跑不耗耐力。\n\n代價：拖刀斬最高只有 130%。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W015_MO.webp"
         },
         {
           "id": "OE",
@@ -12370,7 +12433,8 @@
           "impact": {
             "weaponSkill": 1
           },
-          "trait": "代價：停下後 1 秒不能動，轉不到 1 秒則是 0.4 秒。"
+          "trait": "代價：停下後 1 秒不能動，轉不到 1 秒則是 0.4 秒。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W015_OE.webp"
         },
         {
           "id": "DI",
@@ -12390,7 +12454,8 @@
             "weaponSkill": 2
           },
           "trait": "代價：防禦性能降為 25。",
-          "guardRating": "25"
+          "guardRating": "25",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W015_DI.webp"
         },
         {
           "id": "AG",
@@ -12409,7 +12474,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "代價：拖著敵人時不能普攻和格擋。短按翻滾會鬆手，按住可以繼續跑。"
+          "trait": "代價：拖著敵人時不能普攻和格擋。短按翻滾會鬆手，按住可以繼續跑。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W015_AG.webp"
         },
         {
           "id": "TA",
@@ -12428,7 +12494,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "普攻、拖刀斬和反擊每次打中，會種下 1 根荊棘，每個敵人最多 5 根，10 秒沒有新的就消失。\n\n代價：沒有荊棘時，收割只有 60% 傷害。"
+          "trait": "普攻、拖刀斬和反擊每次打中，會種下 1 根荊棘，每個敵人最多 5 根，10 秒沒有新的就消失。\n\n代價：沒有荊棘時，收割只有 60% 傷害。",
+          "weaponSkillIcon": "images/skills/Conqueror_C_W015_TA.webp"
         }
       ],
       "damageType": "physical",
