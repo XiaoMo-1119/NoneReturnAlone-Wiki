@@ -1193,7 +1193,7 @@ export function TalentGraphCanvas({
               {layout === 'classTree' && (
                 <span
                   className="text-xs text-zinc-400"
-                  title={`LV2、3、5、6、7、9、10 各得 1 點，滿等 LV${CLASS_MAX_LEVEL} 共 ${CLASS_TALENT_POINTS} 點`}
+                  title={`LV2、3、5、6、7、9 各得 1 點，滿等 LV${CLASS_MAX_LEVEL} 共 ${CLASS_TALENT_POINTS} 點`}
                 >
                   需要 LV{classLevelForPoints(usedBudget)}，滿等 LV{CLASS_MAX_LEVEL}
                 </span>
