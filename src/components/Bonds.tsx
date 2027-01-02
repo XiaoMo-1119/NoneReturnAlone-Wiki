@@ -179,7 +179,7 @@ export function BondRow({
         >
           <div className="space-y-3">
             {b.tiers.map((t) => (
-              <Field key={t.key} label={`${t.count} 位效果`}>
+              <Field key={t.key} label={`${t.count} 個祝福的效果`}>
                 <textarea
                   rows={2}
                   className={inputClass}

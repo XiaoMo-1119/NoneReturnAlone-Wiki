@@ -77,7 +77,7 @@ export function FatedWeaponsPage({
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Fated Weapons" title="命定武器" description="局內的高稀有卡。每把武器都屬於一位英雄，帶有自己的勢力與職業。" />
+      <PageHeader eyebrow="Fated Weapons" title="命定武器" description="局內的稀有祝福，會改變你的打法。每一種都對應一位英雄，帶有自己的勢力與職業。" />
 
       <HeroFilters
         characters={characters}

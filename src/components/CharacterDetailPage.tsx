@@ -80,7 +80,7 @@ import { ClassPicker } from './ClassIcon';
 import { SmoothImage } from './SmoothImage';
 
 const SECTION_LINKS = [
-  { id: 'sec-stars', label: '星級效果' },
+  { id: 'sec-stars', label: '英雄祝福' },
   { id: 'sec-bonds', label: '羈絆' },
   { id: 'sec-profile', label: '人物設定' },
   { id: 'sec-story', label: '英雄故事' },
