@@ -10391,7 +10391,8 @@
       "weaponSkillCooldown": "2.8",
       "reach": "2.6／2.9",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Guardian_C_W001.webp"
     },
     {
       "id": "W002",
@@ -10542,7 +10543,8 @@
         "primaryHold": "28"
       },
       "reach": "3.2／4.0",
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Conqueror_C_W002.webp"
     },
     {
       "id": "W003",
@@ -10689,7 +10691,8 @@
         "primaryHold": "16"
       },
       "reach": "2.9",
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Duelist_C_W003.webp"
     },
     {
       "id": "W004",
@@ -10833,7 +10836,8 @@
       "reach": "2.1",
       "trait": "背獵：從背後打中時，傷害 +25%、失衡 +2。\n\n連續打中背後 5 下，恢復 15 點耐力並獲得 1 格獵印，每 6 秒最多一次。\n\n不能按住格擋，只能彈反。",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
     },
     {
       "id": "W005",
@@ -10981,7 +10985,8 @@
         "jumpAttack": "3"
       },
       "traitShared": true,
-      "ranged": true
+      "ranged": true,
+      "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
     },
     {
       "id": "W006",
@@ -11118,7 +11123,8 @@
       "stance": {},
       "traitShared": true,
       "ranged": true,
-      "reach": "25"
+      "reach": "25",
+      "weaponSkillIcon": "images/skills/Arcanist_C_W006.webp"
     },
     {
       "id": "W007",
@@ -11268,7 +11274,8 @@
         "weaponSkill": "15"
       },
       "traitShared": true,
-      "ranged": true
+      "ranged": true,
+      "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
     },
     {
       "id": "W008",
@@ -11417,7 +11424,8 @@
       "reach": "2.4",
       "trait": "刀槍相接：軍刀打中後 2 秒內，下一槍傷害 +25%。槍打中後 2 秒內，下一次軍刀攻擊失衡 +3、耐力消耗 -30%。\n\n不能格擋，也不能彈反。",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
     },
     {
       "id": "W009",
@@ -11570,7 +11578,8 @@
       "trait": "舉盾衝鋒：奔跑時盾牌自動擋在身前，持續格擋正面 120 度。\n站定舉盾會展開職業被動「守護者之翼」，防禦性能 +15；衝鋒時只展開護住自己的小屏障。",
       "reach": "3.9",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Guardian_C_W009.webp"
     },
     {
       "id": "W010",
@@ -11718,7 +11727,8 @@
       "reach": "2.6",
       "trait": "破綻：第三段普攻、蓄滿的重擊，或彈反後的橫斬打中時，在敵人身上留下破綻 5 秒。\n\n隊友打中破綻時，那一擊傷害 +20%、失衡 +6，隊友和自己各恢復 8 點耐力。同一個敵人 6 秒內最多一次。\n\n沒有隊友站著時，自己的「半月劍氣」也能打破綻，但不會恢復耐力。\n\n不能按住格擋，只能彈反。",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Tactician_C_W010.webp"
     },
     {
       "id": "W011",
@@ -11861,7 +11871,8 @@
       },
       "trait": "拉栓：每次開槍後要拉栓 0.8 秒。槍栓閃一下時按左鍵，0.3 秒就推回去，下一發傷害 +8%、蓄力快 15%。連續成功最多疊 3 次，傷害 +24%。\n\n沒按中或太早按，次數會歸零。4 秒沒開槍也會歸零。\n\n跪姿：開鏡後 0.5 秒不動會自動跪下，蓄力快 15%。一移動或翻滾就站起來。",
       "traitShared": true,
-      "ranged": true
+      "ranged": true,
+      "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
     },
     {
       "id": "W012",
@@ -12013,7 +12024,8 @@
       "trait": "",
       "reach": "3.1",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Conqueror_C_W012.webp"
     },
     {
       "id": "W013",
@@ -12143,7 +12155,8 @@
       "reach": "2.9",
       "trait": "刃鳴：每彈到一次疊 1 層，最多 3 層。8 秒沒再彈到就清空，被打中少 1 層。\n\n滿 3 層後 4 秒內按左鍵使出「居合・一閃」：往前突進 4 公尺，斬過路徑上的敵人，造成 300% 傷害、失衡 30，突進時無敵 0.2 秒。揮空也會用掉全部層數。\n\n滿層後可以繼續彈，每彈到一次重新算 4 秒。0.6 秒沒再彈到才會收刀。\n\n不能按住格擋，只能彈反。",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Duelist_C_W013.webp"
     },
     {
       "id": "W014",
@@ -12286,7 +12299,8 @@
       "reach": "2.2／2.3",
       "trait": "機簧：1.5 秒沒有出手、翻滾一次，或彈反成功，就會自動上簧。\n\n上簧後的下一次普攻、重擊、跳劈或武器技能，距離 +1.5 公尺、傷害 +25%，並附加流血 3 秒，每秒 20% 攻擊力。從背後打中時，流血加倍。\n\n一次只存一發，打空也會用掉。翻滾上簧每 3 秒最多一次。\n\n不能按住格擋，只能彈反。",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
     },
     {
       "id": "W015",
@@ -12438,7 +12452,8 @@
       "trait": "拖刀：奔跑時刀尖拖在地上，連續跑 4／8／12 公尺後，第一下普攻變成 130%／170%／200% 的拖刀斬，失衡 12／18／26。翻滾不會中斷，停下超過 1 秒就重算。",
       "reach": "3.85",
       "traitShared": true,
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Conqueror_C_W015.webp"
     },
     {
       "id": "W016",
@@ -12543,7 +12558,8 @@
       },
       "trait": "舉盾衝鋒：奔跑時盾牌自動擋在身前，持續格擋正面 120 度。\n「鐵壁反戈」是連續兩記過頭重砸，打中的主要目標受到全額傷害，旁邊的敵人受到一半。\n站定舉盾會展開職業被動「守護者之翼」，防禦性能 +15；衝鋒時只展開護住自己的小屏障。",
       "reach": "2.3／2.5",
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Guardian_C_W016.webp"
     },
     {
       "id": "W017",
@@ -12648,7 +12664,8 @@
       },
       "trait": "聖光蓄刃：每次格擋成功，劍身中線就亮一段，最多三段，8 秒沒再格擋就熄掉。\n\n普攻第三下、第二段蓄滿的重擊或反擊第二下會用掉全部，往前放出一道光刃，飛 6 公尺，每段造成 40% 魔法傷害、失衡 3。\n\n光刃經過的隊友，每段得到 10 點護盾，持續 5 秒。附近沒有隊友時，自己得到一半。",
       "reach": "3.1",
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Guardian_C_W017.webp"
     },
     {
       "id": "W018",
@@ -12751,7 +12768,8 @@
       },
       "reach": "2",
       "trait": "長明聖火：第三下、跳躍攻擊或蓄滿的重擊打中時，燈那邊會跳一次聖火。光圈裡的敵人受到 50% 傷害，隊友和自己補回 5% 灰色血；沒有灰色血的人改為回復 3% 生命。\n\n飄在燈裡的四朵小火就是目前的恩典，用掉就熄滅。",
-      "hasCharge": true
+      "hasCharge": true,
+      "weaponSkillIcon": "images/skills/Redeemer_C_W018.webp"
     },
     {
       "id": "W019",
@@ -12855,7 +12873,8 @@
       },
       "reach": "10",
       "trait": "罪與罰：印記滿了也不會自己爆開，由你決定怎麼用。「裁決」集中打一個敵人，印記會留著；「天啟」一次引爆全場。\n\n飄在書旁邊的四個金色符文就是目前的恩典，用掉時會散成光點。",
-      "ranged": true
+      "ranged": true,
+      "weaponSkillIcon": "images/skills/Redeemer_C_W019.webp"
     },
     {
       "id": "W021",
@@ -12939,7 +12958,8 @@
       ],
       "reach": "22",
       "trait": "動態星儀：平常星環慢慢轉，法球會換成目前元素的顏色。魔壓超過 80 時會不穩定地高速旋轉。",
-      "ranged": true
+      "ranged": true,
+      "weaponSkillIcon": "images/skills/Arcanist_C_W021.webp"
     },
     {
       "id": "W022",
@@ -13023,7 +13043,8 @@
       "reach": "20",
       "trait": "打出去的神蹟不會被打斷。出手後離開原地，它還是會照樣落下。",
       "ranged": true,
-      "rollCost": "16"
+      "rollCost": "16",
+      "weaponSkillIcon": "images/skills/Arcanist_C_W022.webp"
     }
   ],
   "enemies": [

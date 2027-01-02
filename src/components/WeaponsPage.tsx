@@ -524,7 +524,7 @@ function WeaponDetail({
                   {(skillName || skillIcon) && (
                     <dd className="mt-2.5 flex items-center gap-2.5">
                       {skillIcon && (
-                        <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950">
+                        <span className="flex size-12 shrink-0 items-center justify-center">
                           <SmoothImage src={resolveAssetUrl(skillIcon, pendingUploads)} alt="" className="size-full object-contain" />
                         </span>
                       )}
