@@ -895,7 +895,7 @@ function AbilityRow({
       <div
         className={cn(
           'flex items-center justify-center overflow-hidden',
-          // 徽章圖示自己有八角框，不再套方框
+          // 徽章圖示自己有圓框，不再套方框
           !iconSrc && 'rounded-xl border border-zinc-800/80 bg-zinc-950/70',
           stretchIcon ? 'min-h-[6.5rem]' : 'aspect-square',
           middle && 'max-sm:-order-2 max-sm:!col-span-2 sm:row-span-2 lg:row-span-1',
