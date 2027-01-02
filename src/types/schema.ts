@@ -1479,9 +1479,9 @@ export function normalizeDatabase<T extends DesignDatabase | null | undefined>(d
 /** 武器在一趟遠征裡怎麼變強：四個階級，鍛造台升階 */
 export const FORGE_TIERS: { name: string; color: string; cost: number; text: string }[] = [
   { name: '白階', color: '#d8dee8', cost: 0, text: '每次出發都從這裡開始，是沒有勢力的基本版。' },
-  { name: '藍階', color: '#5aa2ff', cost: 1, text: '勢力覺醒：從星盤已點亮的勢力裡三選一，換上外觀、特性、武器技和大招的英靈。攻擊力 +8%。' },
-  { name: '紫階', color: '#b98bff', cost: 3, text: '攻擊力合計 +16%，勢力特性變強。' },
-  { name: '金階', color: '#f2c25a', cost: 5, text: '攻擊力合計 +25%，勢力特性再變強。' },
+  { name: '藍階', color: '#5aa2ff', cost: 2, text: '勢力覺醒：從星盤已點亮的勢力裡三選一，換上外觀、特性、武器技和大招的英靈。攻擊力 +8%。' },
+  { name: '紫階', color: '#b98bff', cost: 4, text: '攻擊力合計 +16%，勢力特性變強。' },
+  { name: '金階', color: '#f2c25a', cost: 6, text: '攻擊力合計 +25%，勢力特性再變強。' },
 ];
 
 /** 遠征中的寶箱、商人、附魔與背包（全職業共用）；icons 是 public/images/loot 裡的檔名 */
