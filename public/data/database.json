@@ -3,7 +3,7 @@
     "projectName": "NoneReturnAlone",
     "subtitle": "英雄設計手冊｜勢力、英雄、武器與技能資料庫",
     "version": "V1.2",
-    "updatedAt": "2027-01-02T08:10:00.000Z",
+    "updatedAt": "2027-01-02T08:30:00.000Z",
     "aiReadingPolicy": "請優先以現行結構化資料和狀態標記為「已定案」的項目為準。標記為「靈感提案」、「討論中」、「尚未設計」以及「靈感草稿」與空白欄位均不得視為已確認規格；遇到衝突時請先列出差異。倍率以 1 為基準；空白代表尚無資料，0 代表確定為零。"
   },
   "factions": [
@@ -10759,7 +10759,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W004_MO.webp"
         },
         {
           "id": "OE",
@@ -10778,7 +10778,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W004_OE.webp"
         },
         {
           "id": "DI",
@@ -10798,7 +10798,7 @@
             "weaponSkill": 2
           },
           "trait": "繞背的瞬間，朝敵人彈出一道 35% 攻擊力的小劍氣。",
-          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W004_DI.webp"
         },
         {
           "id": "AG",
@@ -10817,7 +10817,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W004_AG.webp"
         },
         {
           "id": "TA",
@@ -10836,7 +10836,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Predator_C_W004.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W004_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -10910,7 +10910,7 @@
             "weaponSkill": 2
           },
           "trait": "固定使用星霜重箭：無視 15% 減傷，蓄力命中緩速 3 秒。",
-          "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005_MO.webp"
         },
         {
           "id": "OE",
@@ -10930,7 +10930,7 @@
             "weaponSkill": 2
           },
           "trait": "固定使用穿甲鋼箭：無視 15% 減傷。",
-          "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005_OE.webp"
         },
         {
           "id": "DI",
@@ -10970,7 +10970,7 @@
             "weaponSkill": 2
           },
           "trait": "固定使用淬毒箭：命中附加毒素，無視 15% 減傷。",
-          "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005_AG.webp"
         },
         {
           "id": "TA",
@@ -10990,7 +10990,7 @@
             "weaponSkill": 2
           },
           "trait": "固定使用荊棘箭：命中附加流血，無視 15% 減傷。",
-          "weaponSkillIcon": "images/skills/Deadeye_C_W005.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W005_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -11058,7 +11058,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "星彈打中後，敵人緩速 25%，持續 2 秒。"
+          "trait": "星彈打中後，敵人緩速 25%，持續 2 秒。",
+          "weaponSkillIcon": "images/skills/Arcanist_C_W006_MO.webp"
         },
         {
           "id": "OE",
@@ -11077,7 +11078,8 @@
           "impact": {
             "weaponSkill": 3
           },
-          "trait": "星彈改成射線，立刻命中，不用預判。"
+          "trait": "星彈改成射線，立刻命中，不用預判。",
+          "weaponSkillIcon": "images/skills/Arcanist_C_W006_OE.webp"
         },
         {
           "id": "DI",
@@ -11096,7 +11098,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "星彈換成飛劍，飛行速度 1.5 倍，可以穿透 1 名敵人。"
+          "trait": "星彈換成飛劍，飛行速度 1.5 倍，可以穿透 1 名敵人。",
+          "weaponSkillIcon": "images/skills/Arcanist_C_W006_DI.webp"
         },
         {
           "id": "AG",
@@ -11115,7 +11118,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "星彈打中後，敵人造成的傷害 -10%，持續 4 秒。"
+          "trait": "星彈打中後，敵人造成的傷害 -10%，持續 4 秒。",
+          "weaponSkillIcon": "images/skills/Arcanist_C_W006_AG.webp"
         },
         {
           "id": "TA",
@@ -11134,7 +11138,8 @@
           "impact": {
             "weaponSkill": 2
           },
-          "trait": "星彈打中後，敵人流血 3 秒，每秒 12% 傷害，並緩速 15%，持續 2 秒。"
+          "trait": "星彈打中後，敵人流血 3 秒，每秒 12% 傷害，並緩速 15%，持續 2 秒。",
+          "weaponSkillIcon": "images/skills/Arcanist_C_W006_TA.webp"
         }
       ],
       "damageType": "magic",
@@ -11202,7 +11207,7 @@
             "weaponSkill": 2
           },
           "trait": "C 的範圍 5 公尺。",
-          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007_MO.webp"
         },
         {
           "id": "OE",
@@ -11222,7 +11227,7 @@
             "weaponSkill": 2
           },
           "trait": "光束照到生命低於 40% 的隊友時，多補回 25%。",
-          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007_OE.webp"
         },
         {
           "id": "DI",
@@ -11242,7 +11247,7 @@
             "weaponSkill": 2
           },
           "trait": "光束每秒只要 10 耐力，引導時移動速度 +15%。",
-          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007_DI.webp"
         },
         {
           "id": "AG",
@@ -11262,7 +11267,7 @@
             "weaponSkill": 2
           },
           "trait": "光束會把 35% 的效果分給目標旁邊 3 公尺內的另一名隊友。",
-          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007_AG.webp"
         },
         {
           "id": "TA",
@@ -11282,7 +11287,7 @@
             "weaponSkill": 2
           },
           "trait": "C 的範圍 5 公尺，冷卻 14 秒。",
-          "weaponSkillIcon": "images/skills/Redeemer_C_W007.webp"
+          "weaponSkillIcon": "images/skills/Redeemer_C_W007_TA.webp"
         }
       ],
       "damageType": "magic",
@@ -11359,7 +11364,7 @@
             "weaponSkill": 2
           },
           "trait": "軍刀跳劈命中後，接下來 2 槍變成星光長距彈：彈速極快，射程 28 公尺。",
-          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
+          "weaponSkillIcon": "images/skills/Tactician_C_W008_MO.webp"
         },
         {
           "id": "OE",
@@ -11379,7 +11384,7 @@
             "weaponSkill": 3
           },
           "trait": "軍刀跳劈命中後，接下來 2 槍變成高爆燃燒彈：命中時 2 公尺小爆破。",
-          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
+          "weaponSkillIcon": "images/skills/Tactician_C_W008_OE.webp"
         },
         {
           "id": "DI",
@@ -11398,7 +11403,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
+          "weaponSkillIcon": "images/skills/Tactician_C_W008_DI.webp"
         },
         {
           "id": "AG",
@@ -11417,7 +11422,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
+          "weaponSkillIcon": "images/skills/Tactician_C_W008_AG.webp"
         },
         {
           "id": "TA",
@@ -11437,7 +11442,7 @@
             "weaponSkill": 2
           },
           "trait": "軍刀跳劈附加 4 秒流血，左輪對流血中的目標傷害 +15%。",
-          "weaponSkillIcon": "images/skills/Tactician_C_W008.webp"
+          "weaponSkillIcon": "images/skills/Tactician_C_W008_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -11825,7 +11830,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011_MO.webp"
         },
         {
           "id": "OE",
@@ -11844,7 +11849,7 @@
           "impact": {
             "weaponSkill": 3
           },
-          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011_OE.webp"
         },
         {
           "id": "DI",
@@ -11863,7 +11868,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011_DI.webp"
         },
         {
           "id": "AG",
@@ -11882,7 +11887,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011_AG.webp"
         },
         {
           "id": "TA",
@@ -11901,7 +11906,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Deadeye_C_W011.webp"
+          "weaponSkillIcon": "images/skills/Deadeye_C_W011_TA.webp"
         }
       ],
       "damageType": "physical",
@@ -12265,7 +12270,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W014_MO.webp"
         },
         {
           "id": "OE",
@@ -12303,7 +12308,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W014_DI.webp"
         },
         {
           "id": "AG",
@@ -12322,7 +12327,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W014_AG.webp"
         },
         {
           "id": "TA",
@@ -12341,7 +12346,7 @@
           "impact": {
             "weaponSkill": 2
           },
-          "weaponSkillIcon": "images/skills/Predator_C_W014.webp"
+          "weaponSkillIcon": "images/skills/Predator_C_W014_TA.webp"
         }
       ],
       "damageType": "physical",
